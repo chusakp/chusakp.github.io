@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โภชนศาสตร์ขั้นสูงในไก่เนื้อและไก่ไข่</title>
+<style>
+:root{--ink:#1f1a14;--muted:#6a5e52;--bg:#f7f3ee;--panel:#fff;--line:#e7ddd1;--brand:#8a4306;--brand2:#c2600e;--soft:#fdf1e3;--amber:#a86410;--amber-soft:#fdf4e3;--red:#b42318;--red-soft:#fdeceb;--green:#1c7a4a;--green-soft:#e6f5ec;--blue:#1f5fa6;--blue-soft:#e9f1fb;--r:14px}
+html.present{font-size:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Thonburi","Noto Sans Thai","Sarabun",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:1rem;-webkit-text-size-adjust:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{background:linear-gradient(135deg,#4e2504,#9a4c0a);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.top-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px}
+.eyebrow{font-size:.8rem;opacity:.85}
+h1{margin:0;font-size:1.35rem;line-height:1.3}
+h2{font-size:1.4rem;line-height:1.35;margin:.2rem 0 .8rem}
+h3{font-size:1.1rem;margin:1.3rem 0 .4rem}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-top:10px;-webkit-overflow-scrolling:touch}
+.tabs button{background:transparent;border:0;color:#fbe3c8;padding:9px 14px;border-radius:10px 10px 0 0;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--bg);color:var(--brand)}
+main{padding:20px 16px 100px}
+.tab{display:none}.tab.on{display:block}
+.hidden{display:none!important}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.btn{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px}
+.btn:hover{border-color:var(--brand2);color:var(--brand)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:4px 11px;font-size:.88rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:5px solid}
+.key{background:var(--soft);border-color:var(--brand2)}
+.warn{background:var(--amber-soft);border-color:var(--amber)}
+.info{background:var(--blue-soft);border-color:var(--blue)}
+.res{background:#f3eefb;border-color:#6b3fa0}
+.formula{background:#faf7f3;border:1px dashed #d4c2ad;border-radius:10px;padding:10px 14px;font-weight:700;text-align:center;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.94rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#faf3ea}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdfa}
+summary{cursor:pointer;font-weight:700;color:var(--brand)}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:7px 0;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.opt input{margin-top:.5rem}
+.opt.right{border-color:#2f9e5f!important;background:var(--green-soft)!important}
+.opt.wrong{border-color:var(--red)!important;background:var(--red-soft)!important}
+.fb{border-radius:10px;padding:10px 14px;margin-top:10px}
+.fb.ok{background:var(--green-soft)}.fb.no{background:var(--red-soft)}.fb.wn{background:var(--amber-soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#fcf8f3;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.45rem;color:var(--brand);line-height:1.25}
+.kpi span{font-size:.84rem;color:var(--muted)}
+.bar{height:10px;background:#efe6db;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand2);border-radius:99px}
+.learn{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.toc{position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto;padding:14px}
+.toc-h{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.toc-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;font:inherit;padding:7px 8px;border-radius:8px;cursor:pointer;color:var(--ink);font-size:.92rem;line-height:1.4}
+.toc-item.on{background:var(--soft);font-weight:700}
+.num{flex:0 0 26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:#eee5da;font-size:.8rem;font-weight:700}
+.toc-item.done .num{background:var(--green);color:#fff}
+.kicker{color:var(--brand2);font-weight:700;font-size:.85rem}
+.goal{background:#faf7f3;border-radius:10px;padding:10px 14px;font-size:.95rem;margin-bottom:10px}
+.check{margin-top:24px;border:2px solid var(--soft);border-radius:var(--r);padding:16px;background:#fffcf8}
+.check h3{margin-top:0}
+.pager{display:flex;justify-content:space-between;margin-top:20px;gap:8px}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sub .btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.lab{display:none}.lab.on{display:block}
+.slider{margin:10px 0}
+.slider label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.93rem}
+.slider output{color:var(--brand);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--brand2)}
+.field{margin:8px 0}
+.field label{display:block;font-weight:700;font-size:.93rem}
+input[type=number],input[type=text],select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid #d6c7b6;border-radius:8px;background:#fff}
+textarea{min-height:140px}
+.meter{position:relative;height:18px;background:#f1ebe3;border-radius:6px;overflow:hidden;min-width:100px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.meter::after{content:"";position:absolute;left:66.67%;top:0;bottom:0;border-left:2px dashed #333}
+.card3d{perspective:1000px;height:240px;cursor:pointer;margin:10px 0}
+.card3d .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.card3d.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;top:0;left:0;right:0;bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;border:1px solid var(--line)}
+.front{background:linear-gradient(135deg,#7a3a05,#c2600e);color:#fff;font-size:1.45rem;font-weight:700}
+.back{background:#fff;transform:rotateY(180deg);font-size:1.02rem}
+.ftimer{position:fixed;right:12px;bottom:12px;z-index:40;background:#fff;border:2px solid var(--brand);border-radius:14px;padding:8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:flex;gap:12px;align-items:center}
+.ftimer .t{font-weight:700;font-size:1.2rem;color:var(--brand)}
+.ftimer .t.low{color:var(--red)}
+.tag{display:inline-block;background:var(--soft);color:var(--brand);border-radius:99px;padding:1px 10px;font-size:.8rem;font-weight:700}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.step .num{background:var(--brand);color:#fff}
+:focus-visible{outline:3px solid #d69e2e;outline-offset:2px}
+@media(max-width:860px){.learn,.g2{grid-template-columns:1fr}.toc{position:static;max-height:none}}
+@media print{header.top,.toc,.pager,.sub,.ftimer{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div><div class="eyebrow">โภชนศาสตร์สัตว์ปีกขั้นสูง • ระดับบัณฑิตศึกษา</div><h1>ไก่เนื้อและไก่ไข่</h1></div>
+    <button class="btn ghost sm" data-act="present" id="presentBtn">โหมดนำเสนอ</button>
+  </div>
+  <nav class="wrap tabs" id="tabs">
+    <button data-act="tab" data-tab="home" class="on">หน้าแรก</button>
+    <button data-act="tab" data-tab="learn">บทเรียน</button>
+    <button data-act="tab" data-tab="lab">ห้องทดลอง</button>
+    <button data-act="tab" data-tab="review">ทบทวน</button>
+    <button data-act="tab" data-tab="drill">ฝึกคำนวณ</button>
+    <button data-act="tab" data-tab="exam">สอบจำลอง</button>
+  </nav>
+</header>
+
+<main class="wrap">
+<section id="tab-home" class="tab on"></section>
+
+<section id="tab-learn" class="tab">
+  <div class="learn"><aside id="toc" class="panel toc"></aside><article id="lesson" class="panel"></article></div>
+</section>
+
+<section id="tab-lab" class="tab">
+  <div class="sub">
+    <button class="btn" data-act="sub" data-tab="lab" data-sub="energy">1. AME / AMEn</button>
+    <button class="btn" data-act="sub" data-tab="lab" data-sub="aa">2. สมดุลกรดอะมิโน</button>
+    <button class="btn" data-act="sub" data-tab="lab" data-sub="deb">3. DEB และความเครียดร้อน</button>
+    <button class="btn" data-act="sub" data-tab="lab" data-sub="layer">4. วางแผนไก่ไข่</button>
+    <button class="btn" data-act="sub" data-tab="lab" data-sub="broiler">5. ดัชนีไก่เนื้อ EPEF</button>
+  </div>
+  <div id="lab-energy" class="lab"><div class="panel">
+    <h2>การทดลองสมดุล: คำนวณ AME และ AMEn</h2>
+    <p>ป้อนข้อมูลจากการทดลองเก็บ excreta ทั้งหมด ระบบจะคำนวณ AME และปรับเป็น AMEn ด้วยค่า 8.22 kcal ต่อกรัม N ที่สะสม</p>
+    <div class="g2"><div id="energyIn"></div><div id="energyOut" aria-live="polite"></div></div>
+  </div></div>
+  <div id="lab-aa" class="lab"><div class="panel">
+    <h2>ตรวจสมดุลกรดอะมิโนตามหลัก Ideal Protein</h2>
+    <p>เลือกเกณฑ์เป้าหมาย แล้วปรับ SID ของกรดอะมิโนในอาหาร ดูตัวจำกัดตัวแรก อัตราส่วนต่อไลซีน และสัญญาณเตือนการต้านกันของกรดอะมิโน</p>
+    <div class="g2"><div id="aaIn"></div><div id="aaOut" aria-live="polite"></div></div>
+    <div class="box warn small">ค่าเป้าหมายเป็นค่าประมาณเพื่อการเรียน อ้างอิงแนวโน้มจากคู่มือสายพันธุ์และฐานข้อมูลสากล การจัดสูตรจริงต้องใช้เกณฑ์ของสายพันธุ์และฐานข้อมูลวัตถุดิบที่สอดคล้องกัน</div>
+  </div></div>
+  <div id="lab-deb" class="lab"><div class="panel">
+    <h2>สมดุลอิเล็กโทรไลต์ในอาหาร (DEB)</h2>
+    <div class="g2"><div id="debIn"></div><div id="debOut" aria-live="polite"></div></div>
+  </div></div>
+  <div id="lab-layer" class="lab"><div class="panel">
+    <h2>วางแผนโภชนะไก่ไข่จากความต้องการต่อตัวต่อวัน</h2>
+    <div class="g2"><div id="layerIn"></div><div id="layerOut" aria-live="polite"></div></div>
+  </div></div>
+  <div id="lab-broiler" class="lab"><div class="panel">
+    <h2>ดัชนีประสิทธิภาพการผลิตไก่เนื้อ (EPEF)</h2>
+    <div class="g2"><div id="broilerIn"></div><div id="broilerOut" aria-live="polite"></div></div>
+  </div></div>
+</section>
+
+<section id="tab-review" class="tab">
+  <div class="sub">
+    <button class="btn" data-act="sub" data-tab="review" data-sub="flash">บัตรคำศัพท์</button>
+    <button class="btn" data-act="sub" data-tab="review" data-sub="cases">กรณีศึกษาอัตนัย</button>
+  </div>
+  <div id="review-flash" class="lab"><div class="panel" id="flashBox"></div></div>
+  <div id="review-cases" class="lab"><div id="caseBox"></div></div>
+</section>
+
+<section id="tab-drill" class="tab">
+  <div class="panel">
+    <h2>ฝึกคำนวณไม่จำกัด</h2>
+    <p>ตัวเลขสุ่มใหม่ทุกข้อ คิดในกระดาษก่อน แล้วพิมพ์คำตอบเป็นตัวเลข ระบบยอมรับความคลาดเคลื่อนจากการปัดเศษประมาณ ±1.5%</p>
+    <div class="row"><select id="drillType" data-calc="drill" aria-label="ประเภทโจทย์" style="max-width:360px"></select><span class="muted">ถูกตั้งแต่ครั้งแรก: <b id="drillScore">0/0</b></span></div>
+    <div id="drillBox" style="margin-top:12px"></div>
+  </div>
+  <div class="panel" id="formulaSheet"></div>
+</section>
+
+<section id="tab-exam" class="tab">
+  <div class="panel" id="examIntro"></div>
+  <div id="examMsg"></div>
+  <div id="examQs"></div>
+  <div id="examReport"></div>
+</section>
+</main>
+
+<div id="ftimer" class="ftimer hidden">
+  <div><div class="small muted">เวลาที่เหลือ</div><div class="t" id="tLeft">60:00</div></div>
+  <div><div class="small muted">ตอบแล้ว</div><b id="tAns">0/30</b></div>
+  <button class="btn pri sm" data-act="submitExam">ส่ง</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+var Q=function(s){return document.querySelector(s)};
+var QA=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var store={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return (v===null||v===undefined)?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function fm(n,d){if(d===undefined)d=2;return Number.isFinite(n)?n.toLocaleString("th-TH",{maximumFractionDigits:d}):"–"}
+function LT(i){return String.fromCharCode(65+i)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(min,max,d){return +(min+Math.random()*(max-min)).toFixed(d)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function num(id){var el=Q("#"+id);if(!el)return NaN;var x=parseFloat(String(el.value).replace(/,/g,""));return Number.isFinite(x)?x:NaN}
+function sl(id,label,min,max,step,val,unit,calc){return '<div class="slider"><label for="'+id+'"><span>'+label+'</span><output id="'+id+'o">'+val+(unit||"")+'</output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" data-calc="'+calc+'"></div>'}
+function ni(id,label,val,unit,calc){return '<div class="field"><label for="'+id+'">'+label+(unit?' <span class="muted small">('+unit+')</span>':'')+'</label><input type="number" id="'+id+'" value="'+val+'" step="any" inputmode="decimal" data-calc="'+calc+'"></div>'}
+function setOut(id,txt){var o=Q("#"+id+"o");if(o)o.textContent=txt}
+function goBtn(tab,sub,label){return '<button class="btn pri" data-act="go" data-tab="'+tab+'"'+(sub?' data-sub="'+sub+'"':'')+'>'+label+'</button>'}
+
+/* ================= บทเรียน ================= */
+var LESSONS=[
+{t:"1. สรีรวิทยาทางเดินอาหารและพัฒนาการหลังฟัก",goal:"อธิบายลักษณะเฉพาะของทางเดินอาหารสัตว์ปีกที่มีผลต่อการย่อย การประเมินวัตถุดิบ และการจัดอาหารช่วงแรก",
+html:`<div class="tw"><table><tr><th>อวัยวะ</th><th>หน้าที่</th><th>นัยต่อโภชนศาสตร์</th></tr>
+<tr><td>กระเพาะพัก (crop)</td><td>เก็บและทำให้อาหารชุ่มน้ำ มีการหมักโดยแลคโตบาซิลลัสเล็กน้อย</td><td>จุดแรกที่ phytase และเอนไซม์ย่อย NSP เริ่มทำงาน</td></tr>
+<tr><td>กระเพาะแท้ (proventriculus)</td><td>หลั่ง HCl และเพปซิโนเจน</td><td>อาหารผ่านเร็ว การย่อยด้วยกรดเกิดมากที่กึ๋น</td></tr>
+<tr><td>กึ๋น (gizzard)</td><td>บดอาหาร pH ประมาณ 2–3.5 มีการไหลย้อนจากลำไส้ (gastroduodenal reflux)</td><td>เยื่อใยไม่ละลายหรือเมล็ดทั้งเมล็ดกระตุ้นกึ๋น เพิ่มเวลาสัมผัสเอนไซม์ หินปูนเกล็ดค้างอยู่ที่นี่</td></tr>
+<tr><td>ลำไส้เล็ก</td><td>ย่อยและดูดซึมหลัก Meckel's diverticulum แบ่ง jejunum กับ ileum</td><td>เก็บ ileal digesta จาก Meckel's diverticulum ถึงก่อนรอยต่อ ileo-cecal</td></tr>
+<tr><td>ไส้ตัน (ceca) 2 ข้าง</td><td>หมักเยื่อใยละลายได้บางส่วน สร้าง VFA ดูดกลับน้ำและไนโตรเจน</td><td>จุลินทรีย์เปลี่ยนแปลงกรดอะมิโน จึงไม่ใช้ excreta ประเมินความย่อยได้ของกรดอะมิโน</td></tr>
+<tr><td>โคลเอกา</td><td>รวมมูลกับปัสสาวะ (กรดยูริก)</td><td>ได้ excreta แยกค่า DE ไม่ได้ สัตว์ปีกจึงใช้ระบบพลังงานใช้ประโยชน์ได้ (ME)</td></tr></table></div>
+<h3>เวลาผ่านทางเดินอาหารสั้น</h3>
+<p>อาหารผ่านทางเดินอาหารไก่เนื้อภายในไม่กี่ชั่วโมง วัตถุดิบที่ย่อยช้า หนืด หรือมีสารต้านโภชนะจึงกระทบประสิทธิภาพชัดกว่าในสัตว์ที่ทางเดินอาหารยาว</p>
+<h3>พัฒนาการหลังฟัก</h3>
+<ul><li>ถุงไข่แดงสำรองให้พลังงานและแอนติบอดีช่วงไม่กี่วันแรก แต่ไม่พอสำหรับการพัฒนาลำไส้และกล้ามเนื้อ การได้อาหารและน้ำเร็วจึงสำคัญ</li>
+<li>เอนไซม์ตับอ่อน เกลือน้ำดี และความสูงวิลไลเพิ่มเร็วในสัปดาห์แรก</li>
+<li>ลูกไก่ย่อยไขมันอิ่มตัว เช่น ไขวัว ได้ต่ำ เพราะเกลือน้ำดีและไลเปสยังน้อย อาหารเริ่มต้นจึงควรใช้น้ำมันไม่อิ่มตัว</li></ul>
+<div class="box res"><b>มุมวิจัย:</b> จุดเก็บตัวอย่าง (ileal กับ excreta) ตัวบ่งชี้ที่ย่อยไม่ได้ (TiO₂, Cr₂O₃, AIA) และอายุไก่ที่ใช้ทดสอบ ทำให้ค่าความย่อยได้ต่างกัน ต้องอ่านวิธีการของฐานข้อมูลก่อนนำค่าไปใช้</div>`,
+check:{q:"เหตุใดจึงไม่ใช้ excreta ทั้งหมดประเมินความย่อยได้ของกรดอะมิโนในสัตว์ปีก",o:["excreta มีกรดอะมิโนน้อยเกินกว่าจะวัดได้","ปัสสาวะผสมกับมูลที่โคลเอกา และจุลินทรีย์ในไส้ตันเปลี่ยนแปลงกรดอะมิโน","สัตว์ปีกไม่ดูดซึมกรดอะมิโนในลำไส้เล็ก","excreta ไม่มีไนโตรเจน"],a:1,e:"จึงใช้ ileal digesta หรือไก่ตัวผู้ที่ตัดไส้ตัน (cecectomized roosters)",h:"นึกถึงโคลเอกาและไส้ตัน"}},
+
+{t:"2. ระบบพลังงาน: AME, AMEn, TME และ NE",goal:"คำนวณและแปลผล AME/AMEn อธิบายข้อดีข้อจำกัดของ TME และ NE และความสัมพันธ์ระหว่างพลังงานกับการกินได้",
+html:`<p>สัตว์ปีกขับมูลและปัสสาวะรวมกัน จึงประเมินพลังงานเป็น ME แทน DE</p>
+<div class="formula">AME (kcal/kg) = (GE ที่กิน − GE ใน excreta) ÷ อาหารที่กิน (kg)</div>
+<div class="formula">AMEn = AME − 8.22 × N ที่สะสม (g ต่อ kg อาหาร)</div>
+<p><b>ทำไมต้องปรับเป็น AMEn:</b> ไนโตรเจนที่สะสมในร่างกาย ถ้าถูกสลายจะถูกขับออกเป็นกรดยูริก ซึ่งมีพลังงานประมาณ 8.22 kcal ต่อกรัม N (34.39 kJ) การปรับให้การสะสม N เท่ากับศูนย์ทำให้เปรียบเทียบวัตถุดิบระหว่างไก่ที่อายุและอัตราการโตต่างกันได้</p>
+<div class="box info"><b>ตัวอย่าง:</b> กินอาหาร 100 g (GE 4,000 kcal/kg = 400 kcal) excreta 25 g DM (GE 3,600 kcal/kg = 90 kcal) → AME = 310 ÷ 0.1 = <b>3,100 kcal/kg</b><br>N กิน 3.2 g, N ใน excreta 1.8 g → สะสม 1.4 g → AMEn = (310 − 8.22 × 1.4) ÷ 0.1 = <b>2,985 kcal/kg</b></div>
+<div class="tw"><table><tr><th>ระบบ</th><th>หลักการ</th><th>ข้อจำกัด</th></tr>
+<tr><td>AMEn</td><td>มาตรฐานในการจัดสูตรสัตว์ปีก</td><td>ไม่รวม heat increment และขึ้นกับอายุไก่ที่ใช้ทดสอบ</td></tr>
+<tr><td>TME / TMEn (Sibbald)</td><td>ป้อนอาหารปริมาณแน่นอนแก่ไก่ตัวผู้โต แล้วหักพลังงานสูญเสียจากร่างกายที่วัดในไก่อดอาหาร</td><td>ไก่ตัวผู้โตไม่ใช่ไก่เนื้อที่กำลังโต และป้อนอาหารปริมาณน้อย</td></tr>
+<tr><td>NE</td><td>หัก heat increment ออก โปรตีนมี HI สูง ไขมันต่ำ</td><td>ข้อมูลในสัตว์ปีกยังน้อยกว่าในสุกร แต่เหมาะกับสูตร CP ต่ำและสภาพอากาศร้อน</td></tr></table></div>
+<h3>พลังงานกับการกินได้</h3>
+<ul><li><b>ไก่ไข่</b> ปรับการกินตามความเข้มข้นพลังงานได้ค่อนข้างดี จึงตั้งความต้องการเป็นกรัมต่อตัวต่อวัน</li>
+<li><b>ไก่เนื้อสายพันธุ์ปัจจุบัน</b> ปรับการกินได้ไม่สมบูรณ์ โดยเฉพาะช่วงแรก การเพิ่มพลังงานจึงมักเพิ่มพลังงานที่ได้รับและไขมันในซาก</li>
+<li>ควรรักษา <b>อัตราส่วนโภชนะต่อพลังงาน</b> เช่น g SID Lys ต่อ Mcal AMEn</li>
+<li>ไขมันมี extra-caloric effect เมื่อผสมไขมันไม่อิ่มตัวกับอิ่มตัว (synergism) และยืดเวลาผ่านทางเดินอาหาร</li></ul>
+<div class="row">${goBtn("lab","energy","เปิดห้องทดลองพลังงาน")}</div>`,
+check:{q:"AME ของอาหาร 3,200 kcal/kg ไก่สะสม N 12 g ต่อ kg อาหาร ค่า AMEn เท่าใด",o:["3,298.6 kcal/kg","3,101.4 kcal/kg","3,188.0 kcal/kg","3,200 kcal/kg"],a:1,e:"3,200 − (8.22 × 12) = 3,101.4 kcal/kg",h:"ไก่ที่สะสม N ทำให้ AMEn ต่ำกว่า AME"}},
+
+{t:"3. เมแทบอลิซึมโปรตีนเฉพาะสัตว์ปีกและการประเมิน SID",goal:"อธิบายผลของ uricotelism ต่อความต้องการอาร์จินีนและไกลซีน และวิธีประเมินความย่อยได้ของกรดอะมิโนในสัตว์ปีก",
+html:`<h3>Uricotelism: ขับไนโตรเจนเป็นกรดยูริก</h3>
+<ul><li>สัตว์ปีกขับ N ส่วนใหญ่เป็น<b>กรดยูริก</b> ไม่ใช่ยูเรีย ช่วยประหยัดน้ำ สอดคล้องกับการเจริญในไข่ที่มีเปลือกปิด</li>
+<li>การสร้างกรดยูริก 1 โมเลกุลใช้<b>ไกลซีน 1 โมเลกุล</b> ร่วมกับแอสพาร์เทต กลูตามีน และหน่วยคาร์บอนเดี่ยว รวมทั้งใช้พลังงาน</li>
+<li>ยิ่งมีกรดอะมิโนส่วนเกินมาก ยิ่งต้องใช้ไกลซีนกำจัด N มากขึ้น</li></ul>
+<h3>อาร์จินีนจำเป็นทุกวัย</h3>
+<p>สัตว์ปีกไม่มีวัฏจักรยูเรียที่ทำงานสมบูรณ์ โดยเฉพาะขาด carbamoyl phosphate synthetase I ในตับ จึงสร้างอาร์จินีนเองไม่ได้ อัตราส่วน Arg:Lys ในไก่จึงสูงกว่า 100</p>
+<h3>Gly + Ser และโพรลีน</h3>
+<p>ไกลซีนใช้สร้างกรดยูริก ครีอาทีน กลูตาไธโอน และกรดน้ำดี เซรีนเปลี่ยนเป็นไกลซีนได้ จึงประเมินรวมเป็น</p>
+<div class="formula">Gly equivalent = Gly + 0.7143 × Ser (0.7143 = 75.07 ÷ 105.09)</div>
+<p>ในลูกไก่ที่โตเร็ว ไกลซีน เซรีน และโพรลีนอาจสร้างไม่ทันความต้องการ</p>
+<h3>ขนกับกรดอะมิโนกำมะถัน</h3>
+<p>เคราตินในขนมีซิสทีนสูง ความต้องการ Met+Cys จึงสัมพันธ์กับการงอกของขนและการผลัดขน</p>
+<h3>การประเมิน SID ในสัตว์ปีก</h3>
+<ul><li><b>ileal digesta</b> เก็บจากไก่ที่กำลังโตหลังการุณยฆาต ใช้ตัวบ่งชี้ที่ย่อยไม่ได้</li>
+<li><b>ไก่ตัวผู้ที่ตัดไส้ตัน (cecectomized rooster)</b> ป้อนอาหารปริมาณแน่นอน เก็บ excreta</li>
+<li>ปรับเป็น SID ด้วย<b>การสูญเสียพื้นฐานจากร่างกาย</b> ซึ่งประเมินจากอาหารไร้ N, วิธีถดถอย หรือโปรตีนที่ย่อยได้สูง วิธีต่างกันให้ค่าต่างกัน</li></ul>`,
+check:{q:"เหตุใดอาร์จินีนจึงเป็นกรดอะมิโนจำเป็นในสัตว์ปีกทุกวัย",o:["สัตว์ปีกขับอาร์จินีนทางขน","สัตว์ปีกไม่มีวัฏจักรยูเรียที่สมบูรณ์ จึงสร้างอาร์จินีนเองไม่ได้","อาร์จินีนถูกทำลายในกึ๋น","อาร์จินีนเปลี่ยนเป็นไลซีนทั้งหมด"],a:1,e:"ขาด carbamoyl phosphate synthetase I ในตับ จึงสร้างอาร์จินีนผ่านวัฏจักรยูเรียไม่ได้",h:"เกี่ยวกับการขับ N เป็นกรดยูริก"}},
+
+{t:"4. Ideal Protein การต้านกันของกรดอะมิโน และแหล่งเมไทโอนีน",goal:"วิเคราะห์ตัวจำกัด อธิบายการต้านกันของกรดอะมิโน และประเมินแหล่งเมไทโอนีนกับแบบจำลอง dose–response",
+html:`<h3>ลำดับตัวจำกัดในไก่ต่างจากสุกร</h3>
+<p>ในอาหารข้าวโพด–กากถั่วเหลือง <b>เมไทโอนีน (Met+Cys) มักจำกัดตัวแรก</b> ตามด้วยไลซีนและทรีโอนีน ส่วนอาหารข้าวสาลีหรือมีวัตถุดิบไลซีนต่ำ ไลซีนอาจขยับขึ้นมาจำกัดก่อน เมื่อลด CP มาก วาลีน ไอโซลิวซีน อาร์จินีน และทริปโตเฟนจะเริ่มจำกัด</p>
+<h3>อัตราส่วนกรดอะมิโนโดยประมาณ (SID, Lys = 100)</h3>
+<div class="tw"><table><tr><th>กรดอะมิโน</th><th>ไก่เนื้อเริ่มต้น</th><th>ไก่เนื้อระยะสุดท้าย</th><th>ไก่ไข่ระยะให้ไข่</th></tr>
+<tr><td>Met+Cys</td><td>73–75</td><td>76–78</td><td>88–91</td></tr>
+<tr><td>Thr</td><td>65–67</td><td>67–69</td><td>70–75</td></tr>
+<tr><td>Trp</td><td>16–17</td><td>16–18</td><td>20–22</td></tr>
+<tr><td>Val</td><td>74–76</td><td>76–78</td><td>88–93</td></tr>
+<tr><td>Ile</td><td>66–68</td><td>68–70</td><td>78–80</td></tr>
+<tr><td>Arg</td><td>105–108</td><td>105–108</td><td>100–104</td></tr></table></div>
+<p class="small muted">ช่วงตัวเลขเป็นค่าประมาณจากแนวโน้มของคู่มือสายพันธุ์และฐานข้อมูลสากล ไก่ไข่มีอัตราส่วนสูงกว่า เพราะความต้องการเพื่อดำรงชีพ ขน และการสร้างไข่มีสัดส่วนสูง ขณะที่การสร้างเนื้อต่ำ</p>
+<h3>การต้านกันและความไม่สมดุล</h3>
+<ul><li><b>Lys–Arg antagonism:</b> ไลซีนเกินเพิ่ม arginase ในไตและแย่งการดูดกลับที่ท่อไต จึงสลายและสูญเสียอาร์จินีนมากขึ้น</li>
+<li><b>BCAA antagonism:</b> ลิวซีนสูง เช่น จาก corn gluten meal กระตุ้นการสลาย Ile และ Val</li>
+<li><b>ความไม่สมดุล</b> (imbalance) ต่างจาก<b>ความเป็นพิษ</b> (toxicity) เมไทโอนีนเป็นพิษได้มากที่สุดเมื่อเกินมาก</li></ul>
+<h3>แหล่งเมไทโอนีน</h3>
+<p>DL-Met (~99%) เปลี่ยน D-Met เป็น L-Met ด้วย D-amino acid oxidase ร่วมกับ transamination ส่วน MHA-FA (~88%) และ MHA-Ca (~84%) ต้องเปลี่ยนเป็น L-Met เช่นกัน <b>ประสิทธิภาพเชิงชีวภาพสัมพัทธ์ (RBV) ของ MHA-FA ต่อ DL-Met ยังเป็นที่ถกเถียง</b> ค่าที่ใช้กันบ่อยคือราว 65% ฐานผลิตภัณฑ์ แต่บางงานเสนอว่าใกล้เคียงกันเมื่อเทียบเชิงโมลาร์</p>
+<div class="box info">แทน DL-Met 2.0 kg/ตัน ด้วย MHA-FA ที่ RBV 65% → 2.0 ÷ 0.65 = <b>3.08 kg/ตัน</b></div>
+<div class="box res"><b>มุมวิจัย: dose–response</b><br>ค่าความต้องการขึ้นกับแบบจำลองและตัวแปรตอบสนอง broken-line linear มักให้ค่าต่ำที่สุด, quadratic polynomial มักสูงกว่า และ FCR หรือเนื้ออกมักต้องการกรดอะมิโนสูงกว่าน้ำหนักเพิ่ม การตัดสินใจเชิงพาณิชย์ควรใช้จุดที่ให้ผลตอบแทนทางเศรษฐกิจสูงสุด</div>
+<div class="row">${goBtn("lab","aa","ลองตรวจสมดุลกรดอะมิโน")}</div>`,
+check:{q:"ในอาหารข้าวโพด–กากถั่วเหลืองของไก่เนื้อ กรดอะมิโนใดมักจำกัดตัวแรก",o:["ไลซีน","เมไทโอนีน (Met+Cys)","ทริปโตเฟน","วาลีน"],a:1,e:"ต่างจากสุกรที่ไลซีนมักจำกัดก่อน ขนไก่ต้องการกรดอะมิโนกำมะถันสูง",h:"นึกถึงขนและกรดอะมิโนกำมะถัน"}},
+
+{t:"5. สูตรโปรตีนต่ำในสัตว์ปีก",goal:"วิเคราะห์ประโยชน์ ข้อจำกัด และกลไกที่ทำให้ผลผลิตลดลงเมื่อลด CP ในไก่เนื้อและไก่ไข่",
+html:`<h3>ประโยชน์</h3><ul><li>ลด N ในมูลและแอมโมเนียในโรงเรือน</li><li>ลดการกินน้ำ ลดมูลเหลว และลดแผลฝ่าเท้า</li><li>ลด heat increment ช่วยในสภาพอากาศร้อน</li><li>ลดการพึ่งพากากถั่วเหลือง</li></ul>
+<h3>ปัญหาที่พบบ่อยในไก่เนื้อ</h3>
+<p>หลายการศึกษาพบว่าเมื่อลด CP เกินประมาณ 2–3 จุดเปอร์เซ็นต์ ผลผลิตมักลดลงแม้กรดอะมิโนจำเป็นจะถึงเกณฑ์ กลไกที่อธิบายได้แก่</p>
+<ol><li><b>Gly+Ser ไม่พอ</b> เพราะกากถั่วเหลืองลดลงแต่ยังต้องใช้ไกลซีนสร้างกรดยูริก</li>
+<li><b>N สำหรับกรดอะมิโนไม่จำเป็นไม่พอ</b></li>
+<li><b>ตัวจำกัดถัดไป:</b> Val, Ile, Arg, Trp</li>
+<li><b>พลังงาน:</b> เมื่อจัดสูตรด้วย AMEn สูตร CP ต่ำมี NE ต่อ AMEn สูงขึ้น ไก่จึงได้พลังงานสุทธิมากขึ้นและสะสมไขมัน</li>
+<li><b>DEB และ K ลดลง</b> เมื่อใช้กากถั่วเหลืองน้อยลง</li>
+<li><b>จลนศาสตร์การดูดซึม:</b> กรดอะมิโนอิสระดูดซึมเร็วกว่ากรดอะมิโนจากโปรตีน ไม่สอดคล้องกับเวลาการสังเคราะห์โปรตีน</li></ol>
+<h3>แนวทาง</h3><ul><li>ตั้งขั้นต่ำ Gly equivalent และพิจารณาเสริมไกลซีนอิสระ</li><li>จัดสูตรบนฐาน NE หรือปรับพลังงานลง</li><li>ตรวจอัตราส่วน Val, Ile, Arg, Trp ต่อ Lys</li><li>รักษา DEB</li><li>ติดตามคุณภาพซาก ไขมันช่องท้อง และคุณภาพวัสดุรองพื้น</li></ul>
+<p>ไก่ไข่มักตอบสนองต่อการลด CP ได้ดีกว่าไก่เนื้อ หากความต้องการกรดอะมิโนต่อตัวต่อวันยังครบ แต่ต้องดูขนาดไข่และน้ำหนักไข่</p>
+<div class="box warn">ตัวเลขการลด N ที่ขับออกต่อ CP ที่ลด 1 จุด ต่างกันตามการทดลอง และแอมโมเนียที่ลดลงไม่ได้เป็นสัดส่วนเดียวกับ N ที่ลดลง</div>`,
+check:{q:"ไก่เนื้อสูตร CP ต่ำที่กรดอะมิโนจำเป็นถึงเกณฑ์ทุกตัว แต่โตช้าลงและอ้วนขึ้น สาเหตุที่เป็นไปได้มากที่สุดคือ",o:["ไลซีนเกิน","Gly+Ser ไม่พอ ร่วมกับสูตรมี NE สูงขึ้นเมื่อจัดสูตรด้วย AMEn","Ca สูงเกิน","ขาดวิตามินซี"],a:1,e:"เป็นกลไกหลักที่อธิบายผลของสูตร CP ต่ำมากในไก่เนื้อ",h:"นึกถึงกรดยูริกและ heat increment"}},
+
+{t:"6. แคลเซียม ฟอสฟอรัส phytase และสุขภาพกระดูก",goal:"อธิบายระบบการประเมิน P การใช้ phytase ผลของ Ca ต่อการใช้ P และความผิดปกติของกระดูกในไก่เนื้อและไก่ไข่",
+html:`<h3>รูปของฟอสฟอรัส</h3>
+<p>P ในพืชส่วนใหญ่อยู่ในรูป<b>ไฟเตต</b> (myo-inositol hexakisphosphate, IP6) สัตว์ปีกมี phytase ในทางเดินอาหารต่ำ ไฟเตตยังจับ Ca, Zn และโปรตีน จึงเป็นสารต้านโภชนะ</p>
+<p>การแสดงค่า: total P → nonphytate P (NPP) / available P (avP) → digestible P และ retainable P ปัจจุบันมีแนวโน้มจัดสูตรด้วย <b>digestible Ca และ digestible P</b></p>
+<h3>Phytase</h3>
+<ul><li><b>1 FTU</b> = ปริมาณเอนไซม์ที่ปลดปล่อยฟอสเฟตอนินทรีย์ 1 µmol/นาที จากโซเดียมไฟเตต 5.1 mM ที่ pH 5.5 และ 37°C</li>
+<li>ขนาดมาตรฐานราว 500 FTU/kg ใช้ค่า matrix สำหรับ avP, Ca และบางครั้งกรดอะมิโนกับพลังงาน</li>
+<li><b>Superdosing</b> (≥1,500 FTU/kg) สลายไฟเตตเป็น inositol phosphate ต่ำและไอโนซิทอล ลดฤทธิ์ต้านโภชนะ เรียกว่า extra-phosphoric effects</li></ul>
+<div class="box warn"><b>Ca เกินลดประสิทธิภาพ phytase:</b> Ca สูง โดยเฉพาะหินปูนที่ละลายเร็ว เพิ่ม pH ในทางเดินอาหารส่วนต้นและสร้างสารประกอบ Ca–ไฟเตตที่ละลายยาก การย่อย P จึงลดลง ไก่เนื้อจึงต้องควบคุมอัตราส่วน Ca:P (โดยทั่วไป Ca:avP ประมาณ 2:1)</div>
+<h3>วิตามินดี</h3><p>D₃ → 25-OH-D₃ (ตับ) → 1,25-(OH)₂D₃ (ไต) การเสริม 25-OH-D₃ ข้ามขั้นตอนที่ตับ ใช้ในโปรแกรมสุขภาพกระดูกและคุณภาพเปลือก</p>
+<h3>ไก่ไข่</h3>
+<ul><li><b>Medullary bone</b> สร้างภายใต้เอสโตรเจนก่อนไข่ฟองแรก เป็นแหล่ง Ca สำรองที่ถูกสลายมาสร้างเปลือก</li>
+<li>เปลือกไข่ 1 ฟองมี Ca ราว 2 g สร้างเปลือกนานเกือบ 20 ชั่วโมง ส่วนใหญ่ตอนกลางคืนซึ่งไก่ไม่กินอาหาร</li>
+<li><b>หินปูนเกล็ด (2–4 mm)</b> ค้างอยู่ในกึ๋นและค่อย ๆ ละลายตลอดคืน มักให้ราว 60–70% ของหินปูนทั้งหมด ช่วงบ่าย</li>
+<li>ความต้องการ Ca ประมาณ 4.0–4.8 g/ตัว/วัน เพิ่มขึ้นตามอายุ</li>
+<li>Cage layer fatigue, osteoporosis และกระดูกอกหักเกิดจากการสูญเสียกระดูกโครงสร้าง</li></ul>
+<h3>ไก่เนื้อ</h3><p><b>Tibial dyschondroplasia</b> คือก้อนกระดูกอ่อนที่หัวกระดูก tibia ส่วนต้น สัมพันธ์กับ Ca:P ไม่สมดุล Cl สูง พันธุกรรม และสารพิษจากเชื้อรา ส่วน rickets เกิดจากขาด Ca, P หรือวิตามินดี</p>`,
+check:{q:"เหตุใดไก่ไข่จึงได้ประโยชน์จากหินปูนเกล็ดขนาด 2–4 mm",o:["มี Ca มากกว่าหินปูนผง","ค้างในกึ๋นและค่อย ๆ ปล่อย Ca ตลอดคืน ซึ่งเป็นช่วงสร้างเปลือก","ช่วยให้ไก่กินอาหารน้อยลง","เพิ่มการดูดซึม P"],a:1,e:"ลดการสลาย medullary bone และช่วยให้เปลือกมีคุณภาพดีขึ้น",h:"เปลือกไข่สร้างตอนไหน"}},
+
+{t:"7. อิเล็กโทรไลต์ น้ำ และความเครียดจากความร้อน",goal:"คำนวณ DEB อธิบายสรีรวิทยาของความเครียดร้อน และวางกลยุทธ์โภชนะในไก่เนื้อและไก่ไข่",
+html:`<div class="formula">DEB (mEq/kg) = Na⁺ + K⁺ − Cl⁻</div>
+<p>แปลง % เป็น mEq/kg: Na × 10,000 ÷ 22.99; K × 10,000 ÷ 39.10; Cl × 10,000 ÷ 35.45 ค่าที่มักอ้างสำหรับไก่เนื้อคือราว <b>250 mEq/kg</b></p>
+<div class="box info">Na 0.18%, K 0.85%, Cl 0.25% → 78.3 + 217.4 − 70.5 = <b>225 mEq/kg</b></div>
+<h3>สรีรวิทยาความเครียดร้อน</h3>
+<ul><li>สัตว์ปีกไม่มีต่อมเหงื่อ ระบายความร้อนด้วยการหอบ</li>
+<li>หอบ → เสีย CO₂ → <b>respiratory alkalosis</b> → HCO₃⁻ ในเลือดลด → คาร์บอเนตสำหรับเปลือกไม่พอ เปลือกบาง</li>
+<li>กินลดลง ลำไส้รั่วซึมมากขึ้น และเกิดความเครียดออกซิเดชัน</li>
+<li>ไก่เนื้อโตช้าลงและเนื้ออกลดลง ไก่ไข่ไข่เล็กลงและเปลือกบาง</li></ul>
+<h3>กลยุทธ์</h3>
+<ul><li>ลด heat increment: เพิ่มไขมันแทนแป้งบางส่วน ลดโปรตีนส่วนเกินแต่คงกรดอะมิโนเป็นกรัมต่อวัน</li>
+<li>คำนวณความเข้มข้นใหม่ตามปริมาณที่กินได้จริง</li>
+<li>ใช้ NaHCO₃ แทน NaCl บางส่วน, KCl ในน้ำ, รักษา DEB</li>
+<li>เบทาอีน (osmolyte และ methyl donor), วิตามิน E, C, Se</li>
+<li>น้ำเย็นและสะอาด งดอาหารไก่เนื้อช่วงร้อนจัด</li></ul>
+<div class="box warn">DEB สูงเกินจาก K มาก (กากถั่วเหลือง) เพิ่มการกินน้ำและทำให้วัสดุรองพื้นเปียก ขณะที่ Cl สูงเกินในไก่เนื้อสัมพันธ์กับ tibial dyschondroplasia</div>
+<div class="row">${goBtn("lab","deb","เปิดเครื่องคำนวณ DEB")}</div>`,
+check:{q:"เหตุใดความเครียดจากความร้อนทำให้เปลือกไข่บาง",o:["ไก่กิน Ca มากเกิน","การหอบทำให้เสีย CO₂ เกิด respiratory alkalosis และ HCO₃⁻ สำหรับสร้างเปลือกลดลง","อากาศร้อนทำลายวิตามินดี","ไก่สร้างกรดยูริกน้อยลง"],a:1,e:"ร่วมกับการกินอาหารและ Ca ที่ลดลง",h:"คาร์บอเนตในเปลือกมาจากไหน"}},
+
+{t:"8. โภชนศาสตร์ไก่เนื้อสมัยใหม่",goal:"วางแผนการให้อาหารตามระยะ ประเมินประสิทธิภาพการผลิต และวิเคราะห์บทบาทของโภชนะต่อความผิดปกติทางเมแทบอลิซึม",
+html:`<h3>การให้อาหารตามระยะ</h3>
+<ul><li><b>Starter:</b> ความเข้มข้นโภชนะสูง ย่อยง่าย อาหารเม็ดบดหรือเม็ดเล็ก น้ำหนักอายุ 7 วันสัมพันธ์กับผลผลิตสุดท้าย</li>
+<li><b>Grower / Finisher:</b> ลดความเข้มข้นตามความต้องการ ใช้ความหนาแน่นโภชนะเพื่อให้ได้ผลตอบแทนสูงสุด</li>
+<li><b>แยกเพศ:</b> ตัวผู้ต้องการกรดอะมิโนสูงกว่าและสะสมเนื้อได้มากกว่า</li></ul>
+<h3>รูปแบบอาหาร</h3><p>อาหารเม็ดลดพลังงานที่ใช้กิน เพิ่มการกินและลดการสูญเสีย คุณภาพเม็ดและสัดส่วนผงละเอียด (fines) มีผลต่อผลผลิต</p>
+<h3>ตัวชี้วัด</h3>
+<div class="formula">EPEF = (อัตรารอด % × น้ำหนักตัว kg) ÷ (อายุ วัน × FCR) × 100</div>
+<div class="box info">อัตรารอด 96%, น้ำหนัก 2.5 kg, อายุ 35 วัน, FCR 1.50 → 96 × 2.5 ÷ (35 × 1.5) × 100 = <b>457</b></div>
+<h3>ความผิดปกติที่โภชนะเกี่ยวข้อง</h3>
+<div class="tw"><table><tr><th>ภาวะ</th><th>กลไก</th><th>บทบาทของโภชนะ</th></tr>
+<tr><td>Woody breast / White striping</td><td>การโตเร็ว ภาวะขาดออกซิเจนเฉพาะที่ ออกซิเดชัน การเปลี่ยนเป็นพังผืด</td><td>ชะลอการโตช่วงแรก สารต้านอนุมูลอิสระ อาร์จินีน กรดกัวนิดิโนอะซิติก (GAA) ช่วยได้บางส่วนและไม่สม่ำเสมอ</td></tr>
+<tr><td>Ascites</td><td>ความต้องการ O₂ สูงจากการโตเร็ว ทำให้ความดันในปอดสูง พบมากในที่หนาวหรือที่สูง</td><td>ควบคุมการโตช่วงแรก อาหารผง โปรแกรมแสง</td></tr>
+<tr><td>แผลฝ่าเท้า</td><td>วัสดุรองพื้นเปียก</td><td>ลด CP ส่วนเกิน ควบคุม K, NSP และใช้ไบโอตินกับ Zn อย่างเพียงพอ</td></tr>
+<tr><td>Tibial dyschondroplasia</td><td>ความผิดปกติของแผ่นการเจริญเติบโต</td><td>Ca:P สมดุล, Cl ไม่เกิน, วิตามินดีรูป hydroxylated</td></tr></table></div>
+<p class="small muted">แม่พันธุ์ไก่เนื้อต้องจำกัดอาหารเพื่อควบคุมน้ำหนักตัวและความสม่ำเสมอ หัวข้อนี้อยู่นอกขอบเขตหลักของสื่อนี้</p>
+<div class="row">${goBtn("lab","broiler","คำนวณ EPEF")}</div>`,
+check:{q:"อัตรารอด 96% น้ำหนัก 2.5 kg อายุ 35 วัน FCR 1.50 ค่า EPEF เท่าใด",o:["457","320","4.57","685"],a:0,e:"96 × 2.5 ÷ (35 × 1.5) × 100 = 457",h:"(อัตรารอด × น้ำหนัก) ÷ (อายุ × FCR) × 100"}},
+
+{t:"9. โภชนศาสตร์ไก่สาวและไก่ไข่",goal:"วางแผนการเลี้ยงไก่สาวและไก่ไข่ตามระยะ แปลงความต้องการต่อวันเป็นความเข้มข้นในอาหาร และควบคุมขนาดไข่กับคุณภาพเปลือก",
+html:`<h3>ไก่สาว</h3>
+<ul><li>เป้าหมายคือน้ำหนักตัวตามมาตรฐาน โครงร่างที่พัฒนาดี และความสม่ำเสมอ (มักตั้งเป้า ≥ 85% ของฝูงอยู่ในช่วง ±10% ของค่าเฉลี่ย)</li>
+<li>อาหารก่อนไข่ (pre-lay) มี Ca ราว 2.0–2.5% ใช้ช่วงสั้นก่อนไข่ฟองแรกเพื่อสร้าง medullary bone</li>
+<li>Ca สูงนานเกินไปก่อนเข้าสู่วัยเจริญพันธุ์เสี่ยงต่อความเสียหายของไตและโรคเกาต์</li></ul>
+<h3>ไก่ไข่: คิดเป็นกรัมต่อตัวต่อวัน</h3>
+<div class="formula">ความเข้มข้น (%) = ความต้องการ (g/วัน) ÷ อาหารที่กิน (g/วัน) × 100</div>
+<div class="formula">มวลไข่ (g/ตัว/วัน) = อัตราไข่ (%) ÷ 100 × น้ำหนักไข่ (g)</div>
+<div class="box info">Ca 4.2 g/วัน กิน 105 g → 4.0% • SID Met 420 mg/วัน กิน 105 g → 0.40% • ไข่ 92% × 62 g = มวลไข่ 57 g → อาหาร 110 g ÷ 57 g = 1.93 kg อาหาร/kg ไข่</div>
+<h3>ควบคุมขนาดไข่</h3>
+<ul><li><b>ต้นระยะไข่:</b> เพิ่มขนาดไข่ด้วย Met กรดลิโนเลอิก พลังงาน และน้ำหนักตัวเมื่อเริ่มไข่</li>
+<li><b>ปลายระยะไข่:</b> ไข่ใหญ่ขึ้นแต่ปริมาณเปลือกต่อฟองแทบคงที่ เปลือกจึงบางลง ลด Met กรดลิโนเลอิก และพลังงานเล็กน้อยเพื่อควบคุมขนาด เพิ่ม Ca และสัดส่วนหินปูนเกล็ด ลด avP</li></ul>
+<p><b>ทำไมลด P ปลายระยะ:</b> P ในเลือดสูงยับยั้งการสลาย medullary bone ซึ่งเป็นแหล่ง Ca สำหรับเปลือกตอนกลางคืน</p>
+<h3>Fatty liver hemorrhagic syndrome (FLHS)</h3><p>พบในไก่ไข่ที่ได้พลังงานเกิน การสร้างไขมันที่ตับถูกกระตุ้นโดยเอสโตรเจน ป้องกันด้วยการควบคุมพลังงาน แทนแป้งบางส่วนด้วยไขมัน และเสริมโคลีน วิตามิน E และ Se</p>
+<p>ไก่ไข่กินลดลงเมื่ออากาศร้อน จึงต้องเพิ่มความเข้มข้นเพื่อคงปริมาณต่อวัน แนวโน้มการเลี้ยงยาวถึง 100 สัปดาห์ทำให้สุขภาพกระดูกและตับสำคัญมากขึ้น</p>
+<div class="row">${goBtn("lab","layer","เปิดเครื่องวางแผนไก่ไข่")}</div>`,
+check:{q:"ไก่ไข่ปลายระยะมีเปลือกบาง กลยุทธ์ใดเหมาะสมที่สุด",o:["เพิ่ม Met และกรดลิโนเลอิกเพื่อให้ไข่ใหญ่ขึ้น","ควบคุมขนาดไข่ เพิ่ม Ca และหินปูนเกล็ด และลด avP","เพิ่ม P ให้สูงที่สุด","ลด Ca เพื่อป้องกันนิ่วในไต"],a:1,e:"ไข่ใหญ่ขึ้นแต่ Ca ในเปลือกต่อฟองไม่เพิ่มตาม และ P สูงยับยั้งการสลาย medullary bone",h:"ขนาดไข่กับปริมาณเปลือก"}},
+
+{t:"10. คุณภาพไข่และไข่เพิ่มคุณค่า",goal:"อธิบายปัจจัยด้านโภชนะที่กำหนดคุณภาพเปลือก ไข่ขาว สีไข่แดง และการเพิ่มคุณค่าของไข่",
+html:`<h3>เปลือกไข่</h3><p>CaCO₃ สร้างจาก Ca ในเลือดและ HCO₃⁻ ผ่าน carbonic anhydrase เยื่อเปลือกและโปรตีนเมทริกซ์ต้องใช้ Mn, Zn และ Cu วิตามินดีควบคุมการดูดซึม Ca</p>
+<h3>ไข่ขาว (Haugh unit)</h3><p>ขึ้นกับอายุไก่และการเก็บรักษาเป็นหลัก วานาเดียมปนเปื้อนในฟอสเฟตและโรคหลอดลมอักเสบติดต่อทำให้คุณภาพลดลง</p>
+<h3>สีไข่แดง</h3>
+<ul><li>ไก่สร้างแซนโทฟิลล์เองไม่ได้ ต้องได้จากอาหาร</li>
+<li>สีเหลือง: ลูทีนและซีแซนทีนจากข้าวโพด corn gluten meal และดาวเรือง</li>
+<li>สีแดง: แคปแซนทินจากพริก แคนทาแซนทิน และ apo-ester</li>
+<li>อาหารข้าวสาลีหรือข้าวฟ่างให้ไข่แดงซีด ส่วนสารพิษจากเชื้อราและบิดลดการดูดซึมสี</li></ul>
+<h3>ไข่เพิ่มคุณค่า</h3>
+<ul><li>โอเมกา-3: เมล็ดแฟลกซ์ (ALA), น้ำมันปลาหรือสาหร่าย (DHA) ต้องใช้วิตามิน E ป้องกันการเหม็นหืน และระวังกลิ่นคาว</li>
+<li>Se อินทรีย์ วิตามิน E วิตามินดี ไอโอดีน และลูทีน</li></ul>
+<div class="box key"><b>กลิ่นคาวในไข่เปลือกสีน้ำตาล:</b> ไก่บางสายพันธุ์บกพร่องยีน FMO3 จึงเปลี่ยน trimethylamine (TMA) จากโคลีนหรือกากเรปซีดไม่ได้ TMA จึงสะสมในไข่</div>`,
+check:{q:"ไข่เปลือกสีน้ำตาลมีกลิ่นคาวเมื่อใช้กากเรปซีดสูง สาเหตุคือ",o:["ไก่ขาดวิตามินซี","ไก่บางสายพันธุ์บกพร่อง FMO3 จึงเปลี่ยน TMA ไม่ได้","Ca ในอาหารสูง","ไข่แดงมีแซนโทฟิลล์มาก"],a:1,e:"TMA มาจากโคลีนและสาร sinapine ในกากเรปซีด",h:"เอนไซม์ที่ออกซิไดซ์ trimethylamine"}},
+
+{t:"11. สารเสริม สุขภาพลำไส้ และสารพิษจากเชื้อรา",goal:"เลือกใช้เอนไซม์และสารเสริมตามกลไก วิเคราะห์ปัจจัยโน้มนำ necrotic enteritis และจัดการสารพิษจากเชื้อรา",
+html:`<h3>NSP และเอนไซม์</h3>
+<ul><li>ข้าวสาลีมี<b>อะราบิโนไซแลน</b> ข้าวบาร์เลย์มี<b>เบตากลูแคน</b> ทำให้ digesta หนืด ลดการแพร่ของโภชนะ เพิ่มการหมักของจุลินทรีย์ในลำไส้เล็ก มูลเหลว และเสี่ยงต่อ NE</li>
+<li>ไซลาเนสและเบตากลูคาเนสลดความหนืด ไซลาเนสยังสร้าง XOS ที่กระตุ้นจุลินทรีย์ผลิตกรดไขมันสายสั้น (stimbiotic)</li>
+<li>β-mannanase ลดเบตาแมนแนนในกากถั่วเหลือง ซึ่งกระตุ้นการตอบสนองทางภูมิคุ้มกันโดยไม่จำเป็น</li>
+<li>การใช้ค่า matrix ของหลายเอนไซม์ซ้อนกันเสี่ยงต่อการประเมินโภชนะเกิน เพราะผลไม่จำเป็นต้องบวกกันได้</li></ul>
+<h3>Necrotic enteritis</h3><p>เกิดจาก <i>Clostridium perfringens</i> ที่สร้างสารพิษ NetB ปัจจัยโน้มนำ ได้แก่ ความเสียหายจากบิด ความหนืดสูง โปรตีนย่อยยาก เช่น ปลาป่นคุณภาพต่ำ และภูมิคุ้มกันบกพร่อง พบมากขึ้นหลังเลิกใช้ยาปฏิชีวนะเร่งการเจริญเติบโต</p>
+<h3>ทางเลือกแทนยาปฏิชีวนะเร่งการเจริญเติบโต</h3><p>โพรไบโอติก (Bacillus, Lactobacillus), พรีไบโอติก (MOS, FOS), กรดอินทรีย์และกรดไขมันสายกลาง, บิวทิเรต และสารสกัดจากพืช ผลไม่สม่ำเสมอระหว่างการทดลอง ต้องเลือกตามหลักฐานและเป้าหมายของฟาร์ม</p>
+<h3>สารพิษจากเชื้อรา</h3>
+<div class="tw"><table><tr><th>สารพิษ</th><th>อวัยวะเป้าหมาย/ผล</th><th>หมายเหตุ</th></tr>
+<tr><td>อะฟลาทอกซิน B1</td><td>ตับ ภูมิคุ้มกันลด</td><td>สารดูดซับกลุ่มดินเหนียว (aluminosilicate) ได้ผลดี</td></tr>
+<tr><td>ออคราทอกซิน A</td><td>ไต</td><td>สัตว์ปีกไวต่อสารพิษนี้</td></tr>
+<tr><td>T-2 toxin</td><td>แผลในปาก ลดการกิน</td><td>สารดูดซับทั่วไปได้ผลน้อย</td></tr>
+<tr><td>ฟูโมนิซิน, DON, ZEN</td><td>ไก่ค่อนข้างทนกว่าสุกร</td><td>อาจต้องใช้เอนไซม์หรือจุลินทรีย์ย่อยสลายสารพิษ</td></tr></table></div>`,
+check:{q:"สารดูดซับสารพิษกลุ่มดินเหนียว (aluminosilicate) ได้ผลชัดเจนที่สุดกับสารพิษใด",o:["อะฟลาทอกซิน","ดีออกซีนิวาลีนอล (DON)","ซีราลีโนน","ฟูโมนิซิน"],a:0,e:"สารพิษอื่นมักต้องใช้วิธีย่อยสลายทางชีวภาพ",h:"สารพิษที่มีโครงสร้างแบนและมีขั้ว"}},
+
+{t:"12. การจัดสูตร โภชนศาสตร์แม่นยำ และระเบียบวิธีวิจัย",goal:"ประยุกต์ least-cost formulation วิเคราะห์ shadow price ความแปรปรวนของวัตถุดิบ และออกแบบการทดลองหาความต้องการโภชนะ",
+html:`<h3>Least-cost formulation</h3>
+<p>Linear programming หาสูตรต้นทุนต่ำสุดที่ผ่านข้อจำกัดโภชนะ <b>shadow price (dual value)</b> บอกว่าต้นทุนจะเปลี่ยนเท่าใดเมื่อผ่อนข้อจำกัดนั้น 1 หน่วย จึงใช้ตัดสินใจว่าข้อจำกัดใดแพงและควรทบทวน</p>
+<h3>ความแปรปรวนของวัตถุดิบ</h3>
+<ul><li>วิเคราะห์ด้วย NIRS และปรับฐานข้อมูลตามล็อต</li>
+<li><b>Stochastic formulation</b> กำหนดความน่าจะเป็นที่โภชนะถึงเกณฑ์ เช่น 80% แทนการเผื่อค่าความปลอดภัยแบบคงที่</li>
+<li>ใช้ฐาน SID และ AMEn จากแหล่งเดียวกันทั้งสูตร</li></ul>
+<h3>เศรษฐศาสตร์โภชนะ</h3><p>จุดที่ผลผลิตสูงสุดทางชีวภาพมักไม่ใช่จุดที่กำไรสูงสุด ควรใช้กำไรเหนือต้นทุนอาหาร (margin over feed cost) ซึ่งเปลี่ยนตามราคาอาหารและราคาผลผลิต</p>
+<h3>ออกแบบการทดลองหาความต้องการ</h3>
+<ol><li>อาหารพื้นฐานขาดกรดอะมิโนเป้าหมาย (ราว 70–80% ของความต้องการ) โดยกรดอะมิโนอื่นเกินเล็กน้อย</li>
+<li>เพิ่มระดับ 5–6 ระดับด้วยกรดอะมิโนสังเคราะห์แทนแป้งหรือวัสดุเฉื่อย</li>
+<li>วิเคราะห์อาหารจริงทุกสูตร</li>
+<li><b>หน่วยทดลองคือคอก</b> ไม่ใช่ไก่แต่ละตัว และใช้จำนวนซ้ำเพียงพอ (มักใช้ ≥ 6–8 คอกต่อทรีตเมนต์)</li>
+<li>เลือกตัวแปรตอบสนองให้ตรงเป้าหมาย เช่น น้ำหนักเพิ่ม FCR หรือเนื้ออก</li>
+<li>วิเคราะห์ด้วยหลายแบบจำลอง และรายงานทั้งค่า % ในอาหาร อัตราส่วนต่อ Lys และค่าต่อหน่วยพลังงาน</li></ol>
+<div class="box res"><b>Meta-analysis:</b> ใช้ mixed model ให้ "การศึกษา" เป็นปัจจัยสุ่ม เพื่อแยกความแปรปรวนระหว่างการศึกษาออกจากผลของโภชนะ</div>`,
+check:{q:"การทดลองเลี้ยงไก่ 6 ทรีตเมนต์ ทรีตเมนต์ละ 8 คอก คอกละ 20 ตัว หน่วยทดลองที่ถูกต้องคือ",o:["ไก่แต่ละตัว (960 หน่วย)","คอก (48 หน่วย)","ทรีตเมนต์ (6 หน่วย)","โรงเรือน (1 หน่วย)"],a:1,e:"ไก่ในคอกเดียวกันได้รับทรีตเมนต์ร่วมกันและไม่เป็นอิสระต่อกัน",h:"หน่วยที่ได้รับทรีตเมนต์อย่างอิสระ"}}
+];
+
+var cur=store.get("pn_cur",0);if(!Number.isInteger(cur)||cur<0||cur>=LESSONS.length)cur=0;
+var done=store.get("pn_done",[]);if(!Array.isArray(done))done=[];
+done=done.filter(function(x,i,a){return Number.isInteger(x)&&x>=0&&x<LESSONS.length&&a.indexOf(x)===i});
+
+function renderToc(){
+  var p=Math.round(done.length/LESSONS.length*100);
+  Q("#toc").innerHTML='<div class="toc-h"><span>สารบัญ</span><span class="muted">'+done.length+'/'+LESSONS.length+'</span></div><div class="bar" style="margin-bottom:10px"><i style="width:'+p+'%"></i></div>'+
+  LESSONS.map(function(l,i){var d=done.indexOf(i)>=0;return '<button class="toc-item '+(i===cur?"on ":"")+(d?"done":"")+'" data-act="lesson" data-i="'+i+'"><span class="num">'+(d?"✓":(i+1))+'</span><span>'+l.t.replace(/^\d+\.\s/,"")+'</span></button>'}).join("");
+}
+function renderLesson(){
+  var l=LESSONS[cur],c=l.check;
+  Q("#lesson").innerHTML='<div class="kicker">บทเรียนที่ '+(cur+1)+' จาก '+LESSONS.length+'</div><h2>'+l.t+'</h2><div class="goal"><b>ผลลัพธ์การเรียนรู้:</b> '+l.goal+'</div>'+l.html+
+  '<div class="check"><h3>เช็กความเข้าใจ</h3><p><b>'+c.q+'</b></p>'+c.o.map(function(o,i){return '<label class="opt"><input type="radio" name="chk" value="'+i+'"><span>'+LT(i)+'. '+o+'</span></label>'}).join("")+
+  '<div class="row" style="margin-top:8px"><button class="btn pri" data-act="checkLesson">ตรวจคำตอบ</button></div><div id="chkfb" aria-live="polite"></div></div>'+
+  '<div class="pager"><button class="btn" data-act="lesson" data-i="'+(cur-1)+'" '+(cur===0?"disabled":"")+'>← ก่อนหน้า</button><button class="btn pri" data-act="lesson" data-i="'+(cur+1)+'" '+(cur===LESSONS.length-1?"disabled":"")+'>ถัดไป →</button></div>';
+  renderToc();
+}
+function openLesson(i){if(!(i>=0&&i<LESSONS.length))return;cur=i;store.set("pn_cur",cur);renderLesson();window.scrollTo(0,0)}
+function checkLesson(){
+  var c=LESSONS[cur].check,s=document.querySelector('input[name="chk"]:checked'),fb=Q("#chkfb");
+  if(!s){fb.innerHTML='<div class="fb wn">เลือกคำตอบก่อน</div>';return}
+  var ok=(+s.value===c.a);
+  fb.innerHTML=ok?'<div class="fb ok"><b>ถูกต้อง: ผ่านบทเรียนนี้แล้ว</b><br>'+c.e+'</div>':'<div class="fb no"><b>ยังไม่ถูก</b> ลองคิดใหม่<br>คำใบ้: '+c.h+'</div>';
+  if(ok&&done.indexOf(cur)<0){done.push(cur);store.set("pn_done",done);renderToc()}
+}
+
+/* ================= หน้าแรก ================= */
+function renderHome(){
+  var best=store.get("pn_best",null),p=Math.round(done.length/LESSONS.length*100);
+  Q("#tab-home").innerHTML='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">'+
+  '<div class="panel"><div class="kicker">สื่อการสอนระดับบัณฑิตศึกษา</div><h2>จาก “จัดสูตรให้ผ่านเกณฑ์” สู่ “เข้าใจกลไกและตัดสินใจเชิงวิชาการ”</h2><p>ครอบคลุมสรีรวิทยา ระบบพลังงาน เมแทบอลิซึมโปรตีนเฉพาะสัตว์ปีก Ideal protein สูตร CP ต่ำ แร่ธาตุและ phytase ความเครียดร้อน ไก่เนื้อ ไก่ไข่ คุณภาพไข่ สุขภาพลำไส้ และระเบียบวิธีวิจัย</p><div class="row"><button class="btn pri" data-act="tab" data-tab="learn">'+(done.length?"เรียนต่อ":"เริ่มเรียน")+'</button><button class="btn" data-act="go" data-tab="lab" data-sub="aa">ลองห้องทดลอง</button></div></div>'+
+  '<div class="panel"><h3 style="margin-top:0">ความก้าวหน้าของฉัน</h3><div class="kpis"><div class="kpi"><span>บทเรียนที่ผ่าน</span><b>'+done.length+'/'+LESSONS.length+'</b></div><div class="kpi"><span>คะแนนสอบจำลองสูงสุด</span><b>'+(best===null?"–":best+"/30")+'</b></div></div><div class="bar"><i style="width:'+p+'%"></i></div><p class="small muted">บันทึกเฉพาะในเบราว์เซอร์เครื่องนี้</p><button class="btn sm" data-act="resetAsk">ล้างความก้าวหน้า</button><div id="resetArea"></div></div></div>'+
+  '<div class="panel"><h3 style="margin-top:0">ผลลัพธ์การเรียนรู้ของรายวิชา</h3><ol><li>อธิบายกลไกทางสรีรวิทยาและชีวเคมีที่ทำให้ความต้องการโภชนะของสัตว์ปีกต่างจากสัตว์อื่น</li><li>คำนวณและแปลผลค่าพลังงาน กรดอะมิโน อิเล็กโทรไลต์ และดัชนีการผลิตได้ถูกต้อง</li><li>วิเคราะห์ปัญหาการผลิตในฟาร์มจากมุมโภชนศาสตร์ และเสนอแนวทางแก้ไขที่มีหลักฐานรองรับ</li><li>ประเมินข้อจำกัดของฐานข้อมูล แบบจำลอง และงานวิจัยอย่างมีวิจารณญาณ</li><li>ออกแบบการทดลองทางโภชนศาสตร์สัตว์ปีกได้ถูกต้องตามหลักสถิติ</li></ol></div>'+
+  '<div class="panel"><h3 style="margin-top:0">เส้นทางเตรียมสอบ</h3>'+
+  ['เรียน 12 บท และตอบคำถามท้ายบทให้ผ่านทุกบท','ใช้ห้องทดลองให้เห็นผลของการเปลี่ยนตัวแปร','ฝึกคำนวณทุกประเภทจนถูกตั้งแต่ครั้งแรกสม่ำเสมอ','เขียนกรณีศึกษาอัตนัยด้วยตัวเอง แล้วเทียบกับแนวคำตอบ','ทำข้อสอบจำลองโดยไม่เปิดบทเรียน ทบทวนหัวข้อที่อ่อน แล้วทำชุดใหม่จนได้ ≥ 80%'].map(function(s,i){return '<div class="step"><span class="num">'+(i+1)+'</span><div>'+s+'</div></div>'}).join("")+
+  '<div class="box warn small">ตัวเลขความต้องการและอัตราส่วนเป็นค่าประมาณเพื่อการเรียน การจัดสูตรจริงต้องใช้คู่มือสายพันธุ์ล่าสุด (เช่น Aviagen, Cobb, Hy-Line, Lohmann) และฐานข้อมูลวัตถุดิบที่สอดคล้องกัน NRC (1994) ใช้เป็นพื้นฐานได้ แต่ค่าหลายค่าล้าสมัยสำหรับสายพันธุ์ปัจจุบัน ข้อสอบจำลองไม่ใช่ข้อสอบจริงของรายวิชา</div></div>';
+}
+
+/* ================= Lab 1: พลังงาน ================= */
+var EPRE={grow:[100,4000,25,3600,3.2,1.8],adult:[100,4000,25,3600,3.2,3.2],fib:[100,4000,35,3700,3.2,2.0]};
+var EIDS=["eFI","eGEf","eEX","eGEe","eNin","eNex"];
+function buildEnergy(){
+  Q("#energyIn").innerHTML=ni("eFI","อาหารที่กิน (as-fed)",100,"g","energy")+ni("eGEf","GE ของอาหาร",4000,"kcal/kg","energy")+ni("eEX","excreta ที่เก็บได้ (DM)",25,"g","energy")+ni("eGEe","GE ของ excreta",3600,"kcal/kg DM","energy")+ni("eNin","N ที่กิน",3.2,"g","energy")+ni("eNex","N ใน excreta",1.8,"g","energy")+
+  '<div class="row"><button class="btn sm" data-act="ePre" data-k="grow">ไก่เนื้อกำลังโต</button><button class="btn sm" data-act="ePre" data-k="adult">ไก่ตัวผู้โต (สะสม N ≈ 0)</button><button class="btn sm" data-act="ePre" data-k="fib">วัตถุดิบเยื่อใยสูง</button></div>';
+  calcEnergy();
+}
+function calcEnergy(){
+  var FI=num("eFI"),GEf=num("eGEf"),EX=num("eEX"),GEe=num("eGEe"),Nin=num("eNin"),Nex=num("eNex"),out=Q("#energyOut");
+  if(!(FI>0&&GEf>0&&EX>=0&&GEe>=0&&Nin>=0&&Nex>=0)){out.innerHTML='<div class="fb wn">กรุณากรอกตัวเลขให้ครบและไม่ติดลบ</div>';return}
+  var gin=FI/1000*GEf,gout=EX/1000*GEe;
+  if(gout>=gin){out.innerHTML='<div class="fb wn">GE ใน excreta มากกว่าหรือเท่ากับ GE ที่กิน ข้อมูลไม่สมเหตุสมผล</div>';return}
+  var NR=Nin-Nex,ame=(gin-gout)/(FI/1000),amen=(gin-gout-8.22*NR)/(FI/1000),met=(gin-gout)/gin*100;
+  var note=NR>0.005?"ไก่สะสม N จึงได้ AMEn ต่ำกว่า AME เป็นกรณีปกติของไก่ที่กำลังโต":(NR<-0.005?"ไก่มีสมดุล N เป็นลบ (สูญเสีย N) จึงได้ AMEn สูงกว่า AME":"สะสม N ใกล้ศูนย์ AME และ AMEn จึงใกล้เคียงกัน");
+  out.innerHTML='<div class="kpis"><div class="kpi"><span>AME</span><b>'+fm(ame,0)+'</b><span>kcal/kg</span></div><div class="kpi"><span>AMEn</span><b>'+fm(amen,0)+'</b><span>kcal/kg</span></div><div class="kpi"><span>N ที่สะสม</span><b>'+fm(NR,2)+' g</b></div><div class="kpi"><span>Metabolizability</span><b>'+fm(met,1)+'%</b><span>AME ÷ GE</span></div></div>'+
+  '<div class="box info small">GE ที่กิน = '+FI+' × '+GEf+' ÷ 1000 = '+fm(gin,2)+' kcal<br>GE ใน excreta = '+EX+' × '+GEe+' ÷ 1000 = '+fm(gout,2)+' kcal<br>AME = ('+fm(gin,2)+' − '+fm(gout,2)+') ÷ '+fm(FI/1000,3)+' = '+fm(ame,1)+' kcal/kg<br>AMEn = ('+fm(gin-gout,2)+' − 8.22 × '+fm(NR,2)+') ÷ '+fm(FI/1000,3)+' = '+fm(amen,1)+' kcal/kg</div><p>'+note+'</p>'+
+  '<p class="small muted">ลองกดวัตถุดิบเยื่อใยสูง: excreta มากขึ้น ค่า AME จึงลดลง และค่าวัดได้ยังขึ้นกับอายุไก่ที่ใช้ทดสอบ</p>';
+}
+
+/* ================= Lab 2: กรดอะมิโน ================= */
+var PROF={bs:{n:"ไก่เนื้อระยะเริ่มต้น (0–10 วัน)",lys:1.28,r:{MC:74,Thr:67,Val:75,Ile:67,Arg:107,Trp:16}},bf:{n:"ไก่เนื้อระยะสุดท้าย (25–42 วัน)",lys:1.02,r:{MC:78,Thr:68,Val:78,Ile:69,Arg:108,Trp:17}},lp:{n:"ไก่ไข่ช่วงพีค (กิน ~105 g/วัน)",lys:0.78,r:{MC:90,Thr:72,Val:90,Ile:80,Arg:104,Trp:21}}};
+var AAK=[["Lys","ไลซีน"],["MC","Met+Cys"],["Thr","ทรีโอนีน"],["Val","วาลีน"],["Ile","ไอโซลิวซีน"],["Arg","อาร์จินีน"],["Trp","ทริปโตเฟน"]];
+var AARANGE={Lys:[0.5,1.6,0.01],MC:[0.4,1.3,0.01],Thr:[0.4,1.1,0.01],Val:[0.5,1.4,0.01],Ile:[0.4,1.3,0.01],Arg:[0.6,1.8,0.01],Trp:[0.1,0.35,0.005]};
+var AAPRE={
+ base:{n:"ข้าวโพด–กากถั่ว ไม่เสริม",v:{Lys:1.15,MC:0.72,Thr:0.80,Val:0.92,Ile:0.85,Arg:1.38,Trp:0.24}},
+ met:{n:"+ DL-Met",v:{Lys:1.15,MC:0.95,Thr:0.80,Val:0.92,Ile:0.85,Arg:1.38,Trp:0.24}},
+ metlys:{n:"+ DL-Met + L-Lys",v:{Lys:1.28,MC:0.95,Thr:0.80,Val:0.92,Ile:0.85,Arg:1.38,Trp:0.24}},
+ low:{n:"CP ต่ำมาก + Met/Lys/Thr",v:{Lys:1.28,MC:0.95,Thr:0.86,Val:0.88,Ile:0.80,Arg:1.25,Trp:0.19}},
+ lysx:{n:"ไลซีนเกินมาก",v:{Lys:1.55,MC:0.95,Thr:0.86,Val:0.96,Ile:0.86,Arg:1.30,Trp:0.21}}};
+function buildAA(){
+  Q("#aaIn").innerHTML='<div class="field"><label for="aaProf">เกณฑ์เป้าหมาย</label><select id="aaProf" data-calc="aa">'+Object.keys(PROF).map(function(k){return '<option value="'+k+'">'+PROF[k].n+'</option>'}).join("")+'</select></div>'+
+  '<p class="small muted">ปุ่มลัดออกแบบสำหรับไก่เนื้อระยะเริ่มต้น</p><div class="row">'+Object.keys(AAPRE).map(function(k){return '<button class="btn sm" data-act="aaPre" data-k="'+k+'">'+AAPRE[k].n+'</button>'}).join("")+'</div>'+
+  AAK.map(function(x){var r=AARANGE[x[0]];return sl("aa_"+x[0],"SID "+x[1]+" (%)",r[0],r[1],r[2],AAPRE.base.v[x[0]],"%","aa")}).join("");
+  calcAA();
+}
+function setAA(k){var v=AAPRE[k].v;AAK.forEach(function(x){Q("#aa_"+x[0]).value=v[x[0]]});calcAA()}
+function calcAA(){
+  var p=PROF[Q("#aaProf").value],v={};
+  AAK.forEach(function(x){v[x[0]]=num("aa_"+x[0]);setOut("aa_"+x[0],v[x[0]].toFixed(x[0]==="Trp"?3:2)+"%")});
+  var res=AAK.map(function(x){var k=x[0],tg=k==="Lys"?p.lys:p.lys*p.r[k]/100;return{k:k,n:x[1],tg:tg,v:v[k],pct:v[k]/tg*100,rat:v[k]/v.Lys*100,ideal:k==="Lys"?100:p.r[k]}});
+  var lim=res.reduce(function(a,b){return b.pct<a.pct?b:a});
+  function col(q){return q<99.95?"#c0392b":(q>115?"#c07a12":"#1c7a4a")}
+  var al=[],argr=v.Arg/v.Lys*100;
+  if(lim.pct<99.95&&lim.k==="MC")al.push("Met+Cys เป็นตัวจำกัดตัวแรก ซึ่งพบบ่อยในอาหารข้าวโพด–กากถั่วเหลืองของไก่ ให้เสริม DL-Met หรือ MHA");
+  if(lim.pct<99.95&&["Val","Ile","Arg","Trp"].indexOf(lim.k)>=0)al.push("ตัวจำกัดเป็นกลุ่มถัดไปหลังเสริม Met, Lys, Thr แล้ว ซึ่งพบในสูตร CP ต่ำ ควรตรวจ Gly+Ser ด้วย (แบบจำลองนี้ไม่ได้คำนวณ)");
+  if(argr<100)al.push("Arg:Lys = "+fm(argr,0)+" ต่ำกว่า 100 เสี่ยงต่อ Lys–Arg antagonism ไลซีนเกินจะเพิ่ม arginase ในไต");
+  if(v.Lys>p.lys*1.15)al.push("ไลซีนเกินเป้าหมายมากกว่า 15% ส่วนเกินถูกสลาย ต้องใช้ไกลซีนกำจัด N เป็นกรดยูริก และเพิ่มต้นทุน");
+  Q("#aaOut").innerHTML='<div class="kpis"><div class="kpi"><span>ตัวจำกัดตัวแรก</span><b style="color:'+col(lim.pct)+'">'+(lim.pct<99.95?lim.n:"ไม่มี")+'</b><span>'+fm(lim.pct,1)+'% ของเป้าหมาย</span></div><div class="kpi"><span>Arg:Lys</span><b>'+fm(argr,0)+'</b><span>เป้าหมาย '+p.r.Arg+'</span></div></div>'+
+  '<div class="tw"><table><tr><th>กรดอะมิโน</th><th>เป้าหมาย (%)</th><th>ต่อ Lys (เป้า)</th><th>% ของเป้าหมาย</th></tr>'+res.map(function(x){return '<tr><td>'+x.n+'</td><td>'+x.tg.toFixed(3)+'</td><td>'+(x.k==="Lys"?"100":fm(x.rat,0)+" ("+x.ideal+")")+'</td><td><div class="row" style="flex-wrap:nowrap"><div class="meter" style="flex:1"><i style="width:'+(Math.min(x.pct,150)/150*100)+'%;background:'+col(x.pct)+'"></i></div><b style="width:52px;color:'+col(x.pct)+'">'+fm(x.pct,0)+'%</b></div></td></tr>'}).join("")+'</table></div>'+
+  '<p class="small muted">เส้นประในแถบคือ 100% ของเป้าหมาย</p>'+(al.length?al.map(function(a){return '<div class="fb wn small">'+a+'</div>'}).join(""):'<div class="fb ok small">ทุกตัวถึงเป้าหมายและไม่มีสัญญาณการต้านกันที่ชัดเจน</div>');
+}
+
+/* ================= Lab 3: DEB ================= */
+var DPRE={std:[0.18,0.85,0.25],low:[0.18,0.62,0.28],bic:[0.20,0.85,0.18]};
+function buildDEB(){
+  Q("#debIn").innerHTML=sl("dNa","Na (%)",0.10,0.40,0.01,0.18,"%","deb")+sl("dK","K (%)",0.40,1.20,0.01,0.85,"%","deb")+sl("dCl","Cl (%)",0.10,0.45,0.01,0.25,"%","deb")+
+  '<div class="row"><button class="btn sm" data-act="dPre" data-k="std">สูตรมาตรฐาน</button><button class="btn sm" data-act="dPre" data-k="low">สูตร CP ต่ำ (K ลดลง)</button><button class="btn sm" data-act="dPre" data-k="bic">NaHCO₃ แทน NaCl บางส่วน</button></div>';
+  calcDEB();
+}
+function calcDEB(){
+  var na=num("dNa"),k=num("dK"),cl=num("dCl");
+  setOut("dNa",na.toFixed(2)+"%");setOut("dK",k.toFixed(2)+"%");setOut("dCl",cl.toFixed(2)+"%");
+  var a=na*10000/22.99,b=k*10000/39.10,c=cl*10000/35.45,deb=a+b-c,msg,cls;
+  if(deb<180){msg="DEB ต่ำ: เสี่ยงต่อการเจริญเติบโตลดลงและภาวะเลือดเป็นกรด พบได้ในสูตร CP ต่ำที่ใช้กากถั่วเหลืองน้อย";cls="no"}
+  else if(deb<=300){msg="อยู่ในช่วงที่ใช้ทั่วไป ค่าที่มักอ้างสำหรับไก่เนื้อคือราว 250 mEq/kg";cls="ok"}
+  else{msg="DEB สูง: ไก่อาจกินน้ำมากขึ้น วัสดุรองพื้นเปียก และเกิดแผลฝ่าเท้าได้";cls="wn"}
+  var extra=[];if(cl<0.15)extra.push("Cl ต่ำกว่า 0.15% เสี่ยงต่อการขาดคลอไรด์ โดยเฉพาะเมื่อแทน NaCl ด้วย NaHCO₃ มากเกินไป");if(cl>0.35)extra.push("Cl สูง สัมพันธ์กับความเสี่ยง tibial dyschondroplasia ในไก่เนื้อ");
+  Q("#debOut").innerHTML='<div class="kpis"><div class="kpi"><span>DEB</span><b>'+fm(deb,0)+'</b><span>mEq/kg</span></div><div class="kpi"><span>Na⁺</span><b>'+fm(a,0)+'</b></div><div class="kpi"><span>K⁺</span><b>'+fm(b,0)+'</b></div><div class="kpi"><span>Cl⁻</span><b>'+fm(c,0)+'</b></div></div>'+
+  '<div class="box info small">'+na.toFixed(2)+' × 10,000 ÷ 22.99 + '+k.toFixed(2)+' × 10,000 ÷ 39.10 − '+cl.toFixed(2)+' × 10,000 ÷ 35.45 = '+fm(deb,1)+' mEq/kg</div><div class="fb '+cls+'">'+msg+'</div>'+extra.map(function(x){return '<div class="fb wn small">'+x+'</div>'}).join("")+
+  '<p class="small muted">ในอากาศร้อน การรักษา DEB ช่วยชดเชย HCO₃⁻ ที่เสียไปจาก respiratory alkalosis แต่ต้องดูการกินน้ำและคุณภาพวัสดุรองพื้นร่วมด้วย</p>';
+}
+
+/* ================= Lab 4: ไก่ไข่ ================= */
+var LPRE={peak:[93,60,108,4.1,430],late:[82,66,115,4.6,400],heat:[93,60,95,4.1,430]};
+var LIDS=["lHD","lEW","lFI","lCa","lMet"];
+function buildLayer(){
+  Q("#layerIn").innerHTML=sl("lHD","อัตราไข่ (hen-day, %)",60,98,0.5,93,"%","layer")+sl("lEW","น้ำหนักไข่ (g)",50,70,0.5,60,"","layer")+sl("lFI","อาหารที่กิน (g/ตัว/วัน)",85,125,1,108,"","layer")+sl("lCa","เป้าหมาย Ca (g/ตัว/วัน)",3.5,5.0,0.1,4.1,"","layer")+sl("lMet","เป้าหมาย SID Met (mg/ตัว/วัน)",350,500,5,430,"","layer")+
+  '<div class="row"><button class="btn sm" data-act="lPre" data-k="peak">ช่วงพีค</button><button class="btn sm" data-act="lPre" data-k="late">ปลายระยะ (70+ สัปดาห์)</button><button class="btn sm" data-act="lPre" data-k="heat">หน้าร้อน กินลดลง</button></div>';
+  calcLayer();
+}
+function calcLayer(){
+  var hd=num("lHD"),ew=num("lEW"),fi=num("lFI"),ca=num("lCa"),met=num("lMet");
+  setOut("lHD",hd.toFixed(1)+"%");setOut("lEW",ew.toFixed(1)+" g");setOut("lFI",fi+" g");setOut("lCa",ca.toFixed(1)+" g");setOut("lMet",met+" mg");
+  var em=hd/100*ew,fcr=fi/em,caP=ca/fi*100,metP=met/(fi*10),shell=ew*0.095*0.38*hd/100,eff=shell/ca*100;
+  var tips=[];
+  if(caP>4.3)tips.push("Ca ในอาหารสูงกว่า 4.3% ใช้หินปูนมาก ควรตรวจการกินได้ และให้หินปูนเกล็ดช่วงบ่าย (ราว 60–70% ของหินปูนทั้งหมด)");
+  if(ew>=64)tips.push("ไข่ใหญ่ เปลือกต่อฟองบางลง พิจารณาลด Met กรดลิโนเลอิก และพลังงานเล็กน้อย เพิ่ม Ca และลด avP");
+  if(fi<100)tips.push("กินอาหารต่ำ ต้องเพิ่มความเข้มข้นโภชนะทุกตัวเพื่อคงปริมาณต่อวัน และจัดการความร้อน");
+  Q("#layerOut").innerHTML='<div class="kpis"><div class="kpi"><span>มวลไข่</span><b>'+fm(em,1)+' g</b><span>ต่อตัวต่อวัน</span></div><div class="kpi"><span>อาหารต่อ kg ไข่</span><b>'+fm(fcr,2)+'</b><span>kg/kg</span></div><div class="kpi"><span>Ca ที่ต้องมีในอาหาร</span><b>'+fm(caP,2)+'%</b></div><div class="kpi"><span>SID Met ที่ต้องมี</span><b>'+fm(metP,3)+'%</b></div></div>'+
+  '<div class="box info small">มวลไข่ = '+hd+'% × '+ew+' = '+fm(em,2)+' g<br>Ca% = '+ca+' ÷ '+fi+' × 100 = '+fm(caP,2)+'%<br>Met% = '+met+' ÷ ('+fi+' × 10) = '+fm(metP,3)+'%<br>Ca ในเปลือก ≈ '+ew+' × 0.095 × 0.38 × '+hd+'% = '+fm(shell,2)+' g/ตัว/วัน ('+fm(eff,0)+'% ของ Ca ที่กิน)</div>'+
+  (tips.length?tips.map(function(x){return '<div class="fb wn small">'+x+'</div>'}).join(""):'<div class="fb ok small">ค่าอยู่ในช่วงที่สมเหตุสมผลสำหรับการเรียน</div>')+
+  '<p class="small muted">สมมติเปลือก 9.5% ของน้ำหนักไข่ และ Ca 38% ของเปลือก เป็นค่าประมาณ ความต้องการจริงให้ใช้คู่มือสายพันธุ์</p>';
+}
+
+/* ================= Lab 5: EPEF ================= */
+var BPRE={good:[96,2.5,35,1.50],poor:[92,2.3,38,1.75],heavy:[95,3.2,42,1.65]};
+function buildBroiler(){
+  Q("#broilerIn").innerHTML=sl("bLiv","อัตรารอด (%)",85,100,0.1,96,"%","broiler")+sl("bBW","น้ำหนักตัวเฉลี่ย (kg)",1.5,3.5,0.01,2.5,"","broiler")+sl("bAge","อายุจับ (วัน)",28,49,1,35,"","broiler")+sl("bFCR","FCR",1.30,2.00,0.01,1.50,"","broiler")+
+  '<div class="row"><button class="btn sm" data-act="bPre" data-k="good">ฝูงดี</button><button class="btn sm" data-act="bPre" data-k="poor">ฝูงมีปัญหา</button><button class="btn sm" data-act="bPre" data-k="heavy">ไก่ใหญ่ อายุ 42 วัน</button></div>';
+  calcBroiler();
+}
+function calcBroiler(){
+  var lv=num("bLiv"),bw=num("bBW"),ag=num("bAge"),fc=num("bFCR");
+  setOut("bLiv",lv.toFixed(1)+"%");setOut("bBW",bw.toFixed(2)+" kg");setOut("bAge",ag+" วัน");setOut("bFCR",fc.toFixed(2));
+  var e=lv*bw/(ag*fc)*100,adg=(bw-0.042)/ag*1000,feed=bw*fc;
+  Q("#broilerOut").innerHTML='<div class="kpis"><div class="kpi"><span>EPEF</span><b>'+fm(e,0)+'</b></div><div class="kpi"><span>น้ำหนักเพิ่มเฉลี่ย</span><b>'+fm(adg,1)+'</b><span>g/วัน (ลูกไก่ 42 g)</span></div><div class="kpi"><span>อาหารที่ใช้ต่อตัว</span><b>'+fm(feed,2)+' kg</b></div></div>'+
+  '<div class="box info small">EPEF = '+lv+' × '+bw+' ÷ ('+ag+' × '+fc+') × 100 = '+fm(e,1)+'</div>'+
+  '<p class="small">ค่ายิ่งสูงยิ่งดี แต่ใช้เปรียบเทียบได้ดีเฉพาะฝูงที่อายุและน้ำหนักจับใกล้กัน เพราะ FCR แย่ลงตามน้ำหนักตัว การตัดสินใจทางโภชนะควรดูต้นทุนอาหารต่อ kg น้ำหนักหรือต่อ kg เนื้ออกร่วมด้วย</p>';
+}
+
+/* ================= ทบทวน ================= */
+var FLASH=[["AMEn","AME ที่ปรับให้การสะสม N เป็นศูนย์ด้วย 8.22 kcal ต่อ g N ใช้เทียบวัตถุดิบระหว่างไก่ที่โตต่างกัน"],["TME (Sibbald)","ป้อนอาหารปริมาณแน่นอนแก่ไก่ตัวผู้โต แล้วหักพลังงานสูญเสียจากร่างกายที่วัดในไก่อดอาหาร"],["Uricotelism","ขับ N เป็นกรดยูริก ใช้ไกลซีน 1 โมเลกุลต่อกรดยูริก 1 โมเลกุล และใช้พลังงาน"],["อาร์จินีนในสัตว์ปีก","จำเป็นทุกวัย เพราะไม่มีวัฏจักรยูเรียที่สมบูรณ์ (ขาด CPS-I ในตับ)"],["Lys–Arg antagonism","ไลซีนเกินเพิ่ม arginase ในไตและแย่งการดูดกลับ จึงเพิ่มความต้องการอาร์จินีน"],["Gly equivalent","Gly + 0.7143 × Ser ใช้ตั้งขั้นต่ำในสูตร CP ต่ำ"],["ตัวจำกัดตัวแรกในไก่","อาหารข้าวโพด–กากถั่ว: Met (Met+Cys) ตามด้วย Lys และ Thr"],["MHA-FA","รูปกรดอิสระ (~88%) ค่าประสิทธิภาพสัมพัทธ์ต่อ DL-Met ยังถกเถียง ค่าที่ใช้บ่อยราว 65% ฐานผลิตภัณฑ์"],["FTU","phytase ที่ปลดปล่อยฟอสเฟต 1 µmol/นาที จากโซเดียมไฟเตต 5.1 mM ที่ pH 5.5 และ 37°C"],["Superdosing phytase","≥1,500 FTU/kg สลายไฟเตตเป็น IP ต่ำและไอโนซิทอล ลดฤทธิ์ต้านโภชนะ"],["Medullary bone","กระดูกสำรอง Ca ที่สร้างภายใต้เอสโตรเจนก่อนไข่ฟองแรก ถูกสลายมาสร้างเปลือกตอนกลางคืน"],["DEB","Na⁺ + K⁺ − Cl⁻ (mEq/kg) ไก่เนื้อมักอ้างราว 250"],["Respiratory alkalosis","หอบ → เสีย CO₂ → HCO₃⁻ ลด → เปลือกไข่บาง"],["EPEF","(อัตรารอด % × น้ำหนัก kg) ÷ (อายุ วัน × FCR) × 100"],["Woody breast","สัมพันธ์กับการโตเร็ว ภาวะขาดออกซิเจน และออกซิเดชัน โภชนะช่วยได้บางส่วน"],["Fishy taint","ไก่บางสายพันธุ์บกพร่อง FMO3 จึงสะสม TMA จากโคลีนหรือกากเรปซีดในไข่"],["Shadow price","ต้นทุนที่เปลี่ยนเมื่อผ่อนข้อจำกัดโภชนะ 1 หน่วยใน linear programming"],["Experimental unit","หน่วยที่ได้รับทรีตเมนต์อย่างอิสระ ในการทดลองไก่เป็นคอก ไม่ใช่ตัว"]];
+var fdeck=FLASH.map(function(_,i){return i}),fi=0;
+function renderFlash(){
+  var c=FLASH[fdeck[fi]];
+  Q("#flashBox").innerHTML='<h2>บัตรคำศัพท์</h2><p class="muted">แตะบัตรเพื่อพลิก ลองนึกความหมายก่อนพลิก</p><div class="card3d" data-act="flip" role="button" tabindex="0" aria-label="พลิกบัตร"><div class="in"><div class="face front">'+c[0]+'</div><div class="face back">'+c[1]+'</div></div></div>'+
+  '<div class="row" style="justify-content:space-between"><button class="btn" data-act="fMove" data-d="-1">← ก่อนหน้า</button><span class="muted">'+(fi+1)+' / '+fdeck.length+'</span><button class="btn" data-act="fMove" data-d="1">ถัดไป →</button></div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="fShuffle">สลับลำดับ</button></div>';
+}
+var CASES=[
+{t:"กรณี A: ไก่เนื้อสูตรโปรตีนต่ำ",q:"ฟาร์มลด CP ในอาหารไก่เนื้อ 22–35 วัน จาก 19.5% เหลือ 16.5% โดยคง SID Lys, Met+Cys และ Thr ตามคู่มือสายพันธุ์ พบว่า FCR แย่ลง 4 จุด และไขมันช่องท้องเพิ่มขึ้น จงวิเคราะห์สาเหตุที่เป็นไปได้ เสนอแนวทางแก้ และออกแบบการทดลองยืนยัน",
+model:"<p><b>สาเหตุ:</b> (1) ตัวจำกัดถัดไป Val, Ile, Arg, Trp ไม่ถึงอัตราส่วนต่อ Lys (2) Gly+Ser และ N สำหรับกรดอะมิโนไม่จำเป็นไม่พอ เพราะไกลซีนถูกใช้สร้างกรดยูริก (3) จัดสูตรด้วย AMEn ทำให้สูตร CP ต่ำมี NE สูงขึ้นสัมพัทธ์ ไก่จึงสะสมไขมันมากขึ้น (4) K และ DEB ลดลงเมื่อใช้กากถั่วเหลืองน้อย (5) กรดอะมิโนอิสระดูดซึมเร็วกว่าการสังเคราะห์โปรตีน</p><p><b>แนวทาง:</b> ตั้งขั้นต่ำ Gly equivalent และเสริม Gly, ตรวจ Val/Ile/Arg/Trp, จัดสูตรบนฐาน NE หรือลดพลังงาน, รักษา DEB, ลด CP ทีละขั้น</p><p><b>การทดลอง:</b> 4–5 ทรีตเมนต์ (ควบคุม CP 19.5%, 16.5%, 16.5% + Gly, 16.5% + Gly + NE ปรับ), คอกเป็นหน่วยทดลอง ≥ 8 ซ้ำ, วัดน้ำหนักเพิ่ม FCR ไขมันช่องท้อง เนื้ออก และ N ที่ขับออก วิเคราะห์ด้วย ANOVA และ contrast ที่วางแผนไว้</p>",
+rub:["ระบุตัวจำกัดถัดไป (Val, Ile, Arg, Trp)","อธิบาย Gly+Ser และการสร้างกรดยูริก","อธิบายความคลาดเคลื่อน AMEn กับ NE ที่ทำให้อ้วน","กล่าวถึง DEB/K และจลนศาสตร์การดูดซึม","ออกแบบการทดลองโดยใช้คอกเป็นหน่วยทดลองและมีซ้ำเพียงพอ"]},
+{t:"กรณี B: เปลือกไข่บางในไก่ไข่ปลายระยะ",q:"ไก่ไข่อายุ 72 สัปดาห์ ในหน้าร้อน มีไข่แตกร้าว 7% น้ำหนักไข่เฉลี่ย 66 g อาหารมี Ca 3.9% เป็นหินปูนผงละเอียดทั้งหมด ไก่กินอาหาร 98 g/ตัว/วัน จงวิเคราะห์และเสนอแนวทางแก้ไขพร้อมการคำนวณ",
+model:"<p><b>วิเคราะห์:</b> Ca ที่ได้รับ = 98 × 3.9% = 3.82 g/วัน ต่ำกว่าความต้องการปลายระยะ (ราว 4.4–4.8 g) • หินปูนผงละลายเร็ว ไม่มี Ca สำรองตอนกลางคืน ไก่จึงต้องสลาย medullary bone มากขึ้น • ไข่ใหญ่ เปลือกต่อฟองบางลง • อากาศร้อนทำให้กินน้อยและเกิด respiratory alkalosis</p><p><b>แนวทาง:</b> ตั้ง Ca 4.5 g/วัน → 4.5 ÷ 98 × 100 = 4.6% ใช้หินปูนเกล็ด 2–4 mm ราว 60–70% ให้ช่วงบ่าย, ลด avP, พิจารณา 25-OH-D₃, ควบคุมขนาดไข่ด้วย Met กรดลิโนเลอิก และพลังงาน, จัดการความร้อนด้วยน้ำเย็น การระบายอากาศ และ NaHCO₃ แทน NaCl บางส่วนโดยรักษา Cl ให้พอ</p>",
+rub:["คำนวณ Ca ที่ได้รับต่อวันได้ถูกต้อง","อธิบายบทบาทหินปูนเกล็ดและ medullary bone","เชื่อมขนาดไข่กับความหนาเปลือก","อธิบาย respiratory alkalosis","เสนอการปรับ Ca% ตามการกินและลด avP"]},
+{t:"กรณี C: เปลี่ยนเป็นอาหารข้าวสาลีในไก่เนื้อ",q:"ฟาร์มไก่เนื้อเปลี่ยนจากข้าวโพดเป็นข้าวสาลี 45% เพื่อลดต้นทุน หลัง 2 สัปดาห์พบมูลเหลว วัสดุรองพื้นเปียก แผลฝ่าเท้า และ necrotic enteritis เพิ่มขึ้น FCR แย่ลง จงอธิบายกลไกและเสนอแนวทาง",
+model:"<p><b>กลไก:</b> อะราบิโนไซแลนที่ละลายน้ำในข้าวสาลีเพิ่มความหนืดของ digesta ลดการย่อยและการดูดซึม โดยเฉพาะไขมัน เพิ่มการหมักของจุลินทรีย์ในลำไส้เล็ก ซึ่งเอื้อต่อ <i>C. perfringens</i> และทำให้น้ำในมูลมากขึ้น</p><p><b>แนวทาง:</b> ใช้ไซลาเนสในขนาดที่เหมาะสมกับข้าวสาลีล็อตนั้น ตรวจค่า matrix ไม่ให้ซ้อนกันเกิน, ควบคุมบิด (ยาหรือวัคซีน), ลดโปรตีนที่ย่อยยาก, ตรวจคุณภาพข้าวสาลีและสารพิษจากเชื้อรา, พิจารณาใช้ข้าวสาลีทั้งเมล็ดบางส่วนเพื่อกระตุ้นกึ๋น, จัดการวัสดุรองพื้นและการระบายอากาศ ถ้าเป็นไก่ไข่ ต้องเสริมแซนโทฟิลล์เพราะไข่แดงจะซีด</p>",
+rub:["อธิบายอะราบิโนไซแลนและความหนืด","เชื่อมความหนืดกับ NE และวัสดุรองพื้นเปียก","เสนอเอนไซม์พร้อมข้อควรระวังเรื่อง matrix","กล่าวถึงการควบคุมบิดและโปรตีนย่อยยาก","มีมาตรการด้านการจัดการร่วมด้วย"]},
+{t:"กรณี D: ออกแบบการทดลองหาความต้องการ SID Thr",q:"จงออกแบบการทดลองเพื่อประเมินความต้องการ SID ทรีโอนีนของไก่เนื้อเพศผู้อายุ 22–35 วัน ระบุอาหารทดลอง จำนวนระดับ หน่วยทดลอง ตัวแปรตอบสนอง และการวิเคราะห์ข้อมูล",
+model:"<p><b>อาหาร:</b> อาหารพื้นฐานที่มี SID Thr ราว 70–75% ของความต้องการที่คาดไว้ โดยกรดอะมิโนอื่นเกินเล็กน้อยเพื่อให้ Thr เป็นตัวจำกัดตัวแรก เพิ่ม L-Thr 6 ระดับแทนแป้งข้าวโพด ทำให้ทุกสูตรมีพลังงานเท่ากัน และวิเคราะห์กรดอะมิโนในอาหารจริง</p><p><b>ออกแบบ:</b> Randomized complete block design โดยใช้ตำแหน่งในโรงเรือนเป็นบล็อก, คอกเป็นหน่วยทดลอง ≥ 8 ซ้ำต่อระดับ และใช้เพศผู้อย่างเดียว</p><p><b>ตัวแปร:</b> น้ำหนักเพิ่ม FCR เนื้ออก และอาจรวม N ในพลาสมา</p><p><b>วิเคราะห์:</b> broken-line linear, broken-line quadratic และ quadratic polynomial เปรียบเทียบด้วย AIC หรือ R² รายงานค่า % ในอาหาร Thr:Lys g/Mcal และจุดที่ให้ผลตอบแทนสูงสุดทางเศรษฐกิจ</p>",
+rub:["อาหารพื้นฐานทำให้ Thr เป็นตัวจำกัดตัวแรกจริง","ระดับ ≥ 5–6 และวิเคราะห์อาหารจริง","คอกเป็นหน่วยทดลองและมีซ้ำเพียงพอ","เลือกตัวแปรตอบสนองที่เหมาะสม","ใช้หลายแบบจำลองและกล่าวถึงจุดเหมาะสมทางเศรษฐกิจ"]}];
+function renderCases(){
+  Q("#caseBox").innerHTML='<div class="panel"><h2>กรณีศึกษาอัตนัย</h2><p class="muted">เขียนคำตอบเองก่อน แล้วกดดูแนวคำตอบและประเมินตนเองตามเกณฑ์ ส่วนนี้ไม่บันทึกคะแนน</p></div>'+
+  CASES.map(function(c,i){return '<div class="panel"><span class="tag">'+c.t+'</span><p><b>'+c.q+'</b></p><textarea aria-label="คำตอบ" placeholder="เขียนคำตอบของคุณ"></textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-act="caseShow" data-i="'+i+'">ดูแนวคำตอบและเกณฑ์</button></div><div id="caseAns'+i+'"></div></div>'}).join("");
+}
+function rubricHTML(c){return '<div class="box key">'+c.model+'</div><p><b>ประเมินตนเอง (ข้อละ 1 คะแนน):</b></p>'+c.rub.map(function(r){return '<label class="opt"><input type="checkbox"><span>'+r+'</span></label>'}).join("")}
+
+/* ================= โจทย์คำนวณ ================= */
+var GENS=[
+function(){var ame=Math.round(rnd(2800,3300,0)),nr=rnd(8,16,1),a=ame-8.22*nr;return{k:"AMEn จาก AME",q:"AME ของอาหาร "+ame+" kcal/kg ไก่สะสม N "+nr+" g ต่อ kg อาหาร ค่า AMEn เท่าใด",ans:a,unit:"kcal/kg",sol:"AMEn = "+ame+" − (8.22 × "+nr+") = "+fm(a,1)+" kcal/kg"}},
+function(){var f=Math.round(rnd(80,120,0)),g=Math.round(rnd(3900,4200,0)),x=rnd(20,32,1),ge=Math.round(rnd(3300,3800,0)),a=(f*g-x*ge)/f;return{k:"AME จากการทดลองสมดุล",q:"ไก่กินอาหาร "+f+" g (GE "+g+" kcal/kg) ขับ excreta "+x+" g DM (GE "+ge+" kcal/kg) AME ของอาหารเท่าใด",ans:a,unit:"kcal/kg",sol:"GE กิน = "+fm(f*g/1000,2)+" kcal; GE excreta = "+fm(x*ge/1000,2)+" kcal → AME = ("+fm(f*g/1000,2)+" − "+fm(x*ge/1000,2)+") ÷ "+(f/1000)+" = "+fm(a,1)+" kcal/kg"}},
+function(){var na=rnd(0.15,0.25,2),k=rnd(0.6,1.0,2),cl=rnd(0.15,0.35,2),A=na*10000/22.99,B=k*10000/39.1,C=cl*10000/35.45,a=A+B-C;return{k:"DEB",q:"อาหารมี Na "+na+"%, K "+k+"%, Cl "+cl+"% ค่า DEB เท่าใด",ans:a,unit:"mEq/kg",sol:"Na = "+fm(A,1)+"; K = "+fm(B,1)+"; Cl = "+fm(C,1)+" → DEB = "+fm(A,1)+" + "+fm(B,1)+" − "+fm(C,1)+" = "+fm(a,1)+" mEq/kg"}},
+function(){var lv=rnd(93,98,1),bw=rnd(2.2,3.0,2),ag=Math.round(rnd(33,42,0)),fc=rnd(1.42,1.75,2),a=lv*bw/(ag*fc)*100;return{k:"EPEF",q:"ไก่เนื้ออัตรารอด "+lv+"% น้ำหนัก "+bw+" kg อายุ "+ag+" วัน FCR "+fc+" ค่า EPEF เท่าใด",ans:a,unit:"",sol:lv+" × "+bw+" ÷ ("+ag+" × "+fc+") × 100 = "+fm(a,1)}},
+function(){var hd=rnd(80,96,1),ew=rnd(55,66,1),a=hd/100*ew;return{k:"มวลไข่",q:"ไก่ไข่มีอัตราไข่ "+hd+"% น้ำหนักไข่ "+ew+" g มวลไข่กี่ g/ตัว/วัน",ans:a,unit:"g",sol:hd+" ÷ 100 × "+ew+" = "+fm(a,2)+" g/ตัว/วัน"}},
+function(){var f=Math.round(rnd(100,120,0)),hd=rnd(85,95,1),ew=rnd(58,65,1),em=hd/100*ew,a=f/em;return{k:"อาหารต่อ kg ไข่",q:"ไก่ไข่กินอาหาร "+f+" g/วัน อัตราไข่ "+hd+"% น้ำหนักไข่ "+ew+" g ใช้อาหารกี่ kg ต่อไข่ 1 kg",ans:a,unit:"kg/kg",sol:"มวลไข่ = "+fm(em,2)+" g → "+f+" ÷ "+fm(em,2)+" = "+fm(a,3)}},
+function(){var g=rnd(3.8,4.6,1),f=Math.round(rnd(95,120,0)),a=g/f*100;return{k:"Ca% จากความต้องการต่อวัน",q:"ไก่ไข่ต้องการ Ca "+g+" g/ตัว/วัน กินอาหาร "+f+" g/วัน อาหารต้องมี Ca กี่ %",ans:a,unit:"%",sol:g+" ÷ "+f+" × 100 = "+fm(a,3)+"%"}},
+function(){var l=rnd(0.95,1.30,2),r=pick([67,74,76,78,107]),a=l*r/100;return{k:"เป้าหมายจากอัตราส่วน",q:"SID Lys เป้าหมาย "+l+"% อัตราส่วนกรดอะมิโน X:Lys = "+r+" ต้องมี SID X กี่ %",ans:a,unit:"%",sol:l+" × "+r+" ÷ 100 = "+fm(a,4)+"%"}},
+function(){var m=rnd(1.0,3.0,1),a=m/0.65;return{k:"แทน DL-Met ด้วย MHA-FA",q:"ต้องการแทน DL-Met "+m+" kg/ตัน ด้วย MHA-FA โดยใช้ประสิทธิภาพสัมพัทธ์ 65% ฐานผลิตภัณฑ์ ต้องใช้ MHA-FA กี่ kg/ตัน",ans:a,unit:"kg/ตัน",sol:m+" ÷ 0.65 = "+fm(a,3)+" kg/ตัน"}},
+function(){var g=rnd(0.60,0.85,2),s=rnd(0.70,0.95,2),a=g+0.7143*s;return{k:"Gly equivalent",q:"อาหารมี Gly "+g+"% และ Ser "+s+"% Gly equivalent เท่าใด",ans:a,unit:"%",sol:g+" + 0.7143 × "+s+" = "+fm(a,4)+"%"}},
+function(){var p=rnd(0.36,0.48,2),f=Math.round(rnd(95,120,0)),a=p/100*f*1000;return{k:"กรดอะมิโนต่อวัน (mg)",q:"อาหารไก่ไข่มี SID Met "+p+"% ไก่กิน "+f+" g/วัน ได้ SID Met กี่ mg/วัน",ans:a,unit:"mg/วัน",sol:p+" ÷ 100 × "+f+" × 1000 = "+fm(a,1)+" mg/วัน"}}
+];
+function numOK(inp,ans){var v=parseFloat(String(inp).replace(/,/g,"").trim());if(!Number.isFinite(v))return null;return Math.abs(v-ans)<=Math.max(Math.abs(ans)*0.015,0.006)}
+var drill=null,dScore=[0,0];
+function sheetHTML(){var r=[["AME","(GE กิน − GE excreta) ÷ อาหารที่กิน"],["AMEn","AME − 8.22 × N สะสม (g/kg)"],["DEB","Na×10⁴/22.99 + K×10⁴/39.10 − Cl×10⁴/35.45"],["Gly equivalent","Gly + 0.7143 × Ser"],["อัตราส่วนต่อ Lys","SID AA ÷ SID Lys × 100"],["เป้าหมายจากอัตราส่วน","SID Lys × อัตราส่วน ÷ 100"],["ความเข้มข้น","ความต้องการ g/วัน ÷ อาหาร g/วัน × 100"],["มวลไข่","อัตราไข่ % ÷ 100 × น้ำหนักไข่"],["อาหารต่อ kg ไข่","อาหาร g/วัน ÷ มวลไข่ g/วัน"],["EPEF","อัตรารอด × น้ำหนัก ÷ (อายุ × FCR) × 100"],["MHA-FA แทน DL-Met","DL-Met ÷ ประสิทธิภาพสัมพัทธ์"]];return '<div class="tw"><table><tr><th>เรื่อง</th><th>สูตร</th></tr>'+r.map(function(x){return '<tr><td>'+x[0]+'</td><td><b>'+x[1]+'</b></td></tr>'}).join("")+'</table></div>'}
+function initDrill(){
+  Q("#drillType").innerHTML='<option value="-1">ทุกประเภท (สุ่ม)</option>'+GENS.map(function(g,i){return '<option value="'+i+'">'+g().k+'</option>'}).join("");
+  Q("#formulaSheet").innerHTML='<h3 style="margin-top:0">สรุปสูตร (ลองทำโจทย์โดยไม่ดูก่อน)</h3><details><summary>เปิดดูสูตรทั้งหมด</summary>'+sheetHTML()+'</details>';
+  newDrill();
+}
+function newDrill(){
+  var t=+Q("#drillType").value,i=t<0?Math.floor(Math.random()*GENS.length):t,g=GENS[i]();
+  drill={k:g.k,q:g.q,ans:g.ans,unit:g.unit,sol:g.sol,tries:0,solved:false};
+  Q("#drillBox").innerHTML='<span class="tag">'+drill.k+'</span><p style="font-size:1.08rem"><b>'+drill.q+'</b></p><div class="row"><input type="text" id="dAns" inputmode="decimal" placeholder="ตอบเป็นตัวเลข" style="max-width:200px"><span>'+drill.unit+'</span><button class="btn pri" data-act="dCheck">ตรวจ</button><button class="btn" data-act="dSol">ดูวิธีทำ</button><button class="btn" data-act="dNew">ข้อใหม่</button></div><div id="dFb" aria-live="polite"></div>';
+}
+function checkDrill(){
+  if(!drill||drill.solved)return;
+  var ok=numOK(Q("#dAns").value,drill.ans);
+  if(ok===null){Q("#dFb").innerHTML='<div class="fb wn">กรุณาพิมพ์คำตอบเป็นตัวเลข</div>';return}
+  drill.tries++;if(drill.tries===1){dScore[1]++;if(ok)dScore[0]++}
+  Q("#drillScore").textContent=dScore[0]+"/"+dScore[1];
+  if(ok){drill.solved=true;Q("#dFb").innerHTML='<div class="fb ok"><b>ถูกต้อง</b> คำตอบ ≈ '+fm(drill.ans,4)+' '+drill.unit+'<br>วิธีทำ: '+drill.sol+'</div>'}
+  else Q("#dFb").innerHTML='<div class="fb no"><b>ยังไม่ถูก</b> ตรวจหน่วย ทศนิยม และลำดับการคำนวณ แล้วลองใหม่</div>';
+}
+function showSol(){if(!drill)return;if(drill.tries===0){dScore[1]++;drill.tries=1;Q("#drillScore").textContent=dScore[0]+"/"+dScore[1]}drill.solved=true;Q("#dFb").innerHTML='<div class="fb wn"><b>วิธีทำ:</b> '+drill.sol+'<br>คำตอบ ≈ '+fm(drill.ans,4)+' '+drill.unit+'</div>'}
+
+/* ================= คลังข้อสอบ ================= */
+var TOP=["สรีรวิทยาและพลังงาน","โปรตีนและกรดอะมิโน","Ca, P และ phytase","อิเล็กโทรไลต์และความเครียดร้อน","ไก่เนื้อ","ไก่สาว ไก่ไข่ และคุณภาพไข่","สารเสริมและสุขภาพลำไส้","การจัดสูตรและระเบียบวิธีวิจัย","โจทย์คำนวณ"];
+var TOP_LESSON=[1,3,5,6,7,8,10,11,1];
+var BANK=[
+{t:0,q:"เหตุใดสัตว์ปีกจึงใช้ระบบ ME แทน DE",o:["สัตว์ปีกไม่มีลำไส้ใหญ่","มูลและปัสสาวะรวมกันที่โคลเอกา จึงแยกวัดพลังงานในมูลได้ยาก","สัตว์ปีกไม่สูญเสียพลังงานในปัสสาวะ","ค่า DE ในสัตว์ปีกเท่ากับ GE"],a:1,e:"เก็บได้เฉพาะ excreta จึงประเมิน ME โดยตรง"},
+{t:0,q:"ค่า 8.22 kcal/g N ในการคำนวณ AMEn หมายถึง",o:["พลังงานของยูเรียต่อกรัม N","พลังงานของกรดยูริกต่อกรัม N ที่จะถูกขับออกหาก N ที่สะสมถูกสลาย","พลังงานที่ใช้สร้างโปรตีน 1 g","ค่าความร้อนของ N₂"],a:1,e:"สัตว์ปีกขับ N เป็นกรดยูริก"},
+{t:0,q:"TME ของ Sibbald ต่างจาก AME อย่างไร",o:["ไม่หักพลังงานใน excreta","หักพลังงานสูญเสียจากร่างกายที่วัดในไก่อดอาหาร โดยป้อนอาหารปริมาณแน่นอนแก่ไก่ตัวผู้โต","วัดเฉพาะในลูกไก่อายุ 1 วัน","รวม heat increment แล้ว"],a:1,e:"ข้อจำกัดคือไก่ตัวผู้โตไม่ใช่ไก่ที่กำลังโต"},
+{t:0,q:"ข้อใดถูกเกี่ยวกับการย่อยไขมันในลูกไก่สัปดาห์แรก",o:["ไขมันอิ่มตัวย่อยได้ดีกว่าไขมันไม่อิ่มตัว","ไขมันอิ่มตัวย่อยได้ต่ำ เพราะเกลือน้ำดีและไลเปสยังน้อย","ลูกไก่ไม่ย่อยไขมันเลย","ไขมันทุกชนิดย่อยได้ 100%"],a:1,e:"น้ำมันไม่อิ่มตัวจึงเหมาะกับอาหารเริ่มต้นมากกว่า"},
+{t:0,q:"ข้อใดเป็นข้อได้เปรียบของระบบ NE เมื่อจัดสูตร CP ต่ำ",o:["NE ไม่ขึ้นกับชนิดโภชนะ","NE หัก heat increment ซึ่งโปรตีนสูงและไขมันต่ำ จึงประเมินพลังงานของสูตร CP ต่ำได้ใกล้จริงกว่า","NE วัดง่ายกว่า AMEn","NE ใช้เฉพาะไก่ไข่"],a:1,e:"AMEn ทำให้สูตร CP ต่ำมีพลังงานที่ใช้ได้จริงมากกว่าที่คำนวณไว้"},
+{t:0,q:"การใส่เยื่อใยไม่ละลายหรือข้าวสาลีทั้งเมล็ดบางส่วนมีผลอย่างไรต่อกึ๋น",o:["กึ๋นฝ่อลง","กระตุ้นการทำงานของกึ๋น เพิ่มการไหลย้อนและเวลาสัมผัสเอนไซม์","หยุดการหลั่ง HCl","เพิ่ม pH ในกึ๋นถึง 7"],a:1,e:"อาจช่วยการย่อยและสุขภาพลำไส้"},
+{t:1,q:"เหตุใดอาร์จินีนจึงจำเป็นในสัตว์ปีกทุกวัย",o:["ถูกทำลายในกึ๋น","สัตว์ปีกไม่มีวัฏจักรยูเรียที่สมบูรณ์","ใช้สร้างขนเท่านั้น","เปลี่ยนเป็นไลซีน"],a:1,e:"ขาด CPS-I ในตับ"},
+{t:1,q:"กรดอะมิโนจำกัดตัวแรกในอาหารข้าวโพด–กากถั่วเหลืองของไก่เนื้อคือ",o:["ไลซีน","เมไทโอนีน (Met+Cys)","ทริปโตเฟน","ฮีสทิดีน"],a:1,e:"ต่างจากสุกร"},
+{t:1,q:"กลไกของ Lys–Arg antagonism คือ",o:["ไลซีนเกินเพิ่ม arginase ในไตและแย่งการดูดกลับ จึงสูญเสียอาร์จินีนมากขึ้น","อาร์จินีนเปลี่ยนเป็นไลซีน","ไลซีนยับยั้งการสร้างกรดยูริก","อาร์จินีนจับกับไฟเตต"],a:0,e:"เพิ่มความต้องการอาร์จินีน"},
+{t:1,q:"เหตุใดไกลซีนจึงมักจำกัดในสูตร CP ต่ำของไก่เนื้อ",o:["ไกลซีนเป็นพิษ","ไกลซีนถูกใช้สร้างกรดยูริก ครีอาทีน และกลูตาไธโอน ขณะที่แหล่งจากกากถั่วเหลืองลดลง","ไก่ขับไกลซีนทางขน","ไกลซีนเปลี่ยนเป็นไลซีน"],a:1,e:"จึงตั้งขั้นต่ำเป็น Gly equivalent"},
+{t:1,q:"อัตราส่วน Met+Cys:Lys ของไก่ไข่สูงกว่าไก่เนื้อ เพราะ",o:["ไก่ไข่ไม่ต้องการไลซีน","ความต้องการเพื่อดำรงชีพ ขน และการสร้างไข่มีสัดส่วนสูงกว่าการสร้างเนื้อ","ไก่ไข่สร้างเมไทโอนีนเองไม่ได้แต่ไก่เนื้อสร้างได้","ไข่ไม่มีไลซีน"],a:1,e:"รูปแบบความต้องการจึงต่างจากไก่เนื้อ"},
+{t:1,q:"ข้อใดถูกเกี่ยวกับ MHA-FA เทียบกับ DL-Met",o:["มีประสิทธิภาพสัมพัทธ์เท่ากันทุกกรณีโดยไม่มีข้อถกเถียง","ประสิทธิภาพสัมพัทธ์ยังเป็นที่ถกเถียง ค่าที่ใช้บ่อยราว 65% ฐานผลิตภัณฑ์","MHA-FA ไม่ถูกเปลี่ยนเป็น L-Met","MHA-FA เป็นแหล่งไลซีน"],a:1,e:"ต้องระบุฐานผลิตภัณฑ์หรือโมลาร์ให้ชัด"},
+{t:1,q:"ในงาน dose–response แบบจำลองใดมักให้ค่าความต้องการสูงที่สุด",o:["broken-line linear","quadratic polynomial","ค่าเฉลี่ยของกลุ่มควบคุม","ทุกแบบให้ค่าเท่ากัน"],a:1,e:"จึงต้องระบุแบบจำลองและตัวแปรตอบสนองเมื่อรายงานความต้องการ"},
+{t:2,q:"1 FTU ของ phytase หมายถึงข้อใด",o:["ปลดปล่อยฟอสเฟตอนินทรีย์ 1 µmol/นาที จากโซเดียมไฟเตต 5.1 mM ที่ pH 5.5 และ 37°C","ปลดปล่อย P 1 g/kg อาหาร","ย่อยไฟเตต 1 mg/ชั่วโมง","เพิ่ม avP 0.1%"],a:0,e:"เป็นหน่วยมาตรฐานของกิจกรรมเอนไซม์"},
+{t:2,q:"Superdosing phytase ให้ประโยชน์นอกเหนือจาก P (extra-phosphoric) เพราะ",o:["เพิ่ม Ca ในอาหาร","สลายไฟเตตเป็น inositol phosphate ต่ำและไอโนซิทอล ลดฤทธิ์ต้านโภชนะ","ทำลายโปรตีน","เพิ่มความหนืด"],a:1,e:"ไฟเตตเป็นสารต้านโภชนะ"},
+{t:2,q:"Ca สูงเกินในอาหารไก่เนื้อมีผลอย่างไร",o:["เพิ่มประสิทธิภาพ phytase","ลดประสิทธิภาพ phytase และการย่อย P ผ่านสารประกอบ Ca–ไฟเตตและ pH ที่สูงขึ้น","เพิ่มการย่อยไขมัน","ไม่มีผลใด ๆ"],a:1,e:"ต้องควบคุมอัตราส่วน Ca:P"},
+{t:2,q:"เหตุใดหินปูนเกล็ดจึงดีต่อเปลือกไข่",o:["มี Ca สูงกว่าผง","ค้างในกึ๋นและค่อย ๆ ปล่อย Ca ตลอดคืน","ละลายเร็วกว่า","ลดการกินอาหาร"],a:1,e:"เปลือกสร้างตอนกลางคืน"},
+{t:2,q:"เหตุใดจึงลด avP ในไก่ไข่ปลายระยะ",o:["ไก่ไม่ต้องการ P","P ในเลือดสูงยับยั้งการสลาย medullary bone ซึ่งเป็นแหล่ง Ca สำหรับเปลือก","P ทำให้ไข่เล็ก","P เพิ่มกลิ่นคาว"],a:1,e:"ช่วยคุณภาพเปลือก"},
+{t:2,q:"Tibial dyschondroplasia ในไก่เนื้อสัมพันธ์กับปัจจัยใด",o:["Ca:P ไม่สมดุล Cl สูง และพันธุกรรม","ขาดวิตามินซีเท่านั้น","ไขมันในอาหารสูง","แสงสว่างมาก"],a:0,e:"วิตามินดีรูป hydroxylated ช่วยลดความรุนแรงได้"},
+{t:3,q:"สูตร DEB คือ",o:["Na + K + Cl","Na + K − Cl (mEq/kg)","Ca − P","Na − K + Cl"],a:1,e:"ไก่เนื้อมักอ้างราว 250 mEq/kg"},
+{t:3,q:"ความเครียดร้อนทำให้เปลือกไข่บางผ่านกลไกใด",o:["ไก่กิน Ca มากขึ้น","หอบ → เสีย CO₂ → respiratory alkalosis → HCO₃⁻ ลดลง","อากาศร้อนเพิ่มวิตามินดี","ไก่สร้างกรดยูริกน้อยลง"],a:1,e:"ร่วมกับการกินอาหารที่ลดลง"},
+{t:3,q:"แนวทางโภชนะที่เหมาะสมในอากาศร้อน",o:["เพิ่ม CP ส่วนเกิน","ลด heat increment ด้วยไขมันแทนแป้งบางส่วน และลดโปรตีนส่วนเกินโดยคงกรดอะมิโนต่อวัน","งดน้ำ","ลดความเข้มข้นกรดอะมิโน"],a:1,e:"ต้องคิดความต้องการเป็นกรัมต่อวันตามการกินจริง"},
+{t:3,q:"เบทาอีนช่วยในภาวะความเครียดร้อนด้วยกลไกใด",o:["เป็น osmolyte รักษาน้ำในเซลล์ และเป็น methyl donor","เพิ่มการหลั่งเหงื่อ","จับกับไฟเตต","เพิ่ม Cl"],a:0,e:"ช่วยเซลล์ลำไส้และลดภาระเมไทโอนีนในบทบาท methyl donor"},
+{t:3,q:"การแทน NaCl บางส่วนด้วย NaHCO₃ ในไก่ไข่หน้าร้อนมีข้อควรระวังใด",o:["Na จะหายไปทั้งหมด","Cl อาจต่ำเกินจนขาดคลอไรด์","Ca จะเพิ่มขึ้นมาก","ไม่มีข้อควรระวัง"],a:1,e:"ต้องรักษา Cl ขั้นต่ำ"},
+{t:3,q:"DEB สูงจาก K มากเกินมักทำให้เกิดอะไร",o:["ไก่กินน้ำน้อยลง","กินน้ำมากขึ้น วัสดุรองพื้นเปียก เสี่ยงแผลฝ่าเท้า","เปลือกไข่หนาขึ้นเสมอ","ไม่มีผล"],a:1,e:"K สูงจากกากถั่วเหลืองระดับสูง"},
+{t:4,q:"เหตุใดอาหารระยะเริ่มต้นของไก่เนื้อจึงสำคัญมาก",o:["ไก่กินมากที่สุดช่วงนี้","น้ำหนัก 7 วันสัมพันธ์กับผลผลิตสุดท้าย และลำไส้กำลังพัฒนา","ไม่สำคัญเพราะไก่ชดเชยได้เสมอ","ช่วงนี้ไม่ต้องใช้กรดอะมิโน"],a:1,e:"จึงใช้วัตถุดิบย่อยง่ายและโภชนะเข้มข้นสูง"},
+{t:4,q:"ข้อใดถูกเกี่ยวกับ woody breast",o:["เกิดจากขาดไลซีนอย่างเดียว","สัมพันธ์กับการโตเร็ว ภาวะขาดออกซิเจนเฉพาะที่ และออกซิเดชัน โภชนะช่วยได้บางส่วน","เกิดจากไวรัส","พบเฉพาะไก่ไข่"],a:1,e:"เป็นปัญหาหลายปัจจัย"},
+{t:4,q:"Ascites ในไก่เนื้อเกิดจาก",o:["ความต้องการ O₂ สูงจากการโตเร็วจนความดันในปอดสูง","กิน Ca มาก","ขาดไกลซีน","ไขมันในอาหารต่ำ"],a:0,e:"พบมากในอากาศหนาวและที่สูง"},
+{t:4,q:"เมื่อเพิ่มพลังงานในอาหารไก่เนื้อสายพันธุ์ปัจจุบัน มักเกิดอะไร",o:["ไก่ลดการกินจนได้พลังงานเท่าเดิมพอดี","ไก่ปรับการกินได้ไม่สมบูรณ์ พลังงานที่ได้รับและไขมันในซากเพิ่ม","ไก่หยุดโต","ไม่มีผล"],a:1,e:"จึงต้องรักษาอัตราส่วนโภชนะต่อพลังงาน"},
+{t:4,q:"อาหารเม็ดช่วยผลผลิตไก่เนื้อเพราะ",o:["เพิ่มความหนืด","ลดพลังงานที่ใช้กิน เพิ่มการกิน และลดการสูญเสียอาหาร","เพิ่ม CP","ลดการกินน้ำ"],a:1,e:"คุณภาพเม็ดและสัดส่วนผงละเอียดมีผลต่อประโยชน์นี้"},
+{t:4,q:"ปัจจัยโภชนะใดสัมพันธ์กับแผลฝ่าเท้ามากที่สุด",o:["วัสดุรองพื้นเปียกจาก CP, K หรือ NSP สูง","วิตามินเอสูง","ไขมันอิ่มตัว","อาหารเม็ด"],a:0,e:"ไบโอตินและ Zn ก็เกี่ยวข้อง"},
+{t:5,q:"เป้าหมายความสม่ำเสมอของไก่สาวที่มักใช้คือ",o:["≥ 85% ของฝูงอยู่ในช่วง ±10% ของน้ำหนักเฉลี่ย","50% อยู่ในช่วง ±30%","น้ำหนักเฉลี่ยสูงที่สุดเท่านั้น","ไม่ต้องดูความสม่ำเสมอ"],a:0,e:"ความสม่ำเสมอส่งผลต่อการเริ่มไข่และผลผลิต"},
+{t:5,q:"ความเสี่ยงของการให้ Ca สูงนานเกินไปก่อนไก่เข้าสู่วัยเจริญพันธุ์คือ",o:["ไข่ใหญ่","ไตเสียหายและโรคเกาต์","ขนร่วง","ไข่แดงซีด"],a:1,e:"ไก่ที่ยังไม่มี medullary bone ใช้ Ca ส่วนเกินไม่ได้"},
+{t:5,q:"การควบคุมขนาดไข่ปลายระยะทำได้โดย",o:["เพิ่ม Met และกรดลิโนเลอิก","ลด Met กรดลิโนเลอิก และพลังงานเล็กน้อย","เพิ่ม P","ลด Ca"],a:1,e:"ไข่ใหญ่ทำให้เปลือกบาง"},
+{t:5,q:"FLHS ในไก่ไข่สัมพันธ์กับข้อใด",o:["พลังงานที่ได้รับเกิน และการสร้างไขมันที่ตับซึ่งถูกกระตุ้นโดยเอสโตรเจน","ขาดพลังงาน","Ca สูง","ขาดทริปโตเฟน"],a:0,e:"ป้องกันด้วยการควบคุมพลังงาน โคลีน วิตามิน E และ Se"},
+{t:5,q:"อาหารฐานข้าวสาลีทำให้ไข่แดงซีด เพราะ",o:["ข้าวสาลีมีแซนโทฟิลล์ต่ำ และไก่สร้างเองไม่ได้","ข้าวสาลีมี Ca สูง","ข้าวสาลีทำลายวิตามินเอ","ไก่กินน้อยลง"],a:0,e:"ต้องเสริมลูทีน แคปแซนทิน หรือ apo-ester"},
+{t:5,q:"กลิ่นคาวในไข่เปลือกสีน้ำตาลเมื่อใช้กากเรปซีด เกิดจาก",o:["ไก่บกพร่อง FMO3 จึงสะสม trimethylamine","Ca สูง","วิตามิน E สูง","ไข่เก็บนาน"],a:0,e:"TMA มาจากโคลีนและ sinapine"},
+{t:5,q:"ไข่เสริมโอเมกา-3 จากน้ำมันปลาต้องใช้สิ่งใดร่วม",o:["วิตามิน E เพื่อป้องกันการเหม็นหืนและรักษาคุณภาพ","Ca สูง","ลดพลังงาน","เพิ่มเกลือ"],a:0,e:"กรดไขมันไม่อิ่มตัวสูงเกิดออกซิเดชันง่าย"},
+{t:6,q:"ความหนืดในอาหารข้าวสาลีมาจาก",o:["อะราบิโนไซแลน","แป้ง","ไฟเตต","ลิกนิน"],a:0,e:"ใช้ไซลาเนสลดความหนืด"},
+{t:6,q:"ปัจจัยโน้มนำ necrotic enteritis ได้แก่",o:["บิด ความหนืดสูง และโปรตีนย่อยยาก","วิตามินดีสูง","อาหารเม็ด","น้ำสะอาด"],a:0,e:"C. perfringens สร้างสารพิษ NetB"},
+{t:6,q:"สารดูดซับกลุ่มดินเหนียวได้ผลชัดเจนที่สุดกับสารพิษใด",o:["อะฟลาทอกซิน","DON","ฟูโมนิซิน","ซีราลีโนน"],a:0,e:"สารพิษอื่นมักต้องใช้การย่อยสลายทางชีวภาพ"},
+{t:6,q:"ออคราทอกซิน A มีอวัยวะเป้าหมายหลักในสัตว์ปีกคือ",o:["ไต","ผิวหนัง","ขน","กึ๋น"],a:0,e:"สัตว์ปีกไวต่อสารพิษนี้"},
+{t:6,q:"ความเสี่ยงของการใช้ค่า matrix ของหลายเอนไซม์ซ้อนกันคือ",o:["ประเมินโภชนะเกินจริง เพราะผลของเอนไซม์ไม่จำเป็นต้องบวกกันได้","สูตรแพงขึ้นเสมอ","เอนไซม์ทำลายกันเอง","ไม่มีความเสี่ยง"],a:0,e:"ต้องใช้ข้อมูลที่ทดสอบเอนไซม์ร่วมกัน"},
+{t:6,q:"β-mannanase ใช้กับอาหารที่มีกากถั่วเหลืองเพื่อ",o:["ลดเบตาแมนแนนที่กระตุ้นการตอบสนองทางภูมิคุ้มกันโดยไม่จำเป็น","เพิ่ม Ca","สลายไฟเตต","เพิ่มความหนืด"],a:0,e:"ช่วยประหยัดพลังงานที่ใช้ในการตอบสนองทางภูมิคุ้มกัน"},
+{t:7,q:"Shadow price ใน least-cost formulation หมายถึง",o:["ราคาวัตถุดิบในตลาด","ต้นทุนที่เปลี่ยนเมื่อผ่อนข้อจำกัดโภชนะ 1 หน่วย","ต้นทุนขนส่ง","ราคาขายไก่"],a:1,e:"ใช้ตัดสินใจว่าข้อจำกัดใดแพง"},
+{t:7,q:"ในการทดลองที่เลี้ยงไก่เป็นคอก หน่วยทดลองคือ",o:["ไก่แต่ละตัว","คอก","โรงเรือน","อาหาร 1 ถุง"],a:1,e:"ไก่ในคอกเดียวกันไม่เป็นอิสระต่อกัน"},
+{t:7,q:"Stochastic formulation มีจุดประสงค์เพื่อ",o:["ลดจำนวนวัตถุดิบ","กำหนดความน่าจะเป็นที่โภชนะถึงเกณฑ์ โดยคำนึงถึงความแปรปรวนของวัตถุดิบ","เพิ่ม CP","ใช้ราคาสุ่ม"],a:1,e:"แทนการเผื่อค่าความปลอดภัยแบบคงที่"},
+{t:7,q:"ระดับโภชนะที่เหมาะสมทางเศรษฐกิจมักเป็นอย่างไรเมื่อเทียบกับระดับที่ให้ผลผลิตสูงสุด",o:["สูงกว่าเสมอ","มักต่ำกว่าหรือเปลี่ยนตามราคาอาหารและราคาผลผลิต","เท่ากันเสมอ","ไม่เกี่ยวกับราคา"],a:1,e:"ใช้กำไรเหนือต้นทุนอาหารในการตัดสินใจ"},
+{t:7,q:"ใน meta-analysis ข้อมูลโภชนศาสตร์ ควรรวม การศึกษา ไว้ในแบบจำลองอย่างไร",o:["ไม่ต้องรวม","เป็นปัจจัยสุ่ม (random effect)","เป็นตัวแปรตอบสนอง","ลบข้อมูลที่ไม่ตรงกันทิ้ง"],a:1,e:"แยกความแปรปรวนระหว่างการศึกษาออกจากผลของโภชนะ"},
+{t:7,q:"ข้อผิดพลาดใดพบบ่อยเมื่อใช้ฐานข้อมูลวัตถุดิบหลายแหล่ง",o:["ใช้ค่า SID และ AMEn จากวิธีประเมินต่างกันในสูตรเดียว","ใช้ NIRS","วิเคราะห์อาหารจริง","ใช้คู่มือสายพันธุ์"],a:0,e:"ความต้องการและค่าวัตถุดิบต้องอยู่บนฐานเดียวกัน"}
+];
+
+/* ================= สอบจำลอง ================= */
+var exam=null,timerId=null;
+function examIntro(){
+  var best=store.get("pn_best",null);
+  Q("#examIntro").innerHTML='<h2>ข้อสอบจำลอง: โภชนศาสตร์ขั้นสูงในไก่เนื้อและไก่ไข่</h2><div class="kpis"><div class="kpi"><span>ส่วนที่ให้คะแนน</span><b>30 ข้อ</b><span>ปรนัย 24 + คำนวณ 6</span></div><div class="kpi"><span>อัตนัย</span><b>2 กรณี</b><span>ประเมินตนเอง</span></div><div class="kpi"><span>เวลา</span><b>60 นาที</b><span>ส่งอัตโนมัติเมื่อหมดเวลา</span></div><div class="kpi"><span>เกณฑ์ฝึก</span><b>≥ 70%</b><span>21/30</span></div><div class="kpi"><span>สูงสุดของฉัน</span><b>'+(best===null?"–":best+"/30")+'</b></div></div>'+
+  '<p class="small muted">สุ่มกระจายครบ 8 หัวข้อจากคลัง '+BANK.length+' ข้อ และสลับลำดับตัวเลือกทุกครั้ง ข้อคำนวณพิมพ์ตัวเลข (คลาดเคลื่อนได้ ±1.5%) ไม่แสดงเฉลยระหว่างสอบ เป็นการฝึกเท่านั้น ไม่ใช่ข้อสอบจริงของรายวิชา</p><button class="btn pri" data-act="examStart">'+(exam?"สุ่มชุดใหม่":"เริ่มสอบ")+'</button>';
+}
+function startExam(force){
+  if(exam&&!exam.done&&!force){Q("#examMsg").innerHTML='<div class="fb wn">มีข้อสอบที่ยังไม่ส่ง ถ้าเริ่มใหม่คำตอบเดิมจะหายไป <button class="btn sm pri" data-act="examForce">ยืนยันเริ่มใหม่</button></div>';return}
+  Q("#examMsg").innerHTML="";
+  var mcq=[];for(var t=0;t<8;t++){mcq=mcq.concat(shuffle(BANK.filter(function(q){return q.t===t})).slice(0,3))}
+  mcq=shuffle(mcq).map(function(q){return{type:"mcq",t:q.t,q:q.q,o:q.o,a:q.a,e:q.e,order:shuffle(q.o.map(function(_,i){return i}))}});
+  var calc=shuffle(GENS.map(function(_,i){return i})).slice(0,6).map(function(i){var g=GENS[i]();return{type:"num",t:8,k:g.k,q:g.q,ans:g.ans,unit:g.unit,sol:g.sol}});
+  var es=shuffle(CASES).slice(0,2);
+  exam={items:mcq.concat(calc),essays:es,end:Date.now()+60*60000,done:false};
+  Q("#examReport").innerHTML="";
+  Q("#examQs").innerHTML=exam.items.map(function(it,i){return '<div class="panel" id="eq'+i+'"><span class="tag">ข้อ '+(i+1)+' • '+(it.type==="mcq"?TOP[it.t]:"คำนวณ: "+it.k)+'</span><p><b>'+it.q+'</b></p>'+
+    (it.type==="mcq"?it.order.map(function(oi,k){return '<label class="opt" data-k="'+k+'"><input type="radio" name="ex'+i+'" value="'+k+'"><span>'+LT(k)+'. '+it.o[oi]+'</span></label>'}).join(""):'<div class="row"><input type="text" id="exn'+i+'" inputmode="decimal" placeholder="ตอบเป็นตัวเลข" style="max-width:200px"><span>'+it.unit+'</span></div>')+
+    '<div id="efb'+i+'"></div></div>'}).join("")+
+    '<div class="panel"><h3 style="margin-top:0">ส่วนอัตนัย (ไม่นับคะแนนอัตโนมัติ)</h3><p class="muted small">เขียนคำตอบ หลังส่งจะแสดงแนวคำตอบและเกณฑ์ให้ประเมินตนเอง</p>'+es.map(function(c,j){return '<div style="margin-top:12px"><span class="tag">'+c.t+'</span><p><b>'+c.q+'</b></p><textarea aria-label="คำตอบอัตนัย"></textarea><div id="ees'+j+'"></div></div>'}).join("")+'</div>'+
+    '<div class="row"><button class="btn pri" data-act="submitExam">ส่งคำตอบ</button></div>';
+  Q("#ftimer").classList.remove("hidden");
+  updateAnswered();tick();clearInterval(timerId);timerId=setInterval(tick,1000);
+  examIntro();Q("#examQs").scrollIntoView({behavior:"smooth"});
+}
+function tick(){
+  if(!exam||exam.done)return;
+  var ms=Math.max(0,exam.end-Date.now()),m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000),el=Q("#tLeft");
+  el.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;el.classList.toggle("low",ms<5*60000);
+  if(ms<=0)gradeExam(true,true);
+}
+function updateAnswered(){
+  if(!exam||exam.done)return;
+  var n=exam.items.filter(function(it,i){return it.type==="mcq"?document.querySelector('input[name="ex'+i+'"]:checked'):Q("#exn"+i).value.trim()!==""}).length;
+  Q("#tAns").textContent=n+"/"+exam.items.length;
+}
+function gradeExam(force,auto){
+  if(!exam||exam.done)return;
+  var res=exam.items.map(function(it,i){
+    if(it.type==="mcq"){var s=document.querySelector('input[name="ex'+i+'"]:checked');return s?{g:+s.value,ok:it.order[+s.value]===it.a}:{g:null,ok:false}}
+    var v=Q("#exn"+i).value;return{g:v.trim()===""?null:v,ok:numOK(v,it.ans)===true};
+  });
+  var blank=res.filter(function(x){return x.g===null}).length;
+  if(!auto&&!force&&blank){Q("#examMsg").innerHTML='<div class="fb wn">ยังไม่ได้ตอบ '+blank+' ข้อ (ได้ 0 คะแนน) <button class="btn sm pri" data-act="submitForce">ส่งเลย</button></div>';Q("#examMsg").scrollIntoView({behavior:"smooth"});return}
+  Q("#examMsg").innerHTML="";exam.done=true;clearInterval(timerId);Q("#ftimer").classList.add("hidden");
+  var stats=TOP.map(function(){return{c:0,n:0}}),score=0;
+  exam.items.forEach(function(it,i){
+    var x=res[i];stats[it.t].n++;if(x.ok){score++;stats[it.t].c++}
+    var head='<b>'+(x.ok?"ถูกต้อง":(x.g===null?"ไม่ได้ตอบ":"ไม่ถูกต้อง"))+'</b> ';
+    if(it.type==="mcq"){var ck=it.order.indexOf(it.a);QA("#eq"+i+" .opt").forEach(function(lb){var k=+lb.dataset.k;if(k===ck)lb.classList.add("right");else if(k===x.g)lb.classList.add("wrong")});Q("#efb"+i).innerHTML='<div class="fb '+(x.ok?"ok":"no")+'">'+head+'เฉลย '+LT(ck)+' — '+it.e+'</div>'}
+    else Q("#efb"+i).innerHTML='<div class="fb '+(x.ok?"ok":"no")+'">'+head+'คำตอบ ≈ '+fm(it.ans,4)+' '+it.unit+'<br>วิธีทำ: '+it.sol+'</div>';
+  });
+  exam.essays.forEach(function(c,j){Q("#ees"+j).innerHTML=rubricHTML(c)});
+  QA("#examQs input[type=radio], #examQs input[type=text], #examQs textarea").forEach(function(x){x.disabled=true});
+  var N=exam.items.length,pct=score/N*100,best=store.get("pn_best",null);if(best===null||score>best)store.set("pn_best",score);
+  var weak=stats.map(function(s,i){return{c:s.c,n:s.n,i:i}}).filter(function(s){return s.n&&s.c/s.n<0.7});
+  Q("#examReport").innerHTML='<div class="panel"><h2>ผลสอบจำลอง'+(auto?" (หมดเวลา ส่งอัตโนมัติ)":"")+'</h2><div class="kpis"><div class="kpi"><span>คะแนน</span><b>'+score+'/'+N+'</b></div><div class="kpi"><span>ร้อยละ</span><b style="color:'+(pct>=70?"#1c7a4a":"#b42318")+'">'+fm(pct,1)+'%</b></div><div class="kpi"><span>ผลเทียบเกณฑ์ฝึก</span><b>'+(pct>=70?"ผ่าน":"ยังไม่ผ่าน")+'</b></div></div>'+
+  '<div class="tw"><table><tr><th>หัวข้อ</th><th>ถูก/ทั้งหมด</th><th>ความแม่นยำ</th></tr>'+stats.map(function(s,i){if(!s.n)return "";var r=s.c/s.n;return '<tr><td>'+TOP[i]+'</td><td>'+s.c+'/'+s.n+'</td><td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:'+(r*100)+'%;background:'+(r>=0.7?"#1c7a4a":"#c0392b")+'"></i></div><b style="width:44px">'+Math.round(r*100)+'%</b></div></td></tr>'}).join("")+'</table></div>'+
+  '<h3>แผนทบทวน</h3>'+(weak.length?'<p>หัวข้อที่ได้ต่ำกว่า 70%:</p><div class="row">'+weak.map(function(s){return '<button class="btn" data-act="reviewLesson" data-i="'+TOP_LESSON[s.i]+'">ทบทวน: '+TOP[s.i]+'</button>'}).join("")+'</div>':'<p>ทุกหัวข้อได้ตั้งแต่ 70% ขึ้นไป ลองสุ่มชุดใหม่ และอธิบายเหตุผลของทุกข้อด้วยตัวเอง</p>')+
+  '<p class="small muted">อย่าลืมประเมินส่วนอัตนัยด้านบนด้วยตนเอง</p><div class="row" style="margin-top:10px"><button class="btn pri" data-act="examForce">สุ่มชุดใหม่</button><button class="btn" data-act="tab" data-tab="drill">ฝึกคำนวณเพิ่ม</button></div></div>';
+  examIntro();Q("#examReport").scrollIntoView({behavior:"smooth"});
+}
+
+/* ================= ระบบนำทางและเหตุการณ์ ================= */
+function go(tab,sub){
+  QA(".tab").forEach(function(t){t.classList.toggle("on",t.id==="tab-"+tab)});
+  QA("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab)});
+  if(tab==="home")renderHome();
+  if(sub)openSub(tab,sub);
+  window.scrollTo(0,0);
+}
+function openSub(tab,sub){
+  QA("#tab-"+tab+" .sub .btn").forEach(function(b){b.classList.toggle("on",b.dataset.sub===sub)});
+  QA("#tab-"+tab+" .lab").forEach(function(p){p.classList.toggle("on",p.id===tab+"-"+sub)});
+}
+var ACT={
+  tab:function(el){go(el.dataset.tab)},
+  go:function(el){go(el.dataset.tab,el.dataset.sub)},
+  sub:function(el){openSub(el.dataset.tab,el.dataset.sub)},
+  lesson:function(el){openLesson(+el.dataset.i)},
+  reviewLesson:function(el){go("learn");openLesson(+el.dataset.i)},
+  checkLesson:checkLesson,
+  present:function(){var on=document.documentElement.classList.toggle("present");Q("#presentBtn").textContent=on?"ปิดโหมดนำเสนอ":"โหมดนำเสนอ"},
+  resetAsk:function(){Q("#resetArea").innerHTML='<div class="fb wn small">ล้างบทเรียนที่ผ่านและคะแนนสูงสุดทั้งหมด? <button class="btn sm pri" data-act="resetYes">ยืนยัน</button></div>'},
+  resetYes:function(){done=[];store.set("pn_done",[]);store.set("pn_best",null);renderHome();renderToc()},
+  ePre:function(el){var v=EPRE[el.dataset.k];EIDS.forEach(function(id,i){Q("#"+id).value=v[i]});calcEnergy()},
+  aaPre:function(el){setAA(el.dataset.k)},
+  dPre:function(el){var v=DPRE[el.dataset.k];Q("#dNa").value=v[0];Q("#dK").value=v[1];Q("#dCl").value=v[2];calcDEB()},
+  lPre:function(el){var v=LPRE[el.dataset.k];LIDS.forEach(function(id,i){Q("#"+id).value=v[i]});calcLayer()},
+  bPre:function(el){var v=BPRE[el.dataset.k];Q("#bLiv").value=v[0];Q("#bBW").value=v[1];Q("#bAge").value=v[2];Q("#bFCR").value=v[3];calcBroiler()},
+  flip:function(el){el.classList.toggle("flip")},
+  fMove:function(el){fi=(fi+(+el.dataset.d)+fdeck.length)%fdeck.length;renderFlash()},
+  fShuffle:function(){fdeck=shuffle(fdeck);fi=0;renderFlash()},
+  caseShow:function(el){var i=+el.dataset.i;Q("#caseAns"+i).innerHTML=rubricHTML(CASES[i])},
+  dCheck:checkDrill,dSol:showSol,dNew:newDrill,
+  examStart:function(){startExam(false)},
+  examForce:function(){startExam(true)},
+  submitExam:function(){gradeExam(false,false)},
+  submitForce:function(){gradeExam(true,false)}
+};
+var CALC={energy:calcEnergy,aa:calcAA,deb:calcDEB,layer:calcLayer,broiler:calcBroiler,drill:newDrill};
+document.addEventListener("click",function(e){var el=e.target.closest?e.target.closest("[data-act]"):null;if(!el||el.disabled)return;var f=ACT[el.dataset.act];if(f)f(el)});
+function onField(e){var t=e.target;if(!t||!t.dataset)return;var c=t.dataset.calc;if(c&&CALC[c]&&!(c==="drill"&&e.type==="input"))CALC[c]();if(t.closest&&t.closest("#examQs"))updateAnswered()}
+document.addEventListener("input",onField);
+document.addEventListener("change",onField);
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="dAns"){e.preventDefault();checkDrill()}if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.dataset&&e.target.dataset.act==="flip"){e.preventDefault();e.target.classList.toggle("flip")}});
+
+/* ================= เริ่มต้น ================= */
+renderHome();renderLesson();
+buildEnergy();buildAA();buildDEB();buildLayer();buildBroiler();
+openSub("lab","energy");openSub("review","flash");
+renderFlash();renderCases();initDrill();examIntro();
+})();
+</script>
+</body>
+</html>

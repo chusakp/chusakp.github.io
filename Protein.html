@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โปรตีนและกรดอะมิโน และแนวคิด Ideal Protein| สื่อการสอนอินเตอร์แอกทีฟ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#18261f;--muted:#5b6b63;--bg:#f3f5f1;--panel:#fff;--line:#dde5df;--brand:#0f5c3a;--brand2:#1c8556;--soft:#e8f4ed;--amber:#a86410;--amber-soft:#fdf4e3;--red:#b42318;--red-soft:#fdeceb;--blue:#1f5fa6;--blue-soft:#e9f1fb;--r:14px}
+html.present{font-size:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun",Tahoma,"Noto Sans Thai",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:1rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.top{background:linear-gradient(135deg,#0a3a25,#146b46);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.top-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px}
+.eyebrow{font-size:.8rem;opacity:.85}
+h1{margin:0;font-size:1.45rem;line-height:1.3}
+h2{font-size:1.45rem;line-height:1.35;margin:.2rem 0 .8rem}
+h3{font-size:1.12rem;margin:1.3rem 0 .4rem}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.tabs button{background:transparent;border:0;color:#cfe9da;padding:9px 16px;border-radius:10px 10px 0 0;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:#fff}
+.tabs button.on{background:var(--bg);color:var(--brand)}
+main{padding:22px 18px 90px}
+.tab{display:none}.tab.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.btn{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 16px;transition:.15s}
+.btn:hover{border-color:var(--brand2);color:var(--brand)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand2);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:4px 12px;font-size:.9rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:5px solid}
+.key{background:var(--soft);border-color:var(--brand2)}
+.warn{background:var(--amber-soft);border-color:var(--amber)}
+.info{background:var(--blue-soft);border-color:var(--blue)}
+.formula{background:#f6f8f6;border:1px dashed #b9cbbf;border-radius:10px;padding:10px 14px;font-weight:700;text-align:center;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f6f2}
+.tw{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fcfdfc}
+summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:7px 0;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--brand2)}
+.opt:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.opt input{margin-top:.5rem}
+.opt.right{border-color:#2f9e5f!important;background:#e6f5ec!important}
+.opt.wrong{border-color:var(--red)!important;background:var(--red-soft)!important}
+.fb{border-radius:10px;padding:10px 14px;margin-top:10px}
+.fb.ok{background:#e6f5ec}.fb.no{background:var(--red-soft)}.fb.wn{background:var(--amber-soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.kpi{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:1.55rem;color:var(--brand);line-height:1.25}
+.kpi span{font-size:.85rem;color:var(--muted)}
+.bar{height:10px;background:#e4ebe6;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand2);border-radius:99px;transition:width .3s}
+.learn{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+.toc{position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto;padding:16px}
+.toc-h{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.toc-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;font:inherit;padding:7px 8px;border-radius:8px;cursor:pointer;color:var(--ink);font-size:.93rem;line-height:1.4}
+.toc-item:hover{background:#f1f6f2}
+.toc-item.on{background:var(--soft);font-weight:700}
+.num{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e9eeea;font-size:.8rem;font-weight:700}
+.toc-item.done .num{background:var(--brand2);color:#fff}
+.kicker{color:var(--brand2);font-weight:700;font-size:.85rem}
+.goal{background:#f6f8f6;border-radius:10px;padding:10px 14px;font-size:.95rem;margin-bottom:10px}
+.check{margin-top:26px;border:2px solid var(--soft);border-radius:var(--r);padding:16px 18px;background:#fbfdfb}
+.check h3{margin-top:0}
+.pager{display:flex;justify-content:space-between;margin-top:22px;gap:8px}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.sub .btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.lab{display:none}.lab.on{display:block;animation:fade .25s}
+.slider{margin:10px 0}
+.slider label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.95rem}
+.slider output{color:var(--brand);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--brand2)}
+input[type=text],select{font:inherit;padding:8px 10px;border:1px solid #c9d5cc;border-radius:8px;background:#fff}
+svg{max-width:100%;height:auto;display:block}
+.hbar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 2px;font-size:.8rem;color:#fff;font-weight:600;background:#eef1ee}
+.hbar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:width .3s}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.meter{position:relative;height:18px;background:#edf1ee;border-radius:6px;overflow:hidden;min-width:120px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .25s}
+.meter::after{content:"";position:absolute;left:66.67%;top:0;bottom:0;border-left:2px dashed #333}
+.mission{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.st{flex:0 0 auto;font-weight:700;border-radius:99px;padding:0 10px;font-size:.8rem}
+.st.y{background:#e3f5ea;color:#17703f}.st.n{background:#eef0ee;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.node{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;opacity:.4;transition:.25s;font-size:.92rem;line-height:1.5}
+.node b{display:block;color:var(--brand)}
+.node.hl{opacity:1;border-color:var(--brand2);box-shadow:0 0 0 4px var(--soft)}
+.node.hl.alert{border-color:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
+.card3d{perspective:1000px;height:250px;cursor:pointer;margin:10px 0}
+.card3d .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card3d.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;border:1px solid var(--line)}
+.front{background:linear-gradient(135deg,#0f5c3a,#1c8556);color:#fff;font-size:1.5rem;font-weight:700}
+.back{background:#fff;transform:rotateY(180deg);font-size:1.05rem}
+.sort-item{font-size:1.6rem;font-weight:700;text-align:center;padding:22px;border:2px dashed var(--line);border-radius:14px;margin:12px 0;background:#fbfdfb}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bins .btn{padding:14px}
+.ftimer{position:fixed;right:16px;bottom:16px;z-index:40;background:#fff;border:2px solid var(--brand);border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:flex;gap:12px;align-items:center}
+.ftimer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem;color:var(--brand)}
+.ftimer .t.low{color:var(--red)}
+.qcard .tag{display:inline-block;background:var(--soft);color:var(--brand);border-radius:99px;padding:1px 10px;font-size:.8rem;font-weight:700}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.step .num{background:var(--brand);color:#fff}
+.feature h3{margin-top:0}
+:focus-visible{outline:3px solid #d69e2e;outline-offset:2px}
+@media(max-width:860px){.learn,.g2,.hero{grid-template-columns:1fr}.toc{position:static;max-height:none}.flow{grid-template-columns:1fr}.bins{grid-template-columns:1fr}}
+@media print{header.top,.toc,.pager,.sub,.ftimer{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div><div class="eyebrow">โภชนศาสตร์สุกร • บทที่ 3</div><h1>โปรตีนและกรดอะมิโน</h1></div>
+    <button id="presentBtn" class="btn ghost sm">โหมดนำเสนอ</button>
+  </div>
+  <nav class="wrap tabs" id="tabs">
+    <button data-tab="home" class="on">หน้าแรก</button>
+    <button data-tab="learn">บทเรียน</button>
+    <button data-tab="lab">ห้องทดลอง</button>
+    <button data-tab="review">ทบทวน</button>
+    <button data-tab="drill">ฝึกคำนวณ</button>
+    <button data-tab="exam">สอบจำลอง</button>
+  </nav>
+</header>
+
+<main class="wrap">
+<section id="tab-home" class="tab on"></section>
+
+<section id="tab-learn" class="tab">
+  <div class="learn">
+    <aside id="toc" class="panel toc"></aside>
+    <article id="lesson" class="panel"></article>
+  </div>
+</section>
+
+<section id="tab-lab" class="tab">
+  <div class="sub">
+    <button class="btn" data-sub="barrel">1. ถังน้ำกรดอะมิโนจำกัด</button>
+    <button class="btn" data-sub="digest">2. AID / SID / TID</button>
+    <button class="btn" data-sub="formula">3. ห้องจัดสูตรลด CP</button>
+    <button class="btn" data-sub="intake">4. % กับ กรัมต่อวัน</button>
+    <button class="btn" data-sub="metab">5. เส้นทางเมตาบอลิซึม</button>
+  </div>
+
+  <div id="lab-barrel" class="lab">
+    <div class="panel">
+      <h2>ถังน้ำของลีบิก: กรดอะมิโนจำกัด</h2>
+      <p>แผ่นไม้แต่ละแผ่นคือกรดอะมิโนจำเป็นหนึ่งชนิด ความสูงคือปริมาณที่ได้รับ <b>เทียบกับความต้องการ</b> น้ำในถัง (การสร้างโปรตีน) เติมได้สูงสุดแค่แผ่นที่เตี้ยที่สุด</p>
+      <div class="row" id="barrelPresets"></div>
+      <div class="g2" style="margin-top:12px">
+        <div id="barrelSvg"></div>
+        <div id="barrelSliders"></div>
+      </div>
+      <div id="barrelOut" aria-live="polite"></div>
+      <p class="small muted">แบบจำลองเชิงแนวคิด ในความเป็นจริงการตอบสนองของสุกรไม่ได้เป็นขั้นบันไดสมบูรณ์ และยังมีปัจจัยพลังงาน สุขภาพ และพันธุกรรมร่วมด้วย</p>
+    </div>
+  </div>
+
+  <div id="lab-digest" class="lab">
+    <div class="panel">
+      <h2>เครื่องจำลองความย่อยได้ที่ปลายไอเลียม</h2>
+      <p>กรดอะมิโนที่พบที่ปลายไอเลียมมี 3 ส่วน: <b>ส่วนจากอาหารที่ย่อยไม่หมด</b>, <b>การสูญเสียจำเพาะ</b> (ขึ้นกับวัตถุดิบ) และ <b>การสูญเสียพื้นฐาน</b> (ขึ้นกับวัตถุแห้งที่กิน) ลองปรับค่าแล้วดูว่า AID, SID, TID ต่างกันอย่างไร</p>
+      <div class="g2">
+        <div id="digestSliders"></div>
+        <div id="digestOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lab-formula" class="lab">
+    <div class="panel">
+      <h2>ห้องจัดสูตร: ลดโปรตีนหยาบด้วยกรดอะมิโนสังเคราะห์</h2>
+      <p>สูตรข้าวโพด–กากถั่วเหลือง (สมมติให้ส่วนอื่น เช่น แร่ธาตุ พรีมิกซ์ คงที่ 3%) ข้าวโพดจะเติมส่วนที่เหลือให้ครบ 100% โดยอัตโนมัติ เป้าหมาย SID Lys 0.98% และอัตราส่วนกรดอะมิโนต่อไลซีนเป็น<b>ค่าสมมติเพื่อการเรียน</b></p>
+      <div class="g2">
+        <div>
+          <div id="formulaSliders"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" onclick="setMix('base')">กลับสูตรฐาน</button>
+            <button class="btn" onclick="setMix('ex')">ดูตัวอย่างคำตอบภารกิจ 2</button>
+          </div>
+        </div>
+        <div id="formulaOut" aria-live="polite"></div>
+      </div>
+      <div class="box warn small"><b>ข้อจำกัดของแบบจำลอง:</b> ใช้ค่าวัตถุดิบโดยประมาณ ไม่ได้คำนวณ ฮีสทิดีน ลิวซีน ฟีนิลอะลานีน+ไทโรซีน ไนโตรเจนสำหรับกรดอะมิโนไม่จำเป็น พลังงานสุทธิ แร่ธาตุ และสมดุลอิเล็กโทรไลต์ ห้ามนำไปใช้จัดสูตรจริง</div>
+    </div>
+  </div>
+
+  <div id="lab-intake" class="lab">
+    <div class="panel">
+      <h2>ความเข้มข้น (%) กับ ปริมาณต่อวัน (g/วัน)</h2>
+      <p>สิ่งที่สุกรได้รับจริงคือ <b>กรัมต่อวัน</b> ซึ่งขึ้นกับทั้งความเข้มข้นในอาหารและปริมาณที่กิน</p>
+      <div class="g2">
+        <div id="intakeSliders"></div>
+        <div id="intakeOut" aria-live="polite"></div>
+      </div>
+      <h3>แนวโน้มตามช่วงน้ำหนัก</h3>
+      <div id="phaseLab"></div>
+    </div>
+  </div>
+
+  <div id="lab-metab" class="lab">
+    <div class="panel">
+      <h2>เส้นทางของกรดอะมิโนในร่างกาย</h2>
+      <p>เลือกสถานการณ์ แล้วดูว่ากรดอะมิโนเดินทางไปทางใด</p>
+      <div class="row" id="metabBtns"></div>
+      <div class="flow" id="metabFlow" style="margin-top:14px"></div>
+      <div id="metabText" class="box key" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-review" class="tab">
+  <div class="sub">
+    <button class="btn" data-sub="flash">บัตรคำศัพท์</button>
+    <button class="btn" data-sub="sort">เกมจำแนกกรดอะมิโน</button>
+  </div>
+  <div id="review-flash" class="lab"><div class="panel" id="flashBox"></div></div>
+  <div id="review-sort" class="lab"><div class="panel" id="sortBox"></div></div>
+</section>
+
+<section id="tab-drill" class="tab">
+  <div class="panel">
+    <h2>ฝึกคำนวณไม่จำกัด</h2>
+    <p>ตัวเลขสุ่มใหม่ทุกข้อ ให้คิดในกระดาษก่อน แล้วพิมพ์คำตอบเป็นตัวเลข ระบบยอมรับความคลาดเคลื่อนจากการปัดเศษประมาณ ±1.5%</p>
+    <div class="row">
+      <select id="drillType" aria-label="ประเภทโจทย์"></select>
+      <span class="muted">ถูกตั้งแต่ครั้งแรก: <b id="drillScore">0/0</b></span>
+    </div>
+    <div id="drillBox" style="margin-top:12px"></div>
+  </div>
+  <div class="panel" id="formulaSheet"></div>
+</section>
+
+<section id="tab-exam" class="tab">
+  <div class="panel" id="examIntro"></div>
+  <div id="examQs"></div>
+  <div id="examReport"></div>
+</section>
+</main>
+
+<div id="ftimer" class="ftimer hidden">
+  <div><div class="small muted">เวลาที่เหลือ</div><div class="t" id="tLeft">40:00</div></div>
+  <div><div class="small muted">ตอบแล้ว</div><b id="tAns">0/25</b></div>
+  <button class="btn pri sm" onclick="gradeExam(false)">ส่งคำตอบ</button>
+</div>
+
+<script>
+"use strict";
+const qs=s=>document.querySelector(s);
+const qsa=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const f=(n,d=2)=>Number.isFinite(n)?n.toLocaleString("th-TH",{maximumFractionDigits:d}):"–";
+const L=i=>String.fromCharCode(65+i);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function r(min,max,d){return +(min+Math.random()*(max-min)).toFixed(d)}
+function sl(id,label,min,max,step,val,unit){return `<div class="slider"><label for="${id}">${label}<output id="${id}o">${val}${unit||""}</output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`}
+
+/* ---------- ระบบแท็บ ---------- */
+function go(tab,sub){
+  qsa(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+tab));
+  qsa("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  if(tab==="home")renderHome();
+  if(sub)openSub(tab,sub);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openSub(tab,sub){
+  qsa(`#tab-${tab} .sub .btn`).forEach(b=>b.classList.toggle("on",b.dataset.sub===sub));
+  qsa(`#tab-${tab} .lab`).forEach(p=>p.classList.toggle("on",p.id===`${tab}-${sub}`));
+}
+qsa("#tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+qsa("#tab-lab .sub .btn, #tab-review .sub .btn").forEach(b=>b.addEventListener("click",()=>openSub(b.closest(".tab").id.replace("tab-",""),b.dataset.sub)));
+qs("#presentBtn").addEventListener("click",()=>{const on=document.documentElement.classList.toggle("present");qs("#presentBtn").textContent=on?"ปิดโหมดนำเสนอ":"โหมดนำเสนอ"});
+
+/* ---------- ข้อมูลช่วงน้ำหนัก (ค่าประมาณเพื่อแสดงแนวโน้ม) ---------- */
+const PHASE=[["7–11 kg",1.35,0.5],["11–25 kg",1.23,0.95],["25–50 kg",1.05,1.6],["50–75 kg",0.90,2.2],["75–100 kg",0.78,2.6],["100–135 kg",0.68,2.9]];
+function phaseTable(){
+  return `<div class="tw"><table><tr><th>ช่วงน้ำหนัก</th><th>SID Lys (% ของอาหาร)</th><th>กินได้ (kg/วัน)*</th><th>SID Lys (g/วัน)</th></tr>${PHASE.map(p=>{const g=p[1]*p[2]*10;return `<tr><td>${p[0]}</td><td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1;min-width:60px"><i style="width:${p[1]/1.5*100}%"></i></div><b style="width:44px">${p[1].toFixed(2)}</b></div></td><td>${p[2]}</td><td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1;min-width:60px"><i style="width:${g/22*100}%;background:#1f5fa6"></i></div><b style="width:44px">${g.toFixed(1)}</b></div></td></tr>`}).join("")}</table></div><p class="small muted">* ตัวเลขทั้งหมดเป็นค่าประมาณเพื่อแสดงแนวโน้มเท่านั้น การจัดสูตรจริงให้ใช้ตาราง NRC (2012) หรือคู่มือสายพันธุ์ สังเกตว่า % ลดลงต่อเนื่อง แต่กรัมต่อวันเพิ่มขึ้นแล้วค่อนข้างคงที่</p>`;
+}
+
+/* ---------- บทเรียน ---------- */
+const lessons=[
+{t:"3.1 โปรตีนและโปรตีนหยาบ (CP)",goal:"อธิบายบทบาทของโปรตีน คำนวณ CP และบอกข้อจำกัดของ CP ได้",
+html:`<p>โปรตีนคือสายของ<b>กรดอะมิโน</b>ที่เชื่อมกันด้วยพันธะเปปไทด์ ในร่างกายสุกรเป็นองค์ประกอบของ</p>
+<ul><li>กล้ามเนื้อ ผิวหนัง ขน และเนื้อเยื่อเกี่ยวพัน</li><li>เอนไซม์ และฮอร์โมนบางชนิด เช่น อินซูลิน</li><li>แอนติบอดีและโปรตีนในระบบภูมิคุ้มกัน</li><li>โปรตีนขนส่ง เช่น ฮีโมโกลบิน และโปรตีนในน้ำนม</li></ul>
+<div class="box key"><b>แนวคิดหลัก:</b> สุกรไม่ได้นำ "โปรตีนในอาหาร" ไปใช้ตรง ๆ แต่ย่อยเป็นกรดอะมิโนก่อน แล้วนำไปสร้างโปรตีนของตัวเอง สิ่งที่สุกรต้องการจริงคือ<b>กรดอะมิโนจำเป็นในปริมาณและสัดส่วนที่ถูกต้อง</b> ร่วมกับไนโตรเจนเพียงพอสำหรับสร้างกรดอะมิโนไม่จำเป็น</div>
+<h3>โปรตีนหยาบ (Crude Protein, CP)</h3>
+<div class="formula">CP (%) = ไนโตรเจนทั้งหมด (%) × 6.25</div>
+<p>6.25 = 100 ÷ 16 เพราะสมมติว่าโปรตีนมีไนโตรเจนเฉลี่ย 16%</p>
+<div class="panel" style="background:#f8fbf9">${sl("miniN","ลองเลื่อน: ไนโตรเจนในอาหาร",1.5,8,0.05,2.8,"%")}<div class="kpi"><span>โปรตีนหยาบ</span><b id="miniCP">17.5%</b></div></div>
+<h3>ข้อจำกัดของ CP</h3>
+<div class="tw"><table><tr><th>ข้อจำกัด</th><th>ผลที่ตามมา</th></tr>
+<tr><td>รวมไนโตรเจนที่ไม่ใช่โปรตีน (NPN)</td><td>ค่าอาจสูงกว่าโปรตีนแท้</td></tr>
+<tr><td>ไม่บอกชนิดและสัดส่วนกรดอะมิโน</td><td>ไม่รู้ว่ากรดอะมิโนตัวใดขาด</td></tr>
+<tr><td>ไม่บอกความย่อยได้</td><td>CP เท่ากันอาจใช้ประโยชน์ได้ต่างกัน</td></tr>
+<tr><td>6.25 เป็นค่าเฉลี่ย</td><td>วัตถุดิบบางชนิดมีไนโตรเจนในโปรตีนไม่ใช่ 16%</td></tr></table></div>
+<div class="box warn"><b>ข้อควรระวัง:</b> สุกรเป็นสัตว์กระเพาะเดี่ยว ไม่มีรูเมนที่จุลินทรีย์เปลี่ยนยูเรียเป็นโปรตีนได้อย่างมีประสิทธิภาพ จึงไม่ใช้ยูเรียทดแทนโปรตีนในอาหารสุกร</div>
+<div class="box info"><b>ข้อสอบชอบถาม:</b> อาหาร 2 สูตรมี CP 18% เท่ากัน ทำไมสุกรโตไม่เท่ากัน? คำตอบคือชนิด สมดุล และความย่อยได้ของกรดอะมิโนต่างกัน รวมถึงพลังงานและปริมาณที่กินได้</div>`,
+init(){const s=qs("#miniN");s.addEventListener("input",()=>{$("#miniNo").textContent=(+s.value).toFixed(2)+"%";qs("#miniCP").textContent=f(s.value*6.25,3)+"%"})},
+check:{q:"วัตถุดิบ A มีไนโตรเจน 7.2% มี CP ประมาณเท่าใด",o:["7.2%","45%","72%","1.15%"],a:1,e:"7.2 × 6.25 = 45% ซึ่งใกล้เคียงกากถั่วเหลือง",h:"ใช้สูตร CP = N × 6.25"}},
+
+{t:"3.2 ประเภทของกรดอะมิโน",goal:"จำแนกกรดอะมิโนจำเป็น ไม่จำเป็น และจำเป็นแบบมีเงื่อนไข พร้อมอธิบายความสัมพันธ์ของคู่สำคัญ",
+html:`<p><b>กรดอะมิโนจำเป็น</b> คือกรดอะมิโนที่สุกรสร้างเองไม่ได้ หรือสร้างได้ไม่พอต่อความต้องการ จึงต้องได้จากอาหาร สุกรมี 10 ชนิด</p>
+<div class="tw"><table><tr><th>#</th><th>กรดอะมิโน</th><th>ประเด็นที่ควรรู้</th></tr>
+<tr><td>1</td><td>ไลซีน (Lys)</td><td>ตัวจำกัดตัวแรกในอาหารธัญพืช–กากถั่วเหลือง ไวต่อความร้อน (Maillard)</td></tr>
+<tr><td>2</td><td>เมไทโอนีน (Met)</td><td>กรดอะมิโนกำมะถัน เป็นสารตั้งต้นของซิสเทอีน</td></tr>
+<tr><td>3</td><td>ทรีโอนีน (Thr)</td><td>ใช้มากในการสร้างเมือกลำไส้ (mucin)</td></tr>
+<tr><td>4</td><td>ทริปโตเฟน (Trp)</td><td>สารตั้งต้นของเซโรโทนิน สัมพันธ์กับการกินอาหาร</td></tr>
+<tr><td>5–7</td><td>วาลีน ไอโซลิวซีน ลิวซีน</td><td>กรดอะมิโนสายโซ่กิ่ง (BCAA) ต้องดูสมดุลร่วมกัน</td></tr>
+<tr><td>8</td><td>ฟีนิลอะลานีน (Phe)</td><td>เปลี่ยนเป็นไทโรซีนได้</td></tr>
+<tr><td>9</td><td>ฮีสทิดีน (His)</td><td>อาจเริ่มจำกัดในสูตรที่ลด CP มาก</td></tr>
+<tr><td>10</td><td>อาร์จินีน (Arg)</td><td>สุกรเล็กที่โตเร็วสร้างได้ไม่พอ สุกรโตเต็มวัยอาจสร้างได้พอ</td></tr></table></div>
+<h3>ไม่จำเป็น ไม่ได้แปลว่าไม่สำคัญ</h3>
+<p>กรดอะมิโนไม่จำเป็น เช่น อะลานีน แอสพาร์เทต กลูตาเมต และเซรีน ร่างกายสร้างได้ <b>"ไม่จำเป็น" หมายถึงไม่จำเป็นต้องได้จากอาหารทั้งหมด</b> แต่ยังต้องมีไนโตรเจนเพียงพอสำหรับสร้าง</p>
+<h3>จำเป็นแบบมีเงื่อนไข</h3>
+<p>บางวัยหรือบางสภาวะ ร่างกายสร้างไม่ทันความต้องการ เช่น <b>กลูตามีน</b> (แหล่งพลังงานสำคัญของเซลล์ลำไส้ในลูกสุกรหย่านม) <b>ไกลซีน</b> และ<b>อาร์จินีน</b> การจัดกลุ่มนี้ขึ้นกับวัยและสรีรวิทยา ไม่ใช่รายการตายตัว</p>
+<h3>คู่ที่ต้องเข้าใจ</h3>
+<div class="tw"><table><tr><th>ความสัมพันธ์</th><th>ผลต่อการจัดสูตร</th></tr>
+<tr><td>Met → ซิสเทอีน (ซิสทีน = ซิสเทอีน 2 โมเลกุล) ทางเดียว</td><td>ประเมินรวมเป็น Met+Cys <b>และ</b>ต้องตรวจ Met ขั้นต่ำแยก เพราะซิสเทอีนเปลี่ยนกลับเป็น Met ไม่ได้</td></tr>
+<tr><td>Phe → ไทโรซีน</td><td>ประเมิน Phe+Tyr แต่ต้องมี Phe เพียงพอ</td></tr>
+<tr><td>Leu, Ile, Val (BCAA)</td><td>ลิวซีนที่สูงเกินเร่งการสลาย BCAA ทั้งกลุ่ม ทำให้ Val/Ile ขาดได้</td></tr></table></div>
+<div class="row"><button class="btn pri" onclick="go('review','sort')">ฝึกด้วยเกมจำแนกกรดอะมิโน</button></div>`,
+check:{q:"เหตุใดสูตรที่ Met+Cys เพียงพอแล้ว ยังต้องตรวจเมไทโอนีนขั้นต่ำด้วย",o:["ซิสทีนเปลี่ยนเป็นเมไทโอนีนได้ไม่จำกัด","ซิสเทอีน/ซิสทีนเปลี่ยนเป็นเมไทโอนีนไม่ได้ จึงทดแทนหน้าที่เฉพาะของเมไทโอนีนไม่ได้","เมไทโอนีนเป็นกรดอะมิโนไม่จำเป็น","เพราะ CP ของสูตรต่ำ"],a:1,e:"การเปลี่ยนเป็นไปทางเดียว (Met → Cys) ถ้า Cys สูงแต่ Met ต่ำ สุกรยังขาด Met ได้",h:"ดูทิศทางของการเปลี่ยน Met กับ Cys"}},
+
+{t:"3.3 การย่อยและการดูดซึมโปรตีน",goal:"อธิบายลำดับการย่อยโปรตีน และบอกได้ว่าทำไมลำไส้ใหญ่ไม่ใช่แหล่งกรดอะมิโนของสุกร",
+html:`<div class="step"><span class="num">1</span><div><b>กระเพาะอาหาร:</b> กรดเกลือทำให้โปรตีนเสียสภาพ และเพปซิโนเจนเป็นเพปซินเพื่อเริ่มย่อย</div></div>
+<div class="step"><span class="num">2</span><div><b>ลำไส้เล็ก (ลูเมน):</b> ตับอ่อนหลั่งทริปซิโนเจน ซึ่งถูกเอนเทอโรเปปทิเดส (เอนเทอโรไคเนส) กระตุ้นเป็นทริปซิน แล้วทริปซินกระตุ้นไคโมทริปซินและคาร์บอกซีเปปทิเดสต่อ</div></div>
+<div class="step"><span class="num">3</span><div><b>ขอบแปรง:</b> อะมิโนเปปทิเดสและไดเปปทิเดสย่อยเปปไทด์ให้เล็กลง</div></div>
+<div class="step"><span class="num">4</span><div><b>ดูดซึม:</b> กรดอะมิโนอิสระผ่านตัวขนส่งเฉพาะ ไดเปปไทด์และไตรเปปไทด์ผ่านตัวขนส่ง PepT1 แล้วถูกย่อยต่อในเซลล์</div></div>
+<div class="step"><span class="num">5</span><div><b>เข้าสู่หลอดเลือดดำพอร์ทัล → ตับ</b> แล้วกระจายไปเนื้อเยื่อทั่วร่างกาย</div></div>
+<h3>ลำไส้ใหญ่</h3>
+<p>โปรตีนที่ย่อยไม่หมดจะถูกจุลินทรีย์ใช้และสลายเป็นแอมโมเนียและสารอื่น ๆ <b>สุกรแทบดูดซึมกรดอะมิโนจากลำไส้ใหญ่ไม่ได้</b> โปรตีนที่ไปถึงลำไส้ใหญ่จึงสูญเปล่าทางโภชนะ และการหมักโปรตีนมากเกินไปอาจกระทบสุขภาพลำไส้</p>
+<h3>ช่วงวัยที่ควรรู้</h3>
+<ul><li><b>ลูกสุกรแรกเกิด:</b> ดูดซึมอิมมูโนโกลบูลินจากนมน้ำเหลืองได้ในราว 24–36 ชั่วโมงแรก</li>
+<li><b>ลูกสุกรหย่านม:</b> การหลั่งกรดและเอนไซม์ยังไม่สมบูรณ์ โปรตีนที่ย่อยไม่หมดไปหมักในลำไส้ใหญ่ จึงเสี่ยงท้องเสีย สูตรช่วงนี้ต้องใช้วัตถุดิบย่อยง่ายและไม่ให้ CP สูงเกินจำเป็น</li></ul>
+<div class="box warn"><b>สารยับยั้งทริปซิน</b> ในถั่วเหลืองดิบลดการย่อยโปรตีน ต้องทำลายด้วยความร้อนที่เหมาะสม</div>`,
+check:{q:"กรดอะมิโนที่หลุดผ่านไปถึงลำไส้ใหญ่ส่วนใหญ่มีชะตากรรมอย่างไร",o:["ถูกดูดซึมได้ดีเท่าในลำไส้เล็ก","ถูกจุลินทรีย์ใช้หรือสลาย และสุกรดูดซึมเป็นกรดอะมิโนได้น้อยมาก","ถูกเปลี่ยนเป็นไลซีนทั้งหมด","กลับไปย่อยใหม่ในกระเพาะ"],a:1,e:"นี่เป็นเหตุผลที่วัดความย่อยได้ที่ปลายไอเลียมแทนการวัดจากมูล",h:"นึกถึงบทบาทของจุลินทรีย์ในลำไส้ใหญ่"}},
+
+{t:"3.4 ความย่อยได้: AID, SID, TID",goal:"แยกความแตกต่างของ AID, SID, TID และอธิบายเหตุผลที่สูตรสมัยใหม่ใช้ SID",
+html:`<h3>ทำไมวัดที่ปลายไอเลียม ไม่วัดที่มูล</h3>
+<p>จุลินทรีย์ในลำไส้ใหญ่ทั้งสลายกรดอะมิโนและสร้างโปรตีนของตัวเอง ค่าที่วัดจากมูลจึงบิดเบือน และกรดอะมิโนที่ผ่านไปถึงลำไส้ใหญ่ก็ไม่เป็นประโยชน์ต่อสุกร</p>
+<h3>Endogenous losses: การสูญเสียกรดอะมิโนจากตัวสัตว์</h3>
+<p>กรดอะมิโนที่พบที่ปลายไอเลียมบางส่วนไม่ได้มาจากอาหาร แต่มาจาก<b>เอนไซม์ เมือก และเซลล์เยื่อบุที่หลุดลอก</b> แบ่งเป็น</p>
+<ul><li><b>ส่วนพื้นฐาน (basal):</b> เกิดเสมอ สัมพันธ์กับวัตถุแห้งที่กิน ไม่ขึ้นกับชนิดวัตถุดิบ</li>
+<li><b>ส่วนจำเพาะ (specific):</b> เพิ่มขึ้นตามลักษณะวัตถุดิบ เช่น เยื่อใย สารต้านโภชนะ</li></ul>
+<div class="formula">AID (%) = (AA ที่กิน − AA ที่ปลายไอเลียม) ÷ AA ที่กิน × 100</div>
+<div class="formula">SID (%) = AID + (การสูญเสียพื้นฐาน ÷ AA ที่กิน × 100)</div>
+<div class="formula">TID (%) = SID + (การสูญเสียจำเพาะ ÷ AA ที่กิน × 100)</div>
+<div class="tw"><table><tr><th>ค่า</th><th>แก้การสูญเสียส่วนใด</th><th>การใช้งาน</th></tr>
+<tr><td><b>AID</b></td><td>ไม่แก้</td><td>ประเมินต่ำกว่าจริง โดยเฉพาะวัตถุดิบที่มีกรดอะมิโนต่ำ และนำมาบวกกันในสูตรได้ไม่ดี</td></tr>
+<tr><td><b>SID</b></td><td>ส่วนพื้นฐาน</td><td>บวกกันในสูตรได้ดี ใช้ใน NRC (2012) และการจัดสูตรสมัยใหม่</td></tr>
+<tr><td><b>TID</b></td><td>พื้นฐาน + จำเพาะ</td><td>วัดส่วนจำเพาะยาก จึงใช้ในงานวิจัย</td></tr></table></div>
+<p>สำหรับวัตถุดิบเดียวกัน: <b>AID ≤ SID ≤ TID</b></p>
+<div class="box info"><b>ตัวอย่าง:</b> กิน Lys 20 g/วัน พบที่ปลายไอเลียม 4 g การสูญเสียพื้นฐาน 1.2 g การสูญเสียจำเพาะ 0.6 g<br>AID = 16/20 = <b>80%</b> • SID = (20 − 2.8)/20 = <b>86%</b> • TID = (20 − 2.2)/20 = <b>89%</b></div>
+<h3>ปัจจัยที่ทำให้ความย่อยได้ลดลง</h3>
+<ul><li>ความร้อนน้อยเกินไป: สารยับยั้งทริปซินยังเหลืออยู่</li><li>ความร้อนมากเกินไป: เกิด <b>Maillard reaction</b> ระหว่างไลซีนกับน้ำตาลรีดิวซ์ ไลซีนจึงใช้ไม่ได้ แม้วิเคราะห์แล้วยังพบไลซีนทั้งหมดอยู่</li><li>เยื่อใยสูง สารต้านโภชนะ และการบดไม่เหมาะสม</li><li>วัยและสุขภาพทางเดินอาหาร</li></ul>
+<div class="row"><button class="btn pri" onclick="go('lab','digest')">เปิดเครื่องจำลอง AID/SID/TID</button></div>`,
+check:{q:"สุกรกิน Lys 25 g/วัน พบที่ปลายไอเลียม 5 g/วัน การสูญเสียพื้นฐาน 1 g/วัน ค่า SID เท่าใด",o:["80%","84%","96%","76%"],a:1,e:"SID = (25 − (5 − 1)) ÷ 25 × 100 = 84% (AID = 80%)",h:"หักการสูญเสียพื้นฐานออกจากค่าที่พบที่ปลายไอเลียมก่อน"}},
+
+{t:"3.5 คำนวณกรดอะมิโนบนฐาน SID",goal:"คำนวณ SID AA ของวัตถุดิบ และรวมเป็นค่าของสูตรอาหาร",
+html:`<div class="formula">SID AA ในวัตถุดิบ (%) = AA ทั้งหมด (%) × สัมประสิทธิ์ SID</div>
+<div class="formula">SID AA ที่วัตถุดิบให้แก่อาหาร (%) = SID AA ในวัตถุดิบ × อัตราใช้ (%) ÷ 100</div>
+<h3>ตัวอย่าง: SID Lys ของสูตร (ค่าวัตถุดิบโดยประมาณ)</h3>
+<div class="tw"><table><tr><th>วัตถุดิบ</th><th>ใช้ (%)</th><th>Lys ทั้งหมด (%)</th><th>SID</th><th>SID Lys ในวัตถุดิบ</th><th>ให้แก่อาหาร</th></tr>
+<tr><td>ข้าวโพด</td><td>70</td><td>0.25</td><td>0.80</td><td>0.200</td><td>0.140</td></tr>
+<tr><td>กากถั่วเหลือง</td><td>26</td><td>2.95</td><td>0.89</td><td>2.626</td><td>0.683</td></tr>
+<tr><td>L-Lysine HCl</td><td>0.3</td><td>78.8</td><td>≈1.00</td><td>78.8</td><td>0.236</td></tr>
+<tr><th colspan="5">รวม SID Lys ของสูตร</th><th>≈ 1.06%</th></tr></table></div>
+<div class="box warn"><b>ข้อผิดพลาดที่พบบ่อย</b><ul style="margin:0"><li>นำ AA ทั้งหมดไปเทียบกับความต้องการที่เป็นฐาน SID</li><li>ลืมคูณอัตราใช้วัตถุดิบ</li><li>ใส่ 89 แทน 0.89 เป็นสัมประสิทธิ์</li><li>ผสมค่าฐานวัตถุแห้งกับฐานอาหารตามสภาพโดยไม่แปลงก่อน</li></ul></div>
+<div class="row"><button class="btn pri" onclick="go('drill')">ไปฝึกคำนวณ</button></div>`,
+check:{q:"วัตถุดิบมี Thr ทั้งหมด 1.80% สัมประสิทธิ์ SID 0.85 ใช้ในสูตร 20% ให้ SID Thr แก่อาหารเท่าใด",o:["0.306%","1.53%","0.36%","0.85%"],a:0,e:"1.80 × 0.85 = 1.53% ในวัตถุดิบ แล้ว × 20 ÷ 100 = 0.306% ของอาหาร",h:"มี 2 ขั้น: คูณสัมประสิทธิ์ SID แล้วคูณอัตราใช้"}},
+
+{t:"3.6 กรดอะมิโนจำกัด",goal:"ระบุกรดอะมิโนจำกัดจากข้อมูล และอธิบายว่าทำไมการเพิ่มตัวที่ไม่จำกัดจึงไม่ช่วย",
+html:`<p><b>กรดอะมิโนจำกัดตัวแรก</b> คือกรดอะมิโนจำเป็นที่มี<b>สัดส่วนการได้รับต่อความต้องการต่ำที่สุด</b> ตัวนี้เป็นเพดานของการสร้างโปรตีน กรดอะมิโนตัวอื่นที่เกินระดับนี้จะถูกสลายทิ้ง</p>
+<div class="box key">ตัวจำกัด<b>ไม่ใช่</b>ตัวที่มีปริมาณเป็นกรัมน้อยที่สุด เช่น ทริปโตเฟนมีปริมาณน้อยที่สุดในอาหารเกือบทุกสูตร แต่ความต้องการก็น้อยเช่นกัน</div>
+<div class="tw"><table><tr><th>กรดอะมิโน</th><th>ได้รับ (% ของความต้องการ)</th></tr><tr><td>ไลซีน</td><td><b style="color:#b42318">90%  ← ตัวจำกัด</b></td></tr><tr><td>ทรีโอนีน</td><td>105%</td></tr><tr><td>ทริปโตเฟน</td><td>100%</td></tr><tr><td>วาลีน</td><td>110%</td></tr></table></div>
+<p>ในสูตรนี้ การเพิ่มวาลีนไม่ช่วยอะไรเลย ต้องแก้ที่ไลซีน เมื่อแก้ไลซีนแล้ว ตัวที่ต่ำที่สุดถัดไปจะกลายเป็นตัวจำกัดใหม่</p>
+<h3>ลำดับในอาหารข้าวโพด–กากถั่วเหลือง</h3>
+<p>ไลซีนมักเป็นตัวแรก ตามด้วยทรีโอนีน ทริปโตเฟน และเมไทโอนีน (ลำดับเปลี่ยนได้ตามวัตถุดิบและระยะสุกร) เมื่อลด CP มาก <b>วาลีนและไอโซลิวซีน</b>จะเริ่มเป็นตัวจำกัด</p>
+<div class="row"><button class="btn pri" onclick="go('lab','barrel')">เปิดแบบจำลองถังน้ำ</button></div>`,
+check:{q:"สูตรหนึ่งให้ Lys 95%, Thr 88%, Trp 102%, Met+Cys 97% ของความต้องการ ถ้าเสริม L-Lys HCl จนไลซีนเป็น 110% จะเกิดอะไรขึ้น",o:["ผลผลิตเพิ่มเป็น 110%","ผลผลิตยังถูกจำกัดที่ระดับทรีโอนีน (88%) และไลซีนส่วนเกินถูกสลาย","ทรีโอนีนเพิ่มขึ้นตามไลซีน","สูตรจะสมดุลโดยอัตโนมัติ"],a:1,e:"ทรีโอนีนต่ำที่สุดจึงเป็นตัวจำกัดตัวแรกตั้งแต่ต้น การเพิ่มไลซีนเพิ่มแค่ส่วนเกิน",h:"หาตัวที่มี % ต่ำที่สุดก่อนเสริม"}},
+
+{t:"3.7 โปรตีนในอุดมคติ (Ideal Protein)",goal:"อธิบายหลักการ Ideal Protein คำนวณอัตราส่วน และบอกเหตุผลที่อัตราส่วนเปลี่ยนตามวัย",
+html:`<p><b>หลักการ:</b> กำหนดสัดส่วนกรดอะมิโนจำเป็นทุกตัวเทียบกับไลซีน (Lys = 100) ให้ตรงความต้องการ เพื่อไม่ให้ตัวใดจำกัดและไม่ให้ตัวใดเกินโดยเปล่าประโยชน์</p>
+<h3>ทำไมใช้ไลซีนเป็นตัวอ้างอิง</h3>
+<ul><li>มักเป็นกรดอะมิโนจำกัดตัวแรกในอาหารสุกร</li><li>ใช้เพื่อสะสมโปรตีนเป็นหลัก ความต้องการจึงสัมพันธ์กับการสร้างเนื้อแดงชัดเจน</li><li>มีข้อมูลความต้องการมากและวิเคราะห์ได้แม่นยำ</li><li>มีรูปสังเคราะห์ (L-Lys HCl) ราคาไม่แพง</li></ul>
+<div class="formula">อัตราส่วน (%) = SID AA ÷ SID Lys × 100</div>
+<h3>อัตราส่วนโดยประมาณ (ฐาน SID, Lys = 100)</h3>
+<div class="tw"><table><tr><th>กรดอะมิโน</th><th>ช่วงโดยประมาณ</th><th>แนวโน้มเมื่อสุกรโตขึ้น</th></tr>
+<tr><td>ทรีโอนีน</td><td>60–68</td><td>เพิ่มขึ้น</td></tr><tr><td>เมไทโอนีน + ซิสทีน</td><td>55–62</td><td>เพิ่มขึ้น</td></tr><tr><td>ทริปโตเฟน</td><td>17–20</td><td>ค่อนข้างคงที่</td></tr><tr><td>วาลีน</td><td>65–70</td><td>ค่อนข้างคงที่</td></tr><tr><td>ไอโซลิวซีน</td><td>52–60</td><td>ค่อนข้างคงที่</td></tr><tr><td>ฮีสทิดีน</td><td>30–35</td><td>ค่อนข้างคงที่</td></tr></table></div>
+<div class="box key"><b>ทำไม Thr และ Met+Cys เพิ่มตามน้ำหนัก:</b> เมื่อสุกรโตขึ้น ความต้องการเพื่อการดำรงชีพมีสัดส่วนมากขึ้น และการดำรงชีพใช้ทรีโอนีน (เมือกลำไส้) กับกรดอะมิโนกำมะถัน (ผิวหนัง ขน) ในสัดส่วนสูงกว่าการสร้างกล้ามเนื้อ</div>
+<div class="box info"><b>ตัวอย่าง:</b> SID Lys เป้าหมาย 1.20% และ Thr:Lys = 65 → SID Thr = 1.20 × 0.65 = <b>0.78%</b><br>สูตรมี SID Thr 0.66% และ SID Lys 1.10% → อัตราส่วน = <b>60</b></div>
+<div class="box warn">อัตราส่วนต่างกันตามแหล่งอ้างอิง (NRC 2012, K-State, คู่มือสายพันธุ์) และระยะสุกร ให้เลือกใช้ชุดเดียวกันทั้งสูตร</div>
+<div class="row"><button class="btn pri" onclick="go('lab','formula')">ลองจัดสูตรในห้องทดลอง</button></div>`,
+check:{q:"เหตุใดอัตราส่วน Thr:Lys มักเพิ่มขึ้นเมื่อสุกรโตขึ้น",o:["สุกรโตแล้วไม่ต้องการไลซีน","สัดส่วนความต้องการเพื่อการดำรงชีพสูงขึ้น ซึ่งใช้ทรีโอนีนมาก เช่น สร้างเมือกลำไส้","ทรีโอนีนถูกสร้างเองได้น้อยลง","เป็นข้อตกลงที่ไม่มีเหตุผลทางสรีรวิทยา"],a:1,e:"เมื่อการดำรงชีพมีสัดส่วนในความต้องการมากขึ้น อัตราส่วนจึงขยับเข้าใกล้รูปแบบของการดำรงชีพ",h:"เปรียบเทียบความต้องการเพื่อดำรงชีพกับเพื่อการเจริญเติบโต"}},
+
+{t:"3.8 ความเข้มข้น (%) กับ ปริมาณต่อวัน (g/วัน)",goal:"แปลงระหว่าง % ในอาหารกับกรัมต่อวัน และปรับความเข้มข้นเมื่อการกินเปลี่ยนไป",
+html:`<div class="formula">SID AA (g/วัน) = อาหารที่กิน (kg/วัน) × SID AA (%) × 10</div>
+<p>คูณ 10 เพราะอาหาร 1 kg ที่มีกรดอะมิโน 1% มีกรดอะมิโน 10 g</p>
+<div class="formula">SID AA ที่ต้องมี (%) = เป้าหมาย (g/วัน) ÷ (อาหารที่กิน kg/วัน × 10)</div>
+<div class="box info"><b>อากาศร้อน:</b> กิน 2.0 kg อาหารมี SID Lys 0.90% → ได้ 18 g/วัน ถ้ากินลดเหลือ 1.6 kg → ได้ 14.4 g/วัน ถ้าต้องการคง 18 g ต้องเพิ่มความเข้มข้นเป็น 18 ÷ 16 = <b>1.125%</b> และต้องปรับกรดอะมิโนตัวอื่นกับพลังงานให้สมดุลไปด้วย</div>
+<div id="phaseL"></div>
+<h3>ความสัมพันธ์กับพลังงาน</h3>
+<p>สุกรกินอาหารเพื่อให้ได้พลังงานพอในระดับหนึ่ง ถ้าเพิ่มพลังงานในอาหาร สุกรอาจกินน้อยลง จึงต้องเพิ่ม % กรดอะมิโนตามเพื่อรักษา<b>อัตราส่วนกรดอะมิโนต่อพลังงาน</b> (เช่น g SID Lys ต่อ Mcal NE)</p>
+<div class="row"><button class="btn pri" onclick="go('lab','intake')">ลองปรับค่าในห้องทดลอง</button></div>`,
+init(){qs("#phaseL").innerHTML=phaseTable()},
+check:{q:"สุกรกินอาหารลดลงจาก 2.4 เหลือ 2.0 kg/วัน ถ้าต้องการคง SID Lys 20 g/วัน อาหารต้องมี SID Lys เท่าใด",o:["0.83%","1.00%","1.20%","2.00%"],a:1,e:"20 ÷ (2.0 × 10) = 1.00%",h:"ใช้สูตรกลับด้าน: g/วัน ÷ (kg/วัน × 10)"}},
+
+{t:"3.9 กรดอะมิโนสังเคราะห์และสูตรลด CP",goal:"คำนวณปริมาณกรดอะมิโนสังเคราะห์ อธิบายประโยชน์และข้อจำกัดของสูตรลด CP",
+html:`<div class="tw"><table><tr><th>ผลิตภัณฑ์</th><th>กรดอะมิโนจริง</th><th>CP เทียบเท่า*</th></tr>
+<tr><td>L-Lysine HCl</td><td>≈ 78.8%</td><td>≈ 96%</td></tr><tr><td>L-Threonine</td><td>≈ 98.5%</td><td>≈ 73%</td></tr><tr><td>DL-Methionine</td><td>≈ 99%</td><td>≈ 59%</td></tr><tr><td>L-Tryptophan</td><td>≈ 98%</td><td>≈ 86%</td></tr><tr><td>L-Valine / L-Isoleucine</td><td>ตามผลิตภัณฑ์</td><td>≈ 75% / 67%</td></tr></table></div>
+<p class="small muted">* คำนวณจากไนโตรเจนในโมเลกุล × 6.25 กรดอะมิโนสังเคราะห์มักถือว่ามี SID ใกล้ 100% แต่ต้องตรวจฉลากและใบวิเคราะห์ทุกครั้ง</p>
+<div class="formula">ผลิตภัณฑ์ (kg) = น้ำหนักอาหาร × จุด % ที่ต้องเพิ่ม ÷ 100 ÷ สัดส่วนกรดอะมิโนในผลิตภัณฑ์</div>
+<div class="box info">เพิ่ม Lys 0.10 จุด % ในอาหาร 1,000 kg → ต้องการไลซีน 1.0 kg → L-Lys HCl = 1.0 ÷ 0.788 ≈ <b>1.27 kg</b></div>
+<p>ลำดับการเสริมโดยทั่วไป: <b>Lys → Thr → Met → Trp → Val → Ile</b> (ขึ้นกับสูตร)</p>
+<div class="g2"><div class="box key" style="margin:0"><b>ประโยชน์</b><ul style="margin:0"><li>ลดการใช้กากถั่วเหลือง และลดต้นทุนเมื่อราคาเหมาะสม</li><li>ลดไนโตรเจนที่ขับออก (มีรายงานราว 8–10% ต่อ CP ที่ลด 1 จุด แต่ไม่ใช่ค่าคงที่)</li><li>ลดความร้อนจากการสลายกรดอะมิโนส่วนเกิน เหมาะกับอากาศร้อน</li><li>อาจลดแอมโมเนียในโรงเรือน</li></ul></div>
+<div class="box warn" style="margin:0"><b>ข้อจำกัด</b><ul style="margin:0"><li>ลดมากเกินจนกรดอะมิโนอื่นจำกัด เช่น Val, Ile, His</li><li>ไนโตรเจนสำหรับสร้างกรดอะมิโนไม่จำเป็นไม่พอ</li><li>ลดกากถั่วเหลืองแล้วโพแทสเซียมลดลง จึงต้องตรวจสมดุลอิเล็กโทรไลต์</li><li>พลังงานของสูตรเปลี่ยน</li><li>ความแม่นยำในการชั่งและผสม</li></ul></div></div>
+<p>งานวิจัยหลายชิ้นลด CP ได้ราว 2–4 จุดโดยยังคงผลผลิต เมื่อเสริมกรดอะมิโนครบ แต่ไม่รับประกันว่าจะได้ผลกับทุกสูตร</p>
+<div class="box warn"><b>จุด % ≠ % สัมพัทธ์:</b> ลด CP จาก 18% เป็น 15% = ลด <b>3 จุด %</b> หรือ <b>16.7% แบบสัมพัทธ์</b> และการลดไนโตรเจนที่ขับออกไม่ได้แปลว่าแอมโมเนียจะลดในสัดส่วนเดียวกัน เพราะยังขึ้นกับ pH อุณหภูมิ การระบายอากาศ และระบบจัดการมูล</div>
+<div class="row"><button class="btn pri" onclick="go('lab','formula')">ทำภารกิจลด CP</button></div>`,
+check:{q:"ลด CP จาก 18% เหลือ 15% คิดเป็นการลดแบบสัมพัทธ์ประมาณเท่าใด",o:["3%","16.7%","15%","83%"],a:1,e:"3 ÷ 18 × 100 ≈ 16.7% (ส่วนผลต่าง 3 คือจุดเปอร์เซ็นต์)",h:"สัมพัทธ์ = ผลต่าง ÷ ค่าเดิม × 100"}},
+
+{t:"3.10 เมตาบอลิซึมและสมดุลไนโตรเจน",goal:"อธิบายชะตากรรมของกรดอะมิโน กระบวนการกำจัดไนโตรเจน และคำนวณสมดุลไนโตรเจน",
+html:`<h3>กลุ่มกรดอะมิโนอิสระ (AA pool) และ protein turnover</h3>
+<p>กรดอะมิโนจากอาหารและจากการสลายโปรตีนในร่างกายรวมกันเป็นกลุ่มกรดอะมิโนอิสระ ร่างกายสร้างและสลายโปรตีนตลอดเวลา (<b>protein turnover</b>) <b>การสะสมสุทธิ = การสร้าง − การสลาย</b> ร่างกายไม่มีคลังเก็บกรดอะมิโนส่วนเกินขนาดใหญ่แบบที่มีคลังไขมัน</p>
+<h3>Transamination</h3>
+<p>ถ่ายโอนหมู่อะมิโนจากกรดอะมิโนไปยังกรดคีโต โดยมีเอนไซม์ aminotransferase และ<b>วิตามินบี 6 (PLP)</b>เป็นโคเนไซม์ ใช้สร้างกรดอะมิโนไม่จำเป็น</p>
+<p class="small muted">ข้อสังเกต: ไลซีนและทรีโอนีนโดยทั่วไปไม่ผ่าน transamination แบบย้อนกลับได้ ร่างกายจึงสร้างทั้งสองตัวจากกรดคีโตไม่ได้</p>
+<h3>Deamination และวัฏจักรยูเรีย</h3>
+<p>เมื่อกรดอะมิโนเกินหรือไม่สมดุล หมู่อะมิโนจะถูกตัดออกเป็นแอมโมเนีย (NH₃) ซึ่งเป็นพิษ <b>ตับ</b>เปลี่ยนแอมโมเนียเป็นยูเรีย แล้วยูเรียขับออกทางไตกับปัสสาวะ ส่วนโครงคาร์บอนที่เหลือถูกใช้เป็นพลังงาน สร้างกลูโคส (glucogenic) หรือสร้างไขมัน/คีโตน (ketogenic) ไลซีนและลิวซีนเป็น ketogenic ล้วน</p>
+<div class="tw"><table><tr><th>สภาวะ</th><th>ผล</th></tr>
+<tr><td>กรดอะมิโนจำเป็นขาด</td><td>โตช้า สะสมโปรตีนลดลง ประสิทธิภาพการใช้อาหารแย่ลง</td></tr>
+<tr><td>โปรตีนเกิน</td><td>เปลืองต้นทุน ใช้พลังงานสังเคราะห์ยูเรีย เกิดความร้อนมากขึ้น และไนโตรเจนกับแอมโมเนียในโรงเรือนเพิ่มขึ้น</td></tr>
+<tr><td>ไม่สมดุล</td><td>ตัวที่ขาดจำกัดการสร้างโปรตีน ตัวอื่นถูกสลายทิ้ง และอาจทำให้กินลดลง</td></tr></table></div>
+<h3>สมดุลไนโตรเจน</h3>
+<div class="formula">N สะสม = N ที่กิน − N ในมูล − N ในปัสสาวะ</div>
+<div class="formula">ประสิทธิภาพการใช้ N (%) = N สะสม ÷ N ที่กิน × 100</div>
+<div class="box info">กิน N 50 g ขับในมูล 10 g และปัสสาวะ 20 g → สะสม <b>20 g/วัน</b> ประสิทธิภาพ <b>40%</b> (ในแม่สุกรให้นมต้องหัก N ที่ออกไปกับน้ำนมด้วย)</div>
+<div class="row"><button class="btn pri" onclick="go('lab','metab')">เปิดแผนภาพเมตาบอลิซึม</button></div>`,
+check:{q:"สุกรกิน N 48 g/วัน ขับในมูล 9 g ปัสสาวะ 19 g N สะสมและประสิทธิภาพการใช้ N เท่าใด",o:["20 g/วัน; 41.7%","28 g/วัน; 58.3%","39 g/วัน; 81%","20 g/วัน; 58.3%"],a:0,e:"48 − 9 − 19 = 20 g/วัน และ 20 ÷ 48 × 100 = 41.7%",h:"หักทั้งมูลและปัสสาวะ แล้วหารด้วย N ที่กิน"}},
+
+{t:"3.11 ปัจจัยที่มีผลต่อความต้องการ",goal:"วิเคราะห์ว่าปัจจัยด้านสัตว์และสิ่งแวดล้อมเปลี่ยนความต้องการกรดอะมิโนอย่างไร",
+html:`<div class="tw"><table><tr><th>ปัจจัย</th><th>ผล</th></tr>
+<tr><td>น้ำหนัก/ระยะ</td><td>% ในอาหารลดลงเมื่อโตขึ้น แต่กรัมต่อวันเพิ่มขึ้นแล้วค่อนข้างคงที่</td></tr>
+<tr><td>พันธุกรรม</td><td>สายพันธุ์เนื้อแดงสูงสะสมโปรตีนเร็ว จึงต้องการกรดอะมิโนต่อวันสูงกว่า</td></tr>
+<tr><td>เพศ</td><td>สุกรตอนกินมากและสะสมไขมันเร็ว จึงต้องการ % ไลซีนในอาหารต่ำกว่าสุกรสาวและสุกรตัวผู้ไม่ตอนที่น้ำหนักเดียวกัน</td></tr>
+<tr><td>สุขภาพ</td><td>ภูมิคุ้มกันที่ถูกกระตุ้นใช้ Trp, Thr และ Met+Cys มากขึ้น (โปรตีนระยะเฉียบพลัน เมือก กลูตาไธโอน) แต่การกินและการโตลดลงพร้อมกัน ไม่ควรเพิ่มทุกตัวแบบเหมารวม</td></tr>
+<tr><td>อุณหภูมิ</td><td>อากาศร้อนทำให้กินลดลง จึงต้องคิดกรัมต่อวันใหม่ ปรับความเข้มข้นอย่างสมดุล และจัดการความร้อนในโรงเรือน</td></tr>
+<tr><td>พลังงานในอาหาร</td><td>พลังงานสูงทำให้กินลดลง จึงต้องรักษาอัตราส่วนกรดอะมิโนต่อพลังงาน</td></tr>
+<tr><td>แม่สุกรอุ้มท้อง</td><td>ใช้เพื่อดำรงชีพ การโตของแม่ และลูกในท้อง ความต้องการเพิ่มชัดในช่วงท้ายของการอุ้มท้อง</td></tr>
+<tr><td>แม่สุกรให้นม</td><td>ต้องการต่อวันสูงกว่าช่วงอุ้มท้องมาก ขึ้นกับปริมาณน้ำนม จำนวนลูก และการโตของลูก ถ้าได้รับไม่พอ แม่จะสลายกล้ามเนื้อตัวเองมาใช้</td></tr></table></div>`,
+check:{q:"สุกรตอนเทียบกับสุกรสาวที่น้ำหนักเดียวกัน ข้อใดถูกโดยทั่วไป",o:["ตอนต้องการไลซีน % ในอาหารสูงกว่าเพราะกินมาก","ตอนกินมากและสะสมไขมันมากกว่า จึงต้องการไลซีนเป็น % ของอาหารต่ำกว่า","ทั้งสองต้องการเท่ากันเสมอ","ตอนไม่ต้องการทรีโอนีน"],a:1,e:"เมื่อกินมาก แต่ละกิโลกรัมของอาหารจึงต้องเข้มข้นน้อยกว่า และสุกรตอนสะสมเนื้อแดงช้ากว่า",h:"นึกถึงความสัมพันธ์ระหว่างปริมาณที่กินกับความเข้มข้น"}},
+
+{t:"3.12 วิเคราะห์สูตรและสรุปเตรียมสอบ",goal:"ประเมินสูตรอาหารอย่างเป็นระบบ และทบทวนสูตรคำนวณทั้งหมด",
+html:`<h3>ลำดับการประเมินสูตร</h3><ol><li>ระบุกลุ่มสุกร น้ำหนัก พันธุกรรม และเป้าหมาย</li><li>ประเมินปริมาณที่กินได้จริง</li><li>เลือกเกณฑ์และฐานข้อมูลชุดเดียวกัน (SID)</li><li>ตรวจ SID Lys ทั้งเป็น % และกรัมต่อวัน</li><li>ตรวจอัตราส่วนกรดอะมิโนอื่น รวมถึง Met ขั้นต่ำ</li><li>ตรวจ CP/ไนโตรเจน พลังงาน แร่ธาตุ และอิเล็กโทรไลต์</li><li>ตรวจคุณภาพวัตถุดิบและการผสม</li><li>ติดตามผลการกิน การโต FCR สุขภาพ และซาก</li></ol>
+<h3>กรณีศึกษา</h3>
+<details><summary>กรณี 1: CP เท่ากัน แต่สุกรโตไม่เท่ากัน</summary>ตรวจองค์ประกอบกรดอะมิโน ความย่อยได้ (เช่น วัตถุดิบโดนความร้อนเกินจนเกิด Maillard) พลังงาน และปริมาณที่กิน</details>
+<details><summary>กรณี 2: ลด CP 3 จุด คง SID Lys แต่สุกรโตช้าลง</summary>ตรวจ Thr, Trp, Met, Val, Ile, His ไนโตรเจนสำหรับกรดอะมิโนไม่จำเป็น สมดุล BCAA (ลิวซีนเกิน) พลังงาน อิเล็กโทรไลต์ ความแม่นยำในการผสม และการกิน อย่าเพิ่มไลซีนทันทีโดยไม่ตรวจ</details>
+<details><summary>กรณี 3: เพิ่มกรดอะมิโนมาก แต่ผลผลิตไม่เพิ่ม</summary>อาจไม่ได้แก้ที่ตัวจำกัดจริง หรือข้อจำกัดอยู่ที่พลังงาน สุขภาพ หรือศักยภาพพันธุกรรม ส่วนเกินถูกสลายเป็นยูเรีย</details>
+<details><summary>กรณี 4: หน้าร้อน กินลดลง 20%</summary>คำนวณกรัมต่อวันใหม่ เพิ่มความเข้มข้นของกรดอะมิโนทุกตัวอย่างสมดุล พิจารณาลด CP เพื่อลดความร้อนจากเมตาบอลิซึม และจัดการน้ำกับการระบายอากาศ</details>
+<h3>สูตรที่ต้องใช้เป็น</h3><div id="sheetL"></div>
+<h3>แหล่งอ้างอิงหลัก</h3><ul class="small">
+<li>NRC (2012). <i>Nutrient Requirements of Swine</i>, 11th rev. ed. National Academies Press.</li>
+<li><a href="https://www.asi.k-state.edu/extension/swine/swinenutritionguide/general_nutrition_principles/aminoacidratios.html" target="_blank" rel="noopener">K-State Swine Nutrition Guide: Amino Acid Ratios</a></li>
+<li><a href="https://www.asi.k-state.edu/extension/swine/swinenutritionguide/growfinish/feedgradeaa.html" target="_blank" rel="noopener">K-State: Feed-Grade Amino Acids</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6052556/" target="_blank" rel="noopener">Advances in low-protein diets for swine</a></li></ul>
+<div class="row"><button class="btn pri" onclick="go('exam')">พร้อมแล้ว ไปสอบจำลอง</button></div>`,
+init(){qs("#sheetL").innerHTML=sheetHTML()},
+check:{q:"สูตรลด CP 3 จุดโดยคง SID Lys แต่สุกรโตช้าลง ขั้นแรกที่เหมาะสมที่สุดคือข้อใด",o:["เพิ่ม L-Lys HCl ทันที","ตรวจกรดอะมิโนจำเป็นตัวอื่น ไนโตรเจน พลังงาน การกิน และการผสม","สรุปว่ากรดอะมิโนสังเคราะห์ใช้ไม่ได้","กลับไปใช้ CP สูงตลอดไป"],a:1,e:"ต้องหาตัวจำกัดจริงก่อน ไลซีนเพียงพออยู่แล้ว",h:"ไลซีนคงเดิม ปัญหาจึงน่าจะอยู่ที่อื่น"}}
+];
+
+function sheetHTML(){
+  const rows=[["โปรตีนหยาบ","CP = N × 6.25"],["SID ในวัตถุดิบ","AA ทั้งหมด × สัมประสิทธิ์ SID"],["SID ที่ให้แก่อาหาร","SID ในวัตถุดิบ × อัตราใช้ ÷ 100"],["AID","(กิน − ปลายไอเลียม) ÷ กิน × 100"],["SID จากข้อมูลทดลอง","(กิน − (ปลายไอเลียม − สูญเสียพื้นฐาน)) ÷ กิน × 100"],["อัตราส่วนต่อไลซีน","SID AA ÷ SID Lys × 100"],["เป้าหมายจากอัตราส่วน","SID Lys × อัตราส่วน ÷ 100"],["กรัมต่อวัน","kg/วัน × % × 10"],["ความเข้มข้นที่ต้องมี","g/วัน ÷ (kg/วัน × 10)"],["ผลิตภัณฑ์เสริม","น้ำหนักอาหาร × จุด% ÷ 100 ÷ สัดส่วน AA"],["สมดุลไนโตรเจน","N กิน − N มูล − N ปัสสาวะ"],["ลดแบบสัมพัทธ์","(เดิม − ใหม่) ÷ เดิม × 100"]];
+  return `<div class="tw"><table><tr><th>เรื่อง</th><th>สูตร</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("")}</table></div>`;
+}
+
+let cur=store.get("p3_cur",0);if(!Number.isInteger(cur)||cur<0||cur>=lessons.length)cur=0;
+let done=store.get("p3_done",[]);if(!Array.isArray(done))done=[];done=[...new Set(done.filter(x=>Number.isInteger(x)&&x>=0&&x<lessons.length))];
+
+function renderToc(){
+  const p=Math.round(done.length/lessons.length*100);
+  qs("#toc").innerHTML=`<div class="toc-h"><span>สารบัญ</span><span class="muted">${done.length}/${lessons.length}</span></div><div class="bar" style="margin-bottom:10px"><i style="width:${p}%"></i></div>`+
+  lessons.map((l,i)=>`<button class="toc-item ${i===cur?"on":""} ${done.includes(i)?"done":""}" onclick="openLesson(${i})"><span class="num">${done.includes(i)?"✓":i+1}</span><span>${l.t}</span></button>`).join("");
+}
+function checkHTML(c){return `<div class="check"><h3>เช็กความเข้าใจก่อนไปต่อ</h3><p><b>${c.q}</b></p>${c.o.map((o,i)=>`<label class="opt"><input type="radio" name="chk" value="${i}"><span>${L(i)}. ${o}</span></label>`).join("")}<div class="row" style="margin-top:8px"><button class="btn pri" onclick="checkLesson()">ตรวจคำตอบ</button></div><div id="chkfb" aria-live="polite"></div></div>`}
+function renderLesson(){
+  const l=lessons[cur];
+  qs("#lesson").innerHTML=`<div class="kicker">บทเรียนที่ ${cur+1} จาก ${lessons.length}</div><h2>${l.t}</h2><div class="goal"><b>เป้าหมาย:</b> ${l.goal}</div>${l.html}${checkHTML(l.check)}
+  <div class="pager"><button class="btn" onclick="openLesson(${cur-1})" ${cur===0?"disabled":""}>← ก่อนหน้า</button><button class="btn pri" onclick="openLesson(${cur+1})" ${cur===lessons.length-1?"disabled":""}>ถัดไป →</button></div>`;
+  if(l.init)l.init();
+  renderToc();
+}
+function openLesson(i){if(i<0||i>=lessons.length)return;cur=i;store.set("p3_cur",cur);renderLesson();if(qs("#tab-learn").classList.contains("on"))window.scrollTo({top:0,behavior:"smooth"})}
+function checkLesson(){
+  const c=lessons[cur].check,s=document.querySelector('input[name="chk"]:checked'),fb=qs("#chkfb");
+  if(!s){fb.innerHTML=`<div class="fb wn">เลือกคำตอบก่อน</div>`;return}
+  const ok=+s.value===c.a;
+  fb.innerHTML=ok?`<div class="fb ok"><b>ถูกต้อง: ผ่านบทเรียนนี้แล้ว</b><br>${c.e}</div>`:`<div class="fb no"><b>ยังไม่ถูก</b> ลองคิดใหม่อีกครั้ง<br>คำใบ้: ${c.h}</div>`;
+  if(ok&&!done.includes(cur)){done.push(cur);store.set("p3_done",done);renderToc()}
+}
+
+/* ---------- หน้าแรก ---------- */
+function renderHome(){
+  const best=store.get("p3_best",null);
+  const p=Math.round(done.length/lessons.length*100);
+  qs("#tab-home").innerHTML=`
+  <div class="hero">
+    <div class="panel"><div class="kicker">สื่อการสอนอินเตอร์แอกทีฟ</div><h2>สุกรไม่ได้ต้องการ "โปรตีน" แต่ต้องการ "กรดอะมิโน" ในสัดส่วนที่ถูกต้อง</h2>
+    <p>บทนี้พาไปตั้งแต่โปรตีนหยาบ การย่อย ค่าความย่อยได้ กรดอะมิโนจำกัด โปรตีนในอุดมคติ การลด CP ด้วยกรดอะมิโนสังเคราะห์ ไปจนถึงเมตาบอลิซึมและการวิเคราะห์สูตรอาหาร</p>
+    <div class="row"><button class="btn pri" onclick="go('learn')">${done.length?"เรียนต่อ":"เริ่มเรียน"}</button><button class="btn" onclick="go('lab','barrel')">ลองห้องทดลอง</button></div></div>
+    <div class="panel"><h3 style="margin-top:0">ความก้าวหน้าของฉัน</h3>
+      <div class="kpis"><div class="kpi"><span>บทเรียนที่ผ่าน</span><b>${done.length}/${lessons.length}</b></div><div class="kpi"><span>คะแนนสอบจำลองสูงสุด</span><b>${best===null?"–":best+"/25"}</b></div></div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      <p class="small muted">บันทึกในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+      <button class="btn sm" onclick="resetAll()">ล้างความก้าวหน้า</button></div>
+  </div>
+  <div class="grid">
+    <div class="panel feature"><h3>12 บทเรียน</h3><p>แต่ละบทมีคำถามเช็กความเข้าใจ ถ้าตอบผิดจะได้คำใบ้ก่อน ยังไม่เฉลยทันที</p><button class="btn" onclick="go('learn')">ไปบทเรียน</button></div>
+    <div class="panel feature"><h3>5 ห้องทดลอง</h3><p>ถังน้ำกรดอะมิโนจำกัด, AID/SID/TID, ห้องจัดสูตรลด CP, % กับกรัมต่อวัน และเส้นทางเมตาบอลิซึม</p><button class="btn" onclick="go('lab','formula')">ลองจัดสูตร</button></div>
+    <div class="panel feature"><h3>ฝึกคำนวณไม่จำกัด</h3><p>โจทย์ 11 ประเภท ตัวเลขสุ่มใหม่ทุกครั้ง พร้อมวิธีทำทีละขั้น</p><button class="btn" onclick="go('drill')">เริ่มฝึก</button></div>
+    <div class="panel feature"><h3>สอบจำลอง 25 ข้อ</h3><p>จับเวลา 40 นาที ปรนัย 20 ข้อ + คำนวณ 5 ข้อ วิเคราะห์จุดอ่อนแยกตามหัวข้อ</p><button class="btn" onclick="go('exam')">ไปสอบจำลอง</button></div>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">เส้นทางเตรียมสอบที่แนะนำ</h3>
+    <div class="step"><span class="num">1</span><div>เรียนบทเรียนตามลำดับ และตอบคำถามท้ายบทให้ผ่านทุกบท</div></div>
+    <div class="step"><span class="num">2</span><div>เล่นห้องทดลองเพื่อให้เห็นภาพ โดยเฉพาะถังน้ำและห้องจัดสูตร</div></div>
+    <div class="step"><span class="num">3</span><div>ทบทวนบัตรคำศัพท์ และเล่นเกมจำแนกกรดอะมิโนจนได้ครบ</div></div>
+    <div class="step"><span class="num">4</span><div>ฝึกคำนวณทุกประเภท จนตอบถูกตั้งแต่ครั้งแรกได้สม่ำเสมอ</div></div>
+    <div class="step"><span class="num">5</span><div>ทำข้อสอบจำลองโดยไม่เปิดบทเรียน แล้วทบทวนหัวข้อที่อ่อน และทำชุดใหม่จนได้ ≥ 80%</div></div>
+    <div class="box warn small">ข้อสอบจำลองครอบคลุมเฉพาะบทที่ 3 ควรตรวจขอบเขตการสอบจริงกับผู้สอน ตัวเลขในห้องทดลองใช้เพื่อการเรียน ไม่ใช่คำแนะนำในการจัดสูตรจริง</div>
+  </div>`;
+}
+function resetAll(){if(!confirm("ล้างความก้าวหน้าทั้งหมดหรือไม่"))return;done=[];store.set("p3_done",[]);store.set("p3_best",null);renderHome();renderToc()}
+
+/* ---------- Lab 1: ถังน้ำ ---------- */
+const BAA=[["Lys","ไลซีน"],["Thr","ทรีโอนีน"],["M+C","เมไทโอนีน+ซิสทีน"],["Trp","ทริปโตเฟน"],["Val","วาลีน"],["Ile","ไอโซลิวซีน"]];
+const BPRE={base:["ข้าวโพด–กากถั่ว ไม่เสริม",[85,92,96,94,108,110]],lys:["เสริมไลซีนอย่างเดียว",[100,90,95,92,104,106]],three:["เสริม Lys+Thr+Met",[100,101,100,96,103,105]],low:["ลด CP มาก เสริม 4 ตัวแรก",[100,100,100,100,88,92]],bal:["สมดุลใกล้อุดมคติ",[100,100,100,100,100,100]]};
+let bv=[...BPRE.base[1]];
+function buildBarrel(){
+  qs("#barrelPresets").innerHTML=Object.entries(BPRE).map(([k,v])=>`<button class="btn sm" onclick="setBarrel('${k}')">${v[0]}</button>`).join("");
+  qs("#barrelSliders").innerHTML=BAA.map((a,i)=>sl("bv"+i,`${a[1]} (${a[0]})`,50,130,1,bv[i],"%")).join("");
+  BAA.forEach((a,i)=>qs("#bv"+i).addEventListener("input",e=>{bv[i]=+e.target.value;qs("#bv"+i+"o").textContent=bv[i]+"%";drawBarrel()}));
+  drawBarrel();
+}
+function setBarrel(k){bv=[...BPRE[k][1]];bv.forEach((v,i)=>{qs("#bv"+i).value=v;qs("#bv"+i+"o").textContent=v+"%"});drawBarrel()}
+function drawBarrel(){
+  const W=450,H=325,base=290,top=25,max=130,sx=40,sw=54,gap=6;
+  const y=v=>base-(v/max)*(base-top);
+  const minV=Math.min(...bv),level=Math.min(minV,100),li=bv.indexOf(minV);
+  const x0=sx-4,x1=sx+BAA.length*(sw+gap)-gap+4;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="แบบจำลองถังน้ำกรดอะมิโนจำกัด">`;
+  bv.forEach((v,i)=>{const x=sx+i*(sw+gap);const col=(i===li&&minV<100)?"#c0392b":"#a8743f";s+=`<rect x="${x}" y="${y(v)}" width="${sw}" height="${base-y(v)}" rx="4" fill="${col}"/>`});
+  s+=`<rect x="${x0}" y="${y(level)}" width="${x1-x0}" height="${base-y(level)}" fill="#3d8bd9" opacity=".55"/>`;
+  s+=`<line x1="${x0-6}" x2="${x1+6}" y1="${y(100)}" y2="${y(100)}" stroke="#222" stroke-dasharray="6 4"/><text x="${x1+8}" y="${y(100)+4}" font-size="12" fill="#222">100%</text>`;
+  bv.forEach((v,i)=>{const x=sx+i*(sw+gap);s+=`<text x="${x+sw/2}" y="${y(v)-6}" text-anchor="middle" font-size="13" font-weight="700" fill="#333">${v}%</text><text x="${x+sw/2}" y="${base+20}" text-anchor="middle" font-size="13" font-weight="600" fill="#333">${BAA[i][0]}</text>`});
+  s+=`<text x="${(x0+x1)/2}" y="${y(level)+22}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">สร้างโปรตีนได้ ${level}%</text></svg>`;
+  qs("#barrelSvg").innerHTML=s;
+  const ex=bv.map((v,i)=>[BAA[i][1],v-level]).filter(x=>x[1]>0);
+  let t=minV<100?`<div class="box bad" style="background:var(--red-soft);border-color:var(--red)"><b>${BAA[li][1]}</b> เป็นกรดอะมิโนจำกัดตัวแรก การสร้างโปรตีนจึงทำได้ประมาณ <b>${level}%</b> ของศักยภาพ การเพิ่มกรดอะมิโนตัวอื่นจะไม่ช่วย</div>`:`<div class="box key">ทุกตัว ≥ 100% ไม่มีตัวจำกัดในกลุ่มนี้ ผลผลิตจึงขึ้นกับปัจจัยอื่น เช่น พลังงาน สุขภาพ และศักยภาพพันธุกรรม</div>`;
+  if(ex.length)t+=`<p><b>ส่วนเกินที่ใช้สร้างโปรตีนไม่ได้</b> (ถูกสลายเป็นยูเรียและให้ความร้อน): ${ex.map(e=>`${e[0]} +${e[1]}`).join(" • ")}</p>`;
+  qs("#barrelOut").innerHTML=t;
+}
+
+/* ---------- Lab 2: ความย่อยได้ ---------- */
+function buildDigest(){
+  qs("#digestSliders").innerHTML=sl("dI","กรดอะมิโนที่กิน (g/วัน)",10,40,1,20)+sl("dO","พบที่ปลายไอเลียม (g/วัน)",1,15,0.1,4)+sl("dB","การสูญเสียพื้นฐาน (g/วัน)",0,4,0.1,1.2)+sl("dS","การสูญเสียจำเพาะ (g/วัน)",0,4,0.1,0.6)+
+  `<div class="row"><button class="btn sm" onclick="setDigest(20,4,1.2,0.6)">วัตถุดิบโปรตีนสูง</button><button class="btn sm" onclick="setDigest(10,3,1.2,0.6)">วัตถุดิบกรดอะมิโนต่ำ</button><button class="btn sm" onclick="setDigest(20,6,1.2,2.4)">เยื่อใย/สารต้านโภชนะสูง</button></div>`;
+  ["dI","dO","dB","dS"].forEach(id=>qs("#"+id).addEventListener("input",calcDigest));
+  calcDigest();
+}
+function setDigest(i,o,b,s){[["dI",i],["dO",o],["dB",b],["dS",s]].forEach(([id,v])=>qs("#"+id).value=v);calcDigest()}
+function calcDigest(){
+  const I=+qs("#dI").value,O=+qs("#dO").value,B=+qs("#dB").value,S=+qs("#dS").value;
+  qs("#dIo").textContent=I;qs("#dOo").textContent=O.toFixed(1);qs("#dBo").textContent=B.toFixed(1);qs("#dSo").textContent=S.toFixed(1);
+  if(O>I||B+S>O){qs("#digestOut").innerHTML=`<div class="fb wn"><b>ค่าไม่สมเหตุสมผล:</b> ${O>I?"ปริมาณที่ปลายไอเลียมมากกว่าที่กิน":"การสูญเสียจากร่างกายรวมมากกว่าที่พบที่ปลายไอเลียม"} ลองปรับค่าใหม่</div>`;return}
+  const aid=(I-O)/I*100,sid=(I-(O-B))/I*100,tid=(I-(O-B-S))/I*100,und=O-B-S;
+  const w=v=>(v/O*100).toFixed(1)+"%";
+  qs("#digestOut").innerHTML=`<div class="kpis"><div class="kpi"><span>AID</span><b>${f(aid,1)}%</b></div><div class="kpi"><span>SID</span><b>${f(sid,1)}%</b></div><div class="kpi"><span>TID</span><b>${f(tid,1)}%</b></div></div>
+  <p><b>องค์ประกอบของกรดอะมิโนที่ปลายไอเลียม (${f(O,1)} g)</b></p>
+  <div class="hbar"><div style="width:${w(und)};background:#7a8a80">${und>0.6?"อาหาร "+f(und,1):""}</div><div style="width:${w(S)};background:#d08b2c">${S>0.6?"จำเพาะ "+f(S,1):""}</div><div style="width:${w(B)};background:#1f5fa6">${B>0.6?"พื้นฐาน "+f(B,1):""}</div></div>
+  <div class="legend"><span><i style="background:#7a8a80"></i>จากอาหารที่ย่อยไม่หมด</span><span><i style="background:#d08b2c"></i>สูญเสียจำเพาะ</span><span><i style="background:#1f5fa6"></i>สูญเสียพื้นฐาน</span></div>
+  <div class="box info small">AID = (${I} − ${f(O,1)}) ÷ ${I} × 100<br>SID = (${I} − (${f(O,1)} − ${f(B,1)})) ÷ ${I} × 100<br>TID = (${I} − (${f(O,1)} − ${f(B,1)} − ${f(S,1)})) ÷ ${I} × 100</div>
+  <p class="small"><b>ลองสังเกต:</b> ถ้าลดปริมาณที่กินแต่การสูญเสียพื้นฐานคงเดิม ช่องว่างระหว่าง AID กับ SID จะกว้างขึ้น นี่คือเหตุผลที่ AID ประเมินวัตถุดิบกรดอะมิโนต่ำได้ต่ำกว่าความจริง</p>`;
+}
+
+/* ---------- Lab 3: จัดสูตร ---------- */
+const ING={
+  corn:{n:"ข้าวโพด",cp:8.2,aa:{Lys:.20,Thr:.21,MC:.32,Trp:.05,Val:.32,Ile:.24}},
+  sbm:{n:"กากถั่วเหลือง (%)",cp:47,aa:{Lys:2.60,Thr:1.57,MC:1.20,Trp:.58,Val:1.91,Ile:1.85},min:10,max:35,step:.5},
+  lys:{n:"L-Lysine HCl (%)",cp:95.9,aa:{Lys:78.8},min:0,max:.7,step:.01},
+  thr:{n:"L-Threonine (%)",cp:73.5,aa:{Thr:98.5},min:0,max:.3,step:.01},
+  met:{n:"DL-Methionine (%)",cp:58.7,aa:{MC:99},min:0,max:.3,step:.01},
+  trp:{n:"L-Tryptophan (%)",cp:85.7,aa:{Trp:98},min:0,max:.08,step:.005},
+  val:{n:"L-Valine (%)",cp:74.7,aa:{Val:98},min:0,max:.25,step:.01},
+  ile:{n:"L-Isoleucine (%)",cp:66.7,aa:{Ile:98},min:0,max:.25,step:.01}
+};
+const AAS=[["Lys","ไลซีน",100],["Thr","ทรีโอนีน",60],["MC","Met+Cys",56],["Trp","ทริปโตเฟน",17],["Val","วาลีน",65],["Ile","ไอโซลิวซีน",52]];
+const LYS_T=0.98,FIXED=3,MKEYS=["sbm","lys","thr","met","trp","val","ile"];
+const MIXES={base:{sbm:25,lys:.30,thr:0,met:0,trp:0,val:0,ile:0},ex:{sbm:19,lys:.48,thr:.14,met:.09,trp:.025,val:.04,ile:0}};
+let mix={...MIXES.base};
+function calcDiet(m){
+  const synth=["lys","thr","met","trp","val","ile"].reduce((s,k)=>s+m[k],0);
+  const corn=100-FIXED-m.sbm-synth,parts={corn,...m};
+  let cp=0;const aa={Lys:0,Thr:0,MC:0,Trp:0,Val:0,Ile:0};
+  for(const k in parts){const g=ING[k];cp+=parts[k]*g.cp/100;for(const a in g.aa)aa[a]+=parts[k]*g.aa[a]/100}
+  return{corn,cp,aa};
+}
+const BASE_CP=calcDiet(MIXES.base).cp;
+function buildFormula(){
+  qs("#formulaSliders").innerHTML=MKEYS.map(k=>sl("fm_"+k,ING[k].n,ING[k].min,ING[k].max,ING[k].step,mix[k])).join("");
+  MKEYS.forEach(k=>qs("#fm_"+k).addEventListener("input",e=>{mix[k]=+e.target.value;renderFormula()}));
+  renderFormula();
+}
+function setMix(k){mix={...MIXES[k]};MKEYS.forEach(x=>qs("#fm_"+x).value=mix[x]);renderFormula()}
+function renderFormula(){
+  MKEYS.forEach(k=>qs("#fm_"+k+"o").textContent=(+mix[k]).toFixed(k==="sbm"?1:k==="trp"?3:2)+"%");
+  const d=calcDiet(mix);
+  const res=AAS.map(([k,n,ratio])=>{const tg=LYS_T*ratio/100,v=d.aa[k];return{k,n,ratio,tg,v,pct:v/tg*100,rat:v/d.aa.Lys*100}});
+  const lim=res.reduce((a,b)=>b.pct<a.pct?b:a);
+  const allOK=res.every(x=>x.pct>=99.95);
+  const col=p=>p<99.95?"#c0392b":p>115?"#d08b2c":"#1c8556";
+  const miss=[["ทุกกรดอะมิโน ≥ 100% ของเป้าหมาย",allOK],["ข้อ 1 + CP ≤ 16.0%",allOK&&d.cp<=16],["ข้อ 1 + CP ≤ 14.5% (ต้องใช้กรดอะมิโนหลายตัว)",allOK&&d.cp<=14.5]];
+  qs("#formulaOut").innerHTML=`<div class="kpis"><div class="kpi"><span>โปรตีนหยาบ (CP)</span><b>${f(d.cp,2)}%</b><span>${d.cp<BASE_CP-0.005?"ลดลง "+f(BASE_CP-d.cp,2)+" จุด จากสูตรฐาน":"สูตรฐาน ≈ "+f(BASE_CP,2)}%</span></div><div class="kpi"><span>ข้าวโพด (เติมอัตโนมัติ)</span><b>${f(d.corn,2)}%</b></div><div class="kpi"><span>ตัวจำกัดตัวแรก</span><b style="color:${col(lim.pct)}">${lim.pct<99.95?lim.n:"ไม่มี"}</b><span>${f(lim.pct,1)}% ของเป้าหมาย</span></div></div>
+  <div class="tw"><table><tr><th>กรดอะมิโน</th><th>SID (%)</th><th>ต่อ Lys (เป้า)</th><th>% ของเป้าหมาย <span class="small muted">(เส้นประ = 100%)</span></th></tr>
+  ${res.map(x=>`<tr><td>${x.n}</td><td>${x.v.toFixed(3)}</td><td>${x.k==="Lys"?"100":f(x.rat,1)+" ("+x.ratio+")"}</td><td><div class="row" style="flex-wrap:nowrap"><div class="meter" style="flex:1"><i style="width:${Math.min(x.pct,150)/150*100}%;background:${col(x.pct)}"></i></div><b style="width:52px;color:${col(x.pct)}">${f(x.pct,1)}%</b></div></td></tr>`).join("")}</table></div>
+  <h3>ภารกิจ</h3>${miss.map((m,i)=>`<div class="mission"><span class="st ${m[1]?"y":"n"}">${m[1]?"สำเร็จ":"ยังไม่สำเร็จ"}</span><span>${i+1}. ${m[0]}</span></div>`).join("")}
+  ${BASE_CP-d.cp>=4?`<div class="fb wn small">ลด CP เกิน 4 จุดแล้ว ในสูตรจริงต้องตรวจฮีสทิดีน ลิวซีน ไนโตรเจนสำหรับกรดอะมิโนไม่จำเป็น และอิเล็กโทรไลต์ (โพแทสเซียมลดลงเมื่อใช้กากถั่วเหลืองน้อยลง)</div>`:""}
+  <p class="small muted">คำแนะนำ: ลดกากถั่วเหลืองทีละน้อย แล้วเสริมกรดอะมิโนตัวที่เป็นสีแดงก่อน สังเกตว่าตัวจำกัดเปลี่ยนไปอย่างไร</p>`;
+}
+
+/* ---------- Lab 4: กินได้ ---------- */
+function buildIntake(){
+  qs("#intakeSliders").innerHTML=sl("iF","อาหารที่กิน (kg/วัน)",1,3.2,0.1,2.0)+sl("iC","SID Lys ในอาหาร (%)",0.5,1.5,0.01,0.90,"%")+sl("iT","เป้าหมาย SID Lys (g/วัน)",8,25,0.5,18)+
+  `<div class="row"><button class="btn sm" onclick="setIntake(2.0,0.90,18)">ปกติ</button><button class="btn sm" onclick="setIntake(1.6,0.90,18)">หน้าร้อน กินลด 20%</button></div>`;
+  ["iF","iC","iT"].forEach(id=>qs("#"+id).addEventListener("input",calcIntake));
+  qs("#phaseLab").innerHTML=phaseTable();
+  calcIntake();
+}
+function setIntake(a,b,c){qs("#iF").value=a;qs("#iC").value=b;qs("#iT").value=c;calcIntake()}
+function calcIntake(){
+  const F=+qs("#iF").value,C=+qs("#iC").value,T=+qs("#iT").value;
+  qs("#iFo").textContent=F.toFixed(1);qs("#iCo").textContent=C.toFixed(2)+"%";qs("#iTo").textContent=T;
+  const got=F*C*10,need=T/(F*10),pct=got/T*100;
+  qs("#intakeOut").innerHTML=`<div class="kpis"><div class="kpi"><span>ได้รับจริง</span><b>${f(got,1)} g/วัน</b></div><div class="kpi"><span>เทียบเป้าหมาย</span><b style="color:${pct<99.5?"#b42318":"#1c8556"}">${f(pct,1)}%</b></div><div class="kpi"><span>% ที่ต้องมีเพื่อให้ถึงเป้า</span><b>${f(need,3)}%</b></div></div>
+  <div class="box info small">${F} × ${C.toFixed(2)} × 10 = ${f(got,2)} g/วัน<br>${T} ÷ (${F} × 10) = ${f(need,3)}%</div>
+  ${pct<99.5?`<div class="fb no small">ได้รับไม่ถึงเป้า ต้องเพิ่มความเข้มข้นเป็นอย่างน้อย ${f(need,3)}% และปรับกรดอะมิโนตัวอื่นตามอัตราส่วน หรือหาทางเพิ่มการกิน (จัดการความร้อน น้ำ และการให้อาหาร)</div>`:`<div class="fb ok small">ได้รับถึงเป้าหมายแล้ว</div>`}`;
+}
+
+/* ---------- Lab 5: เมตาบอลิซึม ---------- */
+const NODES=[["n1","โปรตีนในอาหาร","วัตถุดิบโปรตีนและกรดอะมิโนสังเคราะห์"],["n2","ย่อยและดูดซึม","ลำไส้เล็ก: กรดอะมิโน + เปปไทด์ขนาดเล็ก"],["n10","ลำไส้ใหญ่","ส่วนที่ย่อยไม่ได้ จุลินทรีย์ใช้ และออกเป็น N ในมูล"],["n3","กลุ่มกรดอะมิโนอิสระ","AA pool ในเลือดและเซลล์"],["n4","สังเคราะห์โปรตีน","กล้ามเนื้อ เอนไซม์ น้ำนม แอนติบอดี"],["n5","สลายโปรตีนร่างกาย","protein turnover กลับเข้า AA pool"],["n6","Transamination / Deamination","ตัดหรือย้ายหมู่อะมิโนของส่วนเกิน"],["n7","NH₃ → ยูเรีย","วัฏจักรยูเรียที่ตับ (ใช้พลังงานและเกิดความร้อน)"],["n8","ขับทางปัสสาวะ","N ในของเสีย → แอมโมเนียในโรงเรือน"],["n9","โครงคาร์บอน","พลังงาน กลูโคส หรือไขมัน"]];
+const SCEN={
+  bal:["สมดุลพอดี",["n1","n2","n3","n4","n5"],[],"กรดอะมิโนที่ดูดซึมได้ถูกนำไปสร้างโปรตีนเป็นส่วนใหญ่ ร่างกายยังสร้างและสลายโปรตีนต่อเนื่อง (turnover) การสลายกรดอะมิโนส่วนเกินมีน้อย ไนโตรเจนที่ขับออกจึงต่ำ"],
+  over:["โปรตีนเกิน",["n1","n2","n3","n4","n6","n7","n8","n9"],["n6","n7","n8"],"ส่วนที่เกินความต้องการถูกตัดหมู่อะมิโนออก แอมโมเนียถูกเปลี่ยนเป็นยูเรียที่ตับ ซึ่งใช้พลังงานและเกิดความร้อน แล้วขับออกทางปัสสาวะ ทำให้แอมโมเนียในโรงเรือนเพิ่มขึ้น ส่วนโครงคาร์บอนกลายเป็นพลังงานหรือไขมัน จึงเสียต้นทุนโดยไม่ได้เนื้อเพิ่ม"],
+  lys:["ขาดไลซีน",["n3","n4","n6","n7","n8","n9"],["n4","n6","n7","n8"],"ไลซีนเป็นตัวจำกัด การสร้างโปรตีนจึงหยุดที่ระดับของไลซีน กรดอะมิโนตัวอื่นที่มีพอกลายเป็นส่วนเกินและถูกสลายทิ้ง สุกรโตช้าลงและขับไนโตรเจนมากขึ้น แม้ CP ในอาหารจะสูง"],
+  dig:["ความย่อยได้ต่ำ",["n1","n2","n10"],["n10"],"เช่น วัตถุดิบโดนความร้อนเกินหรือมีสารต้านโภชนะ โปรตีนส่วนใหญ่ย่อยไม่ทันในลำไส้เล็กและผ่านไปลำไส้ใหญ่ จุลินทรีย์ใช้แต่สุกรแทบไม่ได้ประโยชน์ ไนโตรเจนในมูลจึงสูงขึ้นและเสี่ยงท้องเสีย (โดยเฉพาะลูกสุกรหย่านม)"],
+  turn:["Protein turnover",["n3","n4","n5"],[],"โปรตีนในร่างกายถูกสร้างและสลายตลอดเวลา กรดอะมิโนจากการสลายวนกลับเข้า AA pool เพื่อใช้ซ้ำได้บางส่วน การสะสมสุทธิเกิดเมื่อการสร้างมากกว่าการสลาย และกระบวนการนี้ใช้พลังงาน"]
+};
+function buildMetab(){
+  qs("#metabBtns").innerHTML=Object.entries(SCEN).map(([k,v])=>`<button class="btn sm" data-sc="${k}" onclick="showScen('${k}')">${v[0]}</button>`).join("");
+  qs("#metabFlow").innerHTML=NODES.map(n=>`<div class="node" id="${n[0]}"><b>${n[1]}</b>${n[2]}</div>`).join("");
+  showScen("bal");
+}
+function showScen(k){
+  const s=SCEN[k];
+  qsa("#metabBtns .btn").forEach(b=>b.classList.toggle("pri",b.dataset.sc===k));
+  NODES.forEach(n=>{const el=qs("#"+n[0]);el.classList.toggle("hl",s[1].includes(n[0]));el.classList.toggle("alert",s[2].includes(n[0]))});
+  qs("#metabText").innerHTML=`<b>${s[0]}:</b> ${s[3]}`;
+}
+
+/* ---------- ทบทวน: บัตรคำ ---------- */
+const FLASH=[["Crude protein (CP)","N × 6.25 ประมาณโปรตีนจากไนโตรเจนทั้งหมด รวม NPN ไม่บอกชนิดหรือความย่อยได้ของกรดอะมิโน"],["กรดอะมิโนจำเป็น","สุกรสร้างไม่ได้หรือสร้างไม่พอ มี 10 ชนิด: Lys Met Thr Trp Val Ile Leu Phe His Arg"],["กรดอะมิโนจำกัดตัวแรก","กรดอะมิโนจำเป็นที่ได้รับเทียบกับความต้องการต่ำที่สุด เป็นเพดานของการสร้างโปรตีน"],["Endogenous losses","กรดอะมิโนจากตัวสัตว์ (เอนไซม์ เมือก เซลล์หลุดลอก) ที่พบที่ปลายไอเลียม มีส่วนพื้นฐานและส่วนจำเพาะ"],["AID","ความย่อยได้ปรากฏที่ปลายไอเลียม ไม่หักการสูญเสียจากร่างกาย จึงต่ำกว่าจริง"],["SID","AID ที่แก้ด้วยการสูญเสียพื้นฐาน นำมาบวกกันในสูตรได้ดี ใช้ใน NRC 2012"],["TID","แก้ทั้งการสูญเสียพื้นฐานและจำเพาะ วัดยาก ใช้ในงานวิจัย"],["Ideal protein","สัดส่วนกรดอะมิโนจำเป็นเทียบไลซีน = 100 ให้ตรงความต้องการ ลดทั้งการขาดและส่วนเกิน"],["Maillard reaction","น้ำตาลรีดิวซ์ทำปฏิกิริยากับไลซีนเมื่อร้อนเกิน ไลซีนจึงใช้ไม่ได้ แม้วิเคราะห์แล้วยังพบไลซีนทั้งหมด"],["สารยับยั้งทริปซิน","สารต้านโภชนะในถั่วเหลืองดิบ ลดการย่อยโปรตีน ทำลายได้ด้วยความร้อนที่เหมาะสม"],["L-Lysine HCl","มีไลซีนประมาณ 78.8% ผลิตภัณฑ์ 1 kg ให้ไลซีนราว 0.79 kg"],["จุดเปอร์เซ็นต์","ผลต่างสัมบูรณ์ เช่น 18% → 15% = ลด 3 จุด % (สัมพัทธ์ ≈ 16.7%)"],["Transamination","ถ่ายโอนหมู่อะมิโนไปยังกรดคีโต ใช้วิตามินบี 6 (PLP) เป็นโคเอนไซม์"],["Deamination","ตัดหมู่อะมิโนเป็น NH₃ แล้วตับเปลี่ยนเป็นยูเรีย ขับทางปัสสาวะ"],["Protein turnover","การสร้างและสลายโปรตีนต่อเนื่อง การสะสมสุทธิ = สร้าง − สลาย"],["สมดุลไนโตรเจน","N สะสม = N กิน − N มูล − N ปัสสาวะ (แม่ให้นมต้องหัก N ในน้ำนม)"],["BCAA","ลิวซีน ไอโซลิวซีน วาลีน ถ้าลิวซีนเกินจะเร่งการสลาย Val/Ile จนอาจขาดได้"]];
+let fdeck=[...FLASH.keys()],fi=0;
+function renderFlash(){
+  const c=FLASH[fdeck[fi]];
+  qs("#flashBox").innerHTML=`<h2>บัตรคำศัพท์</h2><p class="muted">คลิกบัตรเพื่อพลิก ลองนึกความหมายก่อนพลิกดู</p>
+  <div class="card3d" id="fcard" tabindex="0" role="button" aria-label="พลิกบัตร"><div class="in"><div class="face front">${c[0]}</div><div class="face back">${c[1]}</div></div></div>
+  <div class="row" style="justify-content:space-between"><button class="btn" onclick="moveFlash(-1)">← ก่อนหน้า</button><span class="muted">${fi+1} / ${fdeck.length}</span><button class="btn" onclick="moveFlash(1)">ถัดไป →</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn sm" onclick="fdeck=shuffle(fdeck);fi=0;renderFlash()">สลับลำดับ</button></div>`;
+  const card=qs("#fcard");
+  card.addEventListener("click",()=>card.classList.toggle("flip"));
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();card.classList.toggle("flip")}});
+}
+function moveFlash(d){fi=(fi+d+fdeck.length)%fdeck.length;renderFlash()}
+
+/* ---------- ทบทวน: เกมจำแนก ---------- */
+const SORT=[["ไลซีน",0],["เมไทโอนีน",0],["ทรีโอนีน",0],["ทริปโตเฟน",0],["วาลีน",0],["ไอโซลิวซีน",0],["ลิวซีน",0],["ฟีนิลอะลานีน",0],["ฮีสทิดีน",0],["อาร์จินีน",0],["อะลานีน",1],["แอสพาร์เทต",1],["กลูตาเมต",1],["เซรีน",1],["กลูตามีน",2],["ไกลซีน",2]];
+const BINS=["จำเป็น","ไม่จำเป็น","จำเป็นแบบมีเงื่อนไข"];
+const SNOTE={"อาร์จินีน":"ในบทนี้จัดเป็นจำเป็น เพราะสุกรเล็กที่โตเร็วสร้างไม่พอ (สุกรโตเต็มวัยอาจสร้างได้พอ)","กลูตามีน":"สำคัญต่อเซลล์ลำไส้ ลูกสุกรหย่านมอาจสร้างไม่ทัน","ไกลซีน":"ในสุกรเล็กที่โตเร็วหรือสูตร CP ต่ำมาก อาจสร้างไม่ทัน"};
+let sq=[],si=0,ss=0,sLock=false;
+function startSort(){sq=shuffle(SORT);si=0;ss=0;sLock=false;renderSort()}
+function renderSort(){
+  if(si>=sq.length){qs("#sortBox").innerHTML=`<h2>เกมจำแนกกรดอะมิโน</h2><div class="kpis"><div class="kpi"><span>คะแนน</span><b>${ss}/${sq.length}</b></div></div><p>${ss===sq.length?"ยอดเยี่ยม จำแนกได้ครบทุกตัว":"ลองเล่นอีกรอบจนได้เต็ม"}</p><button class="btn pri" onclick="startSort()">เล่นอีกครั้ง</button>`;return}
+  qs("#sortBox").innerHTML=`<h2>เกมจำแนกกรดอะมิโน</h2><p class="muted">ข้อ ${si+1}/${sq.length} • ถูก ${ss}</p><div class="bar"><i style="width:${si/sq.length*100}%"></i></div>
+  <div class="sort-item">${sq[si][0]}</div><div class="bins">${BINS.map((b,i)=>`<button class="btn" onclick="answerSort(${i})">${b}</button>`).join("")}</div><div id="sortFb" aria-live="polite"></div>`;
+  sLock=false;
+}
+function answerSort(i){
+  if(sLock)return;sLock=true;
+  const [n,a]=sq[si],ok=i===a;if(ok)ss++;
+  qs("#sortFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"ถูกต้อง":"ยังไม่ถูก"}</b> ${n} เป็นกรดอะมิโน${BINS[a]}${SNOTE[n]?" — "+SNOTE[n]:""}</div><div class="row" style="margin-top:8px"><button class="btn pri" onclick="si++;renderSort()">ต่อไป →</button></div>`;
+}
+
+/* ---------- โจทย์คำนวณแบบสุ่ม ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gens=[
+()=>{const n=r(1.8,3.8,2),a=n*6.25;return{k:"CP จากไนโตรเจน",q:`อาหารมีไนโตรเจนทั้งหมด ${n}% มีโปรตีนหยาบ (CP) กี่ %`,ans:a,unit:"%",sol:`CP = ${n} × 6.25 = ${f(a,3)}%`}},
+()=>{const cp=r(15,22,1),a=cp/6.25;return{k:"ไนโตรเจนจาก CP",q:`อาหารมี CP ${cp}% มีไนโตรเจนทั้งหมดกี่ %`,ans:a,unit:"%",sol:`N = ${cp} ÷ 6.25 = ${f(a,3)}%`}},
+()=>{const t=r(2.4,3.1,2),c=r(0.85,0.92,2),p=Math.round(r(12,30,0)),a=t*c*p/100;return{k:"SID จากวัตถุดิบ",q:`วัตถุดิบมีไลซีนทั้งหมด ${t}% สัมประสิทธิ์ SID ${c} ใช้ในสูตร ${p}% วัตถุดิบนี้ให้ SID Lys แก่อาหารกี่ %`,ans:a,unit:"%",sol:`${t} × ${c} = ${f(t*c,4)}% ในวัตถุดิบ → × ${p} ÷ 100 = ${f(a,4)}% ของอาหาร`}},
+()=>{const aa=r(0.55,0.75,2),l=r(0.9,1.3,2),a=aa/l*100;return{k:"อัตราส่วนต่อไลซีน",q:`อาหารมี SID Thr ${aa}% และ SID Lys ${l}% อัตราส่วน SID Thr:Lys เท่าใด (Lys = 100)`,ans:a,unit:"",sol:`${aa} ÷ ${l} × 100 = ${f(a,2)}`}},
+()=>{const l=r(0.8,1.3,2),ratio=pick([17,56,60,65,70]),a=l*ratio/100;return{k:"เป้าหมายจากอัตราส่วน",q:`SID Lys เป้าหมาย ${l}% กำหนดอัตราส่วนกรดอะมิโน X:Lys = ${ratio} ต้องมี SID X กี่ %`,ans:a,unit:"%",sol:`${l} × ${ratio} ÷ 100 = ${f(a,4)}%`}},
+()=>{const i=r(1.5,3.0,1),c=r(0.6,1.2,2),a=i*c*10;return{k:"กรัมต่อวัน",q:`สุกรกินอาหาร ${i} kg/วัน อาหารมี SID Lys ${c}% ได้รับ SID Lys กี่กรัมต่อวัน`,ans:a,unit:"g/วัน",sol:`${i} × ${c} × 10 = ${f(a,3)} g/วัน`}},
+()=>{const g=Math.round(r(14,22,0)),i=r(1.4,2.6,1),a=g/(i*10);return{k:"ความเข้มข้นที่ต้องการ",q:`ต้องการให้สุกรได้ SID Lys ${g} g/วัน แต่กินได้ ${i} kg/วัน อาหารต้องมี SID Lys กี่ %`,ans:a,unit:"%",sol:`${g} ÷ (${i} × 10) = ${f(a,4)}%`}},
+()=>{const b=pick([500,1000,2000]),inc=r(0.05,0.2,2),lys=b*inc/100,a=lys/0.788;return{k:"ปริมาณผลิตภัณฑ์เสริม",q:`ต้องการเพิ่มไลซีน ${inc} จุดเปอร์เซ็นต์ในอาหาร ${b.toLocaleString("th-TH")} kg โดยใช้ L-Lysine HCl (ไลซีน 78.8%) ต้องใช้กี่ kg`,ans:a,unit:"kg",sol:`ไลซีนที่ต้องเพิ่ม = ${b} × ${inc} ÷ 100 = ${f(lys,3)} kg → ${f(lys,3)} ÷ 0.788 = ${f(a,3)} kg`}},
+()=>{const i=Math.round(r(40,60,0)),fe=Math.round(r(8,14,0)),u=Math.round(r(12,24,0)),a=i-fe-u;return{k:"สมดุลไนโตรเจน",q:`สุกรกิน N ${i} g/วัน ขับในมูล ${fe} g และปัสสาวะ ${u} g/วัน N สะสมกี่ g/วัน`,ans:a,unit:"g/วัน",sol:`${i} − ${fe} − ${u} = ${a} g/วัน (ประสิทธิภาพการใช้ N = ${f(a/i*100,1)}%)`}},
+()=>{const I=Math.round(r(15,30,0)),O=r(3,7,1),B=r(0.8,1.6,1),a=(I-(O-B))/I*100;return{k:"SID จากข้อมูลทดลอง",q:`สุกรกินไลซีน ${I} g/วัน พบที่ปลายไอเลียม ${O} g/วัน การสูญเสียพื้นฐาน ${B} g/วัน ค่า SID ของไลซีนกี่ %`,ans:a,unit:"%",sol:`AID = (${I} − ${O}) ÷ ${I} × 100 = ${f((I-O)/I*100,2)}% → SID = (${I} − (${O} − ${B})) ÷ ${I} × 100 = ${f(a,2)}%`}},
+()=>{const a0=r(17,19.5,1),b0=r(14,16,1),a=(a0-b0)/a0*100;return{k:"จุด % กับ % สัมพัทธ์",q:`ลด CP จาก ${a0}% เป็น ${b0}% คิดเป็นการลดแบบสัมพัทธ์กี่ %`,ans:a,unit:"%",sol:`ลด ${f(a0-b0,1)} จุดเปอร์เซ็นต์ → สัมพัทธ์ = ${f(a0-b0,1)} ÷ ${a0} × 100 = ${f(a,2)}%`}}
+];
+function numOK(input,ans){const v=parseFloat(String(input).replace(/,/g,"").trim());if(!Number.isFinite(v))return null;return Math.abs(v-ans)<=Math.max(Math.abs(ans)*0.015,0.006)}
+
+let drill=null,dScore=[0,0];
+function initDrill(){
+  qs("#drillType").innerHTML=`<option value="-1">ทุกประเภท (สุ่ม)</option>`+gens.map((g,i)=>`<option value="${i}">${g().k}</option>`).join("");
+  qs("#drillType").addEventListener("change",newDrill);
+  qs("#formulaSheet").innerHTML=`<h3 style="margin-top:0">สรุปสูตร (ลองทำโจทย์โดยไม่ดูก่อน)</h3><details><summary>เปิดดูสูตรทั้งหมด</summary>${sheetHTML()}</details>`;
+  newDrill();
+}
+function newDrill(){
+  const t=+qs("#drillType").value,i=t<0?Math.floor(Math.random()*gens.length):t;
+  drill={...gens[i](),tries:0,solved:false};
+  qs("#drillBox").innerHTML=`<div class="qcard"><span class="tag">${drill.k}</span><p style="font-size:1.1rem"><b>${drill.q}</b></p>
+  <div class="row"><input type="text" id="dAns" inputmode="decimal" placeholder="ตอบเป็นตัวเลข" style="max-width:220px"><span>${drill.unit}</span><button class="btn pri" onclick="checkDrill()">ตรวจ</button><button class="btn" onclick="showSol()">ดูวิธีทำ</button><button class="btn" onclick="newDrill()">ข้อใหม่</button></div><div id="dFb" aria-live="polite"></div></div>`;
+  qs("#dAns").addEventListener("keydown",e=>{if(e.key==="Enter")checkDrill()});
+  qs("#dAns").focus();
+}
+function checkDrill(){
+  if(!drill||drill.solved)return;
+  const ok=numOK(qs("#dAns").value,drill.ans);
+  if(ok===null){qs("#dFb").innerHTML=`<div class="fb wn">กรุณาพิมพ์คำตอบเป็นตัวเลข</div>`;return}
+  drill.tries++;
+  if(drill.tries===1){dScore[1]++;if(ok)dScore[0]++}
+  qs("#drillScore").textContent=dScore[0]+"/"+dScore[1];
+  if(ok){drill.solved=true;qs("#dFb").innerHTML=`<div class="fb ok"><b>ถูกต้อง</b> คำตอบ ≈ ${f(drill.ans,4)} ${drill.unit}<br>วิธีทำ: ${drill.sol}</div>`}
+  else qs("#dFb").innerHTML=`<div class="fb no"><b>ยังไม่ถูก</b> ตรวจหน่วย ทศนิยม และลำดับการคำนวณ แล้วลองใหม่ หรือกด "ดูวิธีทำ"</div>`;
+}
+function showSol(){if(!drill)return;if(drill.tries===0){dScore[1]++;qs("#drillScore").textContent=dScore[0]+"/"+dScore[1];drill.tries=1}drill.solved=true;qs("#dFb").innerHTML=`<div class="fb wn"><b>วิธีทำ:</b> ${drill.sol}<br>คำตอบ ≈ ${f(drill.ans,4)} ${drill.unit}</div>`}
+
+/* ---------- คลังข้อสอบปรนัย ---------- */
+const TOP=["โปรตีนและ CP","ประเภทกรดอะมิโน","การย่อยและความย่อยได้","ตัวจำกัดและ Ideal Protein","กรดอะมิโนสังเคราะห์และลด CP","เมตาบอลิซึม","ความต้องการและวิเคราะห์สูตร","โจทย์คำนวณ"];
+const TOP_LESSON=[0,1,3,5,8,9,10,4];
+const BANK=[
+{t:0,q:"CP คำนวณจากข้อใด",o:["กรดอะมิโนทั้งหมด × 6.25","ไนโตรเจนทั้งหมด × 6.25","ไนโตรเจนจากโปรตีนแท้ × 16","ไลซีน × 100"],a:1,e:"CP = N ทั้งหมด × 6.25 จึงรวมไนโตรเจนที่ไม่ใช่โปรตีนด้วย"},
+{t:0,q:"ตัวคูณ 6.25 มาจากสมมติฐานใด",o:["โปรตีนมีไนโตรเจนเฉลี่ย 16%","โปรตีนมีคาร์บอน 62.5%","สุกรย่อยโปรตีนได้ 62.5%","อาหารมีความชื้น 16%"],a:0,e:"100 ÷ 16 = 6.25"},
+{t:0,q:"อาหาร 2 สูตรมี CP 18% เท่ากัน แต่สุกรโตต่างกัน สาเหตุที่เป็นไปได้มากที่สุดคือ",o:["CP วัดผิดเสมอ","ชนิด สมดุล และความย่อยได้ของกรดอะมิโนต่างกัน","สุกรใช้ไนโตรเจนที่ไม่ใช่โปรตีนได้ดี","CP เท่ากันต้องให้ผลเท่ากันเสมอ"],a:1,e:"CP ไม่บอกองค์ประกอบและความย่อยได้ของกรดอะมิโน"},
+{t:0,q:"ข้อใด ไม่ใช่ ข้อจำกัดของ CP",o:["รวมไนโตรเจนที่ไม่ใช่โปรตีน","ไม่บอกสัดส่วนกรดอะมิโน","ไม่บอกความย่อยได้","วิเคราะห์ได้ง่ายและเป็นวิธีมาตรฐาน"],a:3,e:"การวิเคราะห์ง่ายเป็นข้อดี ไม่ใช่ข้อจำกัด"},
+{t:0,q:"เหตุใดจึงไม่ใช้ยูเรียทดแทนโปรตีนในอาหารสุกร",o:["ยูเรียมีราคาแพงมาก","สุกรไม่มีรูเมนที่จุลินทรีย์เปลี่ยนยูเรียเป็นโปรตีนได้อย่างมีประสิทธิภาพ","ยูเรียไม่มีไนโตรเจน","ยูเรียทำให้ CP ลดลง"],a:1,e:"สุกรเป็นสัตว์กระเพาะเดี่ยว"},
+{t:1,q:"ข้อใดเป็นกรดอะมิโนจำเป็นทั้งสามชนิด",o:["อะลานีน กลูตาเมต แอสพาร์เทต","ไลซีน ทรีโอนีน ทริปโตเฟน","ไทโรซีน อะลานีน เซรีน","ไกลซีน อะลานีน กลูตาเมต"],a:1,e:"Lys, Thr, Trp อยู่ใน 10 ชนิดจำเป็นของสุกร"},
+{t:1,q:"คำว่า กรดอะมิโนไม่จำเป็น หมายถึงข้อใด",o:["ไม่มีหน้าที่ในร่างกาย","ร่างกายสร้างได้ จึงไม่จำเป็นต้องได้รับทั้งหมดจากอาหาร","เป็นพิษต่อสุกร","สุกรดูดซึมไม่ได้"],a:1,e:"ไม่จำเป็น ≠ ไม่สำคัญ"},
+{t:1,q:"เหตุใดต้องตรวจเมไทโอนีนขั้นต่ำแม้ Met+Cys รวมเพียงพอ",o:["ซิสทีนสร้างเมไทโอนีนได้ไม่จำกัด","ซิสเทอีน/ซิสทีนเปลี่ยนเป็นเมไทโอนีนไม่ได้","เมไทโอนีนเป็นกรดอะมิโนไม่จำเป็น","เพื่อให้ CP สูงขึ้น"],a:1,e:"การเปลี่ยนเป็นไปทางเดียว Met → Cys"},
+{t:1,q:"กรดอะมิโนสายโซ่กิ่ง (BCAA) คือข้อใด",o:["ไลซีน เมไทโอนีน ทรีโอนีน","ลิวซีน ไอโซลิวซีน วาลีน","ทริปโตเฟน ไทโรซีน ซิสทีน","ฮีสทิดีน อาร์จินีน กลูตามีน"],a:1,e:"BCAA = Leu, Ile, Val"},
+{t:1,q:"ข้อใดถูกต้องเกี่ยวกับอาร์จินีนในสุกร",o:["สุกรทุกวัยสร้างได้พอเสมอ","สุกรเล็กที่โตเร็วสร้างได้ไม่พอ จึงต้องได้จากอาหาร","เป็นกรดอะมิโนกำมะถัน","สร้างจากไลซีน"],a:1,e:"สุกรโตเต็มวัยอาจสร้างได้พอ"},
+{t:1,q:"กรดอะมิโนใดเป็นตัวอย่างของกรดอะมิโนจำเป็นแบบมีเงื่อนไขในลูกสุกรหย่านม",o:["ไลซีน","กลูตามีน","วาลีน","ฮีสทิดีน"],a:1,e:"กลูตามีนเป็นแหล่งพลังงานสำคัญของเซลล์ลำไส้"},
+{t:2,q:"เหตุใดนิยมวัดความย่อยได้ของกรดอะมิโนที่ปลายไอเลียม",o:["หลีกเลี่ยงการเปลี่ยนแปลงโดยจุลินทรีย์ในลำไส้ใหญ่","โปรตีนไม่ย่อยในลำไส้เล็ก","มูลมีเฉพาะกรดอะมิโนจากอาหาร","จุลินทรีย์ไม่มีผลต่อไนโตรเจน"],a:0,e:"จุลินทรีย์สลายและสร้างโปรตีนใหม่ ทำให้ค่าจากมูลบิดเบือน"},
+{t:2,q:"SID ต่างจาก AID อย่างไร",o:["SID ไม่แก้การสูญเสียใด ๆ","SID แก้การสูญเสียจากร่างกายส่วนพื้นฐาน","SID วัดในมูล","SID แก้เฉพาะส่วนจำเพาะ"],a:1,e:"SID = AID + basal endogenous losses"},
+{t:2,q:"TID แก้การสูญเสียส่วนใด",o:["เฉพาะส่วนพื้นฐาน","เฉพาะส่วนจำเพาะ","ทั้งส่วนพื้นฐานและส่วนจำเพาะต่ออาหาร","ไม่แก้"],a:2,e:"วัดส่วนจำเพาะได้ยาก จึงใช้ในงานวิจัย"},
+{t:2,q:"Endogenous losses ประกอบด้วยข้อใด",o:["กรดอะมิโนสังเคราะห์ที่ย่อยไม่หมด","เอนไซม์ เมือก และเซลล์เยื่อบุที่หลุดลอกจากตัวสัตว์","โปรตีนจุลินทรีย์ในลำไส้ใหญ่","ยูเรียในปัสสาวะ"],a:1,e:"เป็นกรดอะมิโนที่มาจากตัวสัตว์เอง"},
+{t:2,q:"ข้อใดถูกเกี่ยวกับการให้ความร้อนแก่ถั่วเหลือง",o:["ยิ่งร้อนยิ่งดีเสมอ","ไม่ต้องให้ความร้อนเลย","ความร้อนพอดีทำลายสารยับยั้งทริปซิน แต่ร้อนเกินทำให้เกิด Maillard และไลซีนใช้ไม่ได้","Maillard เพิ่มไลซีน"],a:2,e:"ทั้งน้อยไปและมากไปเป็นปัญหา"},
+{t:2,q:"เหตุใด AID ของวัตถุดิบที่มีกรดอะมิโนต่ำจึงมักต่ำกว่าความเป็นจริง",o:["วัตถุดิบมีพลังงานสูง","การสูญเสียพื้นฐานมีขนาดใหญ่เมื่อเทียบกับกรดอะมิโนที่กิน","จุลินทรีย์สร้างกรดอะมิโนเพิ่ม","AID แก้การสูญเสียซ้ำสองครั้ง"],a:1,e:"การสูญเสียพื้นฐานคงที่ตามวัตถุแห้งที่กิน จึงมีสัดส่วนมากเมื่อกรดอะมิโนที่กินน้อย"},
+{t:2,q:"สำหรับวัตถุดิบเดียวกัน ลำดับค่าความย่อยได้ข้อใดถูก",o:["AID ≤ SID ≤ TID","TID ≤ SID ≤ AID","SID ≤ AID ≤ TID","เท่ากันเสมอ"],a:0,e:"ยิ่งแก้การสูญเสียมาก ค่ายิ่งสูง"},
+{t:3,q:"กรดอะมิโนจำกัดตัวแรกหมายถึงข้อใด",o:["ตัวที่มีกรัมน้อยที่สุดเสมอ","ตัวที่ได้รับเทียบกับความต้องการต่ำที่สุด","ตัวที่แพงที่สุด","ตัวที่ดูดซึมเร็วที่สุด"],a:1,e:"ต้องเทียบกับความต้องการ"},
+{t:3,q:"Lys 90%, Thr 105%, Trp 100%, Val 110% ของความต้องการ ตัวใดเป็นตัวจำกัด",o:["วาลีน","ทรีโอนีน","ไลซีน","ทริปโตเฟน"],a:2,e:"ไลซีนต่ำที่สุด"},
+{t:3,q:"ข้อใดอธิบาย Ideal Protein ได้ดีที่สุด",o:["ทำ CP ให้สูงที่สุด","จัดสัดส่วนกรดอะมิโนจำเป็นเทียบไลซีนให้ตรงความต้องการ","เสริมเฉพาะไลซีนทุกสูตร","ใช้สัดส่วนเดียวกับสุกรทุกวัย"],a:1,e:"Lys = 100 และอัตราส่วนเปลี่ยนตามระยะสุกร"},
+{t:3,q:"เหตุใดใช้ไลซีนเป็นกรดอะมิโนอ้างอิง",o:["เป็นกรดอะมิโนไม่จำเป็น","มักเป็นตัวจำกัดตัวแรก ใช้เพื่อสะสมโปรตีนเป็นหลัก และมีข้อมูลความต้องการมาก","มีราคาแพงที่สุด","สุกรสร้างเองได้"],a:1,e:"เหมาะเป็นตัวอ้างอิงในหลายด้าน"},
+{t:3,q:"สูตรมีทรีโอนีนเป็นตัวจำกัด (88%) ถ้าเพิ่มเฉพาะไลซีน จะเกิดอะไรขึ้น",o:["ผลผลิตเพิ่มตามไลซีน","ผลผลิตยังถูกจำกัดด้วยทรีโอนีน และไลซีนส่วนเกินถูกสลาย","ทรีโอนีนเพิ่มขึ้นเอง","CP ลดลง"],a:1,e:"ต้องแก้ที่ตัวจำกัด"},
+{t:3,q:"อัตราส่วน Thr:Lys มักเพิ่มขึ้นเมื่อสุกรโตขึ้นเพราะ",o:["สุกรโตแล้วไม่ต้องการไลซีน","สัดส่วนความต้องการเพื่อดำรงชีพสูงขึ้น ซึ่งใช้ทรีโอนีนมาก","ทรีโอนีนถูกสร้างได้น้อยลง","ไม่มีเหตุผลทางสรีรวิทยา"],a:1,e:"เช่น ใช้สร้างเมือกลำไส้"},
+{t:4,q:"L-Lysine HCl มีไลซีนประมาณเท่าใด",o:["100%","98.5%","78.8%","50%"],a:2,e:"ส่วนที่เหลือคือ HCl"},
+{t:4,q:"ลด CP จาก 18% เป็น 15% ข้อใดถูก",o:["ลด 3 จุดเปอร์เซ็นต์ หรือประมาณ 16.7% แบบสัมพัทธ์","ลด 3% แบบสัมพัทธ์","ลด 15%","ลด 0.3 จุดเปอร์เซ็นต์"],a:0,e:"3 ÷ 18 × 100 ≈ 16.7%"},
+{t:4,q:"ข้อใดถูกต้องเกี่ยวกับการลด CP ด้วยกรดอะมิโนสังเคราะห์",o:["คงไลซีนไว้แล้วสูตรสมบูรณ์เสมอ","อาจคงผลผลิตได้เมื่อสมดุลครบ แต่ไม่รับประกันว่าได้ผลทุกสูตร","ลดได้ไม่จำกัด","ไม่ต้องตรวจพลังงาน"],a:1,e:"ต้องตรวจกรดอะมิโนทุกตัว ไนโตรเจน พลังงาน และอิเล็กโทรไลต์"},
+{t:4,q:"ไนโตรเจนที่ขับออกลดลง 20% หมายความว่าแอมโมเนียในโรงเรือนลดลง 20% เสมอหรือไม่",o:["ใช่เสมอ","ไม่ เพราะยังขึ้นกับ pH อุณหภูมิ การระบายอากาศ และการจัดการมูล","ใช่ ถ้า CP เท่าเดิม","แอมโมเนียไม่เกี่ยวกับไนโตรเจน"],a:1,e:"ไม่ได้เป็นสัดส่วนตรงกัน"},
+{t:4,q:"เมื่อลด CP มากและเสริม Lys Thr Met Trp แล้ว กรดอะมิโนที่มักเป็นตัวจำกัดถัดไปคือ",o:["วาลีนและไอโซลิวซีน","อะลานีนและกลูตาเมต","ไลซีนอีกครั้ง","ยูเรีย"],a:0,e:"จึงมีการใช้ L-Val และ L-Ile ในสูตร CP ต่ำมาก"},
+{t:4,q:"สูตรลด CP เหมาะกับอากาศร้อนเพราะ",o:["เพิ่มการกินน้ำ","ลดความร้อนจากการสลายกรดอะมิโนส่วนเกินและการสังเคราะห์ยูเรีย","เพิ่มไขมันในอาหาร","ทำให้สุกรนอนมากขึ้น"],a:1,e:"ลด heat increment"},
+{t:4,q:"เมื่อลด CP โดยลดกากถั่วเหลืองลงมาก ต้องตรวจสมดุลอิเล็กโทรไลต์เพราะ",o:["กากถั่วเหลืองเป็นแหล่งโพแทสเซียมสำคัญ","กรดอะมิโนสังเคราะห์มีโซเดียมสูงมาก","ข้าวโพดมีคลอไรด์สูง","อิเล็กโทรไลต์ไม่เกี่ยวกับสูตร"],a:0,e:"ลดกากถั่วเหลืองแล้ว K ลดลง"},
+{t:5,q:"กรดอะมิโนส่วนเกินมีชะตากรรมหลักอย่างไร",o:["เก็บเป็นกล้ามเนื้อทั้งหมด","ถูกสลาย ไนโตรเจนเปลี่ยนเป็นยูเรีย และโครงคาร์บอนถูกใช้ต่อ","เก็บไว้ในเลือดได้ไม่จำกัด","ถูกขับออกเป็นโปรตีน"],a:1,e:"ร่างกายไม่มีคลังกรดอะมิโนขนาดใหญ่"},
+{t:5,q:"Transamination คืออะไร",o:["การดูดซึมไขมัน","การถ่ายโอนหมู่อะมิโนระหว่างกรดอะมิโนกับกรดคีโต","การผลิตแอมโมเนียในมูล","การสร้างพันธะเปปไทด์"],a:1,e:"ใช้ PLP (วิตามินบี 6) เป็นโคเอนไซม์"},
+{t:5,q:"ยูเรียถูกสังเคราะห์ที่อวัยวะใด",o:["ไต","ตับ","ลำไส้เล็ก","กล้ามเนื้อ"],a:1,e:"วัฏจักรยูเรียเกิดที่ตับ แล้วยูเรียขับออกทางไต"},
+{t:5,q:"Protein turnover หมายถึงข้อใด",o:["การสร้างและสลายโปรตีนในร่างกายอย่างต่อเนื่อง","การหมุนเวียนอาหารในราง","การย่อยโปรตีนในกระเพาะ","การขับไนโตรเจนในมูล"],a:0,e:"การสะสมสุทธิ = สร้าง − สลาย"},
+{t:5,q:"กิน N 50 g/วัน ขับในมูล 10 g และปัสสาวะ 20 g N สะสมเท่าใด",o:["20 g/วัน","30 g/วัน","40 g/วัน","80 g/วัน"],a:0,e:"50 − 10 − 20 = 20"},
+{t:5,q:"เหตุใดโปรตีนเกินความต้องการทำให้เกิดความร้อนในร่างกายมากขึ้น",o:["โปรตีนให้พลังงานมากกว่าไขมัน","การสลายกรดอะมิโนและสังเคราะห์ยูเรียใช้พลังงานและปล่อยความร้อน","โปรตีนทำให้กินน้ำน้อย","ยูเรียดูดซับความร้อน"],a:1,e:"heat increment ของโปรตีนสูง"},
+{t:6,q:"เมื่อสุกรโตขึ้น ความต้องการเป็น % ในอาหารลดลง หมายความว่ากรัมต่อวันลดลงด้วยหรือไม่",o:["ต้องลดเสมอ","ไม่จำเป็น เพราะสุกรกินมากขึ้น","กรัมต่อวันไม่เกี่ยวกับอาหาร","ต้องเพิ่ม % เสมอ"],a:1,e:"% และกรัมต่อวันเป็นคนละหน่วย"},
+{t:6,q:"สุกรป่วยควรเพิ่มกรดอะมิโนทุกตัวโดยอัตโนมัติหรือไม่",o:["ควรทำเสมอ","ไม่ ควรประเมินการกิน สุขภาพ และการใช้กรดอะมิโนที่เปลี่ยนไป","ควรลดทุกตัว","ดูเฉพาะ CP ก็พอ"],a:1,e:"การใช้บางตัวเพิ่มขึ้น แต่การกินและการโตลดลงพร้อมกัน"},
+{t:6,q:"ข้อใดถูกเกี่ยวกับแม่สุกรให้นม",o:["ไม่ต้องการกรดอะมิโนเพื่อผลิตน้ำนม","โดยทั่วไปต้องการกรดอะมิโนต่อวันสูงกว่าช่วงอุ้มท้องมาก","ใช้เกณฑ์ของสุกรขุนได้ทันที","จำนวนลูกไม่มีผล"],a:1,e:"ขึ้นกับน้ำนม จำนวนลูก และการโตของลูก"},
+{t:6,q:"ลด CP 3 จุดโดยคง SID Lys แต่สุกรโตช้าลง ควรทำอะไรก่อน",o:["เพิ่มไลซีนทันที","ตรวจกรดอะมิโนอื่น ไนโตรเจน พลังงาน การกิน และการผสม","สรุปว่ากรดอะมิโนสังเคราะห์ใช้ไม่ได้","เพิ่ม CP ให้สูงสุด"],a:1,e:"ต้องหาตัวจำกัดจริงก่อน"},
+{t:6,q:"สุกรตอนเทียบกับสุกรสาวน้ำหนักเดียวกัน ข้อใดถูกโดยทั่วไป",o:["ตอนต้องการ % ไลซีนสูงกว่า","ตอนกินมากและสะสมไขมันมากกว่า จึงต้องการ % ไลซีนในอาหารต่ำกว่า","ต้องการเท่ากันเสมอ","ตอนไม่ต้องการทรีโอนีน"],a:1,e:"กินมาก ความเข้มข้นที่ต้องการต่อกิโลกรัมอาหารจึงต่ำกว่า"},
+{t:6,q:"อากาศร้อนทำให้สุกรกินลดลง แนวทางที่เหมาะสมคือ",o:["เพิ่ม CP ให้สูงสุดทันที","คำนวณกรัมต่อวันใหม่ ปรับความเข้มข้นอย่างสมดุล และจัดการความร้อนในโรงเรือน","ลดความเข้มข้นของกรดอะมิโน","ไม่ต้องทำอะไรเพราะ % ยังเท่าเดิม"],a:1,e:"สิ่งที่สุกรได้รับจริงคือกรัมต่อวัน"},
+{t:6,q:"สุกรสายพันธุ์เนื้อแดงสูง เทียบกับสายพันธุ์ที่สะสมไขมันมาก ที่น้ำหนักเท่ากัน",o:["ต้องการกรดอะมิโนต่อวันสูงกว่า","ต้องการต่ำกว่า","ต้องการเท่ากันทุกกรณี","ไม่ต้องการไลซีน"],a:0,e:"สะสมโปรตีนเร็วกว่า"}
+];
+
+/* ---------- สอบจำลอง ---------- */
+let exam=null,timerId=null;
+function examIntro(){
+  const best=store.get("p3_best",null);
+  qs("#examIntro").innerHTML=`<h2>ข้อสอบจำลอง บทที่ 3</h2>
+  <div class="kpis"><div class="kpi"><span>จำนวนข้อ</span><b>25</b><span>ปรนัย 20 + คำนวณ 5</span></div><div class="kpi"><span>เวลา</span><b>40 นาที</b><span>ส่งอัตโนมัติเมื่อหมดเวลา</span></div><div class="kpi"><span>เกณฑ์ฝึก</span><b>≥ 70%</b><span>18/25 ข้อ</span></div><div class="kpi"><span>คะแนนสูงสุดของฉัน</span><b>${best===null?"–":best+"/25"}</b></div></div>
+  <p class="small muted">สุ่มคำถามกระจายครบทุกหัวข้อจากคลัง ${BANK.length} ข้อ และสลับลำดับตัวเลือกทุกครั้ง ข้อคำนวณให้พิมพ์ตัวเลข (คลาดเคลื่อนจากการปัดเศษได้ ±1.5%) ระบบไม่แสดงเฉลยระหว่างสอบ เป็นการฝึกเท่านั้น ไม่รับประกันผลสอบจริง</p>
+  <button class="btn pri" onclick="startExam()">${exam?"สุ่มชุดใหม่":"เริ่มสอบ"}</button>`;
+}
+function startExam(){
+  if(exam&&!exam.done&&!confirm("มีข้อสอบที่ยังไม่ส่ง ต้องการเริ่มใหม่หรือไม่"))return;
+  const alloc=[3,3,3,3,3,3,2];
+  const mcq=shuffle(alloc.flatMap((n,t)=>shuffle(BANK.filter(q=>q.t===t)).slice(0,n))).map(q=>({...q,type:"mcq",order:shuffle(q.o.map((_,i)=>i))}));
+  const nums=shuffle(gens.map((_,i)=>i)).slice(0,5).map(i=>({...gens[i](),type:"num",t:7}));
+  exam={items:[...mcq,...nums],end:Date.now()+40*60000,done:false};
+  qs("#examReport").innerHTML="";
+  qs("#examQs").innerHTML=exam.items.map((it,i)=>`<div class="panel qcard" id="eq${i}"><span class="tag">ข้อ ${i+1} • ${it.type==="mcq"?TOP[it.t]:"คำนวณ: "+it.k}</span><p><b>${it.q}</b></p>${
+    it.type==="mcq"?it.order.map((oi,k)=>`<label class="opt" data-k="${k}"><input type="radio" name="ex${i}" value="${k}"><span>${L(k)}. ${it.o[oi]}</span></label>`).join("")
+    :`<div class="row"><input type="text" id="exn${i}" inputmode="decimal" placeholder="ตอบเป็นตัวเลข" style="max-width:220px"><span>${it.unit}</span></div>`
+  }<div id="efb${i}"></div></div>`).join("")+`<div class="row"><button class="btn pri" onclick="gradeExam(false)">ส่งคำตอบ</button></div>`;
+  qs("#ftimer").classList.remove("hidden");
+  updateAnswered();tick();
+  clearInterval(timerId);timerId=setInterval(tick,1000);
+  examIntro();
+  qs("#examQs").scrollIntoView({behavior:"smooth"});
+}
+function tick(){
+  if(!exam||exam.done)return;
+  const ms=Math.max(0,exam.end-Date.now()),m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);
+  const el=qs("#tLeft");el.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;el.classList.toggle("low",ms<5*60000);
+  if(ms<=0){gradeExam(true)}
+}
+function updateAnswered(){
+  if(!exam||exam.done)return;
+  const n=exam.items.filter((it,i)=>it.type==="mcq"?document.querySelector(`input[name="ex${i}"]:checked`):qs("#exn"+i).value.trim()!=="").length;
+  qs("#tAns").textContent=`${n}/${exam.items.length}`;
+}
+qs("#examQs").addEventListener("change",updateAnswered);
+qs("#examQs").addEventListener("input",updateAnswered);
+function gradeExam(auto){
+  if(!exam||exam.done)return;
+  const res=exam.items.map((it,i)=>{
+    if(it.type==="mcq"){const s=document.querySelector(`input[name="ex${i}"]:checked`);return s?{g:+s.value,ok:it.order[+s.value]===it.a}:{g:null,ok:false}}
+    const v=qs("#exn"+i).value;return{g:v.trim()===""?null:v,ok:numOK(v,it.ans)===true};
+  });
+  const blank=res.filter(x=>x.g===null).length;
+  if(!auto&&blank&&!confirm(`ยังไม่ได้ตอบ ${blank} ข้อ (ได้ 0 คะแนน) ต้องการส่งหรือไม่`))return;
+  exam.done=true;clearInterval(timerId);qs("#ftimer").classList.add("hidden");
+  const stats=TOP.map(()=>({c:0,n:0}));let score=0;
+  exam.items.forEach((it,i)=>{
+    const x=res[i];stats[it.t].n++;if(x.ok){score++;stats[it.t].c++}
+    if(it.type==="mcq"){
+      const ck=it.order.indexOf(it.a);
+      qsa(`#eq${i} .opt`).forEach(lb=>{const k=+lb.dataset.k;if(k===ck)lb.classList.add("right");else if(k===x.g)lb.classList.add("wrong")});
+      qs("#efb"+i).innerHTML=`<div class="fb ${x.ok?"ok":"no"}"><b>${x.ok?"ถูกต้อง":x.g===null?"ไม่ได้ตอบ":"ไม่ถูกต้อง"}</b> เฉลย ${L(ck)} — ${it.e}</div>`;
+    }else{
+      qs("#efb"+i).innerHTML=`<div class="fb ${x.ok?"ok":"no"}"><b>${x.ok?"ถูกต้อง":x.g===null?"ไม่ได้ตอบ":"ไม่ถูกต้อง"}</b> คำตอบ ≈ ${f(it.ans,4)} ${it.unit}<br>วิธีทำ: ${it.sol}</div>`;
+    }
+  });
+  qsa("#examQs input").forEach(x=>x.disabled=true);
+  const N=exam.items.length,pct=score/N*100,best=store.get("p3_best",null);
+  if(best===null||score>best)store.set("p3_best",score);
+  const weak=stats.map((s,i)=>({...s,i})).filter(s=>s.n&&s.c/s.n<0.7);
+  qs("#examReport").innerHTML=`<div class="panel"><h2>ผลสอบจำลอง${auto?" (หมดเวลา ส่งอัตโนมัติ)":""}</h2>
+  <div class="kpis"><div class="kpi"><span>คะแนน</span><b>${score}/${N}</b></div><div class="kpi"><span>ร้อยละ</span><b style="color:${pct>=70?"#1c8556":"#b42318"}">${f(pct,1)}%</b></div><div class="kpi"><span>ผลเทียบเกณฑ์ฝึก</span><b>${pct>=70?"ผ่าน":"ยังไม่ผ่าน"}</b></div></div>
+  <div class="tw"><table><tr><th>หัวข้อ</th><th>ถูก/ทั้งหมด</th><th>ความแม่นยำ</th></tr>${stats.map((s,i)=>s.n?`<tr><td>${TOP[i]}</td><td>${s.c}/${s.n}</td><td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${s.c/s.n*100}%;background:${s.c/s.n>=0.7?"#1c8556":"#c0392b"}"></i></div><b style="width:44px">${Math.round(s.c/s.n*100)}%</b></div></td></tr>`:"").join("")}</table></div>
+  <h3>แผนทบทวน</h3>${weak.length?`<p>หัวข้อที่ได้ต่ำกว่า 70%:</p><div class="row">${weak.map(s=>`<button class="btn" onclick="openLesson(${TOP_LESSON[s.i]});go('learn')">ทบทวน: ${TOP[s.i]}</button>`).join("")}</div>`:"<p>ทุกหัวข้อได้ตั้งแต่ 70% ขึ้นไป ลองสุ่มชุดใหม่ และอธิบายเหตุผลของทุกข้อด้วยตัวเองให้ได้</p>"}
+  <div class="row" style="margin-top:12px"><button class="btn pri" onclick="startExam()">สุ่มชุดใหม่</button><button class="btn" onclick="go('drill')">ฝึกคำนวณเพิ่ม</button></div></div>`;
+  examIntro();
+  qs("#examReport").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- เริ่มต้น ---------- */
+renderHome();renderLesson();
+buildBarrel();buildDigest();buildFormula();buildIntake();buildMetab();
+openSub("lab","barrel");openSub("review","flash");
+renderFlash();startSort();initDrill();examIntro();
+</script>
+</body>
+</html>

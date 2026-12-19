@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สื่อการสอนอินเทอร์แอคทีฟครบวงจร: สรีรวิทยาการย่อยอาหาร (ไก่–สุกร–โค) และการดูดซึมระดับเซลล์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-chicken: #f59e0b;
+    --primary-pig: #d946ef;
+    --primary-cow: #10b981;
+    --bg-main: #f4f7fa;
+    --card-bg: #ffffff;
+    --surface-subtle: #f8fafc;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
+    --border-light: #e2e8f0;
+    --navy-dark: #0f172a;
+    --navy-mid: #1e3a8a;
+    --accent-blue: #2563eb;
+    --accent-amber: #d97706;
+    --accent-emerald: #059669;
+    --accent-emerald-soft: #ecfdf5;
+    --accent-rose: #e11d48;
+    --accent-rose-soft: #fff1f2;
+    --mech: #2563eb;
+    --mech-soft: #dbeafe;
+    --chem: #7c3aed;
+    --chem-soft: #ede9fe;
+    --micro: #059669;
+    --micro-soft: #d1fae5;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 18px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1380px; margin: 0 auto; }
+
+  /* Master Course Banner & Lesson Switcher */
+  .master-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 22px 28px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .master-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .master-top h1 { font-size: 1.55rem; font-weight: 700; margin-bottom: 4px; }
+  .master-top p { color: #cbd5e1; font-size: 0.93rem; }
+
+  .chapter-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.45);
+    padding: 8px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  @media (max-width: 780px) {
+    .chapter-switcher { grid-template-columns: 1fr; }
+  }
+
+  .chapter-btn {
+    font-family: inherit;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.07);
+    color: #e2e8f0;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .chapter-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+  .chapter-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #f59e0b;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  }
+
+  .chapter-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #fbbf24;
+  }
+
+  .chapter-btn.active .chapter-tag { color: #d97706; }
+  .chapter-title { font-size: 1.04rem; font-weight: 700; }
+  .chapter-desc { font-size: 0.82rem; opacity: 0.82; }
+
+  .lesson-wrapper { display: none; }
+  .lesson-wrapper.active { display: block; }
+
+  /* Sub-navigation Bar inside each Lesson */
+  .subnav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--card-bg);
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mode-btn {
+    font-family: inherit;
+    border: 1px solid var(--border-color);
+    background: var(--surface-subtle);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .mode-btn:hover { border-color: var(--accent-blue); }
+  .mode-btn.active-chicken { background: var(--primary-chicken); color: #0f172a; border-color: #d97706; }
+  .mode-btn.active-pig { background: var(--primary-pig); color: #ffffff; border-color: #a21caf; }
+  .mode-btn.active-cow { background: var(--primary-cow); color: #ffffff; border-color: #047857; }
+  .mode-btn.active-compare { background: var(--accent-blue); color: #ffffff; border-color: #1d4ed8; }
+  .mode-btn.active-quiz { background: #4f46e5; color: #ffffff; border-color: #4338ca; }
+  .mode-btn.active-l2 { background: var(--navy-dark); color: #fbbf24; border-color: var(--navy-dark); }
+
+  /* Shared Cards & Grids */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.22fr;
+    gap: 22px;
+    margin-bottom: 22px;
+    align-items: start;
+  }
+
+  .two-col-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .enterocyte-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.96fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 1040px) {
+    .main-grid, .two-col-grid, .enterocyte-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Lesson 1: Pathway Bar */
+  .pathway-section {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pathway-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sim-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .tool-btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-subtle);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tool-btn:hover { background: #e2e8f0; }
+  .tool-btn.primary { background: var(--navy-dark); color: #ffffff; border-color: var(--navy-dark); }
+  .tool-btn.playing { background: #dc2626; color: #ffffff; border-color: #dc2626; }
+
+  .station-nodes {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .station-btn {
+    font-family: inherit;
+    flex: 1;
+    min-width: 108px;
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 7px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .station-btn:hover { background: #e2e8f0; transform: translateY(-1px); }
+  .station-btn.active { background: #1e293b; color: #ffffff; border-color: #0f172a; }
+  .station-step { font-size: 0.7rem; opacity: 0.78; }
+  .station-name { font-weight: 700; font-size: 0.85rem; line-height: 1.25; margin-top: 2px; }
+  .station-ph-badge {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+  }
+  .arrow-connector { color: #94a3b8; font-weight: 700; display: flex; align-items: center; }
+
+  /* SVG Containers & Atlas Interactive States */
+  .svg-container, .atlas-box {
+    width: 100%;
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .svg-container svg, .atlas-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .organ-shape { cursor: pointer; transition: filter 0.2s ease; }
+  .organ-shape:hover { filter: brightness(1.06) drop-shadow(0 3px 6px rgba(15, 23, 42, 0.2)); }
+  .organ-shape.selected-organ {
+    filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.55)) drop-shadow(0 4px 10px rgba(15, 23, 42, 0.28));
+  }
+  .organ-shape.selected-organ .hl-target { stroke: #0f172a !important; stroke-width: 3px !important; }
+
+  .organ-node { cursor: pointer; }
+  .organ-node.selected-node rect.callout-pill { fill: #0f172a; stroke: #f59e0b; stroke-width: 2px; }
+  .organ-node.selected-node text.callout-txt { fill: #ffffff; }
+  .organ-node.selected-node circle.callout-dot { fill: #f59e0b; stroke: #0f172a; }
+
+  /* Quick Metrics & pH Scale */
+  .quick-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .q-metric { background: var(--surface-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 14px; }
+  .q-metric-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .q-metric-val { font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
+
+  .dig-badge { font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; display: inline-block; margin-right: 4px; }
+  .dig-mech { background: var(--mech-soft); color: var(--mech); }
+  .dig-chem { background: var(--chem-soft); color: var(--chem); }
+  .dig-micro { background: var(--micro-soft); color: var(--micro); }
+
+  .ph-meter-box { background: #f1f5f9; padding: 14px 16px; border-radius: var(--radius-md); margin-bottom: 14px; }
+  .ph-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; }
+  .ph-scale-bar {
+    height: 14px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ef4444 0%, #f97316 20%, #eab308 40%, #22c55e 60%, #06b6d4 80%, #3b82f6 100%);
+    position: relative;
+    margin: 14px 0 20px;
+  }
+  .ph-marker {
+    position: absolute;
+    top: -7px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #0f172a;
+    border: 3px solid #ffffff;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(-50%);
+    transition: left 0.35s ease;
+  }
+  .ph-labels { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); }
+
+  /* Biochemical Cards */
+  .organ-badge-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ph-big-tag { padding: 6px 14px; border-radius: 10px; font-weight: 700; background: #eff6ff; color: #1d4ed8; }
+
+  .bio-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 8px 10px;
+    background: var(--surface-subtle);
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    align-items: center;
+  }
+  .bio-filter-btn {
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    cursor: pointer;
+  }
+  .bio-filter-btn.active { background: var(--navy-dark); color: #ffffff; border-color: var(--navy-dark); }
+
+  .bio-section, .mech-card {
+    margin-bottom: 12px;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    border-left: 5px solid var(--border-color);
+    background: var(--surface-subtle);
+  }
+  .bio-section.hidden-sec { display: none; }
+  .bio-section.enzymes, .mech-card.cytosol { border-left-color: #7c3aed; background: #f5f3ff; }
+  .bio-section.carbs, .mech-card.clinical { border-left-color: #d97706; background: #fffbeb; }
+  .bio-section.protein, .mech-card.danger { border-left-color: #e11d48; background: #fff1f2; }
+  .bio-section.lipid, .mech-card.basolateral { border-left-color: #059669; background: #ecfdf5; }
+  .bio-section.absorption, .mech-card.apical { border-left-color: #2563eb; background: #eff6ff; }
+  .bio-section h3, .mech-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); }
+  .bio-section ul, .mech-card ul { padding-left: 18px; font-size: 0.9rem; }
+  .bio-section li, .mech-card li { margin-bottom: 4px; }
+  .mech-card p { font-size: 0.9rem; }
+
+  /* 3-Column Comparison */
+  .comparison-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+  @media (max-width: 1120px) { .comparison-grid { grid-template-columns: 1fr; } }
+  .species-column { background: var(--card-bg); border-radius: var(--radius-lg); padding: 18px; border: 1px solid var(--border-color); }
+  .species-column.chicken-col { border-top: 6px solid var(--primary-chicken); }
+  .species-column.pig-col { border-top: 6px solid var(--primary-pig); }
+  .species-column.cow-col { border-top: 6px solid var(--primary-cow); }
+
+  .clinical-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+  .clinical-card { background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-md); padding: 15px; }
+  .clinical-card h4 { color: #92400e; margin-bottom: 6px; font-size: 0.95rem; }
+
+  /* Lesson 2 Specific Controls */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .section-head h2 { font-size: 1.2rem; font-weight: 700; }
+  .section-sub { font-size: 0.86rem; color: var(--text-muted); }
+
+  .tier-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  @media (max-width: 720px) { .tier-selector { grid-template-columns: repeat(2, 1fr); } }
+  .tier-btn {
+    font-family: inherit;
+    background: var(--surface-subtle);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .tier-btn.active { background: var(--navy-dark); color: #ffffff; border-color: var(--navy-dark); }
+  .tier-mult { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #dbeafe; color: #1e40af; margin-top: 4px; }
+  .tier-btn.active .tier-mult { background: #f59e0b; color: #0f172a; }
+
+  .fick-banner {
+    margin-top: 14px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid var(--accent-blue);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .fick-total-badge { background: var(--navy-dark); color: #fbbf24; padding: 7px 14px; border-radius: var(--radius-sm); font-weight: 700; }
+
+  .state-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .state-btn {
+    font-family: inherit;
+    flex: 1;
+    min-width: 170px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border-color);
+    background: var(--surface-subtle);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .state-btn.active-healthy { background: var(--accent-emerald-soft); border-color: var(--accent-emerald); color: #065f46; }
+  .state-btn.active-atrophy { background: var(--accent-rose-soft); border-color: var(--accent-rose); color: #9f1239; }
+
+  .vhcd-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .metric-tile { background: var(--surface-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 9px; text-align: center; }
+  .metric-tile .lbl { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+  .metric-tile .val { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+
+  .nut-tab {
+    font-family: inherit;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border-color);
+    background: var(--surface-subtle);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .nut-tab.active-hexose { background: #fffbeb; border-color: #d97706; color: #92400e; }
+  .nut-tab.active-peptide { background: #fff1f2; border-color: #e11d48; color: #9f1239; }
+  .nut-tab.active-lipid { background: #ecfdf5; border-color: #059669; color: #065f46; }
+
+  .sub-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 9px 12px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+  }
+  .pill-btn {
+    font-family: inherit;
+    padding: 5px 11px;
+    border-radius: 99px;
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill-btn.active { background: var(--navy-dark); color: #ffffff; border-color: var(--navy-dark); }
+
+  .transporter-node { cursor: pointer; transition: filter 0.2s ease; }
+  .transporter-node:hover { filter: brightness(1.08) drop-shadow(0 2px 6px rgba(15, 23, 42, 0.25)); }
+  .transporter-node.focused rect, .transporter-node.focused ellipse { stroke: #fbbf24 !important; stroke-width: 3px !important; }
+
+  @keyframes flowApicalToCytosol {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translate(195px, 0); opacity: 0; }
+  }
+  @keyframes flowCytosolToPortal {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translate(230px, -18px); opacity: 0; }
+  }
+  @keyframes flowCytosolToLacteal {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translate(230px, 48px); opacity: 0; }
+  }
+  @keyframes pumpNaOut {
+    0% { transform: translate(0, 0); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(95px, 0); opacity: 0; }
+  }
+  .anim-particle { animation-iteration-count: infinite; animation-timing-function: linear; }
+  .animations-paused .anim-particle { animation-play-state: paused !important; }
+
+  .antag-box { border: 1px solid #fecdd3; background: #fff1f2; border-radius: var(--radius-md); padding: 12px 14px; margin-top: 10px; }
+  .slider-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .slider-row input[type="range"] { flex: 1; accent-color: #e11d48; cursor: pointer; }
+  .bar-meter { height: 11px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+  .bar-fill { height: 100%; transition: width 0.25s ease; }
+
+  /* Tables & Quizzes */
+  .table-wrap { overflow-x: auto; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+  table.data-table th { background: #f1f5f9; padding: 11px 13px; font-weight: 700; border-bottom: 2px solid var(--border-color); white-space: nowrap; }
+  table.data-table td { padding: 10px 13px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+  table.data-table tr:hover td { background: #f8fafc; }
+
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; }
+  .tag-active { background: #dbeafe; color: #1e40af; }
+  .tag-passive { background: #ede9fe; color: #5b21b6; }
+  .tag-proton { background: #fce7f3; color: #9d174d; }
+  .tag-lipid { background: #d1fae5; color: #065f46; }
+
+  .quiz-item { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; background: #ffffff; }
+  .quiz-q { font-weight: 700; font-size: 0.96rem; margin-bottom: 10px; }
+  .quiz-opts { display: grid; gap: 7px; }
+  .quiz-opt {
+    font-family: inherit;
+    text-align: left;
+    padding: 9px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--surface-subtle);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent-blue); background: #eff6ff; }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .quiz-fb { margin-top: 9px; padding: 9px 13px; border-radius: var(--radius-sm); font-size: 0.87rem; display: none; }
+  .quiz-fb.show { display: block; }
+  .quiz-fb.ok { background: #f0fdf4; border-left: 4px solid #16a34a; color: #14532d; }
+  .quiz-fb.err { background: #fef2f2; border-left: 4px solid #dc2626; color: #7f1d1d; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- MASTER HEADER WITH TWO-LESSON SWITCHER -->
+  <header class="master-header">
+    <div class="master-top">
+      <div>
+        <h1>สื่อการสอนอินเทอร์แอคทีฟ: สรีรวิทยาการย่อยอาหารและการดูดซึมระดับเซลล์</h1>
+        <p>รวมครบทั้ง 2 บทเรียนในไฟล์เดียว — สลับระหว่างระบบทางเดินอาหารเชิงเปรียบเทียบ (ไก่–สุกร–โค) และกลไกตัวขนส่งสารอาหารระดับเซลล์ (Enterocytes)</p>
+      </div>
+    </div>
+
+    <div class="chapter-switcher" role="tablist" aria-label="เลือกบทเรียนหลัก">
+      <button type="button" class="chapter-btn active" id="btn-chap-1" onclick="switchChapter(1)">
+        <span class="chapter-tag">บทเรียนที่ 1 • Comparative GI Physiology</span>
+        <span class="chapter-title">สรีรวิทยาและชีวเคมีทางเดินอาหาร: ไก่ vs สุกร vs โค</span>
+        <span class="chapter-desc">แผนภาพกายวิภาค 10 ส่วนของไก่ สุกร และโค 4 กระเพาะ ค่า pH เอนไซม์ การหมักรูเมน และโหมดเทียบ 3 ชนิด</span>
+      </button>
+      <button type="button" class="chapter-btn" id="btn-chap-2" onclick="switchChapter(2)">
+        <span class="chapter-tag">บทเรียนที่ 2 • Nutrient Absorption Kinetics</span>
+        <span class="chapter-title">ชีวฟิสิกส์และกลไกระดับเซลล์ของการดูดซึมสารอาหาร</span>
+        <span class="chapter-desc">การขยายพื้นที่ผิว 3 ระดับ พลศาสตร์ VH:CD ratio และตัวขนส่ง SGLT1, GLUT5/2, PepT1, Chylomicrons vs Portomicrons</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- LESSON 1: COMPARATIVE DIGESTIVE PHYSIOLOGY (CHICKEN VS PIG VS COW)    -->
+  <!-- ===================================================================== -->
+  <div id="chapter-1-wrap" class="lesson-wrapper active">
+    <div class="subnav-bar">
+      <div class="controls-bar" role="tablist" aria-label="เลือกชนิดสัตว์หรือโหมดเปรียบเทียบ">
+        <button type="button" class="mode-btn active-chicken" id="btn-mode-chicken" onclick="setL1Mode('chicken')">🐔 ไก่ (Avian 10 ส่วน)</button>
+        <button type="button" class="mode-btn" id="btn-mode-pig" onclick="setL1Mode('pig')">🐖 สุกร (Monogastric)</button>
+        <button type="button" class="mode-btn" id="btn-mode-cow" onclick="setL1Mode('cow')">🐄 โค (Ruminant)</button>
+        <button type="button" class="mode-btn" id="btn-mode-compare" onclick="setL1Mode('compare')">⚖️ เปรียบเทียบ 3 ชนิด</button>
+        <button type="button" class="mode-btn" id="btn-mode-quiz" onclick="setL1Mode('quiz')">📝 ตารางสรุป & แบบทดสอบ (บทที่ 1)</button>
+      </div>
+      <span style="font-size:0.82rem; color:var(--text-muted);">💡 กดปุ่มลูกศร ◀ ▶ บนคีย์บอร์ดเพื่อเลื่อนสถานีได้</span>
+    </div>
+
+    <!-- Station Pathway Bar -->
+    <section class="pathway-section" id="l1-pathway-bar">
+      <div class="pathway-header">
+        <strong style="font-size:1.02rem;">📍 เส้นทางการเคลื่อนที่ของอาหารตามลำดับอวัยวะ</strong>
+        <div class="sim-toolbar">
+          <button type="button" class="tool-btn" onclick="stepL1Station(-1)">◀ ก่อนหน้า</button>
+          <button type="button" class="tool-btn primary" id="btn-l1-autoplay" onclick="toggleL1AutoPlay()">▶ จำลองการเดินทางอัตโนมัติ</button>
+          <button type="button" class="tool-btn" onclick="stepL1Station(1)">ถัดไป ▶</button>
+        </div>
+      </div>
+      <div class="station-nodes" id="l1-station-nodes"></div>
+    </section>
+
+    <!-- Single Species View -->
+    <div class="main-grid" id="l1-single-view">
+      <div class="card" style="margin-bottom:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+          <h3 id="l1-diagram-title" style="font-size:1.08rem;">แผนภาพกายวิภาคทางเดินอาหาร</h3>
+          <span style="font-size:0.8rem; color:var(--text-muted);">คลิกที่อวัยวะในภาพได้โดยตรง</span>
+        </div>
+        <div class="svg-container" id="l1-svg-box"></div>
+
+        <div class="quick-metrics">
+          <div class="q-metric">
+            <div class="q-metric-label">⏱️ ระยะเวลาที่อาหารพัก/ผ่าน</div>
+            <div class="q-metric-val" id="l1-transit">ไม่กี่วินาที</div>
+          </div>
+          <div class="q-metric">
+            <div class="q-metric-label">🔬 กลไกการย่อยหลัก</div>
+            <div id="l1-dig-modes" style="margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div class="ph-meter-box">
+          <div class="ph-header">
+            <span>ระดับความเป็นกรด-ด่างในอวัยวะนี้ (Luminal pH)</span>
+            <span id="l1-ph-text" style="color:var(--accent-blue);">pH 6.5 – 7.0</span>
+          </div>
+          <div class="ph-scale-bar">
+            <div class="ph-marker" id="l1-ph-pin" style="left:60%;">6.8</div>
+          </div>
+          <div class="ph-labels">
+            <span>1.0 (กรดแก่ - HCl)</span>
+            <span>4.0 (กรดอ่อน)</span>
+            <span>7.0 (เป็นกลาง)</span>
+            <span>8.5 (ด่างอ่อน - NaHCO₃)</span>
+          </div>
+        </div>
+
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-left:5px solid #f59e0b; padding:12px 14px; border-radius:10px; font-size:0.9rem;">
+          <strong style="color:#92400e;">🎯 จุดเน้นทางสรีรวิทยาและคลินิก:</strong>
+          <p id="l1-takeaway" style="margin-top:4px; color:#334155;"></p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="organ-badge-header">
+          <div>
+            <h2 id="l1-organ-th" style="font-size:1.32rem;">จะงอยปากและช่องปาก</h2>
+            <span id="l1-organ-en" style="font-size:0.88rem; color:var(--text-muted);">Beak & Oral Cavity</span>
+          </div>
+          <div class="ph-big-tag" id="l1-ph-badge">pH 6.5 – 7.0</div>
+        </div>
+
+        <div class="bio-filter-bar">
+          <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">กรองหมวดชีวเคมี:</span>
+          <button type="button" class="bio-filter-btn active" data-sec="all" onclick="setL1BioFilter('all')">ทั้งหมด</button>
+          <button type="button" class="bio-filter-btn" data-sec="enzymes" onclick="setL1BioFilter('enzymes')">🧪 เอนไซม์</button>
+          <button type="button" class="bio-filter-btn" data-sec="carbs" onclick="setL1BioFilter('carbs')">🌾 คาร์โบไฮเดรต</button>
+          <button type="button" class="bio-filter-btn" data-sec="protein" onclick="setL1BioFilter('protein')">🥩 โปรตีน</button>
+          <button type="button" class="bio-filter-btn" data-sec="lipid" onclick="setL1BioFilter('lipid')">💧 ไขมัน</button>
+          <button type="button" class="bio-filter-btn" data-sec="absorption" onclick="setL1BioFilter('absorption')">🩸 การดูดซึม</button>
+        </div>
+
+        <div class="bio-section enzymes" data-sec-box="enzymes">
+          <h3>🧪 เอนไซม์ สารคัดหลั่ง และจุลินทรีย์</h3>
+          <ul id="l1-list-enzymes"></ul>
+        </div>
+        <div class="bio-section carbs" data-sec-box="carbs">
+          <h3>🌾 การเปลี่ยนรูปคาร์โบไฮเดรต</h3>
+          <ul id="l1-list-carbs"></ul>
+        </div>
+        <div class="bio-section protein" data-sec-box="protein">
+          <h3>🥩 การเปลี่ยนรูปโปรตีนและไนโตรเจน</h3>
+          <ul id="l1-list-protein"></ul>
+        </div>
+        <div class="bio-section lipid" data-sec-box="lipid">
+          <h3>💧 การเปลี่ยนรูปไขมัน</h3>
+          <ul id="l1-list-lipid"></ul>
+        </div>
+        <div class="bio-section absorption" data-sec-box="absorption" style="margin-bottom:0;">
+          <h3>🩸 ผลผลิตสุดท้ายและการดูดซึม</h3>
+          <ul id="l1-list-absorption"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Column Comparison View -->
+    <div id="l1-compare-view" style="display:none;">
+      <div class="comparison-grid">
+        <div class="species-column chicken-col" id="l1-comp-chicken"></div>
+        <div class="species-column pig-col" id="l1-comp-pig"></div>
+        <div class="species-column cow-col" id="l1-comp-cow"></div>
+      </div>
+    </div>
+
+    <!-- Summary Table & Quiz View (Lesson 1) -->
+    <div id="l1-quiz-view" style="display:none;">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>📊 ตารางสรุปสรีรวิทยาทางเดินอาหารไก่ทั้ง 10 ส่วน</h2>
+            <p class="section-sub">คลิกที่แถวใดก็ได้เพื่อเปิดดูแผนภาพกายวิภาคและชีวเคมีของอวัยวะนั้นทันที</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ลำดับ</th>
+                <th>อวัยวะ (ไทย / อังกฤษ)</th>
+                <th>ค่า pH</th>
+                <th>ระยะเวลาผ่าน</th>
+                <th>กลไกหลัก</th>
+                <th>เอนไซม์ / สารคัดหลั่งสำคัญ</th>
+                <th>หน้าที่เด่นทางสรีรวิทยา</th>
+              </tr>
+            </thead>
+            <tbody id="l1-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>📝 แบบทดสอบความเข้าใจบทที่ 1: สรีรวิทยาการย่อยเปรียบเทียบ (ไก่–สุกร–โค)</h2>
+            <p class="section-sub">เลือกคำตอบเพื่อตรวจและอ่านคำอธิบายทางสรีรวิทยา</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="l1-quiz-score" style="font-weight:700; color:var(--navy-mid);">คะแนน: 0 / 6</span>
+            <button type="button" class="tool-btn primary" onclick="resetL1Quiz()">เริ่มทำใหม่</button>
+          </div>
+        </div>
+        <div id="l1-quiz-container"></div>
+      </div>
+    </div>
+
+    <!-- Clinical Correlations for Lesson 1 -->
+    <section class="card" style="margin-bottom:0;">
+      <h3 style="font-size:1.12rem; color:var(--navy-dark);">📌 ประเด็นเชื่อมโยงทางคลินิกและการจัดการอาหารสัตว์ (ไก่ vs สุกร vs โค)</h3>
+      <div class="clinical-grid">
+        <div class="clinical-card">
+          <h4>1. สมดุลกลูโคส & การย่อยน้ำตาล</h4>
+          <p style="font-size:0.87rem;"><strong>ไก่:</strong> ย่อยแป้งเป็นกลูโคสได้ดีแต่ไม่มีเอนไซม์ Lactase • <strong>สุกร:</strong> ดูดซึมกลูโคสโดยตรง (ลูกสุกรหย่านมต้องระวังค่า ABC-4 สูงในกากถั่วเหลือง/หินปูน จึงต้องเสริม Acidifiers) • <strong>โค:</strong> สร้างกลูโคสใหม่ที่ตับจาก <strong>Propionate</strong> (60–70%) และช่วยลดการสูญเสียมีเทน (CH<sub>4</sub> 6–12% GE loss)</p>
+        </div>
+        <div class="clinical-card">
+          <h4>2. เมแทบอลิซึมไนโตรเจน & สารต้านโภชนะ</h4>
+          <p style="font-size:0.87rem;"><strong>ไก่:</strong> ขับกรดยูริกสีขาวทาง Cloaca และพัดย้อนเข้าไส้ตันคู่ • <strong>สุกร & ไก่:</strong> ถั่วเหลืองดิบมี <em>Trypsin Inhibitor</em> ไปล็อก Trypsin ทำให้เกิดตับอ่อนโต (Pancreatic hypertrophy) • <strong>โค:</strong> จุลินทรีย์เปลี่ยน NPN/ยูเรีย เป็น MCP แล้วส่งไปย่อยด้วย <strong>Lysozyme</strong> และ Pepsin ที่ Abomasum</p>
+        </div>
+        <div class="clinical-card">
+          <h4>3. การเปลี่ยนรูปและการดูดซึมไขมัน</h4>
+          <p style="font-size:0.87rem;"><strong>ไก่:</strong> ดูดซึมไขมันเป็น <strong>Portomicrons</strong> เข้าหลอดเลือดดำพอร์ทัลตรงสู่ตับ • <strong>สุกร:</strong> สร้าง <strong>Chylomicrons</strong> เข้าท่อน้ำเหลือง • <strong>โค:</strong> เกิด <strong>Biohydrogenation</strong> ในรูเมนเปลี่ยนกรดไขมันไม่อิ่มตัวเป็น Stearic acid และใช้ Lysolecithin สร้างไมเซลล์</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LESSON 2: CELLULAR NUTRIENT ABSORPTION KINETICS (4.1 & 4.2)           -->
+  <!-- ===================================================================== -->
+  <div id="chapter-2-wrap" class="lesson-wrapper">
+    <div class="subnav-bar">
+      <div class="controls-bar" role="tablist" aria-label="เลือกหัวข้อการดูดซึมสารอาหาร">
+        <button type="button" class="mode-btn active-l2" id="nav-l2-surface" onclick="switchL2Module('surface')">
+          1. พื้นที่ผิว 3 ระดับ & Crypt–Villus (4.1)
+        </button>
+        <button type="button" class="mode-btn" id="nav-l2-transporters" onclick="switchL2Module('transporters')">
+          2. จำลองตัวขนส่งระดับโมเลกุล Enterocyte (4.2)
+        </button>
+        <button type="button" class="mode-btn" id="nav-l2-summary" onclick="switchL2Module('summary')">
+          3. ตารางสรุป & แบบทดสอบ (บทที่ 2)
+        </button>
+      </div>
+      <button type="button" class="tool-btn" onclick="switchChapter(1)">⬅ กลับไปดูบทที่ 1 (การย่อย ไก่–สุกร–โค)</button>
+    </div>
+
+    <!-- L2 Module 1: 4.1 Surface Area & Crypt-Villus -->
+    <section id="l2-mod-surface">
+      <div class="two-col-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="section-head">
+            <div>
+              <h2>4.1 สถาปัตยกรรมขยายพื้นที่ผิว 3 ระดับของลำไส้เล็ก (Jejunum & Ileum)</h2>
+              <p class="section-sub">คลิกเลือกแต่ละระดับเพื่อดูการขยายพื้นที่ผิวตามกฎการแพร่ของฟิก (Fick's Law of Diffusion)</p>
+            </div>
+          </div>
+
+          <div class="tier-selector">
+            <button type="button" class="tier-btn" data-tier="0" onclick="selectSurfaceTier(0)">
+              <div style="font-size:0.75rem; opacity:0.8;">ฐานอ้างอิง</div>
+              <div style="font-weight:700; font-size:0.88rem;">ท่อทรงกระบอกเรียบ</div>
+              <span class="tier-mult">1×</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="1" onclick="selectSurfaceTier(1)">
+              <div style="font-size:0.75rem; opacity:0.8;">ระดับที่ 1</div>
+              <div style="font-weight:700; font-size:0.88rem;">Circular folds</div>
+              <span class="tier-mult">×3 เท่า</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="2" onclick="selectSurfaceTier(2)">
+              <div style="font-size:0.75rem; opacity:0.8;">ระดับที่ 2</div>
+              <div style="font-weight:700; font-size:0.88rem;">วิลไล (Villi)</div>
+              <span class="tier-mult">×10 เท่า (รวม 30×)</span>
+            </button>
+            <button type="button" class="tier-btn active" data-tier="3" onclick="selectSurfaceTier(3)">
+              <div style="font-size:0.75rem; opacity:0.8;">ระดับที่ 3</div>
+              <div style="font-weight:700; font-size:0.88rem;">Microvilli (ขอบแปรง)</div>
+              <span class="tier-mult">×20 เท่า (300–600×)</span>
+            </button>
+          </div>
+
+          <div class="atlas-box" id="surface-svg-box"></div>
+
+          <div class="fick-banner">
+            <div>
+              <strong id="tier-detail-title" style="color:#1e3a8a; font-size:0.96rem;"></strong>
+              <p id="tier-detail-desc" style="font-size:0.86rem; color:#334155; margin-top:2px;"></p>
+            </div>
+            <div class="fick-total-badge" id="tier-total-badge"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="section-head">
+            <div>
+              <h2>พลศาสตร์การผลัดเซลล์วิลไล (Crypt–Villus Axis & VH:CD Ratio)</h2>
+              <p class="section-sub">เปรียบเทียบการผลัดเซลล์ปกติ (อายุขัย 3–5 วัน) กับภาวะวิลไลฝ่อตัวหลังหย่านม/ติดเชื้อไวรัส</p>
+            </div>
+          </div>
+
+          <div class="state-switch">
+            <button type="button" class="state-btn active-healthy" id="btn-cv-healthy" onclick="setCryptVillusState('healthy')">
+              ✅ สภาวะปกติ (Healthy Mucosa)
+            </button>
+            <button type="button" class="state-btn" id="btn-cv-atrophy" onclick="setCryptVillusState('atrophy')">
+              ⚠️ วิลไลฝ่อตัว (PEDV / Rotavirus / แพ้ถั่วเหลือง)
+            </button>
+          </div>
+
+          <div class="atlas-box" id="crypt-villus-svg-box"></div>
+
+          <div class="vhcd-metrics">
+            <div class="metric-tile">
+              <div class="lbl">ความสูงวิลไล (VH)</div>
+              <div class="val" id="cv-vh-val"></div>
+            </div>
+            <div class="metric-tile">
+              <div class="lbl">ความลึกหลุม (CD)</div>
+              <div class="val" id="cv-cd-val"></div>
+            </div>
+            <div class="metric-tile">
+              <div class="lbl">สัดส่วน VH : CD</div>
+              <div class="val" id="cv-ratio-val"></div>
+            </div>
+          </div>
+
+          <div class="mech-card clinical" id="cv-explanation-box" style="margin-bottom:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- L2 Module 2: 4.2 Enterocyte Molecular Transporters -->
+    <section id="l2-mod-transporters" style="display:none;">
+      <div class="subnav-bar">
+        <div class="controls-bar">
+          <button type="button" class="nut-tab active-hexose" id="tab-hexose" onclick="setNutrientMode('hexose')">
+            1. น้ำตาลโมโนแซ็กคาไรด์ (SGLT1 / GLUT5 / GLUT2)
+          </button>
+          <button type="button" class="nut-tab" id="tab-peptide" onclick="setNutrientMode('peptide')">
+            2. กรดอะมิโน & เปปไทด์สายสั้น (PepT1 & ระบบ b⁰'⁺)
+          </button>
+          <button type="button" class="nut-tab" id="tab-lipid" onclick="setNutrientMode('lipid')">
+            3. ลิพิด: Chylomicrons (สุกร/โค) vs Portomicrons (ไก่/เป็ด)
+          </button>
+        </div>
+        <button type="button" class="tool-btn primary" id="btn-toggle-anim" onclick="toggleParticleAnim()">⏸ หยุดแอนิเมชันชั่วคราว</button>
+      </div>
+
+      <div class="enterocyte-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="sub-controls-row" id="sub-controls-bar"></div>
+          <div class="atlas-box" id="enterocyte-svg-container"></div>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:0.8rem; color:var(--text-muted);">
+            <span>💡 คลิกที่โปรตีนตัวขนส่งบนเยื่อหุ้มเซลล์เพื่อไฮไลต์กลไกจำเพาะ</span>
+            <span>ทิศทาง: <strong>Lumen ➔ Apical ➔ Cytosol ➔ Basolateral ➔ เลือด/น้ำเหลือง</strong></span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;" id="transporter-details-panel"></div>
+      </div>
+    </section>
+
+    <!-- L2 Module 3: Summary Table & Quiz -->
+    <section id="l2-mod-summary" style="display:none;">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>ตารางสรุปกลไกตัวขนส่งสารอาหารผ่านผนังลำไส้เล็ก (Enterocyte Transport Matrix)</h2>
+            <p class="section-sub">เปรียบเทียบตัวขนส่งฝั่ง Apical, กระบวนการภายในเซลล์, ฝั่ง Basolateral และเส้นทางลำเลียงออกจากวิลไล</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>สารอาหาร (Monomers)</th>
+                <th>ด่านที่ 1: Apical Membrane</th>
+                <th>กลไกและแรงขับดันพลังงาน</th>
+                <th>ภายใน Enterocyte</th>
+                <th>ด่านที่ 2: Basolateral Exit</th>
+                <th>เส้นทางลำเลียงหลังดูดซึม</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>D-Glucose & D-Galactose</strong></td>
+                <td><strong>SGLT1</strong> (2 Na<sup>+</sup> : 1 Hexose)</td>
+                <td><span class="tag tag-active">Secondary Active</span> อาศัยความชัน Na<sup>+</sup> จากปั๊ม Na<sup>+</sup>/K<sup>+</sup>-ATPase</td>
+                <td>เคลื่อนผ่านไซโทซอลในรูปน้ำตาลเดี่ยว</td>
+                <td><strong>GLUT2</strong></td>
+                <td>หลอดเลือดฝอย ➔ <strong>Hepatic portal vein</strong> ➔ ตับ</td>
+              </tr>
+              <tr>
+                <td><strong>D-Fructose</strong></td>
+                <td><strong>GLUT5</strong></td>
+                <td><span class="tag tag-passive">Facilitated Diffusion</span> ไม่ใช้ Na<sup>+</sup> และไม่เสีย ATP</td>
+                <td>เคลื่อนผ่านไซโทซอล</td>
+                <td><strong>GLUT2</strong></td>
+                <td>หลอดเลือดฝอย ➔ <strong>Hepatic portal vein</strong> ➔ ตับ</td>
+              </tr>
+              <tr>
+                <td><strong>Di- & Tripeptides</strong> (60–70%)</td>
+                <td><strong>PepT1</strong> (H<sup>+</sup> cotransport)</td>
+                <td><span class="tag tag-proton">H<sup>+</sup> Gradient</span> เร็วกว่า ประหยัด ATP และลดการแย่งจับ</td>
+                <td>ถูก <strong>Cytosolic peptidases</strong> ตัดเป็นกรดอะมิโนเดี่ยว</td>
+                <td>ตัวพากรดอะมิโนฝั่ง Basolateral</td>
+                <td>หลอดเลือดฝอย ➔ <strong>Hepatic portal vein</strong> ➔ ตับ</td>
+              </tr>
+              <tr>
+                <td><strong>Free Amino Acids</strong> (Lys, Arg, Cys)</td>
+                <td>ระบบจำเพาะ เช่น <strong>b<sup>0,+</sup></strong></td>
+                <td><span class="tag tag-active">Na<sup>+</sup>-dep / indep</span> เสี่ยงเกิด <em>Amino Acid Antagonism</em></td>
+                <td>กรดอะมิโนอิสระในไซโทซอล</td>
+                <td>ตัวพากรดอะมิโนฝั่ง Basolateral</td>
+                <td>หลอดเลือดฝอย ➔ <strong>Hepatic portal vein</strong> ➔ ตับ</td>
+              </tr>
+              <tr>
+                <td><strong>SCFAs & MCFAs</strong> (&lt; 12 C)</td>
+                <td>แพร่ผ่านเยื่อหุ้มเซลล์โดยตรง</td>
+                <td><span class="tag tag-passive">Simple Diffusion</span> ละลายน้ำบางส่วน ไม่ประกอบร่างใหม่</td>
+                <td>ทะลุผ่านเซลล์โดยไม่เข้า Smooth ER</td>
+                <td>แพร่สู่หลอดเลือดฝอยโดยตรง</td>
+                <td><strong>Hepatic portal vein</strong> ➔ ตับ (พลังงานด่วนในลูกสุกร)</td>
+              </tr>
+              <tr>
+                <td><strong>LCFAs (≥ 14 C) & 2-MAG</strong> (สุกร/โค)</td>
+                <td><strong>Mixed Micelles (4–6 nm)</strong> (น้ำดีดูดกลับที่ Ileum 95%)</td>
+                <td><span class="tag tag-lipid">Re-esterification</span> ที่ Smooth ER + <strong>Apo B-48</strong></td>
+                <td>สร้างเป็น <strong>Chylomicrons (80–500 nm)</strong></td>
+                <td>Exocytosis ออกด้านข้างเซลล์</td>
+                <td>ท่อน้ำเหลือง <strong>Central lacteal</strong> ➔ Thoracic duct (ไม่ผ่านตับด่านแรก)</td>
+              </tr>
+              <tr>
+                <td><strong>LCFAs (≥ 14 C) & 2-MAG</strong> (ไก่/เป็ด)</td>
+                <td><strong>Mixed Micelles (4–6 nm)</strong></td>
+                <td><span class="tag tag-lipid">Re-esterification</span> ที่ Smooth ER</td>
+                <td>สร้างเป็นอนุภาค <strong>Portomicrons</strong></td>
+                <td>ผ่านรูเปิดกว้างของหลอดเลือดฝอย</td>
+                <td><strong>Hepatic portal vein ➔ ตับโดยตรง</strong> (เสี่ยงเกิดไขมันพอกตับแตก)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-head">
+          <div>
+            <h2>📝 แบบทดสอบความเข้าใจบทที่ 2: ชีวฟิสิกส์การดูดซึมระดับเซลล์</h2>
+            <p class="section-sub">เลือกคำตอบที่ถูกต้องเพื่อตรวจสอบความเข้าใจ</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="l2-quiz-score" style="font-weight:700; color:var(--navy-mid);">คะแนน: 0 / 5</span>
+            <button type="button" class="tool-btn primary" onclick="resetL2Quiz()">เริ่มทำใหม่</button>
+          </div>
+        </div>
+        <div id="l2-quiz-container"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   MASTER CHAPTER SWITCHING
+   ========================================================================= */
+let activeChapter = 1;
+
+function switchChapter(chap) {
+  activeChapter = chap;
+  if (chap !== 1) stopL1AutoPlay();
+
+  document.getElementById('btn-chap-1').classList.toggle('active', chap === 1);
+  document.getElementById('btn-chap-2').classList.toggle('active', chap === 2);
+  document.getElementById('chapter-1-wrap').classList.toggle('active', chap === 1);
+  document.getElementById('chapter-2-wrap').classList.toggle('active', chap === 2);
+}
+
+/* =========================================================================
+   LESSON 1 DATA & LOGIC: CHICKEN (10) VS PIG (5) VS COW (5)
+   ========================================================================= */
+const MODE_BADGE_MAP = {
+  mech: { label: "เชิงกล (Mechanical)", cls: "dig-mech" },
+  chem: { label: "ทางเคมี (Chemical)", cls: "dig-chem" },
+  micro: { label: "จุลินทรีย์ (Microbial)", cls: "dig-micro" }
+};
+
+const digestiveData = {
+  chicken: {
+    speciesName: "ไก่ (Avian — สัตว์ปีก ครบทั้ง 10 ส่วน)",
+    stations: [
+      {
+        step: "ส่วนที่ 1", nameTh: "จะงอยปากและช่องปาก (Beak & Oral Cavity)", nameEn: "Prehension & Mucin Lubrication",
+        phText: "pH 6.5 – 7.0", phVal: 6.8, transit: "ไม่กี่วินาที", modes: ["mech"],
+        takeaway: "ไก่ไม่มีฟันและไม่มีเพดานอ่อน ใช้จะงอยปากจิกอาหารและลิ้นแข็งดันลงคอหอย เวลาดื่มน้ำต้องเงยหัวขึ้นตามแรงโน้มถ่วง",
+        enzymes: ["<strong>เมือก (Mucin):</strong> หล่อลื่นก้อนอาหารให้กลืนง่าย", "<strong>Salivary α-amylase:</strong> มีน้อยมาก แทบไม่เกิดการย่อยในปาก"],
+        carbs: ["ยังไม่มีการย่อยแป้งอย่างมีนัยสำคัญในช่องปาก"],
+        protein: ["ไม่มีการย่อยโปรตีนทางเคมีหรือการเคี้ยวด้วยฟัน"],
+        lipid: ["ไม่มีการย่อยไขมันในช่องปาก"],
+        absorption: ["ไม่มีการดูดซึมสารอาหารในช่องปาก"]
+      },
+      {
+        step: "ส่วนที่ 2", nameTh: "หลอดอาหารและกระเพาะพัก (Crop)", nameEn: "Feed Storage, Moistening & Lactobacilli Fermentation",
+        phText: "pH 4.5 – 5.5", phVal: 5.0, transit: "1 – 4 ชั่วโมง", modes: ["micro", "chem"],
+        takeaway: "กระเพาะพักเก็บสำรองอาหารให้อ่อนนุ่ม มีแบคทีเรีย Lactobacillus หมักน้ำตาลสร้างกรดแลกติกช่วยยับยั้งเชื้อ Salmonella",
+        enzymes: ["<strong>แบคทีเรีย <em>Lactobacillus</em> spp.:</strong> หมักสร้างกรดแลกติกลดค่า pH", "<strong>เอนไซม์ Phytase จากพืช/อาหารเสริม:</strong> ทำงานได้ดีในสภาพชื้นและกรดอ่อนของกระเพาะพัก"],
+        carbs: ["หมักน้ำตาลและแป้งบางส่วนได้กรดแลกติก (Lactic acid)"],
+        protein: ["โปรตีนพองตัวและอ่อนนุ่มลง เตรียมพร้อมรับกรดในกระเพาะจริง"],
+        lipid: ["ไม่มีการย่อยไขมันอย่างมีนัยสำคัญ"],
+        absorption: ["ดูดซึมกรดอินทรีย์ได้เล็กน้อย ระวังภาวะกระเพาะพักอัดแน่น (Crop impaction) หากขาดน้ำหรือกินหญ้าแห้งยาว"]
+      },
+      {
+        step: "ส่วนที่ 3", nameTh: "กระเพาะจริง (Proventriculus)", nameEn: "Glandular Stomach — HCl & Pepsinogen Secretion",
+        phText: "pH 1.5 – 2.5", phVal: 2.0, transit: "10 – 30 นาที", modes: ["chem"],
+        takeaway: "สัตว์ปีกใช้เซลล์ Oxynticopeptic cell ชนิดเดียวหลั่งทั้งกรด HCl (ผ่านปั๊มโปรตอน) และ Pepsinogen แต่อาหารไหลผ่านลงสู่กึ๋นอย่างรวดเร็ว",
+        enzymes: ["<strong>กรดเกลือ (HCl):</strong> กดค่า pH ลงเหลือ 1.5–2.5", "<strong>Pepsinogen:</strong> ถูกกรดกระตุ้นแบบ Autocatalytic cleavage เป็น <strong>Pepsin</strong>"],
+        carbs: ["สภาพกรดจัดหยุดฤทธิ์อะไมเลสจากน้ำลาย"],
+        protein: ["คลายเกลียวโปรตีน (Denaturation) ด้วย HCl และเริ่มตัดสายโปรตีนด้วย Pepsin"],
+        lipid: ["ยังไม่มีเอนไซม์ย่อยไขมันหลักทำงาน"],
+        absorption: ["ไม่มีการดูดซึมสารอาหารหลัก"]
+      },
+      {
+        step: "ส่วนที่ 4", nameTh: "กระเพาะบด / กึ๋น (Gizzard / Ventriculus)", nameEn: "Muscular Grinding Mill (< 0.1 mm) & Gastroduodenal Reflux",
+        phText: "pH 2.0 – 3.5", phVal: 2.6, transit: "30 – 90 นาที", modes: ["mech", "chem"],
+        takeaway: "ทำหน้าที่เหมือนโรงสีลูกหมู (Ball mill) มีชั้นแข็ง Koilin ร่วมกับกรวดบดอนุภาคอาหารให้เล็กกว่า 0.1 mm พร้อมมี Reverse peristalsis รับน้ำย่อยย้อนจากดูโอดีนัม",
+        enzymes: ["<strong>ชั้น Koilin layer:</strong> โปรตีนเชื่อมขวางโพลีแซ็กคาไรด์ทนกรดและแรงเสียดสี", "<strong>HCl และ Pepsin จากกระเพาะจริง:</strong> ออกฤทธิ์ย่อยโปรตีนเต็มที่ขณะกึ๋นบดคลุกเคล้า"],
+        carbs: ["บดทำลายผนังเซลล์ธัญพืชจนขนาดเล็กกว่า 0.1 mm เพิ่มพื้นที่ผิวให้เอนไซม์ตับอ่อน"],
+        protein: ["Pepsin ย่อยโปรตีนเป็น Polypeptides สายสั้น พร้อมบีบตัวย้อนกลับไประหว่างกึ๋นและกระเพาะจริง"],
+        lipid: ["แรงบดและเกลือน้ำดีที่ไหลย้อนมาจากดูโอดีนัมช่วยตีไขมันให้กระจายตัว"],
+        absorption: ["กึ๋นควบคุมจังหวะการปล่อยอาหาร (เยื่อใยโครงสร้างหยาบเล็กน้อยช่วยกระตุ้นกึ๋นให้พัฒนาแข็งแรง)"]
+      },
+      {
+        step: "ส่วนที่ 5", nameTh: "ลำไส้เล็กส่วนต้น (Duodenum Loop)", nameEn: "Secretin/CCK & Zymogen Activation Cascade",
+        phText: "pH 5.7 – 6.0", phVal: 5.85, transit: "15 – 30 นาที", modes: ["chem"],
+        takeaway: "ฮอร์โมน Secretin กระตุ้นการหลั่ง NaHCO₃ และ CCK กระตุ้นน้ำดีกับเอนไซม์ตับอ่อน โดยมี Enterokinase เป็นสวิตช์หลักเปลี่ยน Trypsinogen เป็น Trypsin",
+        enzymes: ["<strong>Secretin & CCK:</strong> กระตุ้น NaHCO<sub>3</sub> น้ำดี และซิโมเจนจากตับอ่อน", "<strong>Enterokinase:</strong> เปิดสวิตช์ Trypsinogen ➔ Trypsin แล้วปลุก Chymotrypsin, Elastase, Carboxypeptidase A/B และ Colipase"],
+        carbs: ["<strong>Pancreatic α-amylase:</strong> ย่อยแป้งเป็น Maltose, Maltotriose และ α-Limit dextrins"],
+        protein: ["ย่อย Polypeptides เป็น Oligopeptides และกรดอะมิโน (ถั่วเหลืองดิบมี Trypsin inhibitor ล็อก Trypsin ทำให้ตับอ่อนโต)"],
+        lipid: ["<strong>เกลือน้ำดี + Lipase/Colipase:</strong> ย่อยไตรกลีเซอไรด์ได้ 2-MAG และกรดไขมันอิสระ (FFAs)"],
+        absorption: ["เริ่มดูดซึมแคลเซียม (Ca<sup>2+</sup>) ฟอสฟอรัส และธาตุเหล็ก (Fe<sup>2+</sup>)"]
+      },
+      {
+        step: "ส่วนที่ 6", nameTh: "ตับ ถุงน้ำดี และตับอ่อน (Liver & Pancreas)", nameEn: "Accessory Organs & Hepatic De Novo Lipogenesis",
+        phText: "pH 7.0 – 8.0", phVal: 7.4, transit: "ส่งท่อเข้าดูโอดีนัม", modes: ["chem"],
+        takeaway: "ตับไก่เป็นแหล่งสังเคราะห์กรดไขมันหลักมากกว่า 90% ของร่างกาย และรับไขมันจากลำไส้ในรูป Portomicrons โดยตรงทางหลอดเลือดดำพอร์ทัล",
+        enzymes: ["<strong>ตับอ่อน:</strong> หลั่ง Amylase, Lipase, Zymogens และฮอร์โมน Glucagon เด่น", "<strong>ตับและถุงน้ำดี:</strong> สร้างกรดน้ำดี Taurocholic acid ช่วยทำละลายไขมันและวิตามิน A, D, E, K"],
+        carbs: ["ตับเปลี่ยนกลูโคสส่วนเกินเป็นกรดไขมัน (De novo lipogenesis)"],
+        protein: ["สังเคราะห์โปรตีนไข่แดง (Vitellogenin) และเปลี่ยนไนโตรเจนส่วนเกินเป็นกรดยูริก (Uric acid)"],
+        lipid: ["รับ Portomicrons จากลำไส้เล็กและส่งออกเป็น VLDL (เสี่ยงเกิดไขมันพอกตับแตกในไก่ไข่)"],
+        absorption: ["รับสารอาหารผ่านระบบหลอดเลือดดำพอร์ทัลตับ"]
+      },
+      {
+        step: "ส่วนที่ 7", nameTh: "ลำไส้เล็กส่วนกลางและปลาย (Jejunum & Ileum)", nameEn: "Brush-Border Digestion & Portomicron Absorption",
+        phText: "pH 6.0 – 7.0", phVal: 6.5, transit: "60 – 120 นาที", modes: ["chem"],
+        takeaway: "ย่อยขั้นสุดท้ายด้วยเอนไซม์ขอบแปรง (ไม่มี Lactase) และดูดซึมผ่านตัวขนส่ง SGLT1, PepT1 และส่งไขมันเข้าหลอดเลือดดำพอร์ทัลในรูป Portomicrons",
+        enzymes: ["<strong>Brush-border enzymes:</strong> Maltase, Isomaltase, Sucrase, Aminopeptidase (ไม่มี Lactase)"],
+        carbs: ["ย่อยน้ำตาลคู่จนได้ Glucose และ Fructose"],
+        protein: ["ย่อยเปปไทด์จนได้กรดอะมิโนอิสระและ Di-/Tripeptides (ดูดซึมผ่าน PepT1 60–70%)"],
+        lipid: ["Mixed micelles นำส่งกรดไขมันเข้า Smooth ER ประกอบเป็น <strong>Portomicrons</strong>"],
+        absorption: ["ดูดซึมน้ำตาล กรดอะมิโน และ Portomicrons เข้าสู่ Hepatic portal vein (ดูรายละเอียดเชิงลึกในบทเรียนที่ 2!)"]
+      },
+      {
+        step: "ส่วนที่ 8", nameTh: "ไส้ตันคู่ (Paired Ceca)", nameEn: "Anaerobic Fermentation & Urinary Nitrogen/Water Recycling",
+        phText: "pH 6.5 – 7.0", phVal: 6.7, transit: "6 – 12 ชั่วโมง", modes: ["micro"],
+        takeaway: "ไส้ตันขนาดใหญ่ 2 ข้างหมักเยื่อใยละลายน้ำและรับปัสสาวะที่พัดย้อนมาจากทวารรวมเพื่อดูดซึมน้ำและอิเล็กโทรไลต์กลับคืน",
+        enzymes: ["<strong>จุลินทรีย์แอนแอโรบิกในไส้ตัน:</strong> สร้าง Cellulase บางส่วนและ Uricase ย่อยกรดยูริก"],
+        carbs: ["หมักเยื่อใยได้ VFAs (Acetate, Propionate, Butyrate) เสริมพลังงาน ~3–5%"],
+        protein: ["ย่อยกรดยูริกที่พัดย้อนมาจากทวารรวมเป็น NH<sub>3</sub> สร้างกรดอะมิโนจุลินทรีย์"],
+        lipid: ["ไม่มีการย่อยไขมันเพิ่มเติม"],
+        absorption: ["ดูดซึมน้ำ อิเล็กโทรไลต์ และ VFAs กลับคืน; ขับมูลไส้ตันข้นสีน้ำตาลเข้มวันละ 1–2 ครั้ง"]
+      },
+      {
+        step: "ส่วนที่ 9", nameTh: "ลำไส้ใหญ่ / ไส้ตรง (Colon / Rectum)", nameEn: "Short Hindgut & Retrograde Peristalsis",
+        phText: "pH 6.8 – 7.2", phVal: 7.0, transit: "15 – 30 นาที", modes: ["micro", "mech"],
+        takeaway: "สั้นมากแต่มีการบีบตัวย้อนกลับ (Anti-peristalsis) พัดปัสสาวะจากทวารรวมย้อนขึ้นไปเข้าไส้ตันคู่เพื่อประหยัดน้ำ",
+        enzymes: ["มีเมือกหล่อลื่น ไม่มีการหลั่งเอนไซม์ย่อยอาหาร"],
+        carbs: ["ลำเลียงกากอาหารหยาบออกสู่ทวารรวม"],
+        protein: ["พัดพาน้ำปัสสาวะที่มีกรดยูริกย้อนเข้าสู่ไส้ตันคู่"],
+        lipid: ["ไม่มีการเปลี่ยนแปลง"],
+        absorption: ["ดูดซึมน้ำและโซเดียม (Na<sup>+</sup>) ขั้นสุดท้าย"]
+      },
+      {
+        step: "ส่วนที่ 10", nameTh: "ทวารรวม (Cloaca & Vent)", nameEn: "Common Chamber (Coprodeum, Urodeum, Proctodeum)",
+        phText: "pH 6.5 – 7.5", phVal: 7.0, transit: "จุดขับถ่ายออก", modes: ["mech"],
+        takeaway: "ทางออกร่วมของทางเดินอาหาร ทางเดินปัสสาวะ และระบบสืบพันธุ์ มูลไก่จึงมีคราบสีขาวของผลึกกรดยูริกปนกับกากอาหารเสมอ",
+        enzymes: ["แบ่งเป็น 3 ห้อง: Coprodeum, Urodeum และ Proctodeum (มี Bursa of Fabricius สร้างภูมิคุ้มกัน B-cell ในลูกไก่)"],
+        carbs: ["ขับกากเยื่อใยเป็นส่วนสีน้ำตาล/เขียวของมูล"],
+        protein: ["ขับผลึกกรดยูริกกึ่งแข็งสีขาว (Uric acid) จากไต"],
+        lipid: ["ไม่มีการย่อยไขมัน"],
+        absorption: ["ส่งปัสสาวะส่วนหนึ่งย้อนกลับเข้าลำไส้ใหญ่เพื่อดูดซึมน้ำกลับ"]
+      }
+    ]
+  },
+  pig: {
+    speciesName: "สุกร (Monogastric — สัตว์กระเพาะเดี่ยว)",
+    stations: [
+      {
+        step: "สถานีที่ 1", nameTh: "ปากและหลอดอาหาร (Mouth)", nameEn: "Mastication & Salivary Secretion",
+        phText: "pH 6.5 – 7.0", phVal: 6.8, transit: "ไม่กี่วินาที – 1 นาที", modes: ["mech", "chem"],
+        takeaway: "บดเคี้ยวลดขนาดอาหารด้วยฟันและคลุกเคล้าน้ำลาย มี Salivary α-amylase ย่อยแป้งได้เล็กน้อยก่อนถูกกรดในกระเพาะยับยั้ง",
+        enzymes: ["<strong>น้ำลาย (Mucin):</strong> หล่อลื่นอาหาร", "<strong>Salivary α-amylase:</strong> ตัดพันธะ α-1,4 ในแป้งช่วงสั้นๆ", "<strong>Lingual lipase:</strong> สำคัญในลูกสุกรดูดนม"],
+        carbs: ["ย่อยแป้งสุกบางส่วนเป็น Dextrins และ Maltose"],
+        protein: ["มีเฉพาะการบดเคี้ยวเชิงกล"],
+        lipid: ["ลูกสุกรดูดนมเริ่มย่อยไขมันนมด้วย Lingual lipase"],
+        absorption: ["ยังไม่มีการดูดซึมสารอาหาร"]
+      },
+      {
+        step: "สถานีที่ 2", nameTh: "กระเพาะอาหาร (Stomach)", nameEn: "H⁺/K⁺-ATPase Proton Pump & Pepsin Activation",
+        phText: "pH 1.5 – 2.5", phVal: 2.0, transit: "2 – 4 ชั่วโมง", modes: ["chem", "mech"],
+        takeaway: "Parietal cells ขับ H⁺ ผ่านปั๊ม H⁺/K⁺-ATPase สร้าง HCl กด pH เหลือ 1.5–2.5 เพื่อปลุก Pepsin (ลูกสุกรหย่านมผลิต HCl ต่ำ จึงต้องระวังวัตถุดิบค่า ABC-4 สูงและเสริม Acidifiers)",
+        enzymes: ["<strong>Parietal cells:</strong> ปั๊ม H<sup>+</sup>/K<sup>+</sup>-ATPase หลั่งกรด HCl", "<strong>Chief cells:</strong> หลั่ง Pepsinogen ➔ ตัดตัวเองเป็น <strong>Pepsin</strong> ที่ pH &lt; 3.0"],
+        carbs: ["อะไมเลสจากน้ำลายหมดฤทธิ์เมื่อ pH ต่ำกว่า 4.0"],
+        protein: ["HCl คลายเกลียวโปรตีน และ Pepsin ตัดพันธะเปปไทด์ได้ Polypeptides สายสั้น"],
+        lipid: ["การบีบตัวของกระเพาะช่วยตีไขมันให้กระจายตัวเบื้องต้น"],
+        absorption: ["แทบไม่มีการดูดซึมสารอาหารหลัก"]
+      },
+      {
+        step: "สถานีที่ 3", nameTh: "ลำไส้เล็กส่วนต้น (Duodenum)", nameEn: "Secretin, CCK & Enterokinase Zymogen Cascade",
+        phText: "pH 6.0 – 6.5", phVal: 6.2, transit: "30 – 60 นาที", modes: ["chem"],
+        takeaway: "Secretin กระตุ้นตับอ่อนหลั่ง NaHCO₃ ปรับ pH เป็น 6.0–7.5 ส่วน CCK กระตุ้นน้ำดีและเอนไซม์ตับอ่อน โดยมี Enterokinase เปิดสวิตช์ Trypsinogen ➔ Trypsin",
+        enzymes: ["<strong>Enterokinase (สวิตช์หลัก):</strong> เปลี่ยน Trypsinogen ➔ <strong>Trypsin</strong> ซึ่งไปปลุก Chymotrypsin, Elastase, Carboxypeptidase A & B และ Colipase", "<strong>Pancreatic α-amylase, Lipase และเกลือน้ำดี (Bile salts)</strong>"],
+        carbs: ["Pancreatic α-amylase ตัดพันธะ α-1,4 ได้ Maltose, Maltotriose และ α-Limit dextrins"],
+        protein: ["ย่อย Polypeptides เป็น Oligopeptides และกรดอะมิโนอิสระ (ระวัง Trypsin inhibitor ในถั่วเหลืองดิบ)"],
+        lipid: ["น้ำดีตีไขมันเป็นอิมัลชัน แล้ว Lipase + Colipase ย่อยได้ 2-MAG และ FFAs 2 โมเลกุล"],
+        absorption: ["เริ่มดูดซึมเหล็ก (Fe<sup>2+</sup>) และแคลเซียม (Ca<sup>2+</sup>)"]
+      },
+      {
+        step: "สถานีที่ 4", nameTh: "เจจูนัมและไอเลียม (Jejunum & Ileum)", nameEn: "Brush-Border Phase & Chylomicron/SGLT1/PepT1 Transport",
+        phText: "pH 6.5 – 7.5", phVal: 7.0, transit: "2 – 4 ชั่วโมง", modes: ["chem"],
+        takeaway: "ย่อยระดับขอบแปรง (Brush border) จนได้มอนอเมอร์ และดูดซึมผ่าน SGLT1, GLUT5, PepT1 ส่วนกรดไขมันสายยาวประกอบเป็น Chylomicrons เข้าท่อน้ำเหลือง Central lacteal",
+        enzymes: ["<strong>Disaccharidases:</strong> Maltase, Isomaltase, Sucrase, Lactase (สูงในลูกสุกรดูดนม)", "<strong>Peptidases:</strong> Aminopeptidase, Dipeptidase"],
+        carbs: ["ได้ Glucose, Galactose และ Fructose"],
+        protein: ["ได้กรดอะมิโนอิสระและ Di-/Tripeptides"],
+        lipid: ["Mixed micelles (4–6 nm) นำส่ง LCFAs และ 2-MAG เข้าเซลล์ไปสร้าง Chylomicrons (80–500 nm)"],
+        absorption: ["ดูดซึมน้ำตาลและกรดอะมิโนเข้า Portal vein; Chylomicrons เข้า Central lacteal; เกลือน้ำดีดูดกลับที่ Ileum 95% (ดูจำลองระดับเซลล์ในบทที่ 2!)"]
+      },
+      {
+        step: "สถานีที่ 5", nameTh: "ลำไส้ใหญ่ (Cecum & Spiral Colon)", nameEn: "Water Reabsorption & Hindgut Fermentation",
+        phText: "pH 6.0 – 6.8", phVal: 6.4, transit: "12 – 24 ชั่วโมง", modes: ["micro"],
+        takeaway: "ดูดซึมน้ำและหมักเยื่อใยได้ VFAs (Butyrate เลี้ยงเซลล์ลำไส้ใหญ่) หมายเหตุ: สัตว์หมักส่วนท้ายอย่างม้าใช้โปรตีนจุลินทรีย์จากไส้ตันไม่ได้ ต่างจากกระต่ายที่มีพฤติกรรมกินมูลอ่อน (Cecotrophy)",
+        enzymes: ["เอนไซม์จากจุลินทรีย์ไร้ออกซิเจน (Anaerobic microbiota)"],
+        carbs: ["หมัก Resistant starch และ NSP ได้ VFAs (Acetate, Propionate, Butyrate)"],
+        protein: ["โปรตีนเหลือตกค้างถูกหมักเน่า (Putrefaction) ได้ NH<sub>3</sub>, Indoles, Skatole"],
+        lipid: ["ไม่มีการย่อยไขมันเพิ่มเติม"],
+        absorption: ["ดูดซึมน้ำ อิเล็กโทรไลต์ และ VFAs (เสริมพลังงาน 10–25% ของพลังงานดำรงชีพ)"]
+      }
+    ]
+  },
+  cow: {
+    speciesName: "โค (Ruminant — สัตว์เคี้ยวเอื้อง)",
+    stations: [
+      {
+        step: "สถานีที่ 1", nameTh: "ปากและการเคี้ยวเอื้อง (Mouth & Rumination)", nameEn: "High-Volume Alkaline Saliva (150–200 L/day)",
+        phText: "pH 8.0 – 8.5", phVal: 8.2, transit: "เคี้ยวเอื้อง 6–8 ชม./วัน", modes: ["mech"],
+        takeaway: "น้ำลายโคไม่มีอะไมเลส แต่หลั่งสูงถึง 150–200 ลิตร/วัน อุดมด้วยบัฟเฟอร์ NaHCO₃ (pKa ~6.1) และฟอสเฟต (pKa ~6.8) รักษา pH รูเมน พร้อมนำยูเรียหมุนเวียนกลับ",
+        enzymes: ["<strong>ไม่มี Salivary α-amylase</strong>", "<strong>บัฟเฟอร์เข้มข้นสูง:</strong> NaHCO<sub>3</sub> และ Na<sub>2</sub>HPO<sub>4</sub> + วงจรหมุนเวียนยูเรีย (Urea recycling)"],
+        carbs: ["การเคี้ยวเอื้องฉีกผนังเซลล์พืช (peNDF) เปิดพื้นที่ให้จุลินทรีย์รูเมนยึดเกาะ"],
+        protein: ["เติมยูเรียจากเลือดกลับเข้าสู่รูเมนผ่านน้ำลาย"],
+        lipid: ["ลูกโคดูดนมมี Pregastric esterase"],
+        absorption: ["ไม่มีการดูดซึมสารอาหารในช่องปาก"]
+      },
+      {
+        step: "สถานีที่ 2", nameTh: "รูเมนและเรติคิวลัม (Rumen & Reticulum)", nameEn: "Strict Anaerobic Vat (Eh -250 to -450 mV, 100–150 L)",
+        phText: "pH 5.8 – 6.8", phVal: 6.3, transit: "20 – 48 ชั่วโมง", modes: ["micro", "mech"],
+        takeaway: "ถังหมักไร้ออกซิเจนสมบูรณ์ (Eh -250 ถึง -450 mV, 38.5–40 °C) คัดแยกอนุภาค < 1–2 mm (ถ.พ. 1.2) ผ่าน Reticulo-omasal orifice เปลี่ยนเยื่อใยเป็น VFAs (พลังงาน 70–80%) และสร้าง MCP",
+        enzymes: [
+          "<strong>แบคทีเรีย (10<sup>10</sup>–10<sup>11</sup>/mL):</strong> กลุ่มย่อยเยื่อใย (<em>Fibrobacter, Ruminococcus</em> สร้าง Cellulosome ไวต่อ pH &lt; 6.0) และกลุ่มย่อยแป้ง (<em>Streptococcus bovis, Prevotella</em>)",
+          "<strong>โปรโตซัว (10<sup>5</sup>–10<sup>6</sup>/mL):</strong> ฮุบกลืนเม็ดแป้งช่วยชะลอภาวะกรดเกิน (SARA) • <strong>เชื้อรา <em>Neocallimastix</em>:</strong> แทงเส้นใย Rhizoids ทะลุลิกนิน • <strong>Methanogens:</strong> สร้างมีเทน"
+        ],
+        carbs: [
+          "หมัก Pyruvate เป็น <strong>VFAs: Acetate (60–70%), Propionate (15–20% สร้างกลูโคสที่ตับและเป็นตัวดึง H<sub>2</sub>), Butyrate (10–15% กระตุ้น Rumen papillae)</strong>",
+          "อาร์เคียกำจัด H<sub>2</sub>: <strong>CO<sub>2</sub> + 4H<sub>2</sub> ➔ CH<sub>4</sub>↑ + 2H<sub>2</sub>O</strong> (สูญเสีย Gross Energy ไปกับก๊าซมีเทน 6–12%)"
+        ],
+        protein: [
+          "<strong>RDP & NPN (ยูเรีย):</strong> ย่อยเป็น NH<sub>3</sub> แล้วรวมกับโครงคาร์บอนและ ATP (Synchronization) สร้างเป็น <strong>โปรตีนจุลินทรีย์ (MCP)</strong>",
+          "<strong>RUP (Bypass protein):</strong> ไหลผ่านไปย่อยที่ Abomasum โดยตรง"
+        ],
+        lipid: ["<strong>Lipolysis & Biohydrogenation:</strong> เติมไฮโดรเจนเปลี่ยนกรดไขมันไม่อิ่มตัวผ่านตัวกลาง CLA ไปเป็นกรดไขมันอิ่มตัว Stearic acid (C18:0)"],
+        absorption: ["ดูดซึม VFAs ผ่าน Rumen papillae ให้พลังงาน 70–80%; สังเคราะห์วิตามิน B-complex (ต้องมี Cobalt สร้าง B<sub>12</sub>) และวิตามิน K (ลูกโคดูดนมมีร่อง Esophageal groove ส่งนมข้ามรูเมน)"]
+      },
+      {
+        step: "สถานีที่ 3", nameTh: "กระเพาะสามสิบกลีบ (Omasum)", nameEn: "Omasal Laminae — Water & HCO₃⁻ Reabsorption",
+        phText: "pH 6.0 – 6.5", phVal: 6.2, transit: "4 – 8 ชั่วโมง", modes: ["mech"],
+        takeaway: "แผ่นกลีบหนังสือบดละเอียดขั้นสุดท้าย และดูดซึมน้ำ VFAs ตกค้าง และไบคาร์บอเนต (HCO₃⁻) ออกเกือบหมดเพื่อไม่ให้ไปสะเทินกรดใน Abomasum",
+        enzymes: ["ไม่มีการหลั่งเอนไซม์ย่อยอาหาร"],
+        carbs: ["ดูดซึม VFAs ที่ตกค้างจากของเหลวรูเมน"],
+        protein: ["ส่งต่อเซลล์จุลินทรีย์ (MCP) และ RUP เข้าสู่กระเพาะแท้"],
+        lipid: ["กรดไขมันอิ่มตัวเกาะอนุภาคอาหารไหลผ่านต่อไป"],
+        absorption: ["ดูดซึมน้ำกลับ 30–60% และดูดซึมไบคาร์บอเนต (HCO<sub>3</sub><sup>-</sup>) กลับคืน"]
+      },
+      {
+        step: "สถานีที่ 4", nameTh: "กระเพาะแท้ (Abomasum)", nameEn: "True Acid Stomach — HCl, Pepsin & High Lysozyme",
+        phText: "pH 2.0 – 3.0", phVal: 2.5, transit: "1 – 2 ชั่วโมง", modes: ["chem"],
+        takeaway: "หลั่งกรด HCl (pH 2.0–2.5), Pepsin และมีเอนไซม์ Lysozyme สูงเป็นพิเศษเพื่อย่อยผนังเซลล์ Peptidoglycan ของแบคทีเรียรูเมนให้กลายเป็นแหล่งกรดอะมิโนของโค",
+        enzymes: ["<strong>HCl & Pepsin</strong>", "<strong>Lysozyme ระดับสูงพิเศษ:</strong> ย่อยสลายผนังเซลล์แบคทีเรียรูเมน (MCP)", "<strong>Chymosin (Rennin):</strong> ย่อยนมในลูกโค"],
+        carbs: ["ไม่มีการย่อยคาร์โบไฮเดรตด้วยเอนไซม์"],
+        protein: ["ย่อยสลายเซลล์จุลินทรีย์ (MCP ย่อยได้จริง ~80% มี Lysine & Methionine สมดุล) ร่วมกับ RUP ได้เป็น Polypeptides"],
+        lipid: ["สภาพกรดแยกสบู่แคลเซียมของกรดไขมันออกเป็นกรดไขมันอิสระ"],
+        absorption: ["ดูดซึม VFAs ที่อาจหลงเหลือเล็กน้อย"]
+      },
+      {
+        step: "สถานีที่ 5", nameTh: "ลำไส้เล็กและลำไส้ใหญ่ (Intestines)", nameEn: "MCP Amino Acid Absorption & Lysolecithin Micelles",
+        phText: "pH 6.5 – 7.5", phVal: 7.0, transit: "10 – 18 ชั่วโมง", modes: ["chem", "micro"],
+        takeaway: "ย่อยและดูดซึมกรดอะมิโนจาก MCP (60–80%) และ RUP มี RNase/DNase สูงย่อยกรดนิวคลีอิกแบคทีเรีย และใช้ Lysolecithin สร้างไมเซลล์ไขมัน",
+        enzymes: ["<strong>Trypsin, Chymotrypsin, Peptidases</strong>", "<strong>Pancreatic RNase & DNase สูงมาก:</strong> ย่อย RNA/DNA ของจุลินทรีย์", "<strong>Bile + Phospholipase A2:</strong> สร้าง Lysolecithin ช่วยทำละลายกรดไขมันอิ่มตัว (โคไม่มีเอนไซม์ Sucrase)"],
+        carbs: ["ย่อยแป้งไหลผ่าน (Bypass starch) เพียงเล็กน้อย; หมักเยื่อใยส่วนท้ายใน Cecum/Colon อีก 5–10%"],
+        protein: ["ได้กรดอะมิโนจำเป็นจาก MCP และ RUP ส่งไปสร้างน้ำนมและกล้ามเนื้อ"],
+        lipid: ["ดูดซึม Stearic acid ผ่านไมเซลล์แล้วประกอบเป็น Chylomicrons เข้าท่อน้ำเหลือง"],
+        absorption: ["ดูดซึมกรดอะมิโน วิตามิน B ที่จุลินทรีย์สร้าง ไขมัน น้ำ และอิเล็กโทรไลต์"]
+      }
+    ]
+  }
+};
+
+const COMPARE_CHICKEN_STAGES = [
+  {
+    nameTh: "จะงอยปากและกระเพาะพัก (Beak & Crop)", phText: "pH 4.5 – 7.0",
+    takeaway: "ไม่มีฟัน แต่ใช้กระเพาะพักเก็บอาหารให้อ่อนนุ่มและมี Lactobacillus หมักสร้างกรดแลกติกยับยั้งเชื้อก่อโรค",
+    enzymes: ["น้ำลายมี Mucin; กระเพาะพักมี <em>Lactobacillus</em> และการทำงานของ Phytase"],
+    carbs: ["หมักน้ำตาลบางส่วนในกระเพาะพักได้กรดแลกติก"],
+    protein: ["โปรตีนพองตัวเตรียมรับกรด"],
+    lipid: ["ยังไม่มีการย่อยไขมัน"],
+    absorption: ["ยังไม่มีการดูดซึมหลัก"]
+  },
+  {
+    nameTh: "กระเพาะจริงและกึ๋น (Proventriculus & Gizzard)", phText: "pH 1.5 – 3.5",
+    takeaway: "กระเพาะจริงหลั่ง HCl + Pepsinogen ส่วนกึ๋นมีชั้น Koilin บดอาหารให้เล็กกว่า 0.1 mm แทนฟัน พร้อมมี Reflux ย้อนกลับ",
+    enzymes: ["Oxynticopeptic cells หลั่ง HCl + Pepsinogen; ชั้นแข็ง Koilin ในกึ๋น"],
+    carbs: ["บดทำลายผนังเซลล์ธัญพืชเชิงกล (< 0.1 mm)"],
+    protein: ["ย่อยโปรตีนด้วย HCl และ Pepsin ในกึ๋น"],
+    lipid: ["ตีกระจายหยดไขมันร่วมกับน้ำดีที่ไหลย้อนมา"],
+    absorption: ["กึ๋นคุมจังหวะปล่อยอาหารลงดูโอดีนัม"]
+  },
+  {
+    nameTh: "ดูโอดีนัม ตับ และตับอ่อน", phText: "pH 5.7 – 6.0",
+    takeaway: "Secretin/CCK กระตุ้น NaHCO₃ น้ำดี และเอนไซม์ตับอ่อน; Enterokinase เปิดสวิตช์ Trypsin",
+    enzymes: ["NaHCO<sub>3</sub>, Amylase, Trypsin, Chymotrypsin, Lipase/Colipase, น้ำดี"],
+    carbs: ["ย่อยแป้งเป็น Maltose และ Dextrins"],
+    protein: ["ตัดสายโปรตีนเป็นเปปไทด์สั้นและกรดอะมิโน"],
+    lipid: ["ย่อยไตรกลีเซอไรด์เป็น 2-MAG และ FFAs"],
+    absorption: ["ดูดซึมแคลเซียมและธาตุเหล็ก"]
+  },
+  {
+    nameTh: "เจจูนัมและไอเลียม", phText: "pH 6.0 – 7.0",
+    takeaway: "ย่อยที่ขอบแปรง (ไม่มี Lactase) และดูดซึมไขมันในรูป Portomicrons เข้าหลอดเลือดดำพอร์ทัลไปตับโดยตรง",
+    enzymes: ["Maltase, Isomaltase, Sucrase, Peptidases (ไม่มี Lactase)"],
+    carbs: ["ดูดซึม Glucose (SGLT1) และ Fructose (GLUT5)"],
+    protein: ["ดูดซึม Di-/Tripeptides (PepT1) และกรดอะมิโน"],
+    lipid: ["ประกอบเป็น <strong>Portomicrons</strong>"],
+    absorption: ["เข้าสู่ Hepatic portal vein ไปตับทั้งหมด"]
+  },
+  {
+    nameTh: "ไส้ตันคู่ ลำไส้ใหญ่ และทวารรวม", phText: "pH 6.5 – 7.2",
+    takeaway: "ไส้ตันคู่หมักเยื่อใยและรับปัสสาวะที่พัดย้อนมาจากทวารรวมเพื่อดูดน้ำกลับ ขับกรดยูริกสีขาวปนมูล",
+    enzymes: ["จุลินทรีย์ไส้ตันคู่และเอนไซม์ Uricase"],
+    carbs: ["หมักได้ VFAs เสริมพลังงาน ~3–5%"],
+    protein: ["ขับของเสียไนโตรเจนเป็นผลึกกรดยูริกสีขาว"],
+    lipid: ["ไม่มีการย่อยเพิ่มเติม"],
+    absorption: ["ดูดซึมน้ำ อิเล็กโทรไลต์ และ VFAs กลับคืน"]
+  }
+];
+
+const L1_QUIZ_DATA = [
+  {
+    q: "1. เหตุใดอาหารลูกสุกรอนุบาลหลังหย่านมจึงต้องระวังวัตถุดิบที่มีค่า ABC-4 สูง (เช่น หินปูน/กากถั่วเหลือง) และนิยมเสริมกรดอินทรีย์ (Acidifiers)?",
+    options: [
+      "เพราะลูกสุกรหย่านมยังพัฒนา Parietal cells ไม่สมบูรณ์ ผลิต HCl ได้น้อย หาก pH กระเพาะพุ่งเกิน 4.0–5.0 เอนไซม์ Pepsin จะไม่ทำงานและเชื้อ E. coli จะก่อโรคท้องเสีย",
+      "เพราะกรดอินทรีย์ช่วยเปลี่ยนยูเรียให้เป็นโปรตีนจุลินทรีย์ในกระเพาะสุกร",
+      "เพราะลูกสุกรไม่มีตับอ่อนในการสร้างไบคาร์บอเนต",
+      "เพราะกรดอินทรีย์ช่วยย่อยเซลลูโลสในกระเพาะอาหาร"
+    ],
+    correct: 0,
+    exp: "ลูกสุกรอายุน้อยผลิต HCl จากปั๊ม H⁺/K⁺-ATPase ได้ต่ำ เมื่อกินอาหารแห้งที่มีความจุบัฟเฟอร์ (ABC-4) สูงจะทำให้ pH ในกระเพาะสูงเกินไปจน Pepsinogen ไม่เปลี่ยนเป็น Pepsin และเสียเกราะป้องกันเชื้อก่อโรค"
+  },
+  {
+    q: "2. เอนไซม์ใดบนผิวผนังลำไส้เล็กทำหน้าที่เป็น 'สวิตช์หลัก' กระตุ้นซิโมเจนจากตับอ่อน และทำไมสาร Trypsin Inhibitor ในถั่วเหลืองดิบจึงอันตราย?",
+    options: [
+      "Salivary amylase; ทำให้ย่อยไขมันไม่ได้",
+      "Enterokinase เปลี่ยน Trypsinogen เป็น Trypsin; หาก Trypsin ถูกล็อกด้วย Trypsin inhibitor จะทำให้ซิโมเจนตัวอื่นทั้งหมดไม่ถูกกระตุ้นและเกิดภาวะตับอ่อนโต (Pancreatic hypertrophy)",
+      "Lysozyme; ทำให้ดูดซึมน้ำไม่ได้",
+      "Pepsin; ทำให้รูเมนเป็นกรด"
+    ],
+    correct: 1,
+    exp: "Enterokinase เปิดสวิตช์ Trypsinogen ➔ Trypsin แล้ว Trypsin จึงไปปลุก Chymotrypsin, Elastase, Carboxypeptidase และ Colipase เมื่อถั่วเหลืองดิบบล็อก Trypsin ระบบย่อยโปรตีนจึงชะงักและตับอ่อนทำงานหนักจนโตผิดปกติ"
+  },
+  {
+    q: "3. ในระบบนิเวศรูเมนของโค (Eh -250 ถึง -450 mV) การปรับสูตรอาหารให้เกิดการหมักไปทาง Propionate (C3) ช่วยเพิ่มประสิทธิภาพพลังงานอย่างไร?",
+    options: [
+      "เพิ่มการเรอก๊าซมีเทนให้มากขึ้น",
+      "Propionate ทำหน้าที่แย่งดึงไฮโดรเจน (2H₂) มาเก็บไว้ในโมเลกุลที่โคดูดซึมไปสร้างกลูโคสที่ตับได้ จึงลดการสูญเสียพลังงานไปกับก๊าซมีเทน (CH₄ 6–12% Gross Energy loss)",
+      "ทำให้แบคทีเรียย่อยเยื่อใยทำงานได้ดีที่ pH 3.0",
+      "หยุดการทำงานของ Rumen papillae"
+    ],
+    correct: 1,
+    exp: "การสร้าง Acetate และ Butyrate ปลดปล่อย H₂ ซึ่ง Methanogens นำไปสร้าง CH₄ ทิ้งไปกับการเรอ (เสียพลังงาน 6–12%) ส่วนการสร้าง Propionate ใช้ H₂ จึงเป็นทั้งแหล่งสร้างกลูโคสหลักและช่วยลดมีเทน"
+  },
+  {
+    q: "4. กึ๋น (Gizzard) และการไหลย้อนกลับ (Gastroduodenal Reflux) ในสัตว์ปีกมีความสำคัญอย่างไร?",
+    options: [
+      "บดอนุภาคอาหารให้เล็กกว่า 0.1 mm ด้วยกล้ามเนื้อและชั้น Koilin พร้อมบีบไล่อาหารย้อนกลับนำน้ำดีและเอนไซม์จากดูโอดีนัมมาคลุกเคล้าซ้ำ",
+      "ทำหน้าที่สังเคราะห์วิตามินบี 12 แทนไส้ตัน",
+      "ดูดซึม Portomicrons เข้าสู่กระแสเลือดโดยตรง",
+      "หลั่งน้ำลายที่เป็นด่าง pH 8.2"
+    ],
+    correct: 0,
+    exp: "กึ๋นทำหน้าที่เสมือนโรงสีลูกหมูบดอาหารให้ต่ำกว่า 0.1 mm และมี Reverse peristalsis ผสมกรด เอนไซม์ และน้ำดีให้ทั่วถึง"
+  },
+  {
+    q: "5. เอนไซม์ใดที่มีระดับสูงเป็นพิเศษในกระเพาะแท้ (Abomasum) ของสัตว์เคี้ยวเอื้องเพื่อย่อยผนังเซลล์แบคทีเรียจากรูเมนให้เป็นแหล่งโปรตีน (MCP)?",
+    options: ["Lactase", "Sucrase", "Lysozyme", "Urease"],
+    correct: 2,
+    exp: "ผนัง Abomasum ของโคหลั่ง Lysozyme ปริมาณสูงเพื่อย่อยผนังเซลล์ Peptidoglycan ของแบคทีเรียรูเมน ร่วมกับ HCl และ Pepsin"
+  },
+  {
+    q: "6. ข้อใดอธิบายความแตกต่างระหว่างสัตว์หมักส่วนท้าย (Hindgut fermenters) อย่างม้าและกระต่ายได้ถูกต้อง?",
+    options: [
+      "ม้าและกระต่ายมีรูเมน 4 ห้องเหมือนโค",
+      "จุลินทรีย์อยู่ในไส้ตันหลังลำไส้เล็ก ทำให้ม้าดูดซึมโปรตีนจุลินทรีย์เป็นกรดอะมิโนไม่ได้และขับทิ้งกับมูล ยกเว้นกระต่ายที่มีพฤติกรรมกินมูลอ่อน (Cecotrophy) นำกลับมาย่อยใหม่",
+      "ม้าขับไนโตรเจนเป็นกรดยูริกสีขาวเหมือนไก่",
+      "กระต่ายไม่มีไส้ตัน (Cecum)"
+    ],
+    correct: 1,
+    exp: "เพราะถังหมักอยู่หลังลำไส้เล็ก โปรตีนจุลินทรีย์จึงไม่ผ่านลำไส้เล็ก กระต่ายจึงแก้ปัญหานี้ด้วยการกินมูลอ่อนจากไส้ตัน (Cecotrophy) กลับเข้าไปย่อยในกระเพาะและดูดซึมที่ลำไส้เล็ก"
+  }
+];
+
+let l1Mode = 'chicken';
+let l1StationIdx = 0;
+let l1BioFilter = 'all';
+let l1AutoTimer = null;
+let l1QuizAns = {};
+
+function getL1Stations() {
+  if (l1Mode === 'chicken') return digestiveData.chicken.stations;
+  if (l1Mode === 'cow') return digestiveData.cow.stations;
+  return digestiveData.pig.stations;
+}
+
+function setL1Mode(mode) {
+  stopL1AutoPlay();
+  l1Mode = mode;
+  const maxLen = getL1Stations().length;
+  if (l1StationIdx >= maxLen) l1StationIdx = 0;
+
+  document.getElementById('btn-mode-chicken').className = 'mode-btn' + (mode === 'chicken' ? ' active-chicken' : '');
+  document.getElementById('btn-mode-pig').className = 'mode-btn' + (mode === 'pig' ? ' active-pig' : '');
+  document.getElementById('btn-mode-cow').className = 'mode-btn' + (mode === 'cow' ? ' active-cow' : '');
+  document.getElementById('btn-mode-compare').className = 'mode-btn' + (mode === 'compare' ? ' active-compare' : '');
+  document.getElementById('btn-mode-quiz').className = 'mode-btn' + (mode === 'quiz' ? ' active-quiz' : '');
+
+  document.getElementById('l1-pathway-bar').style.display = mode === 'quiz' ? 'none' : 'block';
+  document.getElementById('l1-single-view').style.display = (mode !== 'compare' && mode !== 'quiz') ? 'grid' : 'none';
+  document.getElementById('l1-compare-view').style.display = mode === 'compare' ? 'block' : 'none';
+  document.getElementById('l1-quiz-view').style.display = mode === 'quiz' ? 'block' : 'none';
+
+  if (mode === 'quiz') {
+    renderL1Table();
+    renderL1Quiz();
+  } else {
+    renderL1StationsBar();
+    renderL1Content();
+  }
+}
+
+function selectStation(idx) {
+  l1StationIdx = idx;
+  renderL1StationsBar();
+  renderL1Content();
+}
+
+function stepL1Station(delta) {
+  const list = getL1Stations();
+  l1StationIdx = (l1StationIdx + delta + list.length) % list.length;
+  renderL1StationsBar();
+  renderL1Content();
+}
+
+function toggleL1AutoPlay() {
+  if (l1AutoTimer) { stopL1AutoPlay(); return; }
+  const btn = document.getElementById('btn-l1-autoplay');
+  btn.textContent = '⏸ หยุดการจำลอง';
+  btn.classList.add('playing');
+  l1AutoTimer = setInterval(() => stepL1Station(1), 2600);
+}
+
+function stopL1AutoPlay() {
+  if (l1AutoTimer) { clearInterval(l1AutoTimer); l1AutoTimer = null; }
+  const btn = document.getElementById('btn-l1-autoplay');
+  if (btn) { btn.textContent = '▶ จำลองการเดินทางอัตโนมัติ'; btn.classList.remove('playing'); }
+}
+
+function setL1BioFilter(sec) {
+  l1BioFilter = sec;
+  document.querySelectorAll('.bio-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+  document.querySelectorAll('#l1-single-view [data-sec-box]').forEach(box => {
+    box.classList.toggle('hidden-sec', sec !== 'all' && box.dataset.secBox !== sec);
+  });
+}
+
+function renderL1StationsBar() {
+  const box = document.getElementById('l1-station-nodes');
+  box.innerHTML = '';
+  const list = getL1Stations();
+  list.forEach((st, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'station-btn' + (idx === l1StationIdx ? ' active' : '');
+    btn.onclick = () => { stopL1AutoPlay(); selectStation(idx); };
+    if (l1Mode === 'compare') {
+      const ch = COMPARE_CHICKEN_STAGES[idx].nameTh.split('(')[0].trim();
+      const pg = digestiveData.pig.stations[idx].nameTh.split('(')[0].trim();
+      const cw = digestiveData.cow.stations[idx].nameTh.split('(')[0].trim();
+      btn.innerHTML = `<span class="station-step">${st.step}</span><span class="station-name">🐔 ${ch}</span><small style="font-size:0.72rem; opacity:0.85;">🐖 ${pg} | 🐄 ${cw}</small>`;
+    } else {
+      btn.innerHTML = `<span class="station-step">${st.step}</span><span class="station-name">${st.nameTh.split('(')[0].trim()}</span><span class="station-ph-badge">${st.phText}</span>`;
+    }
+    box.appendChild(btn);
+    if (idx < list.length - 1) {
+      const arr = document.createElement('div');
+      arr.className = 'arrow-connector';
+      arr.textContent = '➔';
+      box.appendChild(arr);
+    }
+  });
+}
+
+function getSVGDiagram(species, activeIdx) {
+  const isSel = (idx) => idx === activeIdx;
+  const shapeCls = (idx) => 'organ-shape' + (isSel(idx) ? ' selected-organ' : '');
+  const nodeCls = (idx) => 'organ-node' + (isSel(idx) ? ' selected-node' : '');
+
+  const commonDefs = `
+    <defs>
+      <pattern id="atlas-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+      </pattern>
+      <pattern id="pat-honeycomb" width="12" height="10.4" patternUnits="userSpaceOnUse">
+        <polygon points="3,0 9,0 12,5.2 9,10.4 3,10.4 0,5.2" fill="none" stroke="#065f46" stroke-width="0.85" stroke-opacity="0.45"/>
+      </pattern>
+      <linearGradient id="grad-mucosa" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fda4af"/><stop offset="50%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#be123c"/>
+      </linearGradient>
+      <radialGradient id="grad-crop" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+      </radialGradient>
+      <radialGradient id="grad-prov" cx="42%" cy="38%" r="65%">
+        <stop offset="0%" stop-color="#fecdd3"/><stop offset="55%" stop-color="#fb7185"/><stop offset="100%" stop-color="#be123c"/>
+      </radialGradient>
+      <radialGradient id="grad-gizzard" cx="42%" cy="38%" r="65%">
+        <stop offset="0%" stop-color="#ef4444"/><stop offset="60%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#7f1d1d"/>
+      </radialGradient>
+      <radialGradient id="grad-tendon" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#f8fafc"/><stop offset="65%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#94a3b8"/>
+      </radialGradient>
+      <linearGradient id="grad-liver" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9f1239"/><stop offset="55%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/>
+      </linearGradient>
+      <linearGradient id="grad-pancreas" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef9c3"/><stop offset="60%" stop-color="#fde047"/><stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
+      <linearGradient id="grad-stomach" x1="20%" y1="10%" x2="80%" y2="90%">
+        <stop offset="0%" stop-color="#fda4af"/><stop offset="55%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+      </linearGradient>
+      <radialGradient id="grad-rumen" cx="40%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#a7f3d0"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#065f46"/>
+      </radialGradient>
+      <radialGradient id="grad-omasum" cx="38%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fde68a"/><stop offset="60%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+      </radialGradient>
+      <linearGradient id="grad-ceca" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6ee7b7"/><stop offset="55%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/>
+      </linearGradient>
+      <linearGradient id="grad-beak" x1="0%" y1="0%" x2="100%" y2="80%">
+        <stop offset="0%" stop-color="#fde68a"/><stop offset="65%" stop-color="#d97706"/><stop offset="100%" stop-color="#92400e"/>
+      </linearGradient>
+    </defs>
+  `;
+
+  if (species === 'chicken') {
+    return `
+      <svg viewBox="0 0 820 440" role="img" aria-label="แผนผังกายวิภาคระบบทางเดินอาหารของไก่ทั้ง 10 ส่วน">
+        ${commonDefs}
+        <rect x="2" y="2" width="816" height="436" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="10" y="38" width="800" height="390" rx="6" fill="url(#atlas-grid)"/>
+        <rect x="2" y="2" width="816" height="34" rx="10" fill="#0f172a"/>
+        <rect x="2" y="20" width="816" height="16" fill="#0f172a"/>
+        <text x="18" y="23" font-size="11.5" font-weight="700" fill="#f8fafc">AVIAN GASTROINTESTINAL ANATOMY (GALLUS GALLUS)</text>
+        <text x="802" y="23" font-size="10.5" font-weight="600" fill="#94a3b8" text-anchor="end">CRANIAL (ด้านหัว) ◄──────► CAUDAL (ด้านท้าย)</text>
+
+        <path d="M 480 205 C 515 180, 565 185, 585 245 C 565 305, 500 305, 465 255 Z" fill="#fef3c7" fill-opacity="0.55" stroke="#fcd34d" stroke-dasharray="3 2"/>
+
+        <g onclick="selectStation(0)" class="${shapeCls(0)}">
+          <path class="hl-target" d="M 76 116 C 92 110, 108 118, 116 132 C 106 142, 88 142, 74 134 Z" fill="url(#grad-mucosa)" stroke="#881337" stroke-width="1.8"/>
+          <path class="hl-target" d="M 32 125 C 46 111, 66 107, 84 114 L 78 126 C 60 124, 44 125, 32 125 Z" fill="url(#grad-beak)" stroke="#78350f" stroke-width="1.8"/>
+          <ellipse cx="64" cy="116" rx="4.5" ry="1.8" transform="rotate(-12 64 116)" fill="#451a03"/>
+          <path class="hl-target" d="M 36 128 L 78 127 L 82 136 C 64 137, 48 134, 36 128 Z" fill="#f59e0b" stroke="#78350f" stroke-width="1.6"/>
+        </g>
+
+        <g onclick="selectStation(1)" class="${shapeCls(1)}">
+          <path class="hl-target" d="M 110 132 C 138 148, 160 176, 178 202 L 244 202" fill="none" stroke="#be185d" stroke-width="13" stroke-linecap="round"/>
+          <path d="M 110 132 C 138 148, 160 176, 178 202 L 244 202" fill="none" stroke="#f472b6" stroke-width="7" stroke-linecap="round"/>
+          <path class="hl-target" d="M 168 198 C 142 212, 136 256, 164 274 C 192 290, 224 270, 218 234 C 215 215, 202 204, 190 200 Z" fill="url(#grad-crop)" stroke="#92400e" stroke-width="2.2"/>
+        </g>
+
+        <g onclick="selectStation(2)" class="${shapeCls(2)}">
+          <path class="hl-target" d="M 240 198 C 258 184, 294 188, 316 212 C 322 219, 326 226, 322 233 C 302 238, 266 228, 240 206 Z" fill="url(#grad-prov)" stroke="#881337" stroke-width="2.2"/>
+          <circle cx="268" cy="205" r="3" fill="#ffe4e6" stroke="#9f1239" stroke-width="0.8"/>
+          <circle cx="284" cy="209" r="3" fill="#ffe4e6" stroke="#9f1239" stroke-width="0.8"/>
+          <circle cx="296" cy="218" r="3" fill="#ffe4e6" stroke="#9f1239" stroke-width="0.8"/>
+        </g>
+
+        <g onclick="selectStation(3)" class="${shapeCls(3)}">
+          <path class="hl-target" d="M 316 228 C 306 254, 320 288, 352 294 C 386 300, 408 274, 400 244 C 392 218, 358 210, 328 220 Z" fill="url(#grad-gizzard)" stroke="#450a0a" stroke-width="2.5"/>
+          <ellipse cx="358" cy="256" rx="20" ry="14" transform="rotate(14 358 256)" fill="url(#grad-tendon)" stroke="#64748b" stroke-width="1.2"/>
+          <path d="M 388 242 C 395 244, 398 252, 393 258" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <g onclick="selectStation(4)" class="${shapeCls(4)}">
+          <path class="hl-target" d="M 394 252 C 398 302, 404 364, 430 366 C 456 368, 460 302, 462 246" fill="none" stroke="#9d174d" stroke-width="15" stroke-linecap="round"/>
+          <path d="M 394 252 C 398 302, 404 364, 430 366 C 456 368, 460 302, 462 246" fill="none" stroke="#f472b6" stroke-width="9.5" stroke-linecap="round"/>
+        </g>
+
+        <g onclick="selectStation(5)" class="${shapeCls(5)}">
+          <path class="hl-target" d="M 412 262 C 422 256, 436 260, 440 274 C 444 294, 444 332, 432 350 C 422 352, 416 336, 414 314 Z" fill="url(#grad-pancreas)" stroke="#a16207" stroke-width="1.8"/>
+          <path class="hl-target" d="M 358 158 C 354 128, 388 114, 418 128 C 442 114, 482 126, 478 160 C 474 188, 442 198, 418 184 C 396 196, 362 184, 358 158 Z" fill="url(#grad-liver)" stroke="#4c0519" stroke-width="2.2"/>
+          <path class="hl-target" d="M 434 178 C 448 176, 462 188, 456 200 C 450 210, 434 204, 432 190 Z" fill="#15803d" stroke="#052e16" stroke-width="1.8"/>
+          <path d="M 422 182 C 430 212, 444 238, 456 262 M 444 202 C 448 226, 452 246, 458 266" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+        </g>
+
+        <g onclick="selectStation(6)" class="${shapeCls(6)}">
+          <path class="hl-target" d="M 462 246 C 468 202, 508 196, 506 234 C 504 272, 476 286, 504 298 C 532 310, 542 260, 532 226 C 522 192, 566 194, 562 236 C 558 278, 538 302, 568 292 C 588 286, 584 258, 594 252" fill="none" stroke="#1e3a8a" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 462 246 C 468 202, 508 196, 506 234 C 504 272, 476 286, 504 298 C 532 310, 542 260, 532 226 C 522 192, 566 194, 562 236 C 558 278, 538 302, 568 292 C 588 286, 584 258, 594 252" fill="none" stroke="#60a5fa" stroke-width="8.5" stroke-linecap="round"/>
+          <circle cx="542" cy="212" r="3.5" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.2"/>
+        </g>
+
+        <g onclick="selectStation(7)" class="${shapeCls(7)}">
+          <path class="hl-target" d="M 594 254 C 578 288, 544 334, 504 344 C 492 346, 488 336, 498 328 C 532 316, 568 282, 590 252" fill="url(#grad-ceca)" stroke="#064e3b" stroke-width="2"/>
+          <path class="hl-target" d="M 598 256 C 588 298, 558 354, 516 366 C 502 370, 498 358, 510 350 C 546 336, 574 292, 594 254" fill="url(#grad-ceca)" stroke="#064e3b" stroke-width="2"/>
+        </g>
+
+        <g onclick="selectStation(8)" class="${shapeCls(8)}">
+          <path class="hl-target" d="M 594 252 L 672 246" fill="none" stroke="#115e59" stroke-width="16" stroke-linecap="round"/>
+          <path d="M 594 252 L 672 246" fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"/>
+        </g>
+
+        <g onclick="selectStation(9)" class="${shapeCls(9)}">
+          <ellipse class="hl-target" cx="724" cy="216" rx="13" ry="9" transform="rotate(-15 724 216)" fill="#c084fc" stroke="#581c87" stroke-width="1.8"/>
+          <path class="hl-target" d="M 670 236 C 686 224, 722 224, 744 236 C 752 241, 752 251, 744 256 C 722 268, 686 266, 670 256 Z" fill="#64748b" stroke="#1e293b" stroke-width="2.2"/>
+          <ellipse cx="748" cy="246" rx="4" ry="9" fill="#f43f5e" stroke="#881337" stroke-width="1.5"/>
+        </g>
+
+        <!-- Callout Pills -->
+        <line x1="68" y1="112" x2="68" y2="74" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(0)" class="${nodeCls(0)}" transform="translate(68, 62)"><rect class="callout-pill" x="-48" y="-12" width="96" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-34" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-34" y="4" text-anchor="middle" font-size="10" font-weight="700">1</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">จะงอยปาก</text></g>
+
+        <line x1="282" y1="192" x2="255" y2="74" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(2)" class="${nodeCls(2)}" transform="translate(255, 62)"><rect class="callout-pill" x="-56" y="-12" width="112" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-42" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-42" y="4" text-anchor="middle" font-size="10" font-weight="700">3</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">กระเพาะจริง</text></g>
+
+        <line x1="418" y1="126" x2="418" y2="74" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(5)" class="${nodeCls(5)}" transform="translate(418, 62)"><rect class="callout-pill" x="-64" y="-12" width="128" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-50" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-50" y="4" text-anchor="middle" font-size="10" font-weight="700">6</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ตับและตับอ่อน</text></g>
+
+        <line x1="536" y1="198" x2="565" y2="74" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(6)" class="${nodeCls(6)}" transform="translate(565, 62)"><rect class="callout-pill" x="-66" y="-12" width="132" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-52" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-52" y="4" text-anchor="middle" font-size="10" font-weight="700">7</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">เจจูนัม/ไอเลียม</text></g>
+
+        <line x1="635" y1="242" x2="718" y2="74" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(8)" class="${nodeCls(8)}" transform="translate(718, 62)"><rect class="callout-pill" x="-56" y="-12" width="112" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-42" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-42" y="4" text-anchor="middle" font-size="10" font-weight="700">9</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ลำไส้ใหญ่</text></g>
+
+        <line x1="178" y1="278" x2="132" y2="394" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(1)" class="${nodeCls(1)}" transform="translate(132, 406)"><rect class="callout-pill" x="-68" y="-12" width="136" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-54" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-54" y="4" text-anchor="middle" font-size="10" font-weight="700">2</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">กระเพาะพัก (Crop)</text></g>
+
+        <line x1="352" y1="294" x2="294" y2="394" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(3)" class="${nodeCls(3)}" transform="translate(294, 406)"><rect class="callout-pill" x="-60" y="-12" width="120" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-46" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-46" y="4" text-anchor="middle" font-size="10" font-weight="700">4</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">กึ๋น (Gizzard)</text></g>
+
+        <line x1="430" y1="368" x2="438" y2="394" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(4)" class="${nodeCls(4)}" transform="translate(438, 406)"><rect class="callout-pill" x="-54" y="-12" width="108" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-40" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-40" y="4" text-anchor="middle" font-size="10" font-weight="700">5</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ดูโอดีนัม</text></g>
+
+        <line x1="538" y1="360" x2="582" y2="394" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(7)" class="${nodeCls(7)}" transform="translate(582, 406)"><rect class="callout-pill" x="-62" y="-12" width="124" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-48" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-48" y="4" text-anchor="middle" font-size="10" font-weight="700">8</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ไส้ตันคู่ (Ceca)</text></g>
+
+        <line x1="718" y1="264" x2="732" y2="394" stroke="#64748b" stroke-dasharray="2 2"/>
+        <g onclick="selectStation(9)" class="${nodeCls(9)}" transform="translate(732, 406)"><rect class="callout-pill" x="-66" y="-12" width="132" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-52" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-52" y="4" text-anchor="middle" font-size="10" font-weight="700">10</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ทวารรวม (Cloaca)</text></g>
+      </svg>
+    `;
+  } else if (species === 'pig') {
+    return `
+      <svg viewBox="0 0 800 385" role="img" aria-label="แผนผังกายวิภาคระบบทางเดินอาหารของสุกร">
+        ${commonDefs}
+        <rect x="2" y="2" width="796" height="381" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="10" y="38" width="780" height="335" rx="6" fill="url(#atlas-grid)"/>
+        <rect x="2" y="2" width="796" height="34" rx="10" fill="#0f172a"/>
+        <rect x="2" y="20" width="796" height="16" fill="#0f172a"/>
+        <text x="18" y="23" font-size="11.5" font-weight="700" fill="#f8fafc">PORCINE GASTROINTESTINAL ANATOMY (SUS SCROFA — MONOGASTRIC)</text>
+        <text x="782" y="23" font-size="10.5" font-weight="600" fill="#94a3b8" text-anchor="end">CRANIAL ◄──────► CAUDAL</text>
+
+        <path d="M 184 82 Q 172 195 186 315" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="176" y="94" font-size="9.5" fill="#64748b" text-anchor="end">กะบังลม</text>
+
+        <g onclick="selectStation(0)" class="${shapeCls(0)}">
+          <path class="hl-target" d="M 38 142 C 42 124, 72 122, 92 136 L 92 158 C 72 164, 46 160, 38 142 Z" fill="url(#grad-mucosa)" stroke="#881337" stroke-width="2"/>
+          <path class="hl-target" d="M 70 166 C 84 162, 98 172, 94 186 C 88 196, 70 192, 66 180 Z" fill="url(#grad-pancreas)" stroke="#a16207" stroke-width="1.6"/>
+          <path class="hl-target" d="M 90 146 C 132 146, 176 150, 224 158" fill="none" stroke="#9d174d" stroke-width="13" stroke-linecap="round"/>
+          <path d="M 90 146 C 132 146, 176 150, 224 158" fill="none" stroke="#f472b6" stroke-width="7.5" stroke-linecap="round"/>
+        </g>
+
+        <g onclick="selectStation(1)" class="${shapeCls(1)}">
+          <path class="hl-target" d="M 222 152 C 214 134, 196 126, 198 114 C 200 104, 218 106, 232 120 C 258 114, 286 132, 290 164 C 294 196, 272 204, 296 208 C 308 210, 316 204, 320 212 C 324 222, 312 232, 296 234 C 258 242, 206 232, 198 192 C 194 172, 208 158, 222 152 Z" fill="url(#grad-stomach)" stroke="#881337" stroke-width="2.4"/>
+          <text x="248" y="185" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">HCl + Pepsin</text>
+        </g>
+
+        <g onclick="selectStation(2)" class="${shapeCls(2)}">
+          <path class="hl-target" d="M 294 128 C 290 98, 324 84, 352 98 C 378 86, 412 100, 406 130 C 400 152, 368 158, 348 146 C 328 156, 298 148, 294 128 Z" fill="url(#grad-liver)" stroke="#4c0519" stroke-width="2"/>
+          <ellipse cx="362" cy="146" rx="11" ry="7" transform="rotate(20 362 146)" fill="#15803d" stroke="#052e16" stroke-width="1.6"/>
+          <path d="M 356 152 L 348 204" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+          <path class="hl-target" d="M 312 242 C 324 232, 362 234, 372 248 C 376 260, 348 268, 322 260 Z" fill="url(#grad-pancreas)" stroke="#a16207" stroke-width="1.7"/>
+          <path class="hl-target" d="M 318 218 C 356 204, 386 226, 382 262 C 378 292, 402 296, 418 276" fill="none" stroke="#b45309" stroke-width="15" stroke-linecap="round"/>
+          <path d="M 318 218 C 356 204, 386 226, 382 262 C 378 292, 402 296, 418 276" fill="none" stroke="#fbbf24" stroke-width="9.5" stroke-linecap="round"/>
+        </g>
+
+        <g onclick="selectStation(3)" class="${shapeCls(3)}">
+          <path class="hl-target" d="M 418 276 C 412 222, 454 176, 468 216 C 482 256, 434 294, 472 298 C 510 302, 492 228, 488 194 C 484 162, 534 172, 526 222 C 518 272, 508 304, 542 286 C 562 276, 558 250, 574 246" fill="none" stroke="#1e3a8a" stroke-width="14.5" stroke-linecap="round"/>
+          <path d="M 418 276 C 412 222, 454 176, 468 216 C 482 256, 434 294, 472 298 C 510 302, 492 228, 488 194 C 484 162, 534 172, 526 222 C 518 272, 508 304, 542 286 C 562 276, 558 250, 574 246" fill="none" stroke="#60a5fa" stroke-width="9" stroke-linecap="round"/>
+        </g>
+
+        <g onclick="selectStation(4)" class="${shapeCls(4)}">
+          <path class="hl-target" d="M 576 238 C 564 268, 566 306, 584 314 C 602 320, 612 290, 606 248 Z" fill="url(#grad-ceca)" stroke="#064e3b" stroke-width="2.2"/>
+          <path class="hl-target" d="M 592 242 C 584 184, 622 142, 668 152 C 710 162, 712 226, 672 244 C 636 258, 614 218, 632 186 C 646 164, 682 174, 676 204 C 672 224, 650 220, 654 202 M 676 154 C 706 152, 728 176, 758 176" fill="none" stroke="#064e3b" stroke-width="16" stroke-linecap="round"/>
+          <path d="M 592 242 C 584 184, 622 142, 668 152 C 710 162, 712 226, 672 244 C 636 258, 614 218, 632 186 C 646 164, 682 174, 676 204 C 672 224, 650 220, 654 202 M 676 154 C 706 152, 728 176, 758 176" fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+        </g>
+
+        <g onclick="selectStation(0)" class="${nodeCls(0)}" transform="translate(105, 62)"><rect class="callout-pill" x="-74" y="-12" width="148" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-60" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-60" y="4" text-anchor="middle" font-size="10" font-weight="700">1</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ปากและหลอดอาหาร</text></g>
+        <g onclick="selectStation(1)" class="${nodeCls(1)}" transform="translate(235, 350)"><rect class="callout-pill" x="-80" y="-12" width="160" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-66" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-66" y="4" text-anchor="middle" font-size="10" font-weight="700">2</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">กระเพาะอาหาร (pH 2.0)</text></g>
+        <g onclick="selectStation(2)" class="${nodeCls(2)}" transform="translate(415, 350)"><rect class="callout-pill" x="-76" y="-12" width="152" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-62" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-62" y="4" text-anchor="middle" font-size="10" font-weight="700">3</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ดูโอดีนัม/ตับ/ตับอ่อน</text></g>
+        <g onclick="selectStation(3)" class="${nodeCls(3)}" transform="translate(495, 62)"><rect class="callout-pill" x="-80" y="-12" width="160" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-66" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-66" y="4" text-anchor="middle" font-size="10" font-weight="700">4</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">เจจูนัมและไอเลียม</text></g>
+        <g onclick="selectStation(4)" class="${nodeCls(4)}" transform="translate(682, 62)"><rect class="callout-pill" x="-84" y="-12" width="168" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-70" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-70" y="4" text-anchor="middle" font-size="10" font-weight="700">5</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ไส้ตันและโคลอนวงก้นหอย</text></g>
+      </svg>
+    `;
+  } else {
+    return `
+      <svg viewBox="0 0 800 395" role="img" aria-label="แผนผังกายวิภาคกระเพาะรวม 4 ส่วนและทางเดินอาหารของโค">
+        ${commonDefs}
+        <rect x="2" y="2" width="796" height="391" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="10" y="38" width="780" height="345" rx="6" fill="url(#atlas-grid)"/>
+        <rect x="2" y="2" width="796" height="34" rx="10" fill="#0f172a"/>
+        <rect x="2" y="20" width="796" height="16" fill="#0f172a"/>
+        <text x="18" y="23" font-size="11.5" font-weight="700" fill="#f8fafc">BOVINE GASTROINTESTINAL ANATOMY (BOS TAURUS — RUMINANT 4-CHAMBERED STOMACH)</text>
+        <text x="782" y="23" font-size="10.5" font-weight="600" fill="#94a3b8" text-anchor="end">CRANIAL ◄──────► CAUDAL</text>
+
+        <g onclick="selectStation(0)" class="${shapeCls(0)}">
+          <path class="hl-target" d="M 34 142 C 38 122, 68 120, 88 134 L 88 156 C 68 162, 42 158, 34 142 Z" fill="url(#grad-mucosa)" stroke="#881337" stroke-width="2"/>
+          <path class="hl-target" d="M 62 162 C 80 158, 96 170, 90 188 C 84 200, 62 194, 58 178 Z" fill="url(#grad-pancreas)" stroke="#a16207" stroke-width="1.7"/>
+          <path class="hl-target" d="M 86 145 C 128 145, 168 152, 206 164" fill="none" stroke="#9d174d" stroke-width="13" stroke-linecap="round"/>
+          <path d="M 86 145 C 128 145, 168 152, 206 164" fill="none" stroke="#f472b6" stroke-width="7.5" stroke-linecap="round"/>
+        </g>
+
+        <g onclick="selectStation(1)" class="${shapeCls(1)}">
+          <path class="hl-target" d="M 206 156 C 216 112, 276 96, 338 104 C 384 108, 428 118, 430 150 C 432 172, 412 184, 426 204 C 440 226, 424 264, 388 268 C 344 274, 266 278, 224 252 C 204 238, 198 188, 206 156 Z" fill="url(#grad-rumen)" stroke="#064e3b" stroke-width="2.5"/>
+          <path d="M 226 188 C 282 196, 356 192, 416 182" fill="none" stroke="#065f46" stroke-width="2.4" stroke-opacity="0.65"/>
+          <text x="322" y="162" font-size="11" font-weight="700" text-anchor="middle" fill="#022c22">Dorsal Sac (Rumen)</text>
+          <text x="318" y="232" font-size="11" font-weight="700" text-anchor="middle" fill="#ecfdf5">Ventral Sac (VFAs + MCP)</text>
+          <path class="hl-target" d="M 204 166 C 174 176, 158 212, 168 248 C 178 278, 214 282, 232 256 C 242 238, 232 190, 204 166 Z" fill="#6ee7b7" stroke="#064e3b" stroke-width="2.3"/>
+          <path d="M 204 166 C 174 176, 158 212, 168 248 C 178 278, 214 282, 232 256 C 242 238, 232 190, 204 166 Z" fill="url(#pat-honeycomb)"/>
+          <text x="198" y="226" font-size="10" font-weight="700" text-anchor="middle" fill="#064e3b">Reticulum</text>
+        </g>
+
+        <g onclick="selectStation(2)" class="${shapeCls(2)}">
+          <ellipse class="hl-target" cx="456" cy="182" rx="38" ry="44" fill="url(#grad-omasum)" stroke="#78350f" stroke-width="2.4"/>
+          <path d="M 436 150 C 452 168, 452 196, 436 214 M 456 144 C 472 166, 472 198, 456 220" fill="none" stroke="#fef3c7" stroke-width="1.4" stroke-opacity="0.65"/>
+          <text x="456" y="186" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">Omasum</text>
+        </g>
+
+        <g onclick="selectStation(3)" class="${shapeCls(3)}">
+          <path class="hl-target" d="M 424 222 C 396 238, 398 286, 432 304 C 468 322, 518 304, 534 270 C 540 256, 530 246, 518 256 C 502 272, 470 276, 452 254 Z" fill="url(#grad-stomach)" stroke="#881337" stroke-width="2.4"/>
+          <text x="462" y="294" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">Abomasum (pH 2.5)</text>
+        </g>
+
+        <g onclick="selectStation(4)" class="${shapeCls(4)}">
+          <path class="hl-target" d="M 532 256 C 548 228, 568 226, 574 256" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+          <path class="hl-target" d="M 574 256 C 568 298, 602 316, 608 278 C 614 242, 642 246, 636 286 C 630 322, 668 316, 668 276 C 668 242, 694 248, 688 282 C 684 306, 712 296, 704 262 C 698 238, 676 226, 668 214" fill="none" stroke="#2563eb" stroke-width="10.5" stroke-linecap="round"/>
+          <path class="hl-target" d="M 664 212 C 620 206, 598 156, 644 136 C 688 118, 728 154, 696 186 C 670 208, 632 184, 650 158 M 684 128 C 718 124, 742 142, 766 142" fill="none" stroke="#059669" stroke-width="11" stroke-linecap="round"/>
+        </g>
+
+        <g onclick="selectStation(0)" class="${nodeCls(0)}" transform="translate(106, 62)"><rect class="callout-pill" x="-80" y="-12" width="160" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-66" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-66" y="4" text-anchor="middle" font-size="10" font-weight="700">1</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ปากและการเคี้ยวเอื้อง</text></g>
+        <g onclick="selectStation(1)" class="${nodeCls(1)}" transform="translate(230, 358)"><rect class="callout-pill" x="-90" y="-12" width="180" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-76" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-76" y="4" text-anchor="middle" font-size="10" font-weight="700">2</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">Rumen & Reticulum</text></g>
+        <g onclick="selectStation(2)" class="${nodeCls(2)}" transform="translate(456, 62)"><rect class="callout-pill" x="-76" y="-12" width="152" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-62" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-62" y="4" text-anchor="middle" font-size="10" font-weight="700">3</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">สามสิบกลีบ (Omasum)</text></g>
+        <g onclick="selectStation(3)" class="${nodeCls(3)}" transform="translate(476, 358)"><rect class="callout-pill" x="-80" y="-12" width="160" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-66" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-66" y="4" text-anchor="middle" font-size="10" font-weight="700">4</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">กระเพาะแท้ (Abomasum)</text></g>
+        <g onclick="selectStation(4)" class="${nodeCls(4)}" transform="translate(676, 62)"><rect class="callout-pill" x="-82" y="-12" width="164" height="24" rx="12" fill="#fff" stroke="#334155"/><circle class="callout-dot" cx="-68" cy="0" r="8" fill="#f1f5f9" stroke="#334155"/><text x="-68" y="4" text-anchor="middle" font-size="10" font-weight="700">5</text><text class="callout-txt" x="8" y="4" text-anchor="middle" font-size="10.5" font-weight="700">ลำไส้เล็กและลำไส้ใหญ่</text></g>
+      </svg>
+    `;
+  }
+}
+
+function renderL1Content() {
+  if (l1Mode === 'quiz') return;
+  if (l1Mode === 'compare') {
+    const fillCol = (id, st, title) => {
+      document.getElementById(id).innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
+          <div><div style="font-size:0.8rem; font-weight:700; color:#64748b;">${title}</div><h3 style="font-size:1.1rem; margin-top:2px;">${st.nameTh}</h3></div>
+          <span class="ph-big-tag" style="font-size:0.84rem; padding:4px 9px;">${st.phText}</span>
+        </div>
+        <p style="background:#f1f5f9; padding:9px 12px; border-radius:8px; font-size:0.86rem; margin-bottom:10px;"><strong>🎯 จุดเด่น:</strong> ${st.takeaway}</p>
+        <div class="bio-section enzymes"><h3>🧪 เอนไซม์/จุลินทรีย์</h3><ul>${st.enzymes.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div class="bio-section carbs"><h3>🌾 คาร์โบไฮเดรต</h3><ul>${st.carbs.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div class="bio-section protein"><h3>🥩 โปรตีน/ไนโตรเจน</h3><ul>${st.protein.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div class="bio-section lipid"><h3>💧 ไขมัน</h3><ul>${st.lipid.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div class="bio-section absorption" style="margin-bottom:0;"><h3>🩸 การดูดซึม</h3><ul>${st.absorption.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      `;
+    };
+    fillCol('l1-comp-chicken', COMPARE_CHICKEN_STAGES[l1StationIdx], '🐔 ไก่ (สัตว์ปีก)');
+    fillCol('l1-comp-pig', digestiveData.pig.stations[l1StationIdx], '🐖 สุกร (กระเพาะเดี่ยว)');
+    fillCol('l1-comp-cow', digestiveData.cow.stations[l1StationIdx], '🐄 โค (เคี้ยวเอื้อง)');
+    return;
+  }
+
+  const data = digestiveData[l1Mode];
+  const st = data.stations[l1StationIdx];
+  document.getElementById('l1-diagram-title').textContent = `แผนภาพกายวิภาค: ${data.speciesName}`;
+  document.getElementById('l1-svg-box').innerHTML = getSVGDiagram(l1Mode, l1StationIdx);
+  document.getElementById('l1-transit').textContent = st.transit;
+  document.getElementById('l1-dig-modes').innerHTML = st.modes.map(m => `<span class="dig-badge ${MODE_BADGE_MAP[m].cls}">${MODE_BADGE_MAP[m].label}</span>`).join('');
+
+  const pct = Math.min(96, Math.max(4, ((st.phVal - 1.0) / 8.0) * 100));
+  const pin = document.getElementById('l1-ph-pin');
+  pin.style.left = pct + '%';
+  pin.textContent = st.phVal.toFixed(1);
+
+  document.getElementById('l1-ph-text').textContent = st.phText;
+  document.getElementById('l1-takeaway').textContent = st.takeaway;
+  document.getElementById('l1-organ-th').textContent = st.nameTh;
+  document.getElementById('l1-organ-en').textContent = st.nameEn;
+  document.getElementById('l1-ph-badge').textContent = st.phText;
+
+  document.getElementById('l1-list-enzymes').innerHTML = st.enzymes.map(i => `<li>${i}</li>`).join('');
+  document.getElementById('l1-list-carbs').innerHTML = st.carbs.map(i => `<li>${i}</li>`).join('');
+  document.getElementById('l1-list-protein').innerHTML = st.protein.map(i => `<li>${i}</li>`).join('');
+  document.getElementById('l1-list-lipid').innerHTML = st.lipid.map(i => `<li>${i}</li>`).join('');
+  document.getElementById('l1-list-absorption').innerHTML = st.absorption.map(i => `<li>${i}</li>`).join('');
+}
+
+function renderL1Table() {
+  document.getElementById('l1-table-body').innerHTML = digestiveData.chicken.stations.map((st, idx) => `
+    <tr style="cursor:pointer;" onclick="l1StationIdx=${idx}; setL1Mode('chicken'); window.scrollTo({top:0,behavior:'smooth'});">
+      <td><strong>${idx + 1}</strong></td>
+      <td><strong>${st.nameTh}</strong><div style="font-size:0.78rem; color:var(--text-muted);">${st.nameEn}</div></td>
+      <td style="font-weight:700; color:#1d4ed8; white-space:nowrap;">${st.phText}</td>
+      <td style="white-space:nowrap;">${st.transit}</td>
+      <td>${st.modes.map(m => `<span class="dig-badge ${MODE_BADGE_MAP[m].cls}">${MODE_BADGE_MAP[m].label}</span>`).join('')}</td>
+      <td>${st.enzymes[0]}</td>
+      <td>${st.takeaway}</td>
+    </tr>
+  `).join('');
+}
+
+function renderL1Quiz() {
+  document.getElementById('l1-quiz-container').innerHTML = L1_QUIZ_DATA.map((item, qIdx) => {
+    const picked = l1QuizAns[qIdx];
+    const opts = item.options.map((opt, oIdx) => {
+      let cls = 'quiz-opt';
+      if (picked !== undefined) {
+        if (oIdx === item.correct) cls += ' correct';
+        else if (oIdx === picked) cls += ' wrong';
+      }
+      return `<button type="button" class="${cls}" onclick="l1QuizAns[${qIdx}]=${oIdx}; renderL1Quiz();" ${picked !== undefined ? 'disabled' : ''}>${opt}</button>`;
+    }).join('');
+    const fb = picked !== undefined
+      ? `<div class="quiz-fb show ${picked === item.correct ? 'ok' : 'err'}"><strong>${picked === item.correct ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูกต้อง'}</strong> — ${item.exp}</div>`
+      : '';
+    return `<div class="quiz-item"><div class="quiz-q">${item.q}</div><div class="quiz-opts">${opts}</div>${fb}</div>`;
+  }).join('');
+  const sc = Object.keys(l1QuizAns).reduce((a, k) => a + (l1QuizAns[k] === L1_QUIZ_DATA[k].correct ? 1 : 0), 0);
+  document.getElementById('l1-quiz-score').textContent = `คะแนน: ${sc} / ${L1_QUIZ_DATA.length}`;
+}
+
+function resetL1Quiz() { l1QuizAns = {}; renderL1Quiz(); }
+
+/* =========================================================================
+   LESSON 2 DATA & LOGIC: CELLULAR NUTRIENT ABSORPTION KINETICS (4.1 & 4.2)
+   ========================================================================= */
+let l2Module = 'surface';
+let currentTier = 3;
+let currentCVState = 'healthy';
+let currentNutrient = 'hexose';
+let currentSpeciesLipid = 'mammal';
+let focusedTransporter = null;
+let animRunning = true;
+let lysineRatio = 100;
+let l2QuizAns = {};
+
+const TIER_INFO = [
+  { title: "ฐานอ้างอิง: ท่อทรงกระบอกเรียบสมมติ (1×)", total: "พื้นที่ผิว: 1 เท่า", desc: "หากผนังลำไส้เล็กเป็นท่อกลวงผิวเรียบ พื้นที่ผิว (A) ตามกฎการแพร่ของฟิกจะน้อยเกินไปจนสารอาหารไหลออกทางมูลก่อนดูดซึมทัน" },
+  { title: "ระดับที่ 1: รอยพับตามขวาง (Circular Folds / Plicae Circulares — ×3)", total: "พื้นที่ผิวสะสม: ~3 เท่า", desc: "รอยพับถาวรตามแนวขวางของชั้นเยื่อบุและใต้เยื่อบุ ช่วยชะลอและหมุนวนอาหารพร้อมเพิ่มพื้นที่ผิวระดับมหภาคประมาณ 3 เท่า" },
+  { title: "ระดับที่ 2: วิลไล (Villi, ยาว 0.5–1.5 mm — ขยายอีก ×10)", total: "พื้นที่ผิวสะสม: ~30 เท่า", desc: "ติ่งเนื้อนับล้านอัน แกนกลางมีตาข่ายหลอดเลือดฝอยเชื่อมสู่ Hepatic portal vein และมีท่อน้ำเหลืองกลาง Central lacteal รับอนุภาคไขมัน" },
+  { title: "ระดับที่ 3: ไมโครวิลไล / ขอบแปรง (Microvilli / Brush Border — ขยายอีก ×20)", total: "พื้นที่ผิวรวม: 300 – 600 เท่า", desc: "ขนละเอียดบนฝั่ง Apical ของ Enterocyte เคลือบด้วยชั้น Glycocalyx ที่ฝังเอนไซม์ขอบแปรงและตัวขนส่งจำเพาะ ขยายพื้นที่ผิวรวม 300–600 เท่า" }
+];
+
+const L2_QUIZ_QUESTIONS = [
+  {
+    q: "1. เมื่อลูกสุกรติดเชื้อไวรัส PEDV/Rotavirus หรือแพ้โปรตีนถั่วเหลืองหลังหย่านม จะเกิดการเปลี่ยนแปลงต่อแกน Crypt–Villus (VH:CD ratio) อย่างไร?",
+    opts: [
+      "วิลไลยืดยาวขึ้นและหลุม Crypt ตื้นลง ทำให้ค่า VH:CD ratio เพิ่มสูงขึ้น",
+      "ยอดวิลไลหลุดลอกและหดสั้นลง (Villous atrophy) ขณะที่หลุม Crypt ลึกขึ้น ทำให้ค่า VH:CD ratio ลดต่ำลงและสูญเสียทั้งพื้นที่ผิวดูดซึมและเอนไซม์ขอบแปรง",
+      "ไมโครวิลไลขยายขนาดขึ้น 600 เท่าเพื่อชดเชย",
+      "Central lacteal เปลี่ยนไปดูดซึมกลูโคสแทน"
+    ],
+    ans: 1,
+    exp: "การทำลายเซลล์ยอดวิลไล (Villous atrophy) ร่วมกับการเร่งแบ่งเซลล์ก้นหลุม (Crypt hyperplasia) ทำให้สัดส่วน VH:CD ลดต่ำลงและเกิดท้องเสียจากการดูดซึมล้มเหลว"
+  },
+  {
+    q: "2. ข้อใดเปรียบเทียบกลไกการดูดซึม D-Glucose และ D-Fructose ผ่านเซลล์ Enterocyte ได้ถูกต้อง?",
+    opts: [
+      "ทั้งคู่เข้าทาง GLUT5 โดยใช้ ATP โดยตรง",
+      "D-Glucose เข้าทาง SGLT1 ร่วมกับ 2 Na⁺ (Secondary active transport ที่ขับเคลื่อนด้วยปั๊ม Na⁺/K⁺-ATPase ฝั่ง Basolateral) ส่วน D-Fructose เข้าทาง GLUT5 แบบ Facilitated diffusion แล้วออกทาง GLUT2 ทั้งคู่",
+      "D-Glucose แพร่ผ่านไขมันโดยตรง ส่วน D-Fructose ใช้ PepT1",
+      "น้ำตาลทั้งคู่เข้าสู่ท่อน้ำเหลือง Central lacteal"
+    ],
+    ans: 1,
+    exp: "SGLT1 อาศัยความชันโซเดียมจากปั๊ม Na⁺/K⁺-ATPase ส่วน GLUT5 ไม่ใช้โซเดียม และน้ำตาลทั้งสามชนิดออกสู่หลอดเลือดฝอยผ่าน GLUT2"
+  },
+  {
+    q: "3. เพราะเหตุใดโปรตีนที่ย่อยแล้วร้อยละ 60–70 จึงถูกดูดซึมในรูปไดเปปไทด์และไตรเปปไทด์ผ่านตัวขนส่ง PepT1?",
+    opts: [
+      "เพราะ PepT1 ขับเคลื่อนด้วยความชันโปรตอน (H⁺ gradient) มีความเร็วสูงกว่า ประหยัดพลังงาน ATP มากกว่า และลดการแย่งจับตัวขนส่งระหว่างกรดอะมิโนเดี่ยว",
+      "เพราะเปปไทด์สายสั้นเข้าสู่ท่อน้ำเหลืองได้โดยไม่ต้องตัดเป็นกรดอะมิโน",
+      "เพราะ Enterocyte ไม่มีตัวขนส่งกรดอะมิโนอิสระ",
+      "เพราะ PepT1 ทำงานในเลือดเท่านั้น"
+    ],
+    ans: 0,
+    exp: "PepT1 ขนส่งเปปไทด์ 2–3 กรดอะมิโนพร้อม H⁺ ได้รวดเร็วและประหยัด ATP ก่อนถูก Cytosolic peptidases ในเซลล์ตัดเป็นกรดอะมิโนเดี่ยวส่งเข้ากระแสเลือด"
+  },
+  {
+    q: "4. หากสูตรอาหารไก่ใส่ L-Lysine สูงเกินความต้องการไปมาก จะทำให้ไก่ขาดกรดอะมิโนใดจากกลไก Amino Acid Antagonism?",
+    opts: ["ขาด Methionine", "ขาด Tryptophan", "ขาด Arginine เพราะแย่งจับตัวขนส่งประจุบวก (ระบบ b⁰'⁺) ตัวเดียวกันที่ลำไส้และท่อไต", "ขาด Glutamate"],
+    ans: 2,
+    exp: "Lysine และ Arginine ใช้ตัวขนส่งระบบ b⁰'⁺ ร่วมกัน เมื่อ Lysine สูงเกินจะบล็อกการดูดซึม Arginine และเร่งการขับ Arginine ทิ้งทางไต"
+  },
+  {
+    q: "5. เหตุใดไก่ไข่จึงเสี่ยงเกิดโรคไขมันพอกตับแตก (Fatty Liver Hemorrhagic Syndrome) ได้ง่ายกว่าสุกรและโค?",
+    opts: [
+      "เพราะไก่ไม่มีการหมุนเวียนเกลือน้ำดีที่ Ileum",
+      "เพราะวิลไลของไก่ไม่มีท่อน้ำเหลือง Lacteal ที่พัฒนา กรดไขมันสายยาวจึงถูกประกอบเป็น Portomicrons ส่งเข้าหลอดเลือดดำพอร์ทัลไปยังตับโดยตรงเป็นด่านแรก",
+      "เพราะไก่ส่ง Chylomicrons เข้า Thoracic duct ทั้งหมด",
+      "เพราะไก่ย่อยไขมันที่กึ๋นทั้งหมด"
+    ],
+    ans: 1,
+    exp: "ในสุกรและโค Chylomicrons (80–500 nm) เข้าสู่ Central lacteal โดยไม่ผ่านตับด่านแรก แต่ในสัตว์ปีก Portomicrons เข้าสู่ Hepatic portal vein ไปยังตับโดยตรง"
+  }
+];
+
+function switchL2Module(mod) {
+  l2Module = mod;
+  document.getElementById('nav-l2-surface').className = 'mode-btn' + (mod === 'surface' ? ' active-l2' : '');
+  document.getElementById('nav-l2-transporters').className = 'mode-btn' + (mod === 'transporters' ? ' active-l2' : '');
+  document.getElementById('nav-l2-summary').className = 'mode-btn' + (mod === 'summary' ? ' active-l2' : '');
+
+  document.getElementById('l2-mod-surface').style.display = mod === 'surface' ? 'block' : 'none';
+  document.getElementById('l2-mod-transporters').style.display = mod === 'transporters' ? 'block' : 'none';
+  document.getElementById('l2-mod-summary').style.display = mod === 'summary' ? 'block' : 'none';
+}
+
+function selectSurfaceTier(tier) {
+  currentTier = tier;
+  document.querySelectorAll('.tier-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.tier) === tier));
+  const info = TIER_INFO[tier];
+  document.getElementById('tier-detail-title').textContent = info.title;
+  document.getElementById('tier-detail-desc').textContent = info.desc;
+  document.getElementById('tier-total-badge').textContent = info.total;
+  renderSurfaceSVG();
+}
+
+function renderSurfaceSVG() {
+  const op1 = currentTier >= 1 ? '1' : '0.25';
+  const op2 = currentTier >= 2 ? '1' : '0.22';
+  const op3 = currentTier >= 3 ? '1' : '0.22';
+  const hlS = (t) => currentTier === t ? '#f59e0b' : '#cbd5e1';
+  const hlW = (t) => currentTier === t ? '3' : '1.5';
+
+  document.getElementById('surface-svg-box').innerHTML = `
+    <svg viewBox="0 0 760 350" role="img" aria-label="แผนภาพการขยายพื้นที่ผิว 3 ระดับของผนังลำไส้เล็ก">
+      <rect x="2" y="2" width="756" height="346" rx="8" fill="#f8fafc"/>
+      <rect x="2" y="2" width="756" height="28" rx="8" fill="#0f172a"/>
+      <rect x="2" y="16" width="756" height="14" fill="#0f172a"/>
+      <text x="14" y="20" font-size="10.5" font-weight="700" fill="#f8fafc">MULTI-SCALE SMALL INTESTINAL MUCOSAL AMPLIFICATION (FICK'S LAW)</text>
+
+      <g onclick="selectSurfaceTier(1)" style="cursor:pointer;" opacity="${currentTier === 0 ? '1' : op1}">
+        <rect x="16" y="40" width="222" height="294" rx="10" fill="#ffffff" stroke="${hlS(1)}" stroke-width="${hlW(1)}"/>
+        <text x="127" y="62" text-anchor="middle" font-size="11.5" font-weight="700">1. Circular Folds (×3)</text>
+        <text x="127" y="76" text-anchor="middle" font-size="9.5" fill="#64748b">Plicae circulares</text>
+        <ellipse cx="64" cy="190" rx="24" ry="58" fill="#881337"/>
+        <path d="M 64 132 L 196 132 C 214 132, 220 160, 220 190 C 220 220, 214 248, 196 248 L 64 248" fill="#e11d48" stroke="#881337" stroke-width="2"/>
+        <path d="M 76 144 L 194 144 C 204 158, 204 222, 194 236 L 76 236 Z" fill="#fff1f2"/>
+        ${currentTier === 0
+          ? `<line x1="78" y1="152" x2="192" y2="152" stroke="#f43f5e" stroke-width="4"/><line x1="78" y1="228" x2="192" y2="228" stroke="#f43f5e" stroke-width="4"/><text x="135" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">ท่อผิวเรียบ (1×)</text>`
+          : `<path d="M 90 146 C 98 180, 98 200, 90 234 M 118 146 C 128 180, 128 200, 118 234 M 146 146 C 156 180, 156 200, 146 234 M 174 146 C 184 180, 184 200, 174 234" fill="none" stroke="#be123c" stroke-width="7.5" stroke-linecap="round"/>`
+        }
+        <rect x="62" y="298" width="130" height="22" rx="11" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="127" y="313" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">ขยายพื้นที่ผิว 3 เท่า</text>
+      </g>
+
+      <polygon points="178,162 262,58 262,312 178,202" fill="#3b82f6" fill-opacity="0.07"/>
+
+      <g onclick="selectSurfaceTier(2)" style="cursor:pointer;" opacity="${op2}">
+        <rect x="262" y="40" width="242" height="294" rx="10" fill="#ffffff" stroke="${hlS(2)}" stroke-width="${hlW(2)}"/>
+        <text x="383" y="62" text-anchor="middle" font-size="11.5" font-weight="700">2. Villus Architecture (×10)</text>
+        <text x="383" y="76" text-anchor="middle" font-size="9.5" fill="#64748b">ยาว 0.5–1.5 mm + หลอดเลือด & Lacteal</text>
+        <path d="M 314 270 L 322 138 C 325 94, 441 94, 444 138 L 452 270" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/>
+        <path d="M 332 270 L 339 144 C 341 112, 425 112, 427 144 L 434 270 Z" fill="#fffbeb" stroke="#d97706"/>
+        <path d="M 383 274 L 383 134" stroke="#059669" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 383 274 L 383 134" stroke="#6ee7b7" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 356 274 L 356 142 C 356 122, 382 120, 383 120" fill="none" stroke="#ef4444" stroke-width="3.8"/>
+        <path d="M 410 274 L 410 142 C 410 122, 384 120, 383 120" fill="none" stroke="#2563eb" stroke-width="3.8"/>
+        <text x="326" y="292" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">Central lacteal</text>
+        <text x="438" y="292" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Portal capillary</text>
+        <rect x="314" y="300" width="138" height="22" rx="11" fill="#ecfdf5" stroke="#6ee7b7"/>
+        <text x="383" y="315" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">สะสมรวม 30×</text>
+      </g>
+
+      <polygon points="442,150 526,58 526,312 442,190" fill="#f59e0b" fill-opacity="0.09"/>
+
+      <g onclick="selectSurfaceTier(3)" style="cursor:pointer;" opacity="${op3}">
+        <rect x="526" y="40" width="218" height="294" rx="10" fill="#ffffff" stroke="${hlS(3)}" stroke-width="${hlW(3)}"/>
+        <text x="635" y="62" text-anchor="middle" font-size="11.5" font-weight="700">3. Microvilli (×20)</text>
+        <text x="635" y="76" text-anchor="middle" font-size="9.5" fill="#64748b">Brush border & Glycocalyx</text>
+        <path d="M 552 118 Q 565 104 578 118 T 604 118 T 630 118 T 656 118 T 682 118 T 708 118" fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="2 2"/>
+        <text x="635" y="100" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">ชั้นเคลือบ Glycocalyx</text>
+        <path d="M 554 270 L 554 158 C 554 124, 568 124, 568 158 C 568 124, 582 124, 582 158 C 582 124, 596 124, 596 158 C 596 124, 610 124, 610 158 C 610 124, 624 124, 624 158 C 624 124, 638 124, 638 158 C 638 124, 652 124, 652 158 C 652 124, 666 124, 666 158 C 666 124, 680 124, 680 158 C 680 124, 694 124, 694 158 C 694 124, 708 124, 708 158 L 712 270 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <ellipse cx="635" cy="226" rx="24" ry="30" fill="#c084fc" fill-opacity="0.45" stroke="#6b21a8" stroke-width="1.6"/>
+        <text x="635" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Enterocyte</text>
+        <rect x="556" y="298" width="158" height="22" rx="11" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="635" y="313" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">รวมสุทธิ 300–600 เท่า</text>
+      </g>
+    </svg>
+  `;
+}
+
+function setCryptVillusState(state) {
+  currentCVState = state;
+  document.getElementById('btn-cv-healthy').className = 'state-btn' + (state === 'healthy' ? ' active-healthy' : '');
+  document.getElementById('btn-cv-atrophy').className = 'state-btn' + (state === 'atrophy' ? ' active-atrophy' : '');
+  renderCryptVillus();
+}
+
+function renderCryptVillus() {
+  const ok = currentCVState === 'healthy';
+  const vhEl = document.getElementById('cv-vh-val');
+  const cdEl = document.getElementById('cv-cd-val');
+  const rtEl = document.getElementById('cv-ratio-val');
+  const box = document.getElementById('cv-explanation-box');
+
+  if (ok) {
+    vhEl.textContent = '0.5–1.5 mm (สูงปกติ)'; vhEl.style.color = '#059669';
+    cdEl.textContent = 'ตื้นปกติ (~150 µm)'; cdEl.style.color = '#2563eb';
+    rtEl.textContent = '~3.5 : 1 (สมดุลดี)'; rtEl.style.color = '#059669';
+    box.className = 'mech-card basolateral';
+    box.innerHTML = `<h3>สภาวะปกติ (อายุขัยเซลล์ 3–5 วัน)</h3><ul><li>เซลล์ต้นกำเนิดที่ก้นหลุม <strong>Crypts of Lieberkühn</strong> แบ่งตัวดันขึ้นสู่ยอดวิลไลอย่างต่อเนื่อง มีเอนไซม์ขอบแปรงและตัวขนส่งหนาแน่นสูงสุด</li></ul>`;
+  } else {
+    vhEl.textContent = 'หดสั้น (Villous atrophy)'; vhEl.style.color = '#e11d48';
+    cdEl.textContent = 'ลึกขึ้น (Crypt hyperplasia)'; cdEl.style.color = '#d97706';
+    rtEl.textContent = '< 1.2 : 1 (ดูดซึมล้มเหลว)'; rtEl.style.color = '#e11d48';
+    box.className = 'mech-card danger';
+    box.innerHTML = `<h3>ภาวะวิลไลฝ่อตัว (PEDV / Rotavirus / แพ้ถั่วเหลืองหลังหย่านม)</h3><ul><li>ยอดวิลไลหลุดลอกและหดสั้นลง ขณะที่หลุม Crypt ลึกขึ้น ทำให้ค่า <strong>VH:CD ratio ลดต่ำลง</strong> สูญเสียทั้งพื้นที่ผิวดูดซึมและเอนไซม์ขอบแปรงพร้อมกัน</li></ul>`;
+  }
+
+  const vTop = ok ? 56 : 156;
+  const baseJ = 212;
+  const cBot = ok ? 272 : 312;
+  document.getElementById('crypt-villus-svg-box').innerHTML = `
+    <svg viewBox="0 0 560 335" role="img" aria-label="แผนภาพเปรียบเทียบ VH:CD ratio">
+      <rect x="2" y="2" width="556" height="331" rx="8" fill="#f8fafc"/>
+      <rect x="2" y="2" width="556" height="26" rx="8" fill="#0f172a"/>
+      <text x="14" y="19" font-size="10" font-weight="700" fill="#f8fafc">CRYPT–VILLUS AXIS & VH:CD MORPHOMETRY</text>
+      <line x1="40" y1="${baseJ}" x2="520" y2="${baseJ}" stroke="#94a3b8" stroke-dasharray="5 4"/>
+      ${!ok ? `<path d="M 190 ${baseJ} L 198 56 C 202 36, 298 36, 302 56 L 310 ${baseJ}" fill="none" stroke="#94a3b8" stroke-dasharray="4 4"/><text x="250" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">ยอดวิลไลหลุดลอก (Villous atrophy)</text>` : ''}
+      <path d="M 110 ${baseJ} L 185 ${baseJ} L 194 ${vTop} C 198 ${vTop - 20}, 302 ${vTop - 20}, 306 ${vTop} L 315 ${baseJ} L 345 ${baseJ} L 352 ${cBot} C 354 ${cBot + 16}, 406 ${cBot + 16}, 408 ${cBot} L 415 ${baseJ} L 470 ${baseJ}" fill="${ok ? '#ecfdf5' : '#fff1f2'}" stroke="${ok ? '#059669' : '#e11d48'}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="380" cy="${cBot + 5}" r="5" fill="#7c3aed"/>
+      <text x="380" y="${cBot + 24}" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">Crypts of Lieberkühn</text>
+      <line x1="145" y1="${vTop - 12}" x2="145" y2="${baseJ}" stroke="#059669" stroke-width="2"/>
+      <text x="95" y="${(vTop + baseJ) / 2}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">VH</text>
+      <line x1="442" y1="${baseJ}" x2="442" y2="${cBot + 10}" stroke="#d97706" stroke-width="2"/>
+      <text x="485" y="${(baseJ + cBot) / 2 + 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">CD</text>
+    </svg>
+  `;
+}
+
+function setNutrientMode(mode) {
+  currentNutrient = mode;
+  focusedTransporter = null;
+  document.getElementById('tab-hexose').className = 'nut-tab' + (mode === 'hexose' ? ' active-hexose' : '');
+  document.getElementById('tab-peptide').className = 'nut-tab' + (mode === 'peptide' ? ' active-peptide' : '');
+  document.getElementById('tab-lipid').className = 'nut-tab' + (mode === 'lipid' ? ' active-lipid' : '');
+  renderTransporterModule();
+}
+
+function focusNode(id) { focusedTransporter = focusedTransporter === id ? null : id; renderTransporterModule(); }
+function setSpeciesLipid(sp) { currentSpeciesLipid = sp; renderTransporterModule(); }
+function updateLysineSlider(v) { lysineRatio = Number(v); renderTransporterModule(); }
+
+function toggleParticleAnim() {
+  animRunning = !animRunning;
+  const btn = document.getElementById('btn-toggle-anim');
+  btn.textContent = animRunning ? '⏸ หยุดแอนิเมชันชั่วคราว' : '▶ เล่นแอนิเมชันการขนส่ง';
+  document.getElementById('enterocyte-svg-container').classList.toggle('animations-paused', !animRunning);
+}
+
+function renderTransporterModule() {
+  const bar = document.getElementById('sub-controls-bar');
+  if (currentNutrient === 'hexose') {
+    bar.innerHTML = `<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span style="font-size:0.82rem; font-weight:700;">เลือกไฮไลต์ตัวขนส่ง:</span>
+      <button type="button" class="pill-btn ${focusedTransporter===null?'active':''}" onclick="focusNode(null)">ทั้งหมด</button>
+      <button type="button" class="pill-btn ${focusedTransporter==='sglt1'?'active':''}" onclick="focusNode('sglt1')">SGLT1 (2 Na⁺ : 1 Glc)</button>
+      <button type="button" class="pill-btn ${focusedTransporter==='glut5'?'active':''}" onclick="focusNode('glut5')">GLUT5 (Fructose)</button>
+      <button type="button" class="pill-btn ${focusedTransporter==='glut2'?'active':''}" onclick="focusNode('glut2')">GLUT2 & Na⁺/K⁺-ATPase</button></div>`;
+  } else if (currentNutrient === 'peptide') {
+    bar.innerHTML = `<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span style="font-size:0.82rem; font-weight:700;">ระบบขนส่งโปรตีน:</span>
+      <button type="button" class="pill-btn ${focusedTransporter===null?'active':''}" onclick="focusNode(null)">ทั้งหมด</button>
+      <button type="button" class="pill-btn ${focusedTransporter==='pept1'?'active':''}" onclick="focusNode('pept1')">PepT1 (60–70% Di-/Tripeptides + H⁺)</button>
+      <button type="button" class="pill-btn ${focusedTransporter==='b0plus'?'active':''}" onclick="focusNode('b0plus')">ระบบ b⁰'⁺ (Lysine vs Arginine)</button></div>`;
+  } else {
+    bar.innerHTML = `<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span style="font-size:0.82rem; font-weight:700; color:#065f46;">สลับชนิดสัตว์:</span>
+      <button type="button" class="pill-btn ${currentSpeciesLipid==='mammal'?'active':''}" onclick="setSpeciesLipid('mammal')">🐖🐄 สุกร/โค (Chylomicrons ➔ Central lacteal)</button>
+      <button type="button" class="pill-btn ${currentSpeciesLipid==='avian'?'active':''}" onclick="setSpeciesLipid('avian')">🐔🦆 ไก่/เป็ด (Portomicrons ➔ Portal vein ไปตับ)</button></div>`;
+  }
+
+  const fCls = (id) => 'transporter-node' + (focusedTransporter === id ? ' focused' : '');
+  const dimOp = (id) => (focusedTransporter && focusedTransporter !== id) ? '0.35' : '1';
+  const isAvianLipid = currentNutrient === 'lipid' && currentSpeciesLipid === 'avian';
+  let overlay = '';
+
+  if (currentNutrient === 'hexose') {
+    overlay = `
+      <g class="${fCls('sglt1')}" opacity="${dimOp('sglt1')}" onclick="focusNode('sglt1')">
+        <rect x="192" y="108" width="48" height="52" rx="14" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+        <text x="216" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">SGLT1</text>
+        <text x="216" y="146" text-anchor="middle" font-size="8.5" fill="#fef3c7">2 Na⁺:1 Glc</text>
+        <rect x="24" y="106" width="140" height="52" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+        <text x="94" y="126" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">D-Glucose / Galactose</text>
+        <text x="94" y="144" text-anchor="middle" font-size="9" fill="#1d4ed8">+ 2 Na⁺ (Secondary Active)</text>
+        <path d="M 168 134 L 325 134" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 3"/>
+        <g class="anim-particle" style="animation-name:flowApicalToCytosol; animation-duration:3.2s;"><circle cx="176" cy="134" r="6" fill="#f59e0b"/><circle cx="170" cy="146" r="4" fill="#2563eb"/><circle cx="182" cy="146" r="4" fill="#2563eb"/></g>
+      </g>
+      <g class="${fCls('glut5')}" opacity="${dimOp('glut5')}" onclick="focusNode('glut5')">
+        <rect x="192" y="226" width="48" height="48" rx="14" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+        <text x="216" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">GLUT5</text>
+        <text x="216" y="262" text-anchor="middle" font-size="8.5" fill="#ede9fe">Facilitated</text>
+        <rect x="24" y="226" width="140" height="46" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+        <text x="94" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">D-Fructose</text>
+        <text x="94" y="262" text-anchor="middle" font-size="9" fill="#6d28d9">ไม่ใช้ Na⁺ / ไม่เสีย ATP</text>
+        <path d="M 168 250 L 325 250" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="5 3"/>
+        <g class="anim-particle" style="animation-name:flowApicalToCytosol; animation-duration:3.8s;"><circle cx="178" cy="250" r="6" fill="#8b5cf6"/></g>
+      </g>
+      <g class="${fCls('glut2')}" opacity="${dimOp('glut2')}" onclick="focusNode('glut2')">
+        <rect x="492" y="166" width="48" height="48" rx="14" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+        <text x="516" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">GLUT2</text>
+        <path d="M 435 190 L 615 170" stroke="#059669" stroke-width="2.6" stroke-dasharray="5 3"/>
+        <g class="anim-particle" style="animation-name:flowCytosolToPortal; animation-duration:3.4s;"><circle cx="445" cy="190" r="6" fill="#10b981"/></g>
+        <ellipse cx="516" cy="298" rx="28" ry="25" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="516" y="296" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Na⁺/K⁺</text>
+        <text x="516" y="309" text-anchor="middle" font-size="8.5" fill="#bfdbfe">ATPase</text>
+        <path d="M 275 152 C 305 280, 420 298, 484 298" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <text x="380" y="286" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1d4ed8">สูบ 3 Na⁺ ออก / 2 K⁺ เข้า (ใช้ ATP)</text>
+        <g class="anim-particle" style="animation-name:pumpNaOut; animation-duration:2.6s;"><circle cx="480" cy="298" r="4.5" fill="#2563eb"/></g>
+      </g>
+    `;
+  } else if (currentNutrient === 'peptide') {
+    const blocked = lysineRatio > 150;
+    overlay = `
+      <g class="${fCls('pept1')}" opacity="${dimOp('pept1')}" onclick="focusNode('pept1')">
+        <rect x="190" y="116" width="52" height="54" rx="14" fill="#e11d48" stroke="#881337" stroke-width="2"/>
+        <text x="216" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PepT1</text>
+        <text x="216" y="155" text-anchor="middle" font-size="8.5" fill="#ffe4e6">H⁺ Gradient</text>
+        <rect x="20" y="114" width="146" height="56" rx="8" fill="#fff1f2" stroke="#f43f5e"/>
+        <text x="93" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">Di-/Tripeptides (60–70%)</text>
+        <text x="93" y="153" text-anchor="middle" font-size="9" fill="#059669">เร็วกว่า & ประหยัด ATP</text>
+        <rect x="304" y="116" width="150" height="58" rx="10" fill="#fdf2f8" stroke="#db2777"/>
+        <text x="379" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#831843">Cytosolic Peptidases</text>
+        <text x="379" y="156" text-anchor="middle" font-size="9" fill="#9d174d">ตัดเป็นกรดอะมิโนเดี่ยว</text>
+        <path d="M 168 144 L 302 144" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <g class="anim-particle" style="animation-name:flowApicalToCytosol; animation-duration:2.7s;"><circle cx="174" cy="144" r="5" fill="#e11d48"/><circle cx="184" cy="144" r="5" fill="#fb7185"/></g>
+      </g>
+      <g class="${fCls('b0plus')}" opacity="${dimOp('b0plus')}" onclick="focusNode('b0plus')">
+        <rect x="190" y="226" width="52" height="52" rx="14" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+        <text x="216" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ระบบ b⁰'⁺</text>
+        <text x="216" y="264" text-anchor="middle" font-size="8" fill="#ede9fe">Lys/Arg/Cys</text>
+        <rect x="20" y="222" width="146" height="60" rx="8" fill="${blocked?'#fef2f2':'#f5f3ff'}" stroke="${blocked?'#dc2626':'#8b5cf6'}"/>
+        <text x="93" y="244" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95">Lysine (${lysineRatio}%) vs Arginine</text>
+        <text x="93" y="264" text-anchor="middle" font-size="8.8" font-weight="700" fill="${blocked?'#dc2626':'#059669'}">${blocked?'⚠️ แย่งจับ! บล็อก Arginine':'✅ สมดุลปกติ'}</text>
+      </g>
+      <rect x="492" y="168" width="48" height="48" rx="14" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+      <text x="516" y="195" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">AA Exit</text>
+      <path d="M 456 156 L 615 170" stroke="#059669" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <g class="anim-particle" style="animation-name:flowCytosolToPortal; animation-duration:3.2s;"><circle cx="462" cy="180" r="5.5" fill="#059669"/></g>
+    `;
+  } else {
+    const isMam = currentSpeciesLipid === 'mammal';
+    overlay = `
+      <rect x="22" y="82" width="150" height="48" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+      <text x="97" y="102" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">SCFAs & MCFAs (&lt; 12 C)</text>
+      <text x="97" y="118" text-anchor="middle" font-size="8.8" fill="#1d4ed8">ผ่านตรงเข้า Portal vein</text>
+      <path d="M 174 106 L 615 152" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5 3"/>
+
+      <circle cx="96" cy="212" r="30" fill="#ecfdf5" stroke="#059669" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="96" y="174" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065f46">Mixed Micelles (4–6 nm)</text>
+      <text x="96" y="216" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400e">2-MAG + LCFAs</text>
+      <text x="98" y="332" text-anchor="middle" font-size="8.8" font-weight="700" fill="#065f46">น้ำดีดูดกลับที่ Ileum 95%</text>
+
+      <rect x="282" y="168" width="186" height="102" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+      <text x="375" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Smooth ER (Re-esterification)</text>
+      <text x="375" y="210" text-anchor="middle" font-size="9" fill="#78350f">สร้าง TG ใหม่ + Apo B-48</text>
+      <rect x="302" y="228" width="146" height="26" rx="13" fill="${isMam?'#059669':'#e11d48'}"/>
+      <text x="375" y="245" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${isMam?'Chylomicrons (80–500 nm)':'Portomicrons (สัตว์ปีก)'}</text>
+      <path d="M 130 212 L 278 212" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 2"/>
+      ${isMam
+        ? `<path d="M 468 242 C 520 250, 560 278, 616 286" fill="none" stroke="#059669" stroke-width="3.4"/><g class="anim-particle" style="animation-name:flowCytosolToLacteal; animation-duration:3.4s;"><circle cx="460" cy="240" r="8.5" fill="#10b981"/></g>`
+        : `<path d="M 468 224 C 525 215, 565 182, 616 172" fill="none" stroke="#e11d48" stroke-width="3.4"/><g class="anim-particle" style="animation-name:flowCytosolToPortal; animation-duration:3.2s;"><circle cx="460" cy="215" r="8.5" fill="#e11d48"/></g>`
+      }
+    `;
+  }
+
+  const svgBox = document.getElementById('enterocyte-svg-container');
+  svgBox.classList.toggle('animations-paused', !animRunning);
+  svgBox.innerHTML = `
+    <svg viewBox="0 0 770 355" role="img" aria-label="แผนภาพชีวฟิสิกส์การขนส่งสารอาหารผ่านเซลล์ Enterocyte">
+      <rect x="2" y="2" width="766" height="30" rx="8" fill="#0f172a"/>
+      <text x="16" y="21" font-size="10.5" font-weight="700" fill="#f8fafc">ENTEROCYTE VECTORIAL TRANSPORT ATLAS — APICAL VS. BASOLATERAL</text>
+      <rect x="6" y="36" width="204" height="312" rx="6" fill="#e0f2fe"/>
+      <text x="104" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">โพรงลำไส้เล็ก (Lumen)</text>
+      <path d="M 516 62 L 516 338 L 216 338 C 194 338, 194 318, 216 318 C 194 318, 194 298, 216 298 C 194 298, 194 278, 216 278 C 194 278, 194 258, 216 258 C 194 258, 194 238, 216 238 C 194 238, 194 218, 216 218 C 194 218, 194 198, 216 198 C 194 198, 194 178, 216 178 C 194 178, 194 158, 216 158 C 194 158, 194 138, 216 138 C 194 138, 194 118, 216 118 C 194 118, 194 98, 216 98 C 194 98, 194 62, 216 62 Z" fill="#fefce8" stroke="#b45309" stroke-width="2.4"/>
+      <text x="224" y="76" font-size="9.5" font-weight="700" fill="#92400e">Apical Membrane</text>
+      <text x="508" y="76" text-anchor="end" font-size="9.5" font-weight="700" fill="#065f46">Basolateral</text>
+
+      <rect x="622" y="114" width="134" height="90" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="${isAvianLipid?'6 3':'none'}"/>
+      <text x="689" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Hepatic Portal Vein</text>
+      <text x="689" y="160" text-anchor="middle" font-size="9.2" fill="#7f1d1d">ส่งตรงสู่ตับด่านแรก</text>
+
+      <g opacity="${isAvianLipid?'0.3':'1'}">
+        <rect x="622" y="232" width="134" height="92" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="689" y="258" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Central Lacteal</text>
+        <text x="689" y="278" text-anchor="middle" font-size="9" fill="#047857">${isAvianLipid?'ไม่พัฒนาในสัตว์ปีก':'➔ Thoracic Duct'}</text>
+      </g>
+      ${overlay}
+    </svg>
+  `;
+
+  const panel = document.getElementById('transporter-details-panel');
+  if (currentNutrient === 'hexose') {
+    panel.innerHTML = `
+      <div class="section-head"><div><h2>1. การดูดซึมน้ำตาลโมโนแซ็กคาไรด์ (Hexose Transport)</h2></div></div>
+      <div class="mech-card apical"><h3>ด่าน Apical: SGLT1 vs GLUT5</h3><ul>
+        <li><strong>D-Glucose & D-Galactose:</strong> ข้ามผ่าน <strong>SGLT1</strong> (Secondary Active Transport, 2 Na<sup>+</sup> : 1 กลูโคส)</li>
+        <li><strong>D-Fructose:</strong> แพร่ผ่านตัวพา <strong>GLUT5</strong> (Facilitated diffusion ไม่ใช้โซเดียมและไม่เสีย ATP)</li>
+      </ul></div>
+      <div class="mech-card basolateral" style="margin-bottom:0;"><h3>ด่าน Basolateral: GLUT2 & ปั๊ม Na<sup>+</sup>/K<sup>+</sup>-ATPase</h3><ul>
+        <li>ปั๊ม <strong>Na<sup>+</sup>/K<sup>+</sup>-ATPase</strong> สูบโซเดียมออกตลอดเวลาเพื่อสร้างความชันให้ SGLT1 ทำงานได้ ส่วนน้ำตาลทั้งหมดออกสู่กระแสเลือดผ่าน <strong>GLUT2</strong></li>
+      </ul></div>`;
+  } else if (currentNutrient === 'peptide') {
+    const eff = Math.max(15, Math.round(100 - Math.max(0, (lysineRatio - 110) * 0.72)));
+    const antag = lysineRatio > 150;
+    panel.innerHTML = `
+      <div class="section-head"><div><h2>2. กรดอะมิโน & เปปไทด์สายสั้น (PepT1 & ระบบ b⁰'⁺)</h2></div></div>
+      <div class="mech-card apical"><h3>PepT1 (60–70% ของโปรตีนที่ย่อยแล้ว)</h3><ul>
+        <li>ดูดซึม Di-/Tripeptides ด้วยความชันโปรตอน (<strong>H<sup>+</sup> cotransport</strong>) เร็วกว่าและประหยัด ATP ก่อนถูก <em>Cytosolic peptidases</em> ตัดเป็นกรดอะมิโนเดี่ยว</li>
+      </ul></div>
+      <div class="mech-card cytosol" style="margin-bottom:0;"><h3>จำลองภาวะ Amino Acid Antagonism (Lysine vs Arginine)</h3>
+        <div class="antag-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;"><span>ระดับ L-Lysine ในอาหารไก่:</span><span style="color:${antag?'#dc2626':'#059669'};">${lysineRatio}%</span></div>
+          <div class="slider-row"><span style="font-size:0.75rem;">100%</span><input type="range" min="100" max="240" step="10" value="${lysineRatio}" oninput="updateLysineSlider(this.value)"><span style="font-size:0.75rem;">240%</span></div>
+          <div style="font-size:0.82rem; font-weight:600; display:flex; justify-content:space-between;"><span>การดูดซึม Arginine ผ่านระบบ b⁰'⁺:</span><span>${eff}%</span></div>
+          <div class="bar-meter"><div class="bar-fill" style="width:${eff}%; background:${antag?'#dc2626':'#059669'};"></div></div>
+          <p style="font-size:0.82rem; margin-top:6px;">${antag?'⚠️ L-Lysine ที่มากเกินแย่งจับตัวขนส่ง b⁰,⁺ ทำให้ไก่ดูดซึม Arginine ไม่ได้และขับทิ้งทางไต!':'✅ สมดุลปกติ (กลุ่ม BCAA เช่น Leucine สูงจากข้าวโพด/DDGS ก็กระตุ้นการทำลาย Valine & Isoleucine เช่นกัน)'}</p>
+        </div>
+      </div>`;
+  } else {
+    const isMam = currentSpeciesLipid === 'mammal';
+    panel.innerHTML = `
+      <div class="section-head"><div><h2>3. ลิพิด: Chylomicrons vs. Portomicrons</h2></div></div>
+      <div class="mech-card apical"><h3>Mixed Micelles (4–6 nm) & MCFAs (&lt; 12 C)</h3><ul>
+        <li>เกลือน้ำดีดูดซึมกลับที่ <strong>Ileum 95%</strong> ส่วน SCFAs/MCFAs (เช่น น้ำมันมะพร้าว) ทะลุเข้า <strong>Portal vein</strong> ไปเป็นพลังงานด่วนได้ทันที</li>
+      </ul></div>
+      <div class="mech-card ${isMam?'basolateral':'danger'}" style="margin-bottom:0;">
+        <h3>${isMam?'🐖🐄 สุกรและโค: Chylomicrons (80–500 nm)':'🐔🦆 ไก่และเป็ด: Portomicrons & ไขมันพอกตับ'}</h3>
+        <ul>${isMam
+          ? `<li>LCFAs (≥ 14 C) ประกอบร่างใหม่ที่ Smooth ER หุ้มด้วย <strong>Apo B-48</strong> เป็น Chylomicrons เข้าสู่ท่อน้ำเหลือง <strong>Central lacteal ➔ Thoracic duct</strong> โดยไม่ผ่านตับด่านแรก</li>`
+          : `<li>วิลไลสัตว์ปีกไม่มี Lacteal ที่พัฒนา จึงส่ง <strong>Portomicrons เข้าสู่ Hepatic portal vein ไปยังตับโดยตรง</strong> ตับไก่ไข่จึงรับภาระไขมันสูงและเสี่ยงเกิด <strong>Fatty Liver Hemorrhagic Syndrome</strong></li>`
+        }</ul>
+      </div>`;
+  }
+}
+
+function renderL2Quiz() {
+  document.getElementById('l2-quiz-container').innerHTML = L2_QUIZ_QUESTIONS.map((item, qIdx) => {
+    const picked = l2QuizAns[qIdx];
+    const opts = item.opts.map((opt, oIdx) => {
+      let cls = 'quiz-opt';
+      if (picked !== undefined) {
+        if (oIdx === item.ans) cls += ' correct';
+        else if (oIdx === picked) cls += ' wrong';
+      }
+      return `<button type="button" class="${cls}" onclick="l2QuizAns[${qIdx}]=${oIdx}; renderL2Quiz();" ${picked !== undefined ? 'disabled' : ''}>${opt}</button>`;
+    }).join('');
+    const fb = picked !== undefined
+      ? `<div class="quiz-fb show ${picked === item.ans ? 'ok' : 'err'}"><strong>${picked === item.ans ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูกต้อง'}</strong> — ${item.exp}</div>`
+      : '';
+    return `<div class="quiz-item"><div class="quiz-q">${item.q}</div><div class="quiz-opts">${opts}</div>${fb}</div>`;
+  }).join('');
+  const sc = Object.keys(l2QuizAns).reduce((a, k) => a + (l2QuizAns[k] === L2_QUIZ_QUESTIONS[k].ans ? 1 : 0), 0);
+  document.getElementById('l2-quiz-score').textContent = `คะแนน: ${sc} / ${L2_QUIZ_QUESTIONS.length}`;
+}
+
+function resetL2Quiz() { l2QuizAns = {}; renderL2Quiz(); }
+
+document.addEventListener('keydown', (e) => {
+  if (activeChapter === 1 && l1Mode !== 'quiz') {
+    if (e.key === 'ArrowRight') { stopL1AutoPlay(); stepL1Station(1); }
+    else if (e.key === 'ArrowLeft') { stopL1AutoPlay(); stepL1Station(-1); }
+  }
+});
+
+window.onload = () => {
+  setL1Mode('chicken');
+  selectSurfaceTier(3);
+  renderCryptVillus();
+  renderTransporterModule();
+  renderL2Quiz();
+};
+</script>
+</body>
+</html>

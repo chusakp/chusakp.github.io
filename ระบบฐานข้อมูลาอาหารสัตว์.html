@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed Mill Nutrient Matrix & Decision System v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f1f5f9;--subtle:#f8fafc;--border:#cbd5e1;--line:#e2e8f0;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--brand:#0f3d5e;--brand-d:#08263d;--accent:#0f766e;--ok:#15803d;--ok-bg:#f0fdf4;--warn:#b45309;--warn-bg:#fffbeb;--bad:#b91c1c;--bad-bg:#fef2f2;--info:#1d4ed8;--sans:'IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+.container{max-width:1380px;margin:0 auto;padding:0 20px}
+header.app{background:linear-gradient(180deg,var(--brand-d),var(--brand));color:#fff;border-bottom:3px solid var(--accent);padding:18px 0}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc}
+h1{font-size:21px;line-height:1.3;margin-top:3px}
+.sub{font-size:13px;color:#cbd5e1;margin-top:3px;max-width:840px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.chip{font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);white-space:nowrap}
+.statusbar{background:#0b2f48;color:#e2e8f0;font-size:12px;padding:6px 0}
+.statusbar b{color:#fde68a}
+nav.tabs{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+nav.tabs .container{display:flex;overflow-x:auto;gap:2px}
+.tab{font:600 13.5px var(--sans);color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;cursor:pointer;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.tab:hover{background:var(--subtle)}
+.tab.active{color:var(--brand);border-bottom-color:var(--brand);background:#f0f9ff}
+.tab .n{font-family:var(--mono);font-size:11px;background:var(--line);padding:1px 6px;border-radius:4px}
+.tab.active .n{background:var(--brand);color:#fff}
+main{padding:18px 0 40px}
+.pane{display:none}.pane.active{display:block}
+.panel{background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.ph{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--subtle);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-radius:8px 8px 0 0}
+.pt{font-size:15px;font-weight:700}
+.ps{font-size:12.5px;color:var(--muted);margin-top:2px}
+.pb{padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.lbl{font-size:11.5px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em}
+.seg{display:inline-flex;background:var(--subtle);border:1px solid var(--border);border-radius:6px;padding:2px;flex-wrap:wrap}
+.seg button{font:600 12.5px var(--sans);color:var(--ink2);background:none;border:0;padding:5px 10px;border-radius:4px;cursor:pointer}
+.seg button.active{background:var(--brand);color:#fff}
+input,select{font:13px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px 9px}
+input:focus,select:focus,button:focus-visible{outline:2px solid #7dd3fc;outline-offset:1px}
+.num{font-family:var(--mono);text-align:right;width:100%}
+.mini{width:74px;padding:3px 5px;font-family:var(--mono);font-size:12px;text-align:right}
+.btn{font:600 13px var(--sans);padding:8px 14px;border-radius:6px;border:1px solid transparent;cursor:pointer}
+.btn.p{background:var(--brand);color:#fff}.btn.p:hover{background:var(--brand-d)}
+.btn.o{background:#fff;border-color:var(--border);color:var(--ink)}.btn.o:hover{border-color:var(--ink2)}
+.btn.s{padding:5px 10px;font-size:12px}
+.scroll{overflow:auto;border:1px solid var(--border);border-radius:6px}
+table{border-collapse:collapse;width:100%}
+.mx{font-size:12.5px;white-space:nowrap}
+.mx th{background:#f1f5f9;padding:8px 9px;border-bottom:2px solid var(--border);border-right:1px solid var(--line);text-align:right;cursor:pointer;user-select:none}
+.mx th.g{text-align:center;font-size:11px;text-transform:uppercase;cursor:default;padding:5px}
+.g1{background:#e2e8f0!important}.g2{background:#fef3c7!important;color:#92400e}.g3{background:#e0f2fe!important;color:#075985}.g4{background:#dcfce7!important;color:#166534}
+.mx td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);color:var(--ink2)}
+.mx th:first-child,.mx td:first-child{position:sticky;left:0;background:#fff;text-align:left;border-right:2px solid var(--border);z-index:2}
+.mx th:first-child{background:#e2e8f0;z-index:3}
+.mx td:first-child{font-family:var(--sans);color:var(--ink)}
+.mx tbody tr{cursor:pointer}.mx tbody tr:hover td{background:#f0f9ff}.mx tbody tr.sel td{background:#e0f2fe}
+.mx td.ov{color:var(--accent);font-weight:700;background:#f0fdfa}
+.tag{font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;margin-right:4px}
+.c4{background:#fef3c7;color:#92400e}.c5{background:#dbeafe;color:#1e40af}.c6{background:#f3e8ff;color:#6b21a8}.cl{background:#ccfbf1;color:#115e59}
+.t{font-size:12.5px}
+.t th{background:#f1f5f9;text-align:left;padding:7px 9px;border-bottom:2px solid var(--border)}
+.t td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.m{font-family:var(--mono)}
+.r{text-align:right}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.qc{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.lp{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+@media(max-width:1100px){.split,.qc,.lp{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.kvb{background:var(--subtle);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.kvl{font-size:11px;color:var(--muted);font-weight:600}
+.kvv{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--brand);margin-top:2px}
+.note{border-left:3px solid var(--brand);background:var(--subtle);padding:9px 12px;margin-bottom:10px;border-radius:0 4px 4px 0;font-size:12.5px;color:var(--ink2)}
+.note b.h{display:block;color:var(--ink);margin-bottom:3px}
+.note.w{border-left-color:var(--warn);background:var(--warn-bg)}
+.note.e{border-left-color:var(--accent);background:#f0fdfa}
+.note.d{border-left-color:var(--bad);background:var(--bad-bg)}
+.note.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.inc{font-size:12px;margin:6px 0 12px}
+.inc th,.inc td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+.inc th{background:var(--subtle);font-weight:600}
+.inc td{font-family:var(--mono);font-weight:600}
+.chart-box{position:relative;height:340px}
+.lot{width:100%;text-align:left;font-family:var(--sans);background:#fff;border:1px solid var(--border);border-radius:6px;padding:9px 11px;cursor:pointer;margin-bottom:8px}
+.lot:hover{border-color:var(--brand)}
+.lot.active{border-left:4px solid var(--brand);background:#f0f9ff;border-color:var(--brand)}
+.lc{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--brand);display:flex;justify-content:space-between;gap:6px}
+.ln{font-weight:700;margin-top:2px}
+.lo{font-size:11.5px;color:var(--muted)}
+.pill{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:99px;font-weight:600;background:#e2e8f0;color:#475569}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.f-PASS{color:var(--ok)}.f-WARN{color:var(--warn)}.f-FAIL{color:var(--bad)}.f-INFO{color:var(--info)}
+.flag{font-family:var(--mono);font-weight:700;font-size:11.5px}
+.dec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+@media(max-width:680px){.dec{grid-template-columns:1fr}}
+.dc{border:2px solid var(--border);border-radius:6px;padding:9px 11px;cursor:pointer;background:#fff;text-align:left;font-family:var(--sans)}
+.dc.sA{border-color:var(--ok);background:var(--ok-bg)}.dc.sC{border-color:var(--warn);background:var(--warn-bg)}.dc.sR{border-color:var(--bad);background:var(--bad-bg)}
+.opt{display:flex;gap:8px;width:100%;text-align:left;font:13px var(--sans);padding:9px 11px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;margin-bottom:7px;color:var(--ink)}
+.opt.sel{border-color:var(--brand);background:#e0f2fe;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--border);border-top:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.kpi.pos{border-top-color:var(--ok)}.kpi.neg{border-top-color:var(--bad)}.kpi.acc{border-top-color:var(--accent)}
+.kt{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase}
+.kn{font-family:var(--mono);font-size:20px;font-weight:700;margin-top:3px}
+.ks{font-size:12px;color:var(--ink2);margin-top:2px}
+.eq{font-family:var(--mono);font-size:12.5px;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;line-height:1.7;white-space:pre;overflow-x:auto;margin-bottom:12px}
+.eq .h{color:#38bdf8}.eq .g{color:#4ade80}
+.grid-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fld{background:var(--subtle);border:1px solid var(--line);border-radius:5px;padding:6px 8px}
+.fld label{display:block;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:3px}
+.bar{width:64px;height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}
+.bar i{display:block;height:100%;background:var(--brand)}
+tr.hi td{background:#fefce8}
+footer.ref{margin-top:20px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="app">
+  <div class="container hdr">
+    <div>
+      <span class="kicker">Precision Feed Formulation · QA/QC · Lot-Adjusted Matrix · v2</span>
+      <h1>ระบบฐานข้อมูลเมทริกซ์โภชนะและจำลองการตัดสินใจระดับโรงงานอาหารสัตว์</h1>
+      <p class="sub">เชื่อมฐานข้อมูลวัตถุดิบ → ผลตรวจรับล็อต → ค่า Matrix เฉพาะล็อต → สูตรอาหารราคาต่ำสุด → ใบชั่งผสม As-fed ในระบบเดียว</p>
+    </div>
+    <div class="chips">
+      <span class="chip">NRC Swine 2012</span><span class="chip">Ross 308 / Hy-Line</span>
+      <span class="chip">NRC 2001 / NASEM 2021</span><span class="chip">EU 2002/32/EC · 2006/576/EC</span>
+    </div>
+  </div>
+</header>
+<div class="statusbar"><div class="container" id="statusbar"></div></div>
+
+<nav class="tabs" aria-label="Modules">
+  <div class="container">
+    <button class="tab active" data-t="m1"><span class="n">01</span>Nutrient Matrix (16 วัตถุดิบ)</button>
+    <button class="tab" data-t="m2"><span class="n">02</span>QC ตรวจรับหน้าไซโล + Mycotoxin</button>
+    <button class="tab" data-t="m3"><span class="n">03</span>Nutrient Equivalence &amp; Enzyme Value</button>
+    <button class="tab" data-t="m4"><span class="n">04</span>Least-Cost LP &amp; ใบชั่งผสม</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ============================ MODULE 1 ============================ -->
+<section id="m1" class="pane active">
+  <div class="panel">
+    <div class="ph">
+      <div>
+        <div class="pt">เมทริกซ์องค์ประกอบทางเคมี พลังงาน ฟอสฟอรัสย่อยได้ และ SID AA</div>
+        <div class="ps">คลิกหัวคอลัมน์เพื่อเรียง · คลิกแถวเพื่อเปิด Monograph · ช่องสีเขียวอมฟ้า = ค่าที่แทนด้วยผลแล็บ/ไฟล์นำเข้า</div>
+      </div>
+      <div class="row">
+        <span class="lbl">ฐานแสดงผล</span>
+        <div class="seg">
+          <button id="b-asfed" class="active" onclick="setBasis('asfed')">As-Fed</button>
+          <button id="b-dm" onclick="setBasis('dm')">100% DM</button>
+        </div>
+      </div>
+    </div>
+    <div class="pb">
+      <div class="note w"><b class="h">สถานะข้อมูล</b>ค่าตั้งต้นเป็นชุดอ้างอิงเพื่อการเรียน (บันทึกเป็น As-fed) ก่อนใช้กับการผลิต ให้นำเข้าผลแล็บหรือค่าจากตารางอ้างอิงที่ตรวจแล้วผ่าน CSV (คอลัมน์ <code>id</code>, <code>basis</code> = asfed|dm, <code>source</code> และคีย์โภชนะ) ระบบจะแปลงเป็น As-fed และบันทึกแหล่งที่มาไว้ทุกค่า</div>
+      <div class="row between" style="margin-bottom:12px">
+        <div class="row">
+          <span class="lbl">IFN</span>
+          <div class="seg" id="ifn-seg">
+            <button class="active" data-ifn="ALL">ทั้งหมด</button>
+            <button data-ifn="4">Class 4 Energy</button>
+            <button data-ifn="5">Class 5 Protein</button>
+            <button data-ifn="6">Class 6 Mineral</button>
+          </div>
+        </div>
+        <div class="row">
+          <select id="col-group" onchange="renderMatrix()">
+            <option value="all">ทุกพารามิเตอร์ (24 คอลัมน์)</option>
+            <option value="pe">Proximate + Energy</option>
+            <option value="mp">Minerals + P</option>
+            <option value="aa">SID Amino Acids</option>
+          </select>
+          <input type="search" id="mx-search" placeholder="ค้นหาชื่อ / IFN" oninput="renderMatrix()">
+          <button class="btn o s" onclick="exportMatrixCsv()">ส่งออก CSV</button>
+          <label class="btn o s" style="cursor:pointer">นำเข้า CSV ผลแล็บ<input type="file" accept=".csv" class="hidden" onchange="importMatrixCsv(this.files[0]);this.value=''"></label>
+          <button class="btn o s" onclick="resetOverrides()">คืนค่าตั้งต้น</button>
+        </div>
+      </div>
+      <div id="import-msg"></div>
+      <div class="scroll"><table class="mx"><thead id="mx-head"></thead><tbody id="mx-body"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <div class="ph"><div><div class="pt" id="mono-title"></div><div class="ps" id="mono-sub"></div></div><span id="mono-badge" class="tag"></span></div>
+      <div class="pb" id="mono-body"></div>
+    </div>
+    <div class="panel">
+      <div class="ph">
+        <div><div class="pt">เปรียบเทียบโปรไฟล์โภชนะ</div><div class="ps">ฐาน <b id="chart-basis">As-Fed</b></div></div>
+        <select id="chart-param" onchange="updateChart()">
+          <option value="neSwine">NE สุกร (kcal/kg)</option><option value="amenPoultry">AMEn สัตว์ปีก (kcal/kg)</option>
+          <option value="cp">CP (%)</option><option value="sidLys">SID Lys (%)</option><option value="sidMetCys">SID Met+Cys (%)</option>
+          <option value="ndf">NDF (%)</option><option value="starch">Starch (%)</option><option value="phytateP">Phytate-P (%)</option>
+          <option value="sttdP">STTD P (%)</option><option value="c182">C18:2 (%)</option>
+        </select>
+      </div>
+      <div class="pb"><div class="chart-box"><canvas id="mx-chart"></canvas></div><div id="chart-fallback" class="ps"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MODULE 2 ============================ -->
+<section id="m2" class="pane">
+  <div class="panel">
+    <div class="ph">
+      <div>
+        <div class="pt">จำลองตรวจรับวัตถุดิบหน้าไซโล (LIMS &amp; Silo Receiving QA)</div>
+        <div class="ps">สถานะคำนวณจากสเปกโดยตรง · เกณฑ์สารพิษเปลี่ยนตามชนิดสัตว์ปลายทาง · ล็อตที่รับได้ส่งต่อเข้าตัวตั้งสูตรพร้อมค่า Matrix เฉพาะล็อต</div>
+      </div>
+      <div class="row">
+        <span class="lbl">ชนิดสัตว์ปลายทาง</span>
+        <select id="qc-species" onchange="qcSpecies=this.value;renderCoa();renderLotQueue()">
+          <option value="swine_young">ลูกสุกร / สุกรสาว</option>
+          <option value="swine_fin" selected>สุกรขุน / แม่สุกร</option>
+          <option value="poultry">สัตว์ปีก (ไม่รวมลูกไก่)</option>
+          <option value="dairy">โคนมรีดนม</option>
+          <option value="beef">โคเนื้อ</option>
+        </select>
+        <span class="chip" style="background:var(--brand);border:0" id="qc-score"></span>
+      </div>
+    </div>
+  </div>
+  <div class="qc">
+    <div class="panel"><div class="ph"><div class="pt">คิวรถรอลงหลุมรับ (8 ล็อต)</div></div><div class="pb" id="lot-list"></div></div>
+    <div class="panel">
+      <div class="ph"><div><div class="pt" id="coa-title"></div><div class="ps" id="coa-sub"></div></div><span class="tag c5" id="coa-id"></span></div>
+      <div class="pb">
+        <div class="note w" style="margin-bottom:12px">ล็อต ราคา และสเปกในโมดูลนี้เป็นกรณีศึกษา สเปกจริงต้องอ้างอิงสัญญาจัดซื้อ วิธีสุ่มตัวอย่าง และกฎหมายที่บังคับใช้ (ไทย: พ.ร.บ.ควบคุมคุณภาพอาหารสัตว์และประกาศที่เกี่ยวข้อง)</div>
+        <div class="kv" id="coa-meta"></div>
+        <div class="scroll" style="margin-bottom:14px">
+          <table class="t">
+            <thead><tr><th>พารามิเตอร์</th><th>วิธีวิเคราะห์</th><th class="r">ค่าที่วัดได้</th><th class="r">สเปก</th><th>สถานะ (คำนวณ)</th></tr></thead>
+            <tbody id="coa-body"></tbody>
+          </table>
+        </div>
+        <div id="myco-box"></div>
+        <div style="border-top:2px solid var(--line);padding-top:14px">
+          <div style="font-weight:700;margin-bottom:8px">ขั้นที่ 1: คำสั่งตัดสินใจ (QA Disposition)</div>
+          <div class="dec" id="dec-box">
+            <button class="dc" data-d="ACCEPT"><b style="color:var(--ok)">ACCEPT</b><div class="ps">ผ่านสเปก ลงไซโลใช้ได้ตามปกติ</div></button>
+            <button class="dc" data-d="CONDITIONAL"><b style="color:var(--warn)">CONDITIONAL / DEDUCT</b><div class="ps">แยกไซโล จำกัดชนิดสัตว์/สัดส่วน ปรับ Matrix หรือหักราคา</div></button>
+            <button class="dc" data-d="REJECT"><b style="color:var(--bad)">REJECT</b><div class="ps">ไม่รับเข้าโรงงาน</div></button>
+          </div>
+          <div style="font-weight:700;margin:12px 0 8px">ขั้นที่ 2: วินิจฉัยสาเหตุและผลกระทบ</div>
+          <div id="diag-box"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn p" onclick="submitQc()">ยืนยันผลประเมิน</button>
+            <button class="btn o" onclick="resetLot()">ล้างคำตอบล็อตนี้</button>
+          </div>
+          <div id="qc-feedback" style="margin-top:12px"></div>
+          <div id="lot-push" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MODULE 3 ============================ -->
+<section id="m3" class="pane">
+  <div class="panel">
+    <div class="ph">
+      <div>
+        <div class="pt">Nutrient Equivalence 3×3 และราคาคุ้มทุน (Break-even Price)</div>
+        <div class="ps">หา X + Y + Z = 100 kg ที่ให้สารอาหาร 2 ตัวเท่ากับวัตถุดิบอ้างอิง R แล้วตรวจผลข้างเคียงต่อสารอาหารอื่นทุกตัว</div>
+      </div>
+      <div class="row">
+        <span class="lbl">คู่สมดุล</span>
+        <select id="eq-mode" onchange="solveEq()">
+          <option value="cp_ne">CP + NE สุกร</option><option value="sidlys_ne">SID Lys + NE สุกร</option>
+          <option value="cp_amen">CP + AMEn สัตว์ปีก</option><option value="sidlys_amen">SID Lys + AMEn สัตว์ปีก</option>
+        </select>
+      </div>
+    </div>
+    <div class="pb">
+      <div class="kpis">
+        <div class="kpi" id="eq-k1"><div class="kt">ต้นทุนส่วนผสมทดแทน</div><div class="kn" id="eq-cost"></div><div class="ks" id="eq-cost-s"></div></div>
+        <div class="kpi" id="eq-k2"><div class="kt">ส่วนต่างเทียบ R</div><div class="kn" id="eq-diff"></div><div class="ks" id="eq-diff-s"></div></div>
+        <div class="kpi acc"><div class="kt">ผลต่อโรงงาน / เดือน</div><div class="kn" id="eq-month"></div><div class="ks">ตามกำลังผลิตและสัดส่วน R ในสูตร</div></div>
+      </div>
+      <div class="split">
+        <div>
+          <div class="scroll" style="margin-bottom:12px">
+            <table class="t">
+              <thead><tr><th>บทบาท</th><th>วัตถุดิบ</th><th class="r">ราคา ฿/kg</th><th class="r" id="eq-h1">CP %</th><th class="r" id="eq-h2">NE kcal/kg</th></tr></thead>
+              <tbody id="eq-rows"></tbody>
+            </table>
+          </div>
+          <div class="grid-f">
+            <div class="fld"><label>กำลังผลิต (ตัน/เดือน)</label><input id="eq-tons" class="num" type="number" value="3000" oninput="solveEq()"></div>
+            <div class="fld"><label>สัดส่วน R ในสูตรที่ถูกแทน (%)</label><input id="eq-inc" class="num" type="number" value="35" oninput="solveEq()"></div>
+            <div class="fld"><label>ต้นทุนชดเชยอื่น (฿/100 kg mix)</label><input id="eq-addon" class="num" type="number" value="0" oninput="solveEq()"></div>
+          </div>
+          <div class="note" style="margin-top:12px">ค่าโภชนะในตารางดึงจากเมทริกซ์ (As-fed) แก้ไขได้เพื่อทดสอบ What-if หากเปลี่ยนวัตถุดิบ ระบบจะดึงค่าใหม่ให้</div>
+        </div>
+        <div>
+          <div class="eq" id="eq-deriv"></div>
+          <div id="eq-be"></div>
+        </div>
+      </div>
+      <div style="font-weight:700;margin:6px 0 8px">ผลข้างเคียงทางโภชนะ: ส่วนผสมทดแทน 100 kg เทียบกับ R 100 kg (As-fed)</div>
+      <div class="scroll"><table class="t"><thead><tr><th>สารอาหาร</th><th class="r">R</th><th class="r">ส่วนผสม X+Y+Z</th><th class="r">ผลต่าง</th><th>การตีความ</th></tr></thead><tbody id="eq-profile"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ph">
+      <div><div class="pt">มูลค่า Enzyme Matrix ต่ออาหาร 1 ตัน</div><div class="ps">คิดทั้ง DCP ที่ถอนออก, Ca ที่หายไปพร้อม DCP (ชดเชยด้วยหินปูน), ข้าวโพดที่เติมแทนช่องว่าง และไขมันที่ลดได้จาก NE matrix</div></div>
+      <select id="enz-preset" onchange="applyEnzPreset()">
+        <option value="std">Phytase 500 FTU/kg</option>
+        <option value="super">Phytase super-dose 1,500 FTU/kg</option>
+        <option value="mann">β-Mannanase (สูตร PKM/SBM)</option>
+      </select>
+    </div>
+    <div class="pb split">
+      <div class="grid-f">
+        <div class="fld"><label>อัตราใช้ (g/ตัน)</label><input id="enz-dose" class="num" type="number" value="100" oninput="calcEnz()"></div>
+        <div class="fld"><label>ราคาเอนไซม์ (฿/kg)</label><input id="enz-price" class="num" type="number" value="280" oninput="calcEnz()"></div>
+        <div class="fld"><label>Matrix STTD/Av P (%)</label><input id="enz-p" class="num" type="number" step="0.01" value="0.12" oninput="calcEnz()"></div>
+        <div class="fld"><label>Matrix Ca (%)</label><input id="enz-ca" class="num" type="number" step="0.01" value="0.11" oninput="calcEnz()"></div>
+        <div class="fld"><label>Matrix NE (kcal/kg)</label><input id="enz-ne" class="num" type="number" value="20" oninput="calcEnz()"></div>
+        <div class="fld"><label>ราคา DCP (฿/kg)</label><input id="enz-dcp" class="num" type="number" step="0.5" value="26.50" oninput="calcEnz()"></div>
+        <div class="fld"><label>ราคาหินปูน (฿/kg)</label><input id="enz-lime" class="num" type="number" step="0.1" value="2.50" oninput="calcEnz()"></div>
+        <div class="fld"><label>ราคาข้าวโพด (฿/kg)</label><input id="enz-corn" class="num" type="number" step="0.1" value="11.50" oninput="calcEnz()"></div>
+        <div class="fld"><label>ราคาน้ำมัน (฿/kg)</label><input id="enz-oil" class="num" type="number" step="0.5" value="38.00" oninput="calcEnz()"></div>
+      </div>
+      <div id="enz-out"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MODULE 4 ============================ -->
+<section id="m4" class="pane">
+  <div class="panel">
+    <div class="ph">
+      <div>
+        <div class="pt">Least-Cost Formulation — Two-Phase Simplex, Ideal Protein, DM-Adjusted Specs</div>
+        <div class="ps">ตัวแปร = kg วัตถุดิบ As-fed ต่ออาหาร 100 kg · Reduced cost และ Dual อ่านเป็น ฿ โดยตรง · ผลทุกครั้งผ่านการตรวจซ้ำอิสระ</div>
+      </div>
+      <select id="lp-preset" onchange="loadPreset(this.value)"></select>
+    </div>
+    <div class="pb">
+      <div id="lp-banner" class="note"></div>
+      <div class="kpis">
+        <div class="kpi pos" id="lp-k-cost"><div class="kt">ต้นทุนสูตร</div><div class="kn" id="lp-cost"></div><div class="ks" id="lp-cost-s"></div></div>
+        <div class="kpi" id="lp-k-stat"><div class="kt">สถานะ Solver + ตรวจซ้ำ</div><div class="kn" id="lp-stat"></div><div class="ks" id="lp-stat-s"></div></div>
+        <div class="kpi acc"><div class="kt">พลังงาน / โปรตีน / DM สูตร</div><div class="kn" style="font-size:16px" id="lp-en"></div><div class="ks" id="lp-en-s"></div></div>
+        <div class="kpi"><div class="kt">ข้อจำกัดที่ดันต้นทุนสูงสุด</div><div class="kn" style="font-size:15px" id="lp-top"></div><div class="ks" id="lp-top-s"></div></div>
+      </div>
+      <div class="lp">
+        <div>
+          <div class="panel">
+            <div class="ph">
+              <div><div class="pt" style="font-size:14px">1. สเปกโภชนะ</div><div class="ps">แก้ค่าแล้วคำนวณใหม่อัตโนมัติ</div></div>
+              <button class="btn o s" onclick="loadPreset($('lp-preset').value)">คืนค่ามาตรฐาน</button>
+            </div>
+            <div class="pb">
+              <div class="grid-f" id="lp-specs"></div>
+              <div id="lp-dm-box" class="note e" style="margin-top:10px">
+                <label style="display:flex;gap:6px;align-items:center;font-weight:600;cursor:pointer">
+                  <input type="checkbox" id="lp-dmadj" onchange="runLp()"> ปรับสเปกตาม DM จริงของสูตร (สเปกอ้างอิงที่ DM
+                  <input type="number" id="lp-refdm" class="mini" value="90" step="0.5" oninput="runLp()"> %)
+                </label>
+                <div class="ps">ตารางความต้องการมักกำหนดไว้ที่ DM อ้างอิง เมื่อเปิดตัวเลือกนี้ ระบบจะบังคับ <code>สารอาหาร ≥ สเปก × DM สูตร ÷ DM อ้างอิง</code> ซึ่งยังเป็นเงื่อนไขเชิงเส้น</div>
+              </div>
+              <div id="lp-ideal" style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px">
+                <div class="row between">
+                  <b style="color:var(--brand)">Ideal Protein (SID AA : SID Lys, %)</b>
+                  <label class="ps" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="lp-strict" checked onchange="runLp()"> บังคับอัตราส่วนกับ Lys จริงในสูตร</label>
+                </div>
+                <div class="grid-f" id="lp-ratios" style="margin-top:8px"></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ph">
+              <div><div class="pt" style="font-size:14px">2. ราคาและขอบเขตการใช้ (% ของสูตร)</div><div class="ps">Max = 0 คือตัดออก · <span class="tag cl">LOT</span> = วัตถุดิบเฉพาะล็อตจากหน้า 02</div></div>
+              <div class="row"><button class="btn o s" onclick="toggleSynth(false)">ปิด AA สังเคราะห์</button><button class="btn o s" onclick="toggleSynth(true)">เปิด AA สังเคราะห์</button></div>
+            </div>
+            <div class="pb"><div class="scroll" style="max-height:460px">
+              <table class="t"><thead><tr><th>วัตถุดิบ</th><th class="r">฿/kg</th><th class="r">Min</th><th class="r">Max</th></tr></thead><tbody id="lp-ing"></tbody></table>
+            </div></div>
+          </div>
+        </div>
+        <div>
+          <div id="lp-alert"></div>
+          <div class="panel">
+            <div class="ph">
+              <div><div class="pt" style="font-size:14px">3. สูตรที่เหมาะสม + ใบชั่งผสม (As-fed)</div><div class="ps">น้ำหนักชั่งจริงต่อ batch คำนวณจากสัดส่วน As-fed</div></div>
+              <div class="row"><span class="lbl">Batch (kg)</span><input id="lp-batch" class="mini" type="number" value="2000" step="100" oninput="runLp()"><button class="btn o s" onclick="exportBatch()">ส่งออกใบชั่ง CSV</button></div>
+            </div>
+            <div class="pb"><div class="scroll"><table class="t">
+              <thead><tr><th>วัตถุดิบ</th><th class="r">%</th><th class="r">kg/ตัน</th><th class="r">kg/batch</th><th class="r">฿/kg</th><th class="r">฿/ตัน</th><th>ขอบเขต</th></tr></thead>
+              <tbody id="lp-sol"></tbody><tfoot id="lp-sol-f"></tfoot>
+            </table></div></div>
+          </div>
+          <div class="panel">
+            <div class="ph"><div><div class="pt" style="font-size:14px">4. ตรวจสอบโภชนะ (As-fed และ DM) + Dual Price</div><div class="ps">Dual = ต้นทุนส่วนเพิ่มเมื่อยกสเปกขึ้น 1 ขั้น (ใช้ได้ในช่วงที่ฐานคำตอบยังไม่เปลี่ยน)</div></div></div>
+            <div class="pb"><div class="scroll"><table class="t">
+              <thead><tr><th>พารามิเตอร์</th><th class="r">สเปกที่บังคับ</th><th class="r">ได้ (As-fed)</th><th class="r">ได้ (DM)</th><th class="r" id="lp-ratio-h">Ratio จริง</th><th>สถานะ / Dual</th></tr></thead>
+              <tbody id="lp-audit"></tbody>
+            </table></div></div>
+          </div>
+          <div class="panel">
+            <div class="ph"><div><div class="pt" style="font-size:14px">5. ราคาเงาของวัตถุดิบที่ไม่ถูกเลือก</div><div class="ps">ราคาคุ้มทุน = ราคา − Reduced cost (฿/kg) เป็นราคาสูงสุดที่วัตถุดิบเริ่มเข้าสูตร</div></div></div>
+            <div class="pb"><div class="scroll" style="max-height:260px"><table class="t">
+              <thead><tr><th>วัตถุดิบ</th><th class="r">ราคาตลาด</th><th class="r">ราคาคุ้มทุน</th><th class="r">ต้องลดอีก</th><th>หมายเหตุ</th></tr></thead>
+              <tbody id="lp-excl"></tbody>
+            </table></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="ref">
+  <b>แหล่งอ้างอิงที่ใช้เป็นกรอบ:</b> NRC (2012) Nutrient Requirements of Swine; Aviagen Ross 308 Broiler Nutrition Specifications; Hy-Line Brown Management Guide; NRC (2001)/NASEM (2021) Nutrient Requirements of Dairy Cattle; INRAE-CIRAD-AFZ Feed Tables / Feedipedia; Rostagno et al. Brazilian Tables; EU Directive 2002/32/EC (ค่าสูงสุด Aflatoxin B1) และ Commission Recommendation 2006/576/EC (ค่าแนวทาง DON, ZEN, Fumonisins; อ้างอิงอาหารที่ความชื้น 12%) ·
+  ค่าในชุดข้อมูลตั้งต้นและสเปกสัตว์ต้องตรวจกับเอกสารฉบับล่าสุดก่อนใช้งานจริง ส่วนเกณฑ์ตามกฎหมายไทยให้ตรวจประกาศกระทรวงเกษตรและสหกรณ์/กรมปศุสัตว์ฉบับปัจจุบัน
+</footer>
+</main>
+
+<script>
+/* ============================================================
+   UTILITIES
+============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (v, d = 2) => (v === null || v === undefined || !Number.isFinite(v)) ? '—' : v.toFixed(d);
+const num = (id, def = 0) => { const v = parseFloat($(id)?.value); return Number.isFinite(v) ? v : def; };
+const loadJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+function download(name, text, type = 'text/csv;charset=utf-8') {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const toCsv = rows => '\ufeff' + rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n');
+function parseCsv(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ''));
+}
+
+/* ============================================================
+   1. FEEDSTUFF MATRIX (AS-FED) — dataset from original system
+============================================================ */
+const NUT_KEYS = ['dm','cp','ee','cf','ndf','adf','starch','ash','c182','neSwine','meSwine','amenPoultry','ca','totalP','phytateP','avP','sttdP','sidLys','sidMet','sidMetCys','sidThr','sidTrp','sidVal','sidIle'];
+const AA_KEYS = ['sidLys','sidMet','sidMetCys','sidThr','sidTrp','sidVal','sidIle'];
+
+const BASE_FEEDS = [
+ { id:'corn', nameTh:'ข้าวโพดเลี้ยงสัตว์ (เมล็ดเหลือง)', nameEn:'Yellow Dent Corn', ifnCode:'4-02-935', ifnClass:'4',
+   dm:88.0,cp:8.2,ee:3.8,cf:2.2,ndf:9.5,adf:2.8,starch:63.5,ash:1.3,c182:1.95,neSwine:2670,meSwine:3395,amenPoultry:3350,ca:0.02,totalP:0.26,phytateP:0.19,avP:0.08,sttdP:0.09,sidLys:0.20,sidMet:0.15,sidMetCys:0.30,sidThr:0.23,sidTrp:0.05,sidVal:0.31,sidIle:0.24,
+   maxInc:{nursery:'55%',finisher:'70%',broiler:'65%',layer:'65%',dairy:'60%'},
+   biochem:'แป้ง 62–65% น้ำมันอุดม Linoleic acid และมี Xanthophylls (Lutein, Zeaxanthin) ให้สีไข่แดง/ผิวไก่ โปรตีนหลักคือ Zein ซึ่งขาด Lysine และ Tryptophan',
+   anfHazard:'ความชื้นสูงระหว่างเก็บเสี่ยง Aspergillus flavus (Aflatoxin B1) และ Fusarium (Fumonisin, DON, ZEN) ฟอสฟอรัสส่วนใหญ่อยู่ในรูป Phytate',
+   qcSpec:'ตัวอย่างสเปกโรงงาน: ความชื้น ≤14.0–14.5%, Bulk density ≥700 g/L, เมล็ดแตก/สิ่งเจือปน ≤3–5% คัดกรอง BGYF แล้วยืนยันด้วยวิธีเชิงปริมาณ (BGYF เป็นแค่การคัดกรอง)',
+   enzymeProc:'สุกรนิยมบดราว 550–650 µm สัตว์ปีกบดหยาบกว่า เสริม Phytase เพื่อใช้ Phytate-P' },
+ { id:'cassava', nameTh:'มันสำปะหลังเส้นสะอาด', nameEn:'Clean Cassava Chips', ifnCode:'4-01-152', ifnClass:'4',
+   dm:88.0,cp:2.2,ee:0.5,cf:3.2,ndf:7.8,adf:4.6,starch:71.5,ash:2.8,c182:0.12,neSwine:2520,meSwine:3180,amenPoultry:3120,ca:0.15,totalP:0.09,phytateP:0.03,avP:0.05,sttdP:0.05,sidLys:0.07,sidMet:0.02,sidMetCys:0.04,sidThr:0.05,sidTrp:0.02,sidVal:0.07,sidIle:0.05,
+   maxInc:{nursery:'20%',finisher:'50%',broiler:'30%',layer:'35%',dairy:'45%'},
+   biochem:'แป้งสูง 68–75% (Amylopectin สูง) ย่อยได้ดี แต่โปรตีนต่ำมาก ขาด Linoleic acid และไม่มีสารสี',
+   anfHazard:'Cyanogenic glycosides (Linamarin, Lotaustralin) ปลด HCN ซึ่งยับยั้ง Cytochrome c oxidase การกำจัดพิษด้วย Rhodanese ใช้กำมะถัน (จาก Met/Cys) และ Thiocyanate ที่ได้รบกวนการใช้ไอโอดีนของต่อมไทรอยด์',
+   qcSpec:'ตัวอย่างสเปก: ความชื้น ≤13.5%, แป้ง ≥68%, HCN ตามเกณฑ์โรงงาน (มัก ≤50–100 ppm), AIA ≤2% เพื่อลดการสึกหรอของ Ring die',
+   enzymeProc:'ต้องจับคู่กับแหล่งโปรตีนและไขมัน เสริม Met ตามสูตร และเติมสารสีในอาหารสัตว์ปีก' },
+ { id:'broken_rice', nameTh:'ปลายข้าวคัดสะอาด', nameEn:'Broken Rice', ifnCode:'4-03-932', ifnClass:'4',
+   dm:88.5,cp:8.2,ee:0.9,cf:0.7,ndf:2.4,adf:1.1,starch:74.0,ash:0.8,c182:0.32,neSwine:2760,meSwine:3510,amenPoultry:3480,ca:0.03,totalP:0.15,phytateP:0.11,avP:0.05,sttdP:0.06,sidLys:0.27,sidMet:0.18,sidMetCys:0.33,sidThr:0.24,sidTrp:0.09,sidVal:0.42,sidIle:0.30,
+   maxInc:{nursery:'65%',finisher:'60%',broiler:'50%',layer:'50%',dairy:'30%'},
+   biochem:'แป้ง 72–75% เม็ดแป้งขนาดเล็ก ย่อยได้สูง เยื่อใยต่ำมาก Lys/Trp ต่อโปรตีนดีกว่าข้าวโพด',
+   anfHazard:'ไม่มี ANF สำคัญ ข้อจำกัดหลักคือราคา และไม่มีสารสีหรือกรดไขมันจำเป็นเพียงพอ',
+   qcSpec:'ตัวอย่างสเปก: ความชื้น ≤13.5% สิ่งเจือปน ≤0.5% ตรวจกลิ่นอับและการปนรำหรือแกลบ',
+   enzymeProc:'เหมาะกับการทำ Cooking/Extrusion สำหรับอาหารลูกสุกรเลียรางและหย่านม' },
+ { id:'ffrb', nameTh:'รำละเอียด (รำสดไขมันเต็ม)', nameEn:'Full-Fat Rice Bran', ifnCode:'4-03-928', ifnClass:'4',
+   dm:90.0,cp:12.8,ee:14.5,cf:7.8,ndf:21.5,adf:10.2,starch:24.5,ash:8.6,c182:5.10,neSwine:2380,meSwine:3150,amenPoultry:2850,ca:0.08,totalP:1.62,phytateP:1.38,avP:0.24,sttdP:0.31,sidLys:0.46,sidMet:0.21,sidMetCys:0.41,sidThr:0.36,sidTrp:0.12,sidVal:0.54,sidIle:0.36,
+   maxInc:{nursery:'5%',finisher:'25%',broiler:'10%',layer:'20%',dairy:'25%'},
+   biochem:'น้ำมัน 12–16% มี Tocotrienols และ γ-Oryzanol Phytate-P สูงมาก (~85% ของ P รวม)',
+   anfHazard:'Lipase ในรำทำให้ FFA เพิ่มอย่างรวดเร็วหลังขัดสี ตามด้วย Oxidative rancidity ที่ทำลายวิตามินที่ละลายในไขมัน Phytate ยังจับ Zn, Ca, Fe',
+   qcSpec:'ตัวอย่างสเปก: CP ≥12%, EE ≥13%, CF ≤8.5%, AIA ≤2%, FFA ตามอายุรำ และ Phloroglucinol test สำหรับแกลบปลอมปน',
+   enzymeProc:'เติมสารต้านออกซิเดชัน/Heat stabilization และใช้ Phytase ร่วมกับ Xylanase' },
+ { id:'dfrb', nameTh:'รำสกัดน้ำมัน', nameEn:'Defatted Rice Bran', ifnCode:'4-03-930', ifnClass:'4',
+   dm:89.5,cp:14.8,ee:1.6,cf:10.5,ndf:26.8,adf:12.8,starch:26.0,ash:10.4,c182:0.55,neSwine:1540,meSwine:2150,amenPoultry:1980,ca:0.10,totalP:1.85,phytateP:1.58,avP:0.27,sttdP:0.35,sidLys:0.50,sidMet:0.23,sidMetCys:0.45,sidThr:0.40,sidTrp:0.14,sidVal:0.60,sidIle:0.40,
+   maxInc:{nursery:'0%',finisher:'20%',broiler:'5%',layer:'18%',dairy:'30%'},
+   biochem:'สกัดน้ำมันออกแล้วจึงเก็บได้นาน แต่ NE ลดลงมาก ฟ่ามและเยื่อใยสูง',
+   anfHazard:'Phytate-P และ Arabinoxylan สูง ทำให้ความเข้มข้นพลังงานในสัตว์เล็กลดลง',
+   qcSpec:'ตัวอย่างสเปก: CP ≥14%, CF ≤11.5%, AIA ≤2.5% และตรวจการปลอมปนแกลบ',
+   enzymeProc:'เหมาะกับสุกรขุน/แม่สุกร ไก่ไข่ระยะหลัง และโค ใช้ร่วมกับ Phytase และ Xylanase' },
+ { id:'crbo', nameTh:'น้ำมันรำข้าวดิบ', nameEn:'Crude Rice Bran Oil', ifnCode:'4-14-504', ifnClass:'4',
+   dm:99.2,cp:0,ee:99.0,cf:0,ndf:0,adf:0,starch:0,ash:0.1,c182:34.50,neSwine:7500,meSwine:8450,amenPoultry:8600,ca:0,totalP:0,phytateP:0,avP:0,sttdP:0,sidLys:0,sidMet:0,sidMetCys:0,sidThr:0,sidTrp:0,sidVal:0,sidIle:0,
+   maxInc:{nursery:'5%',finisher:'6%',broiler:'6%',layer:'5%',dairy:'3%'},
+   biochem:'พลังงานเข้มข้น Heat increment ต่ำ เหมาะช่วงอากาศร้อน และเป็นแหล่ง Linoleic acid',
+   anfHazard:'FFA สูงลดการสร้างไมเซลล์และลด AMEn ในลูกไก่ ออกซิไดซ์ได้ง่าย',
+   qcSpec:'ตัวอย่างสเปก: MIU ≤2%, FFA ตามเกรด, Peroxide value ต่ำ และไม่มีน้ำมันทอดซ้ำ',
+   enzymeProc:'การพ่นในเครื่องผสมมากเกินไปทำให้ PDI ของเม็ดอาหารลดลง นิยมใช้ Post-pellet liquid application' },
+ { id:'sbm44', nameTh:'กากถั่วเหลือง 44% (มีเปลือก)', nameEn:'Soybean Meal 44', ifnCode:'5-04-604', ifnClass:'5',
+   dm:89.0,cp:44.5,ee:1.5,cf:6.2,ndf:13.2,adf:8.8,starch:2.5,ash:6.3,c182:0.72,neSwine:1960,meSwine:3180,amenPoultry:2240,ca:0.28,totalP:0.62,phytateP:0.38,avP:0.24,sttdP:0.29,sidLys:2.48,sidMet:0.55,sidMetCys:1.09,sidThr:1.50,sidTrp:0.54,sidVal:1.84,sidIle:1.78,
+   maxInc:{nursery:'20%',finisher:'32%',broiler:'35%',layer:'30%',dairy:'35%'},
+   biochem:'Lys และ Trp สูง เสริมกับธัญพืชได้ดี กรดอะมิโนจำกัดตัวแรกคือ Met+Cys เปลือกทำให้ CF สูงขึ้น',
+   anfHazard:'อบไม่พอเหลือ Trypsin inhibitors/Lectins อบเกินเกิด Maillard ทำให้ Lys ย่อยได้ลดลง มี Raffinose/Stachyose',
+   qcSpec:'ตัวอย่างสเปก: CP ≥44%, CF ≤7%, Urease ΔpH ≤0.20, KOH solubility 73–85% (ใช้ร่วมกับ PDI)',
+   enzymeProc:'α-Galactosidase และ β-Mannanase ช่วยลดผลของ Oligosaccharides และ β-mannan' },
+ { id:'sbm48', nameTh:'กากถั่วเหลือง 48% (กะเทาะเปลือก)', nameEn:'Dehulled Soybean Meal 48', ifnCode:'5-04-612', ifnClass:'5',
+   dm:89.5,cp:48.0,ee:1.5,cf:3.4,ndf:8.5,adf:5.2,starch:2.8,ash:6.1,c182:0.70,neSwine:2080,meSwine:3300,amenPoultry:2420,ca:0.31,totalP:0.65,phytateP:0.40,avP:0.25,sttdP:0.31,sidLys:2.72,sidMet:0.60,sidMetCys:1.19,sidThr:1.64,sidTrp:0.59,sidVal:2.02,sidIle:1.96,
+   maxInc:{nursery:'22%',finisher:'35%',broiler:'38%',layer:'32%',dairy:'35%'},
+   biochem:'กะเทาะเปลือกจึงมี CF <3.5% พลังงานและ SID AA สูงกว่าเกรด 44',
+   anfHazard:'Antigen Glycinin และ β-Conglycinin ทนความร้อนและอาจกระทบลำไส้ลูกสุกรหย่านม มี Oligosaccharides และ β-mannan',
+   qcSpec:'ตัวอย่างสเปก: CP ≥47.5%, CF ≤3.5%, KOH solubility 73–85% หากต่ำกว่าเกณฑ์ ควรตรวจยืนยันและลดค่า SID Lys ใน Matrix',
+   enzymeProc:'แหล่งโปรตีนหลักของไก่เนื้อและสุกร ในลูกสุกรหย่านมระยะแรกควรจำกัดสัดส่วนหรือใช้ร่วมกับ FSBM/SPC' },
+ { id:'ffsb', nameTh:'ถั่วเหลืองไขมันเต็มเอ็กซ์ทรูด', nameEn:'Extruded Full-Fat Soybean', ifnCode:'5-04-597', ifnClass:'5',
+   dm:90.0,cp:37.5,ee:18.8,cf:5.0,ndf:11.8,adf:7.4,starch:1.8,ash:5.1,c182:9.85,neSwine:2650,meSwine:3780,amenPoultry:3450,ca:0.25,totalP:0.56,phytateP:0.35,avP:0.21,sttdP:0.25,sidLys:2.04,sidMet:0.46,sidMetCys:0.92,sidThr:1.24,sidTrp:0.44,sidVal:1.52,sidIle:1.46,
+   maxInc:{nursery:'18%',finisher:'15%',broiler:'22%',layer:'18%',dairy:'15%'},
+   biochem:'ให้ทั้งโปรตีนและน้ำมันที่ปลดปล่อยจากการ Extrude พลังงานสูงและมี Linoleic acid มาก',
+   anfHazard:'Extrude ไม่พอเหลือ Kunitz/Bowman-Birk inhibitors ทำให้ตับอ่อนโต ใช้สูงช่วงท้ายขุนเสี่ยงมันหมูนิ่ม',
+   qcSpec:'ตัวอย่างสเปก: Urease ΔpH ≤0.20, TIA ≤3–4 mg/g, KOH solubility 73–85%, PV ต่ำ',
+   enzymeProc:'ควบคุมอุณหภูมิและเวลาของ Extruder ให้สม่ำเสมอ' },
+ { id:'fsbm', nameTh:'กากถั่วเหลืองหมัก (FSBM)', nameEn:'Fermented Soybean Meal', ifnCode:'5-04-615', ifnClass:'5',
+   dm:90.5,cp:51.2,ee:1.6,cf:3.2,ndf:7.8,adf:4.6,starch:1.0,ash:6.5,c182:0.75,neSwine:2180,meSwine:3420,amenPoultry:2560,ca:0.33,totalP:0.72,phytateP:0.28,avP:0.44,sttdP:0.46,sidLys:2.88,sidMet:0.66,sidMetCys:1.28,sidThr:1.78,sidTrp:0.63,sidVal:2.20,sidIle:2.12,
+   maxInc:{nursery:'15%',finisher:'10%',broiler:'12%',layer:'5%',dairy:'10%'},
+   biochem:'หมักแบบ Solid-state ทำให้ได้เปปไทด์สายสั้น และ P กับ AA ย่อยได้ดีขึ้น',
+   anfHazard:'Antigen, TI และ Oligosaccharides ลดลง แต่การอบแห้งที่ร้อนเกินอาจทำให้ Reactive Lys ลดลง',
+   qcSpec:'ตัวอย่างสเปก: CP ≥50%, KOH solubility ≥75% และระดับ Antigen กับ Reactive Lys ตามสัญญา',
+   enzymeProc:'ใช้แทนโปรตีนพรีเมียมบางส่วนในอาหารลูกสุกรเลียรางและลูกสุกรหย่านม' },
+ { id:'ddgs', nameTh:'กากส่าเหล้าข้าวโพด (DDGS)', nameEn:'Corn DDGS', ifnCode:'5-28-236', ifnClass:'5',
+   dm:89.5,cp:27.2,ee:8.8,cf:7.5,ndf:32.5,adf:11.4,starch:5.2,ash:4.6,c182:4.40,neSwine:2343,meSwine:3396,amenPoultry:2720,ca:0.07,totalP:0.76,phytateP:0.27,avP:0.49,sttdP:0.48,sidLys:0.62,sidMet:0.46,sidMetCys:0.89,sidThr:0.79,sidTrp:0.17,sidVal:1.06,sidIle:0.81,
+   maxInc:{nursery:'10%',finisher:'25%',broiler:'12%',layer:'15%',dairy:'30%'},
+   biochem:'แป้งถูกหมักไป จึงเหลือโปรตีน ไขมัน NDF และแร่ธาตุเข้มข้นราว 3 เท่า STTD P สูงเพราะ Phytate ลดลงระหว่างกระบวนการ',
+   anfHazard:'สารพิษจาก Fusarium ไม่สลายระหว่างหมักและเข้มข้นขึ้นราว 3 เท่า การอบแห้งร่วม Solubles เสี่ยง Maillard กรดไขมันไม่อิ่มตัวทำให้ Iodine value ของมันหมูสูงขึ้น',
+   qcSpec:'ตัวอย่างสเปก: สี L* ≥50, Lys:CP ≥2.8–3.0% และ DON/ZEN/FUM ตามชนิดสัตว์ (ดูตัวคำนวณในหน้า 02)',
+   enzymeProc:'ใช้ร่วมกับ Xylanase/Protease และเสริม L-Lys กับ L-Trp ลดสัดส่วนก่อนส่งโรงเชือดเพื่อคุมคุณภาพไขมัน' },
+ { id:'pkm', nameTh:'กากเนื้อในเมล็ดปาล์ม (PKM)', nameEn:'Palm Kernel Meal', ifnCode:'5-03-648', ifnClass:'5',
+   dm:91.0,cp:16.2,ee:7.5,cf:16.8,ndf:68.5,adf:41.2,starch:1.5,ash:4.3,c182:0.22,neSwine:1680,meSwine:2520,amenPoultry:1750,ca:0.26,totalP:0.61,phytateP:0.41,avP:0.20,sttdP:0.24,sidLys:0.36,sidMet:0.25,sidMetCys:0.43,sidThr:0.38,sidTrp:0.11,sidVal:0.66,sidIle:0.47,
+   maxInc:{nursery:'0%',finisher:'10%',broiler:'5%',layer:'10%',dairy:'45%'},
+   biochem:'ราคาประหยัด Arg สูงเมื่อเทียบกับ Lys เหมาะกับโคนม เพราะการหมัก NDF ในรูเมนให้ Acetate',
+   anfHazard:'NDF สูงมากและเป็น β-mannan ซึ่งสัตว์กระเพาะเดี่ยวย่อยได้น้อย อาจมีเศษกะลาแหลมคม',
+   qcSpec:'ตัวอย่างสเปก: CF ≤18% เศษกะลาตามเกรด ความชื้นต่ำ และ Aflatoxin ตามชนิดสัตว์ (โคนมเข้มงวดเป็นพิเศษ)',
+   enzymeProc:'ในสัตว์กระเพาะเดี่ยวควรจำกัดสัดส่วนและใช้ β-Mannanase' },
+ { id:'canola', nameTh:'กากคาโนลา / เรปซีด', nameEn:'Canola / Rapeseed Meal', ifnCode:'5-06-145', ifnClass:'5',
+   dm:89.5,cp:37.2,ee:2.8,cf:11.4,ndf:26.4,adf:17.8,starch:3.2,ash:7.1,c182:0.58,neSwine:1690,meSwine:2750,amenPoultry:2020,ca:0.68,totalP:1.05,phytateP:0.72,avP:0.33,sttdP:0.34,sidLys:1.62,sidMet:0.65,sidMetCys:1.38,sidThr:1.25,sidTrp:0.39,sidVal:1.48,sidIle:1.18,
+   maxInc:{nursery:'5%',finisher:'15%',broiler:'10%',layer:'4%',dairy:'25%'},
+   biochem:'Met+Cys ต่อโปรตีนสูงกว่ากากถั่วเหลือง แต่ NDF/ADF สูงและพลังงานต่ำกว่า',
+   anfHazard:'Glucosinolates ให้ Goitrin/Thiocyanate กระทบต่อมไทรอยด์ Sinapine ถูกเปลี่ยนเป็น TMA ทำให้ไข่ไก่สายพันธุ์ที่ FMO3 บกพร่องมีกลิ่นคาว',
+   qcSpec:'ตัวอย่างสเปก: เลือกเกรดที่มี Glucosinolates ต่ำ (Double-zero) และ Erucic acid ต่ำ',
+   enzymeProc:'จำกัดในไก่ไข่เปลือกสีน้ำตาล และดูแลไอโอดีนในพรีมิกซ์' },
+ { id:'fishmeal60', nameTh:'ปลาป่น เกรด 1 (CP ≥60%)', nameEn:'Fish Meal 60', ifnCode:'5-01-977', ifnClass:'5',
+   dm:91.5,cp:60.5,ee:8.2,cf:0.6,ndf:0,adf:0,starch:0,ash:18.5,c182:0.18,neSwine:2350,meSwine:3360,amenPoultry:2980,ca:5.60,totalP:3.15,phytateP:0,avP:3.15,sttdP:2.65,sidLys:4.18,sidMet:1.54,sidMetCys:2.02,sidThr:2.28,sidTrp:0.56,sidVal:2.75,sidIle:2.34,
+   maxInc:{nursery:'8%',finisher:'3%',broiler:'6%',layer:'4%',dairy:'0–3% ตามนโยบาย'},
+   biochem:'SID Lys และ Met สูง มี EPA/DHA ไม่มี Phytate หรือ Antigen จากพืช Ca/P จากก้างย่อยได้ดี',
+   anfHazard:'ปลาที่เสื่อมก่อนแปรรูปทำให้ Histamine สูง ความร้อนระหว่างอบอาจทำให้เกิด Gizzerosine ซึ่งเกี่ยวกับโรคกึ๋นกร่อน (Black vomit) เสี่ยงการปลอมปน NPN',
+   qcSpec:'ตัวอย่างสเปก: TVBN ≤120–150 mg/100g, Histamine ตามเกรด, Pepsin digestibility ≥90%, NaCl ≤3%, AIA ≤2% และ Salmonella ไม่พบใน 25 g',
+   enzymeProc:'เติมสารต้านออกซิเดชันเพื่อป้องกันความร้อนสะสม จำกัดช่วงท้ายของสุกรขุน ไก่เนื้อ และไก่ไข่เพื่อคุมกลิ่น' },
+ { id:'feather_meal', nameTh:'ขนไก่ป่นไฮโดรไลซ์', nameEn:'Hydrolyzed Feather Meal', ifnCode:'5-03-795', ifnClass:'5',
+   dm:92.0,cp:82.5,ee:5.2,cf:1.2,ndf:0,adf:0,starch:0,ash:3.2,c182:0.45,neSwine:2090,meSwine:3050,amenPoultry:2820,ca:0.42,totalP:0.31,phytateP:0,avP:0.31,sttdP:0.25,sidLys:1.15,sidMet:0.42,sidMetCys:3.18,sidThr:2.86,sidTrp:0.38,sidVal:4.45,sidIle:3.05,
+   maxInc:{nursery:'0%',finisher:'4%',broiler:'3%',layer:'2%',dairy:'ตามข้อกำหนด'},
+   biochem:'CP สูงกว่า 80% อุดม Cys, Thr และ BCAA แต่ขาด Lys, Met, His และ Trp',
+   anfHazard:'β-Keratin ต้องผ่านการไฮโดรไลซ์ หากนึ่งนานเกินไป Cystine จะกลายเป็น Lanthionine',
+   qcSpec:'ตัวอย่างสเปก: Pepsin digestibility ≥75–80% ตามวิธีที่ระบุ',
+   enzymeProc:'ต้องตั้งสูตรบนฐาน SID AA ห้ามดูเฉพาะ CP' },
+ { id:'dcp18', nameTh:'ไดแคลเซียมฟอสเฟต (DCP 18% P)', nameEn:'Dicalcium Phosphate', ifnCode:'6-01-080', ifnClass:'6',
+   dm:96.0,cp:0,ee:0,cf:0,ndf:0,adf:0,starch:0,ash:88.0,c182:0,neSwine:0,meSwine:0,amenPoultry:0,ca:21.50,totalP:18.20,phytateP:0,avP:18.20,sttdP:14.90,sidLys:0,sidMet:0,sidMetCys:0,sidThr:0,sidTrp:0,sidVal:0,sidIle:0,
+   maxInc:{nursery:'2.0%',finisher:'1.8%',broiler:'2.2%',layer:'2.5%',dairy:'2.5%'},
+   biochem:'แหล่ง P อนินทรีย์และ Ca (STTD P ~80% ในสุกร) MDCP/MCP ย่อยได้สูงกว่า',
+   anfHazard:'เสี่ยง Fluorine และโลหะหนักจากหินฟอสเฟตที่ขจัดฟลูออรีนไม่ดี',
+   qcSpec:'ตัวอย่างสเปก: Total P ≥18%, P:F ≥100:1 และโลหะหนักตามกฎหมาย',
+   enzymeProc:'Phytase ลดการใช้ DCP ได้ และลดการขับ P สู่สิ่งแวดล้อม' }
+];
+
+const MATRIX_COLS = [
+ {key:'dm',label:'DM',unit:'%',dec:1,g:'prox'},{key:'cp',label:'CP',unit:'%',dec:1,g:'prox'},{key:'ee',label:'EE',unit:'%',dec:1,g:'prox'},
+ {key:'cf',label:'CF',unit:'%',dec:1,g:'prox'},{key:'ndf',label:'NDF',unit:'%',dec:1,g:'prox'},{key:'adf',label:'ADF',unit:'%',dec:1,g:'prox'},
+ {key:'starch',label:'Starch',unit:'%',dec:1,g:'prox'},{key:'ash',label:'Ash',unit:'%',dec:1,g:'prox'},{key:'c182',label:'C18:2',unit:'%',dec:2,g:'prox'},
+ {key:'neSwine',label:'NE Swine',unit:'kcal/kg',dec:0,g:'en'},{key:'meSwine',label:'ME Swine',unit:'kcal/kg',dec:0,g:'en'},{key:'amenPoultry',label:'AMEn Poultry',unit:'kcal/kg',dec:0,g:'en'},
+ {key:'ca',label:'Ca',unit:'%',dec:2,g:'min'},{key:'totalP',label:'Total P',unit:'%',dec:2,g:'min'},{key:'phytateP',label:'Phytate-P',unit:'%',dec:2,g:'min'},
+ {key:'avP',label:'AvP',unit:'%',dec:2,g:'min'},{key:'sttdP',label:'STTD P',unit:'%',dec:2,g:'min'},
+ {key:'sidLys',label:'SID Lys',unit:'%',dec:2,g:'aa'},{key:'sidMet',label:'SID Met',unit:'%',dec:2,g:'aa'},{key:'sidMetCys',label:'SID M+C',unit:'%',dec:2,g:'aa'},
+ {key:'sidThr',label:'SID Thr',unit:'%',dec:2,g:'aa'},{key:'sidTrp',label:'SID Trp',unit:'%',dec:2,g:'aa'},{key:'sidVal',label:'SID Val',unit:'%',dec:2,g:'aa'},{key:'sidIle',label:'SID Ile',unit:'%',dec:2,g:'aa'}
+];
+const COL_LABEL = Object.fromEntries(MATRIX_COLS.map(c => [c.key, c]));
+
+/* --- overrides from lab / CSV --- */
+const OV_KEY = 'fmds-v2-overrides';
+let overrides = loadJSON(OV_KEY, {});
+function buildFeeds() {
+  return BASE_FEEDS.map(b => {
+    const f = { ...b, prov: {} };
+    Object.entries(overrides[b.id] || {}).forEach(([k, rec]) => {
+      if (NUT_KEYS.includes(k) && Number.isFinite(rec?.value)) { f[k] = rec.value; f.prov[k] = rec; }
+    });
+    return f;
+  });
+}
+let FEEDS = buildFeeds();
+const ovCount = () => Object.values(overrides).reduce((s, o) => s + Object.keys(o).length, 0);
+
+let basis = 'asfed', ifnFilter = 'ALL', sortKey = null, sortAsc = false, selFeed = 'corn', chart = null;
+
+function getVal(f, key) {
+  const raw = f[key];
+  if (raw === null || raw === undefined || !Number.isFinite(+raw)) return null;
+  if (basis === 'asfed') return +raw;
+  if (key === 'dm') return 100;
+  return f.dm > 0 ? raw / (f.dm / 100) : null;
+}
+function setBasis(b) {
+  basis = b;
+  $('b-asfed').classList.toggle('active', b === 'asfed');
+  $('b-dm').classList.toggle('active', b === 'dm');
+  $('chart-basis').textContent = b === 'asfed' ? 'As-Fed' : '100% DM';
+  renderMatrix(); renderMono(); updateChart();
+}
+function visibleCols() {
+  const g = $('col-group').value;
+  if (g === 'pe') return MATRIX_COLS.filter(c => c.g === 'prox' || c.g === 'en');
+  if (g === 'mp') return MATRIX_COLS.filter(c => c.key === 'dm' || c.key === 'cp' || c.g === 'min');
+  if (g === 'aa') return MATRIX_COLS.filter(c => c.key === 'dm' || c.key === 'cp' || c.g === 'aa');
+  return MATRIX_COLS;
+}
+function sortBy(k) { if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = false; } renderMatrix(); }
+function renderMatrix() {
+  const cols = visibleCols();
+  const q = $('mx-search').value.trim().toLowerCase();
+  const cnt = { prox: 0, en: 0, min: 0, aa: 0 }; cols.forEach(c => cnt[c.g]++);
+  let h1 = `<tr><th class="g" style="text-align:left">วัตถุดิบ</th>`;
+  if (cnt.prox) h1 += `<th class="g g1" colspan="${cnt.prox}">Proximate · Fiber · Lipid (%)</th>`;
+  if (cnt.en) h1 += `<th class="g g2" colspan="${cnt.en}">Energy (kcal/kg)</th>`;
+  if (cnt.min) h1 += `<th class="g g3" colspan="${cnt.min}">Ca &amp; P (%)</th>`;
+  if (cnt.aa) h1 += `<th class="g g4" colspan="${cnt.aa}">SID AA (%)</th>`;
+  let h2 = `<tr><th onclick="sortBy('nameTh')">ชื่อวัตถุดิบ (${basis === 'asfed' ? 'As-Fed' : 'DM'})</th>` +
+    cols.map(c => `<th onclick="sortBy('${c.key}')">${c.label}${sortKey === c.key ? (sortAsc ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>';
+  $('mx-head').innerHTML = h1 + '</tr>' + h2;
+
+  let rows = FEEDS.filter(f => (ifnFilter === 'ALL' || f.ifnClass === ifnFilter) &&
+    (!q || `${f.nameTh} ${f.nameEn} ${f.ifnCode}`.toLowerCase().includes(q)));
+  if (sortKey) rows.sort((a, b) => {
+    if (sortKey === 'nameTh') return sortAsc ? a.nameTh.localeCompare(b.nameTh, 'th') : b.nameTh.localeCompare(a.nameTh, 'th');
+    const va = getVal(a, sortKey), vb = getVal(b, sortKey);
+    if (va === null) return 1; if (vb === null) return -1;
+    return sortAsc ? va - vb : vb - va;
+  });
+  if (!rows.length) { $('mx-body').innerHTML = `<tr><td colspan="${cols.length + 1}">ไม่พบวัตถุดิบ</td></tr>`; return; }
+  $('mx-body').innerHTML = rows.map(f => {
+    const cls = f.ifnClass === '4' ? 'c4' : f.ifnClass === '5' ? 'c5' : 'c6';
+    const ovN = Object.keys(f.prov).length;
+    return `<tr class="${f.id === selFeed ? 'sel' : ''}" onclick="selectFeed('${f.id}')">
+      <td><span class="tag ${cls}">C${f.ifnClass}</span><b>${esc(f.nameTh)}</b>${ovN ? ` <span class="tag cl">LAB ${ovN}</span>` : ''}
+      <div class="ps" style="font-size:11px">${esc(f.nameEn)} · IFN ${f.ifnCode}</div></td>` +
+      cols.map(c => {
+        const p = f.prov[c.key];
+        return `<td class="${p ? 'ov' : ''}" ${p ? `title="${esc(p.source)} · ${esc(p.date)}"` : ''}>${fmt(getVal(f, c.key), c.dec)}</td>`;
+      }).join('') + '</tr>';
+  }).join('');
+}
+function selectFeed(id) { selFeed = id; renderMatrix(); renderMono(); }
+function renderMono() {
+  const f = FEEDS.find(x => x.id === selFeed) || FEEDS[0];
+  $('mono-title').textContent = f.nameTh;
+  $('mono-sub').textContent = `${f.nameEn} · IFN ${f.ifnCode} · ฐาน ${basis === 'asfed' ? 'As-Fed' : '100% DM'}`;
+  $('mono-badge').className = 'tag ' + (f.ifnClass === '4' ? 'c4' : f.ifnClass === '5' ? 'c5' : 'c6');
+  $('mono-badge').textContent = `IFN Class ${f.ifnClass}`;
+  const phyR = f.totalP > 0 ? (f.phytateP / f.totalP * 100).toFixed(0) + '%' : '—';
+  const sttdR = f.totalP > 0 ? (f.sttdP / f.totalP * 100).toFixed(0) + '%' : '—';
+  const lysCp = f.cp > 0 ? (f.sidLys / f.cp * 100).toFixed(2) + '%' : '—';
+  const provRows = Object.entries(f.prov);
+  $('mono-body').innerHTML = `
+    <div class="kv">
+      <div class="kvb"><div class="kvl">NE สุกร / AMEn ไก่</div><div class="kvv">${fmt(getVal(f,'neSwine'),0)} / ${fmt(getVal(f,'amenPoultry'),0)}</div></div>
+      <div class="kvb"><div class="kvl">CP / SID Lys</div><div class="kvv">${fmt(getVal(f,'cp'),1)} / ${fmt(getVal(f,'sidLys'),2)}%</div></div>
+      <div class="kvb"><div class="kvl">SID Lys : CP</div><div class="kvv">${lysCp}</div></div>
+      <div class="kvb"><div class="kvl">Phytate-P / P รวม</div><div class="kvv">${phyR}</div></div>
+      <div class="kvb"><div class="kvl">STTD P / P รวม</div><div class="kvv">${sttdR}</div></div>
+    </div>
+    <b style="font-size:12.5px">ระดับใช้สูงสุดแนะนำ (% ของสูตร, ตามชุดข้อมูลต้นฉบับ)</b>
+    <table class="inc"><thead><tr><th>ลูกสุกร</th><th>สุกรรุ่น-ขุน</th><th>ไก่เนื้อ</th><th>ไก่ไข่</th><th>อาหารข้นโคนม</th></tr></thead>
+    <tbody><tr><td>${esc(f.maxInc.nursery)}</td><td>${esc(f.maxInc.finisher)}</td><td>${esc(f.maxInc.broiler)}</td><td>${esc(f.maxInc.layer)}</td><td>${esc(f.maxInc.dairy)}</td></tr></tbody></table>
+    <div class="note"><b class="h">ชีวเคมีและสมดุลโภชนะ</b>${esc(f.biochem)}</div>
+    <div class="note w"><b class="h">ANFs และความเสี่ยง</b>${esc(f.anfHazard)}</div>
+    <div class="note"><b class="h">ตรวจรับหน้าโรงงาน</b>${esc(f.qcSpec)}</div>
+    <div class="note e"><b class="h">การแปรรูปและเอนไซม์</b>${esc(f.enzymeProc)}</div>
+    <div class="note ${provRows.length ? 'ok' : 'w'}" style="margin-bottom:0"><b class="h">ที่มาของข้อมูล</b>${
+      provRows.length
+        ? provRows.map(([k, p]) => `${esc(COL_LABEL[k]?.label || k)} = ${fmt(p.value, COL_LABEL[k]?.dec ?? 2)} (As-fed) · ${esc(p.source)} · ${esc(p.date)}${p.basisIn === 'dm' ? ' · แปลงจาก DM' : ''}`).join('<br>') + '<br><span class="ps">ค่าที่เหลือมาจากชุดข้อมูลตั้งต้น</span>'
+        : 'ทุกค่ามาจากชุดข้อมูลตั้งต้น (As-fed) และยังไม่มีผลแล็บของล็อตจริงมาแทน'}</div>`;
+}
+function updateChart() {
+  const key = $('chart-param').value, meta = COL_LABEL[key];
+  const items = FEEDS.filter(f => meta.g === 'min' || f.ifnClass !== '6');
+  const labels = items.map(f => f.nameTh.replace(/\s*\(.*?\)/g, ''));
+  const vals = items.map(f => { const v = getVal(f, key); return v === null ? null : +v.toFixed(meta.dec); });
+  const colors = items.map(f => f.ifnClass === '4' ? '#d97706' : f.ifnClass === '5' ? '#0f3d5e' : '#7c3aed');
+  if (typeof Chart === 'undefined') {
+    $('chart-fallback').innerHTML = `<b>${meta.label}:</b> ` + items.map((f, i) => `${esc(labels[i])} ${fmt(vals[i], meta.dec)}`).join(' · ');
+    return;
+  }
+  if (chart) { Object.assign(chart.data, { labels }); Object.assign(chart.data.datasets[0], { data: vals, backgroundColor: colors, label: `${meta.label} (${meta.unit})` }); chart.update(); return; }
+  chart = new Chart($('mx-chart'), {
+    type: 'bar', data: { labels, datasets: [{ label: `${meta.label} (${meta.unit})`, data: vals, backgroundColor: colors, borderRadius: 3 }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.parsed.x} ${COL_LABEL[$('chart-param').value].unit} (${basis === 'asfed' ? 'As-fed' : 'DM'})` } } },
+      scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 11 } } } } }
+  });
+}
+function exportMatrixCsv() {
+  const head = ['id', 'nameTh', 'basis', 'source', ...NUT_KEYS];
+  download('feed-matrix-asfed.csv', toCsv([head, ...FEEDS.map(f => [f.id, f.nameTh, 'asfed', '', ...NUT_KEYS.map(k => f[k])])]));
+}
+function importMatrixCsv(file) {
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const rows = parseCsv(String(rd.result).replace(/^\ufeff/, ''));
+    if (rows.length < 2) return importMsg('d', 'ไฟล์ไม่มีข้อมูล');
+    const head = rows[0].map(h => h.trim());
+    const iId = head.indexOf('id'), iB = head.indexOf('basis'), iS = head.indexOf('source'), iDm = head.indexOf('dm');
+    if (iId < 0) return importMsg('d', 'ต้องมีคอลัมน์ id');
+    const stamp = new Date().toISOString().slice(0, 10);
+    let changed = 0, skipped = 0;
+    rows.slice(1).forEach(r => {
+      const id = (r[iId] || '').trim(), base = BASE_FEEDS.find(b => b.id === id);
+      if (!base) { skipped++; return; }
+      const b = (iB >= 0 ? r[iB] : 'asfed').trim().toLowerCase() === 'dm' ? 'dm' : 'asfed';
+      const dmCell = iDm >= 0 ? parseFloat(r[iDm]) : NaN;
+      const sampleDM = Number.isFinite(dmCell) ? dmCell : (overrides[id]?.dm?.value ?? base.dm);
+      if (b === 'dm' && !(sampleDM > 0 && sampleDM <= 100)) { skipped++; return; }
+      const src = iS >= 0 && r[iS]?.trim() ? r[iS].trim() : `CSV import (${file.name})`;
+      NUT_KEYS.forEach(k => {
+        const i = head.indexOf(k); if (i < 0) return;
+        const v = parseFloat(r[i]); if (!Number.isFinite(v)) return;
+        const asfed = (k === 'dm' || b === 'asfed') ? v : v * sampleDM / 100;
+        const cur = overrides[id]?.[k]?.value ?? base[k];
+        if (Math.abs(asfed - cur) < 1e-9) return;
+        (overrides[id] ||= {})[k] = { value: asfed, source: src, date: stamp, basisIn: b };
+        changed++;
+      });
+    });
+    saveJSON(OV_KEY, overrides); refreshAllFromFeeds();
+    importMsg('ok', `นำเข้าแล้ว ${changed} ค่า${skipped ? ` · ข้าม ${skipped} แถว (id ไม่ตรงหรือขาด DM)` : ''} · ค่าที่เปลี่ยนจะใช้ในหน้า 03 และ 04 ทันที`);
+  };
+  rd.readAsText(file);
+}
+function importMsg(t, m) { $('import-msg').innerHTML = `<div class="note ${t}">${esc(m)}</div>`; }
+function resetOverrides() {
+  if (!confirm('ลบค่าที่นำเข้าทั้งหมดและกลับไปใช้ชุดข้อมูลตั้งต้น?')) return;
+  overrides = {}; saveJSON(OV_KEY, overrides); refreshAllFromFeeds(); importMsg('w', 'คืนค่าตั้งต้นแล้ว');
+}
+function refreshAllFromFeeds() {
+  FEEDS = buildFeeds();
+  LOT_INGS = LOT_INGS.map(li => makeLotIngredient(QC_LOTS.find(l => l.id === li.lotId), li.opts));
+  renderMatrix(); renderMono(); updateChart(); fillEqRows(true); renderIngTable(true); runLp(); updateStatus();
+}
+function updateStatus() {
+  $('statusbar').innerHTML = `ข้อมูลเมทริกซ์: ชุดอ้างอิงเพื่อการเรียน (As-fed) · ค่าที่แทนด้วยผลแล็บ/นำเข้า: <b>${ovCount()}</b> ค่า · วัตถุดิบเฉพาะล็อตในตัวตั้งสูตร: <b>${LOT_INGS.length}</b> รายการ`;
+}
+
+/* ============================================================
+   2. QC — rule engine + mycotoxin dilution
+============================================================ */
+const SPECIES = { swine_young:'ลูกสุกร/สุกรสาว', swine_fin:'สุกรขุน/แม่สุกร', poultry:'สัตว์ปีก', dairy:'โคนมรีดนม', beef:'โคเนื้อ' };
+// µg/kg complete feed (12% moisture). EU 2002/32/EC (AFB1 maximum) & 2006/576/EC (guidance). null = no value set.
+const MYCO = {
+  AFB1:{ name:'Aflatoxin B1', kind:'ค่าสูงสุดตามกฎหมาย (EU)', diet:{ swine_young:10, swine_fin:20, poultry:20, dairy:5, beef:20 } },
+  DON: { name:'Deoxynivalenol', kind:'ค่าแนวทาง (EU)', diet:{ swine_young:900, swine_fin:900, poultry:5000, dairy:5000, beef:5000 } },
+  ZEN: { name:'Zearalenone', kind:'ค่าแนวทาง (EU)', diet:{ swine_young:100, swine_fin:250, poultry:null, dairy:500, beef:null } },
+  FUM: { name:'Fumonisin B1+B2', kind:'ค่าแนวทาง (EU)', diet:{ swine_young:5000, swine_fin:5000, poultry:20000, dairy:50000, beef:50000 } }
+};
+let qcSpecies = 'swine_fin', activeLot = 0, lotState = {}, qcBg = {};
+
+const QC_LOTS = [
+ { id:'LOT-SBM-2410A', name:'กากถั่วเหลืองกะเทาะเปลือก 48% (นำเข้า)', origin:'ท่าเรือแหลมฉบัง · 64 ตัน', price:19.50,
+   visual:'สีน้ำตาลเข้มคล้ำกว่าปกติ กลิ่นคล้ายถั่วคั่วไหม้เล็กน้อย',
+   params:[
+    {name:'Moisture',method:'Oven 105°C',type:'num',value:11.2,unit:'%',max:12.5},
+    {name:'Crude Protein',method:'Dumas',type:'num',value:48.2,unit:'%',min:47.5},
+    {name:'Crude Fiber',method:'Filter bag',type:'num',value:3.3,unit:'%',max:3.5},
+    {name:'Urease activity (ΔpH)',method:'AOCS Ba 9-58',type:'num',value:0.00,unit:'pH',max:0.20,dec:2},
+    {name:'KOH protein solubility',method:'0.2% KOH',type:'num',value:66.5,unit:'%',min:73,max:85},
+    {name:'Protein Dispersibility Index',method:'AOCS Ba 10-65',type:'num',value:10.8,unit:'%',min:15,max:30}],
+   accepted:['CONDITIONAL','REJECT'], diag:1,
+   options:['อบความร้อนไม่พอ เหลือ Trypsin inhibitor สูง',
+    'สอดคล้องกับการได้รับความร้อนเกิน: KOH solubility และ PDI ต่ำ ร่วมกับ Urease ≈ 0 เสี่ยง Lys ย่อยได้ลดลงจาก Maillard แม้ CP ยังสูง ควรยืนยันด้วย Reactive Lys หรือ SID Lys ก่อนกำหนด Matrix',
+    'ปลอมปนยูเรียจึงทำให้ Urease = 0',
+    'คุณภาพดีเยี่ยมเพราะ Urease = 0 ใช้กับลูกสุกรได้ทันที'],
+   explain:'Urease ต่ำอย่างเดียวไม่ใช่หลักฐานว่าความร้อนเกิน แต่เมื่อ KOH solubility (66.5%) และ PDI (10.8%) ต่ำกว่าช่วงที่กำหนดด้วย หลักฐานทั้งสามสอดคล้องกับ Over-processing ทางเลือกคือปฏิเสธตามสัญญา หรือรับแบบแยกไซโล หักราคา ลดค่า SID AA ใน Matrix (เช่น 10–20% ระหว่างรอผลยืนยัน) และงดใช้ในสัตว์เล็ก',
+   link:{ feedId:'sbm48', moisture:11.2, cp:48.2, aaDisc:15, enDisc:0 } },
+ { id:'LOT-FM-2410B', name:'ปลาป่น เกรด 1 (แจ้ง CP 60%)', origin:'ผู้ขายรายย่อยภาคใต้ · 18 ตัน', price:36.00,
+   visual:'สีน้ำตาลคล้ำอมเทา มีเส้นใยเบาคล้ายขนปน กลิ่นฉุนอมแอมโมเนีย',
+   params:[
+    {name:'Apparent CP (N×6.25)',method:'Kjeldahl',type:'num',value:62.0,unit:'%',min:60},
+    {name:'TVBN',method:'Steam distillation',type:'num',value:245,unit:'mg/100g',max:150,dec:0},
+    {name:'Histamine',method:'HPLC',type:'num',value:1180,unit:'ppm',max:500,dec:0},
+    {name:'Urea spot test',method:'Urease + indicator',type:'qual',text:'Positive (+)',pass:false,spec:'Negative'},
+    {name:'Pepsin digestibility (0.0002%)',method:'AOAC 971.09',type:'num',value:74,unit:'%',min:90,dec:0},
+    {name:'NaCl',method:'Volhard',type:'num',value:4.8,unit:'%',max:3.0}],
+   accepted:['REJECT'], diag:2,
+   options:['โปรตีนสูงดี มีแค่เกลือเกิน ปรับเกลือในสูตรแล้วรับได้','มีเพียงไขมันหืน แก้ด้วยการเติม Ethoxyquin',
+    'วัตถุดิบเสื่อมก่อนผลิต (TVBN และ Histamine สูง) ร่วมกับหลักฐานว่าค่า N อาจถูกเติมจาก NPN หรือโปรตีนย่อยยาก (Urea +, Pepsin dig. ต่ำ) ค่า CP จึงไม่สะท้อนคุณภาพโปรตีน','ขาด Ca และ P เพราะสกัดก้างออก'],
+   explain:'ค่า CP 62% คำนวณจาก N รวม จึงไม่แยกโปรตีนแท้ออกจาก NPN Urea test ที่เป็นบวกร่วมกับ Pepsin digestibility 74% เป็นสัญญาณเตือนการปลอมปนหรือโปรตีนย่อยยาก ส่วน TVBN/Histamine สูงบ่งชี้วัตถุดิบเสื่อมซึ่งเพิ่มความเสี่ยง Gizzerosine ในสัตว์ปีก ให้ปฏิเสธ เก็บตัวอย่างอ้างอิงไว้ ตรวจยูเรียเชิงปริมาณ และ Audit ผู้ขาย' },
+ { id:'LOT-CRN-2409C', name:'ข้าวโพดในประเทศ (ต้นฤดูฝน)', origin:'ลานรวบรวมเพชรบูรณ์ · 32 ตัน', price:11.40,
+   visual:'เมล็ดชื้นเย็นมือ แตกหักมาก พบจุดเรืองแสงเขียวอมเหลืองใต้ UV',
+   params:[
+    {name:'Moisture',method:'Capacitance',type:'num',value:16.4,unit:'%',max:14.5},
+    {name:'Bulk density',method:'Test weight',type:'num',value:665,unit:'g/L',min:710,dec:0},
+    {name:'Broken + foreign matter',method:'Sieve 4.76 mm',type:'num',value:9.5,unit:'%',max:4.0},
+    {name:'BGYF screening',method:'UV 365 nm',type:'qual',text:'Positive (>8 จุด)',pass:false,spec:'≤2 จุด (คัดกรองเท่านั้น)'},
+    {name:'Aflatoxin B1',method:'ELISA',type:'myco',toxin:'AFB1',value:68,material:20},
+    {name:'Fumonisin B1+B2',method:'ELISA',type:'myco',toxin:'FUM',value:2400,material:60000}],
+   accepted:['REJECT'], diag:0,
+   options:['ความชื้นสูงและเมล็ดแตกเอื้อต่อ A. flavus AFB1 68 µg/kg เกินค่าสูงสุดของวัตถุดิบ (20 µg/kg) จึงไม่ควรใช้การเจือจาง และหากเก็บในไซโล ความเสี่ยงจะเพิ่มขึ้นอีก',
+    'แสง BGYF คือ Xanthophylls ตามธรรมชาติ','ใช้ในโคนมได้เพราะรูเมนทำลาย AFB1 ได้หมด','ปัญหามีแค่น้ำหนักจำเพาะต่ำ'],
+   explain:'AFB1 68 µg/kg สูงกว่าค่าสูงสุดของวัตถุดิบอาหารสัตว์ (20 µg/kg ตาม EU 2002/32/EC) วัตถุดิบที่เกินค่าสูงสุดไม่ควรนำไปเจือจางเพื่อให้อาหารผสมเสร็จผ่านเกณฑ์ ในโคนม AFB1 ถูกเปลี่ยนเป็น AFM1 และขับออกทางน้ำนม ความชื้น 16.4% ยังทำให้เก็บในไซโลไม่ได้ ให้ตรวจเกณฑ์ตามกฎหมายไทยฉบับปัจจุบันประกอบด้วย' },
+ { id:'LOT-FFSB-2410D', name:'ถั่วเหลืองไขมันเต็มเอ็กซ์ทรูด', origin:'โรงงานแปรรูปภาคกลาง · 25 ตัน', price:23.80,
+   visual:'สีเหลืองอ่อนสว่าง กลิ่นถั่วดิบ (Beany) ชัดเจน',
+   params:[
+    {name:'Moisture',method:'NIR',type:'num',value:9.8,unit:'%',max:11},
+    {name:'Crude Protein',method:'NIR',type:'num',value:37.6,unit:'%',min:36.5},
+    {name:'Ether Extract',method:'Soxhlet',type:'num',value:18.9,unit:'%',min:18},
+    {name:'Urease activity (ΔpH)',method:'AOCS Ba 9-58',type:'num',value:0.44,unit:'pH',max:0.20,dec:2},
+    {name:'Trypsin Inhibitor Activity',method:'AOCS Ba 12-75',type:'num',value:12.4,unit:'mg/g',max:4.0},
+    {name:'KOH protein solubility',method:'0.2% KOH',type:'num',value:89.6,unit:'%',min:73,max:85}],
+   accepted:['REJECT'], diag:1,
+   options:['ความร้อนเกิน ต้องเติม L-Lys','ความร้อนไม่พอ (Under-processed): Urease, TIA และ KOH solubility สูง เหลือ Kunitz/Bowman-Birk inhibitors ที่ยับยั้งการย่อยโปรตีนและกระตุ้นให้ตับอ่อนโต',
+    'KOH สูงแปลว่าย่อยง่ายที่สุด ใช้กับลูกสุกรได้','ไขมันออกซิไดซ์จากความร้อน'],
+   explain:'ค่าทั้งสามชี้ไปทางเดียวกันว่าเป็น Under-processing ให้ปฏิเสธหรือส่งกลับไป Extrude ซ้ำ หากใช้ TI จะยับยั้ง Trypsin และ Chymotrypsin ทำให้ CCK กระตุ้นตับอ่อนมากเกินไป เสียกรดอะมิโนกำมะถันไปกับเอนไซม์ที่ถูกขับทิ้ง และไก่เนื้อมีปัญหาอาหารไม่ย่อย' },
+ { id:'LOT-RB-2410E', name:'รำละเอียด (ค้างสต็อก 3 สัปดาห์)', origin:'โรงสีชุมชนอีสาน · 15 ตัน', price:10.20,
+   visual:'เนื้อหยาบสากนิ้ว มีเกล็ดแข็งสีเหลืองซีด กลิ่นหืนชัด',
+   params:[
+    {name:'Crude Protein',method:'Kjeldahl',type:'num',value:9.8,unit:'%',min:12},
+    {name:'Ether Extract',method:'Soxhlet',type:'num',value:11.2,unit:'%',min:13},
+    {name:'Crude Fiber',method:'Weende',type:'num',value:15.4,unit:'%',max:8.5},
+    {name:'Acid Insoluble Ash',method:'2N HCl',type:'num',value:5.1,unit:'%',max:2.0},
+    {name:'FFA (ในน้ำมัน)',method:'Titration',type:'num',value:28.4,unit:'%',max:10},
+    {name:'Phloroglucinol stain',method:'Microscopy',type:'qual',text:'แดงเข้มทั่วสไลด์',pass:false,spec:'ติดสีน้อยมาก'}],
+   accepted:['REJECT'], diag:3,
+   options:['เป็นรำสกัดน้ำมันเกรดปกติ','มีแค่ไฟเตทสูง ใช้ Phytase แล้วใช้ในลูกสุกรได้','สีแดงแปลว่ามีแป้งปลายข้าวปน',
+    'หลักฐานสอดคล้องกับแกลบบดปลอมปน (Lignin ให้สีกับ Phloroglucinol, CF และ AIA สูง, CP ต่ำ) ร่วมกับไขมันเสื่อมจาก Lipase (FFA 28.4%)'],
+   explain:'Phloroglucinol-HCl ให้สีกับ Lignin ในแกลบ เมื่อดูร่วมกับ CF 15.4%, AIA 5.1% และ CP 9.8% จึงสอดคล้องกับการปนแกลบปริมาณมาก ส่วน FFA 28.4% บ่งชี้ Hydrolytic rancidity จากการเก็บนาน ซึ่งกระทบการกิน วิตามิน และสุขภาพลำไส้ ให้ปฏิเสธ' },
+ { id:'LOT-CAS-2411F', name:'มันเส้นสะอาด เกรด A', origin:'ลานมันมาตรฐาน นครราชสีมา · 45 ตัน', price:7.80,
+   visual:'ชิ้นสีขาวนวล แห้ง หักเปราะ ไม่มีรา ไม่มีดินติด',
+   params:[
+    {name:'Moisture',method:'Oven 105°C',type:'num',value:12.6,unit:'%',max:13.5},
+    {name:'Starch',method:'Polarimetry',type:'num',value:71.8,unit:'%',min:68},
+    {name:'Crude Fiber',method:'Weende',type:'num',value:3.1,unit:'%',max:4.0},
+    {name:'Acid Insoluble Ash',method:'2N HCl',type:'num',value:1.35,unit:'%',max:2.0},
+    {name:'HCN',method:'Picrate / titration',type:'num',value:36,unit:'ppm',max:80,dec:0},
+    {name:'Aflatoxin B1',method:'ELISA',type:'myco',toxin:'AFB1',value:4,material:20}],
+   accepted:['ACCEPT'], diag:0,
+   options:['ผ่านทุกพารามิเตอร์: ความชื้นปลอดภัย แป้งสูง ทรายต่ำ HCN อยู่ในเกณฑ์โรงงาน และ AFB1 ต่ำ',
+    'ต้องปฏิเสธเพราะ HCN ต้องเป็นศูนย์เท่านั้น','แป้งสูงเกินไปจึงต้องหักราคา','AIA 1.35% ทำลาย Ring die ภายใน 24 ชั่วโมง'],
+   explain:'ทุกค่าอยู่ในสเปก การตากบนลานซีเมนต์ช่วยลด HCN และป้องกันดินทรายปน จึงรับได้ตามราคาปกติ ล็อตนี้ส่งเข้าตัวตั้งสูตรพร้อมปรับค่าตามความชื้นจริงได้',
+   link:{ feedId:'cassava', moisture:12.6, cp:null, aaDisc:0, enDisc:0 } },
+ { id:'LOT-DDGS-2411G', name:'Corn DDGS นำเข้า', origin:'ตู้คอนเทนเนอร์ · 50 ตัน', price:11.90,
+   visual:'สีเหลืองทองปานกลาง (L* 53.2) กลิ่นยีสต์ปกติ ไม่จับก้อน',
+   params:[
+    {name:'Moisture',method:'NIR',type:'num',value:10.8,unit:'%',max:12},
+    {name:'Crude Protein',method:'Dumas',type:'num',value:27.4,unit:'%',min:26.5},
+    {name:'Total Lys : CP',method:'HPLC AA',type:'num',value:3.15,unit:'%',min:3.0},
+    {name:'Color L*',method:'Colorimeter',type:'num',value:53.2,unit:'',min:50,dec:1},
+    {name:'Deoxynivalenol',method:'LC-MS/MS',type:'myco',toxin:'DON',value:2900,material:12000},
+    {name:'Zearalenone',method:'LC-MS/MS',type:'myco',toxin:'ZEN',value:420,material:3000}],
+   accepted:['CONDITIONAL'], diag:2,
+   options:['ใช้ในแม่สุกรได้ 25% เพราะโปรตีนไม่ไหม้','โปรตีนไหม้รุนแรง ต้องทิ้งทั้งหมด',
+    'โปรตีนไม่มีสัญญาณไหม้ (Lys:CP และ L* ผ่าน) แต่ DON และ ZEN ทนความร้อนจากการอัดเม็ด จึงใช้ได้แบบจำกัดสัดส่วนตามชนิดสัตว์ คำนวณจากค่าแนวทางระดับอาหารผสมเสร็จ โดยต้องรวมสารพิษจากวัตถุดิบอื่นในสูตร',
+    'การอัดเม็ดที่ 82°C ทำลาย DON และ ZEN หมด'],
+   explain:'คุณภาพโปรตีนผ่าน และค่าสารพิษยังต่ำกว่าค่าแนวทางของวัตถุดิบ (DON 12,000 และ ZEN 3,000 µg/kg สำหรับผลพลอยได้จากข้าวโพด) จึงไม่ต้องปฏิเสธ แต่สุกรไวต่อ DON และ ZEN มาก ให้ใช้ตารางด้านบนกำหนดสัดส่วนสูงสุดตามชนิดสัตว์ แยกไซโล และกรอกระดับสารพิษจากวัตถุดิบอื่น (เช่น ข้าวโพด) เพื่อให้ผลแม่นขึ้น เมื่อส่งเข้าตัวตั้งสูตร ระบบจะจำกัด Max ให้อัตโนมัติ',
+   link:{ feedId:'ddgs', moisture:10.8, cp:27.4, aaDisc:0, enDisc:0 } },
+ { id:'LOT-CAS-2411H', name:'มันเส้นคละเกรด (โดนฝน 2 วัน)', origin:'ลานมันรายย่อย · 30 ตัน', price:7.10,
+   visual:'ชิ้นหนา ชื้นนิ่ม มีดินทรายสีแดงติด กลิ่นเปรี้ยวอมขม',
+   params:[
+    {name:'Moisture',method:'Oven 105°C',type:'num',value:15.8,unit:'%',max:13.5},
+    {name:'Starch',method:'Polarimetry',type:'num',value:60.4,unit:'%',min:68},
+    {name:'Acid Insoluble Ash',method:'2N HCl',type:'num',value:4.75,unit:'%',max:2.0},
+    {name:'HCN',method:'Picrate',type:'num',value:192,unit:'ppm',max:80,dec:0},
+    {name:'ชิ้นที่ขึ้นราให้เห็น',method:'Physical',type:'num',value:4.2,unit:'%',max:1.0}],
+   accepted:['REJECT'], diag:1,
+   options:['ราคาถูกกว่า 0.70 ฿/kg จึงคุ้มที่จะรับ','ไม่ผ่านหลายด้าน: แห้งไม่พอจึงเหลือ HCN สูง แป้งต่ำ ความชื้นสูงจนขึ้นรา และทรายสูงที่ทำให้เครื่องบดและ Ring die สึกหรอ',
+    'ทรายช่วยเป็นกรวดในกึ๋นไก่','แก้ HCN ได้ด้วย Phytase'],
+   explain:'ส่วนลด 0.70 ฿/kg ไม่คุ้มกับแป้งที่ลดลงราว 11% (ต้องเติมพลังงานชดเชย) HCN 192 ppm ทรายที่ทำให้อุปกรณ์สึกหรอ และเชื้อราที่เพิ่มความเสี่ยงสารพิษ ให้ปฏิเสธ' }
+];
+
+function paramStatus(p) {
+  if (p.type === 'qual') return p.pass ? 'PASS' : 'FAIL';
+  if (p.type === 'myco') {
+    if (p.material != null && p.value > p.material) return 'FAIL';
+    const L = MYCO[p.toxin].diet[qcSpecies];
+    if (L == null) return 'INFO';
+    return p.value > L ? 'WARN' : 'PASS';
+  }
+  const v = p.value;
+  if (p.min != null && v < p.min) return 'FAIL';
+  if (p.max != null && v > p.max) return 'FAIL';
+  const near = lim => Math.abs(v - lim) <= Math.max(Math.abs(lim) * 0.02, 1e-9);
+  if ((p.min != null && near(p.min)) || (p.max != null && near(p.max))) return 'WARN';
+  return 'PASS';
+}
+const STATUS_TXT = { PASS:'ผ่าน', WARN:'เฝ้าระวัง/จำกัดการใช้', FAIL:'นอกสเปก', INFO:'ไม่มีเกณฑ์สำหรับสัตว์นี้' };
+function specText(p) {
+  if (p.type === 'qual') return esc(p.spec);
+  if (p.type === 'myco') {
+    const L = MYCO[p.toxin].diet[qcSpecies];
+    return `วัตถุดิบ ≤ ${p.material.toLocaleString()} · อาหาร(${SPECIES[qcSpecies]}) ${L == null ? '—' : '≤ ' + L.toLocaleString()} µg/kg`;
+  }
+  const d = p.dec ?? 1;
+  if (p.min != null && p.max != null) return `${p.min.toFixed(d)} – ${p.max.toFixed(d)} ${p.unit}`;
+  return p.min != null ? `≥ ${p.min.toFixed(d)} ${p.unit}` : `≤ ${p.max.toFixed(d)} ${p.unit}`;
+}
+function valText(p) {
+  if (p.type === 'qual') return esc(p.text);
+  if (p.type === 'myco') return `${p.value.toLocaleString()} µg/kg`;
+  return `${p.value.toFixed(p.dec ?? 1)} ${p.unit}`;
+}
+function maxIncl(c, L, b) {
+  if (L == null) return null;
+  if (L <= b) return 0;
+  if (c <= b) return 100;
+  return Math.max(0, Math.min(100, (L - b) / (c - b) * 100));
+}
+function lotCaps(lot) {
+  const caps = {};
+  Object.keys(SPECIES).forEach(s => {
+    let cap = 100;
+    lot.params.filter(p => p.type === 'myco').forEach(p => {
+      if (p.material != null && p.value > p.material) { cap = 0; return; }
+      const L = MYCO[p.toxin].diet[s]; if (L == null) return;
+      cap = Math.min(cap, maxIncl(p.value, L, qcBg[lot.id]?.[p.toxin] || 0));
+    });
+    caps[s] = cap;
+  });
+  return caps;
+}
+function renderLotQueue() {
+  let ok = 0;
+  $('lot-list').innerHTML = QC_LOTS.map((l, i) => {
+    const st = lotState[l.id];
+    const fails = l.params.filter(p => paramStatus(p) === 'FAIL').length, warns = l.params.filter(p => paramStatus(p) === 'WARN').length;
+    let pill = `<span class="pill">${fails ? fails + ' FAIL' : warns ? warns + ' WARN' : 'ผ่านสเปก'}</span>`;
+    if (st?.submitted) { if (st.correct) { ok++; pill = '<span class="pill ok">ถูกต้อง</span>'; } else pill = '<span class="pill bad">ทบทวน</span>'; }
+    return `<button class="lot ${i === activeLot ? 'active' : ''}" onclick="activeLot=${i};renderLotQueue();renderCoa()">
+      <div class="lc"><span>${l.id}</span>${pill}</div><div class="ln">${esc(l.name)}</div><div class="lo">${esc(l.origin)}</div></button>`;
+  }).join('');
+  $('qc-score').textContent = `ประเมินถูก ${ok}/${QC_LOTS.length} ล็อต`;
+}
+function renderCoa() {
+  const l = QC_LOTS[activeLot], st = lotState[l.id] || {};
+  $('coa-title').textContent = `ใบรายงานผล: ${l.name}`;
+  $('coa-sub').textContent = l.origin;
+  $('coa-id').textContent = l.id;
+  $('coa-meta').innerHTML = `<div class="kvb"><div class="kvl">ราคาตามสัญญา</div><div class="kvv">${l.price.toFixed(2)} ฿/kg</div></div>
+    <div class="kvb" style="grid-column:span 3"><div class="kvl">บันทึกทางกายภาพ</div><div style="margin-top:2px">${esc(l.visual)}</div></div>`;
+  $('coa-body').innerHTML = l.params.map(p => {
+    const s = paramStatus(p);
+    return `<tr><td><b>${esc(p.name)}</b></td><td class="ps">${esc(p.method)}</td><td class="m r"><b>${valText(p)}</b></td>
+      <td class="m r ps">${specText(p)}</td><td><span class="flag f-${s}">${STATUS_TXT[s]}</span></td></tr>`;
+  }).join('');
+  renderMyco(l);
+  document.querySelectorAll('#dec-box .dc').forEach(b => {
+    const d = b.dataset.d;
+    b.className = 'dc' + (st.decision === d ? (d === 'ACCEPT' ? ' sA' : d === 'CONDITIONAL' ? ' sC' : ' sR') : '');
+  });
+  $('diag-box').innerHTML = l.options.map((o, i) =>
+    `<button class="opt ${st.diag === i ? 'sel' : ''}" onclick="pickDiag(${i})"><b style="color:var(--brand)">${String.fromCharCode(65 + i)}.</b><span>${esc(o)}</span></button>`).join('');
+  const fb = $('qc-feedback');
+  if (st.submitted) {
+    fb.innerHTML = `<div class="note ${st.correct ? 'ok' : 'd'}"><b class="h">${st.correct ? '✓ ตรงกับแนวทางของกรณีศึกษา' :
+      `✗ ยังไม่ตรง — คำสั่งที่ยอมรับ: ${l.accepted.join(' หรือ ')} · ข้อวินิจฉัย: ${String.fromCharCode(65 + l.diag)}`}</b>${esc(l.explain)}</div>`;
+  } else fb.innerHTML = '';
+  renderLotPush(l, st);
+}
+function renderMyco(l) {
+  const myco = l.params.filter(p => p.type === 'myco');
+  if (!myco.length) { $('myco-box').innerHTML = ''; return; }
+  const sp = Object.keys(SPECIES);
+  $('myco-box').innerHTML = `<div style="font-weight:700;margin-bottom:6px">ตัวคำนวณสัดส่วนสูงสุดในสูตรจากระดับสารพิษ (% ของอาหารผสมเสร็จ)</div>
+   <div class="ps" style="margin-bottom:6px">สูตร: p<sub>max</sub> = (L − b) ÷ (c − b) โดย c = ค่าในล็อต, L = เกณฑ์อาหารผสมเสร็จ, b = ระดับเฉลี่ยในวัตถุดิบอื่นของสูตร</div>
+   <div class="scroll" style="margin-bottom:14px"><table class="t"><thead><tr><th>สารพิษ</th><th class="r">c (µg/kg)</th><th class="r">b วัตถุดิบอื่น</th>${sp.map(s => `<th class="r">${SPECIES[s]}</th>`).join('')}</tr></thead><tbody>${
+    myco.map(p => {
+      const over = p.material != null && p.value > p.material;
+      const b = qcBg[l.id]?.[p.toxin] || 0;
+      return `<tr><td><b>${MYCO[p.toxin].name}</b><div class="ps">${MYCO[p.toxin].kind}</div></td><td class="m r">${p.value.toLocaleString()}</td>
+        <td class="r"><input class="mini" type="number" min="0" value="${b}" onchange="(qcBg['${l.id}'] ||= {})['${p.toxin}']=Math.max(0,+this.value||0);renderCoa()"></td>${
+        sp.map(s => {
+          if (over) return `<td class="r flag f-FAIL">ห้ามใช้</td>`;
+          const L = MYCO[p.toxin].diet[s]; const m = maxIncl(p.value, L, b);
+          return `<td class="r m ${s === qcSpecies ? 'flag' : ''}" style="${s === qcSpecies ? 'background:#fefce8' : ''}">${m == null ? '—' : m >= 100 ? 'ไม่จำกัด' : m.toFixed(1) + '%'}</td>`;
+        }).join('')}</tr>`;
+    }).join('')}</tbody></table></div>
+   ${myco.some(p => p.material != null && p.value > p.material) ? '<div class="note d">มีค่าเกินค่าสูงสุด/ค่าแนวทางของวัตถุดิบ จึงไม่ควรแก้ด้วยการเจือจางกับวัตถุดิบอื่น</div>' : ''}`;
+}
+document.querySelectorAll('#dec-box .dc').forEach(b => b.addEventListener('click', () => {
+  const l = QC_LOTS[activeLot]; lotState[l.id] = { ...(lotState[l.id] || {}), decision: b.dataset.d, submitted: false }; renderCoa();
+}));
+function pickDiag(i) { const l = QC_LOTS[activeLot]; lotState[l.id] = { ...(lotState[l.id] || {}), diag: i, submitted: false }; renderCoa(); }
+function submitQc() {
+  const l = QC_LOTS[activeLot], st = lotState[l.id] || {};
+  if (!st.decision || st.diag === undefined) { $('qc-feedback').innerHTML = '<div class="note w">เลือกคำสั่งและข้อวินิจฉัยให้ครบก่อน</div>'; return; }
+  st.submitted = true; st.correct = l.accepted.includes(st.decision) && st.diag === l.diag;
+  lotState[l.id] = st; renderLotQueue(); renderCoa();
+}
+function resetLot() { delete lotState[QC_LOTS[activeLot].id]; renderLotQueue(); renderCoa(); }
+
+/* --- push lot to formulation --- */
+let LOT_INGS = [];
+function makeLotIngredient(lot, opts) {
+  const base = FEEDS.find(f => f.id === lot.link.feedId);
+  const dmLot = 100 - lot.link.moisture, k = dmLot / base.dm;
+  const ing = { ...base, prov: undefined };
+  NUT_KEYS.forEach(key => { if (key === 'dm') ing.dm = dmLot; else if (Number.isFinite(base[key])) ing[key] = base[key] * k; });
+  if (Number.isFinite(lot.link.cp)) {
+    const r = ing.cp > 0 ? lot.link.cp / ing.cp : 1;
+    ing.cp = lot.link.cp; AA_KEYS.forEach(a => ing[a] *= r);
+  }
+  AA_KEYS.forEach(a => ing[a] *= (1 - opts.aaDisc / 100));
+  ['neSwine', 'meSwine', 'amenPoultry'].forEach(e => ing[e] *= (1 - opts.enDisc / 100));
+  ing.nelDairy = (LP_NEL_MAP[base.id] || 0) * k * (1 - opts.enDisc / 100);
+  Object.assign(ing, { id: 'lot_' + lot.id.replace(/[^A-Za-z0-9]/g, '_'), lotId: lot.id, nameTh: `${base.nameTh} [${lot.id}]`,
+    defaultPrice: opts.price, isLot: true, baseId: base.id, isSynthAA: false, caps: lotCaps(lot), opts });
+  return ing;
+}
+function renderLotPush(l, st) {
+  const box = $('lot-push');
+  if (!l.link || !st.submitted || !st.correct || st.decision === 'REJECT') { box.innerHTML = ''; return; }
+  const ex = LOT_INGS.find(x => x.lotId === l.id);
+  const o = ex?.opts || { price: l.price, aaDisc: l.link.aaDisc, enDisc: l.link.enDisc };
+  box.innerHTML = `<div class="note e"><b class="h">ส่งล็อตนี้เข้าตัวตั้งสูตร (Lot-adjusted Matrix)</b>
+    ระบบปรับทุกค่าตาม DM จริง (ความชื้น ${l.link.moisture}%)${Number.isFinite(l.link.cp) ? `, ตั้ง CP = ${l.link.cp}% และปรับ SID AA ตามสัดส่วน CP` : ''} และจำกัดสัดส่วน Max ตามสารพิษของชนิดสัตว์ให้อัตโนมัติ
+    <div class="grid-f" style="margin-top:8px">
+      <div class="fld"><label>ราคารับซื้อ/หลังหัก (฿/kg)</label><input id="lp-lot-price" class="num" type="number" step="0.05" value="${o.price}"></div>
+      <div class="fld"><label>ลดค่า SID AA (%)</label><input id="lp-lot-aa" class="num" type="number" step="1" value="${o.aaDisc}"></div>
+      <div class="fld"><label>ลดค่าพลังงาน (%)</label><input id="lp-lot-en" class="num" type="number" step="1" value="${o.enDisc}"></div>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn p s" onclick="pushLot()">${ex ? 'อัปเดต' : 'เพิ่ม'}เข้าหน้า 04</button>
+    ${ex ? `<button class="btn o s" onclick="removeLot('${l.id}')">นำออก</button>` : ''}</div></div>`;
+}
+function pushLot() {
+  const l = QC_LOTS[activeLot];
+  const opts = { price: num('lp-lot-price', l.price), aaDisc: Math.max(0, num('lp-lot-aa')), enDisc: Math.max(0, num('lp-lot-en')) };
+  LOT_INGS = LOT_INGS.filter(x => x.lotId !== l.id).concat(makeLotIngredient(l, opts));
+  renderIngTable(true); runLp(); updateStatus(); renderCoa();
+  $('qc-feedback').insertAdjacentHTML('beforeend', '<div class="note ok">เพิ่มเข้าตัวตั้งสูตรแล้ว ดูผลได้ในหน้า 04</div>');
+}
+function removeLot(id) { LOT_INGS = LOT_INGS.filter(x => x.lotId !== id); renderIngTable(true); runLp(); updateStatus(); renderCoa(); }
+
+/* ============================================================
+   3A. NUTRIENT EQUIVALENCE
+============================================================ */
+const EQ_DEF = { r:'corn', x:'cassava', y:'sbm48', z:'crbo' };
+const EQ_ROLE = { r:'อ้างอิง R', x:'X (พลังงาน)', y:'Y (โปรตีน)', z:'Z (ไขมัน/เสริม)' };
+function eqKeys() {
+  const m = $('eq-mode').value;
+  return { n1: m.startsWith('sidlys') ? 'sidLys' : 'cp', n2: m.endsWith('amen') ? 'amenPoultry' : 'neSwine' };
+}
+function fillEqRows(keepPrices) {
+  const prev = {};
+  if (keepPrices) ['r','x','y','z'].forEach(k => { if ($(`eq-s-${k}`)) prev[k] = { id: $(`eq-s-${k}`).value, p: $(`eq-p-${k}`).value }; });
+  const { n1, n2 } = eqKeys();
+  $('eq-h1').textContent = n1 === 'cp' ? 'CP %' : 'SID Lys %';
+  $('eq-h2').textContent = n2 === 'neSwine' ? 'NE kcal/kg' : 'AMEn kcal/kg';
+  $('eq-rows').innerHTML = ['r','x','y','z'].map(k => {
+    const id = prev[k]?.id || EQ_DEF[k], f = FEEDS.find(x => x.id === id);
+    return `<tr class="${k === 'r' ? 'hi' : ''}"><td><b>${EQ_ROLE[k]}</b></td>
+      <td><select id="eq-s-${k}" onchange="eqPick('${k}')">${FEEDS.filter(x => x.ifnClass !== '6').map(x => `<option value="${x.id}" ${x.id === id ? 'selected' : ''}>${esc(x.nameTh)}</option>`).join('')}</select></td>
+      <td><input id="eq-p-${k}" class="mini" type="number" step="0.05" value="${prev[k]?.p ?? LP_DEFAULT_PRICES[id]?.toFixed(2) ?? '10.00'}" oninput="solveEq()"></td>
+      <td><input id="eq-a-${k}" class="mini" type="number" step="0.01" value="${f[n1]}" oninput="solveEq()"></td>
+      <td><input id="eq-b-${k}" class="mini" type="number" step="10" value="${f[n2]}" oninput="solveEq()"></td></tr>`;
+  }).join('');
+  solveEq();
+}
+function eqPick(k) {
+  const id = $(`eq-s-${k}`).value, f = FEEDS.find(x => x.id === id), { n1, n2 } = eqKeys();
+  $(`eq-p-${k}`).value = (LP_DEFAULT_PRICES[id] ?? 10).toFixed(2);
+  $(`eq-a-${k}`).value = f[n1]; $(`eq-b-${k}`).value = f[n2]; solveEq();
+}
+$('eq-mode').addEventListener('change', () => fillEqRows(true));
+const det3 = m => m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1]) - m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0]) + m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+function solveEq() {
+  const g = k => ({ f: FEEDS.find(x => x.id === $(`eq-s-${k}`).value), p: num(`eq-p-${k}`), a: num(`eq-a-${k}`), b: num(`eq-b-${k}`) });
+  const R = g('r'), X = g('x'), Y = g('y'), Z = g('z');
+  const { n1, n2 } = eqKeys(), addon = num('eq-addon');
+  const A = [[1,1,1],[X.a,Y.a,Z.a],[X.b,Y.b,Z.b]], bv = [100, 100*R.a, 100*R.b], D = det3(A);
+  if (Math.abs(D) < 1e-9) { $('eq-deriv').textContent = 'ระบบสมการเป็นเอกฐาน (det = 0) ให้เลือกวัตถุดิบที่มีโปรไฟล์ต่างกัน'; return; }
+  const col = (i) => A.map((r, j) => r.map((v, c) => c === i ? bv[j] : v));
+  const v = [det3(col(0)) / D, det3(col(1)) / D, det3(col(2)) / D];
+  const ok = v.every(t => t >= -1e-6);
+  const items = [X, Y, Z];
+  const cost100 = items.reduce((s, it, i) => s + v[i] * it.p, 0) + addon;
+  const diff = R.p - cost100 / 100;
+  $('eq-cost').textContent = ok ? `${(cost100 / 100).toFixed(2)} ฿/kg` : 'INFEASIBLE';
+  $('eq-cost-s').textContent = ok ? `${Math.round(cost100 * 10).toLocaleString()} ฿/ตัน เทียบ R ${(R.p * 1000).toLocaleString()} ฿/ตัน` : 'มีสัดส่วนติดลบ เป้าหมายอยู่นอกขอบเขตที่ X, Y, Z ผสมได้';
+  $('eq-k2').className = 'kpi ' + (ok && diff >= 0 ? 'pos' : 'neg');
+  $('eq-diff').textContent = ok ? `${diff >= 0 ? 'ประหยัด' : 'แพงกว่า'} ${Math.abs(diff).toFixed(2)} ฿/kg` : '—';
+  $('eq-diff-s').textContent = ok ? `${Math.round(Math.abs(diff) * 1000).toLocaleString()} ฿/ตันส่วนผสม` : '';
+  const month = num('eq-tons') * num('eq-inc') / 100 * diff * 1000;
+  $('eq-month').textContent = ok ? `${month >= 0 ? '+' : '−'}${Math.round(Math.abs(month)).toLocaleString()} ฿` : '—';
+  const L1 = n1 === 'cp' ? 'CP' : 'SID Lys', L2 = n2 === 'neSwine' ? 'NE' : 'AMEn';
+  $('eq-deriv').innerHTML =
+`[มวล]   X + Y + Z = <span class="h">100 kg</span>
+[${L1}]  ${(X.a/100).toFixed(4)}X + ${(Y.a/100).toFixed(4)}Y + ${(Z.a/100).toFixed(4)}Z = <span class="h">${R.a.toFixed(2)} kg</span>
+[${L2}]  ${X.b}X + ${Y.b}Y + ${Z.b}Z = <span class="h">${(100*R.b).toLocaleString()} kcal</span>
+────────────────────────────────────────────
+X ${esc(X.f.nameTh)} = <span class="g">${v[0].toFixed(2)} kg</span>
+Y ${esc(Y.f.nameTh)} = <span class="g">${v[1].toFixed(2)} kg</span>
+Z ${esc(Z.f.nameTh)} = <span class="g">${v[2].toFixed(2)} kg</span>
+ต้นทุน = <span class="g">${cost100.toFixed(2)} ฿/100 kg</span>`;
+  const be = items.map((it, i) => {
+    if (!ok || v[i] <= 0.01) return null;
+    const others = items.reduce((s, o, j) => j === i ? s : s + v[j] * o.p, 0);
+    return (100 * R.p - others - addon) / v[i];
+  });
+  $('eq-be').innerHTML = `<table class="t"><thead><tr><th>วัตถุดิบ</th><th class="r">ราคาตลาด</th><th class="r">ราคาคุ้มทุน</th><th>สถานะ</th></tr></thead><tbody>${
+    items.map((it, i) => `<tr><td>${['X','Y','Z'][i]} · ${esc(it.f.nameTh)}</td><td class="m r">${it.p.toFixed(2)}</td><td class="m r"><b>${fmt(be[i], 2)}</b></td>
+     <td>${be[i] == null ? '<span class="ps">ไม่ได้ใช้</span>' : be[i] >= it.p ? `<span class="flag f-PASS">ยังมีช่อง ${(be[i]-it.p).toFixed(2)} ฿</span>` : `<span class="flag f-FAIL">แพงเกิน ${(it.p-be[i]).toFixed(2)} ฿</span>`}</td></tr>`).join('')
+  }</tbody></table><div class="ps" style="margin-top:6px">ราคาคุ้มทุน = ราคาที่ทำให้ต้นทุนส่วนผสมเท่ากับ R เมื่อราคาอีกสองตัวคงที่</div>`;
+  const PROF = [['dm','DM %',1],['cp','CP %',2],['sidLys','SID Lys %',3],['sidMetCys','SID M+C %',3],['sidThr','SID Thr %',3],['sidTrp','SID Trp %',3],
+    ['neSwine','NE สุกร',0],['amenPoultry','AMEn ไก่',0],['ee','EE %',2],['c182','C18:2 %',2],['cf','CF %',2],['ndf','NDF %',2],['ca','Ca %',3],['sttdP','STTD P %',3],['avP','AvP %',3]];
+  const bal = new Set([n1, n2]);
+  $('eq-profile').innerHTML = ok ? PROF.map(([k, lab, d]) => {
+    const rv = k === n1 ? R.a : k === n2 ? R.b : R.f[k];
+    const mv = items.reduce((s, it, i) => s + v[i] * (k === n1 ? it.a : k === n2 ? it.b : it.f[k]), 0) / 100;
+    const df = mv - rv, rel = rv ? df / rv * 100 : 0;
+    let note = bal.has(k) ? 'บังคับให้เท่ากัน' : Math.abs(rel) < 3 ? 'ใกล้เคียง' : df > 0 ? 'สูงกว่า R — อาจลดการเสริมได้' : 'ต่ำกว่า R — ต้องชดเชยในสูตรรวม';
+    if (k === 'c182' && mv < 1.0) note += ' · ระวัง C18:2 ในไก่ไข่';
+    return `<tr class="${bal.has(k) ? 'hi' : ''}"><td>${lab}</td><td class="m r">${fmt(rv, d)}</td><td class="m r">${fmt(mv, d)}</td>
+      <td class="m r" style="color:${Math.abs(rel) < 3 ? 'inherit' : df > 0 ? 'var(--ok)' : 'var(--bad)'}">${df >= 0 ? '+' : ''}${df.toFixed(d)}</td><td class="ps">${note}</td></tr>`;
+  }).join('') : '<tr><td colspan="5">ไม่มีผลเฉลยที่เป็นบวก</td></tr>';
+}
+
+/* ============================================================
+   3B. ENZYME MATRIX VALUE
+============================================================ */
+function applyEnzPreset() {
+  const p = { std:[100,280,0.12,0.11,20], super:[300,280,0.17,0.15,35], mann:[100,420,0,0,45] }[$('enz-preset').value];
+  ['enz-dose','enz-price','enz-p','enz-ca','enz-ne'].forEach((id, i) => $(id).value = p[i]);
+  calcEnz();
+}
+let lastLp = null;
+function calcEnz() {
+  const dcp = FEEDS.find(f => f.id === 'dcp18'), corn = FEEDS.find(f => f.id === 'corn'), oil = FEEDS.find(f => f.id === 'crbo');
+  const dose = num('enz-dose'), ep = num('enz-price'), relP = num('enz-p'), relCa = num('enz-ca'), relNe = num('enz-ne');
+  const Pd = num('enz-dcp'), Pl = num('enz-lime'), Pc = num('enz-corn'), Po = num('enz-oil');
+  const enzCost = dose / 1000 * ep;
+  const dcpKg = dcp.sttdP > 0 ? relP / dcp.sttdP * 1000 : 0;
+  const caLostKg = dcpKg * dcp.ca / 100 - relCa * 10;
+  const limeKg = caLostKg / 0.38;
+  const cornFill = dcpKg - limeKg;
+  const neGap = (oil.neSwine - corn.neSwine) / 1000;
+  const oilKg = neGap > 0 ? relNe / neGap : 0;
+  const saveMin = dcpKg * Pd - limeKg * Pl - cornFill * Pc;
+  const saveEn = oilKg * (Po - Pc);
+  const net = saveMin + saveEn - enzCost, roi = enzCost > 0 ? (saveMin + saveEn) / enzCost : 0;
+  let phyNote = '';
+  if (lastLp?.phytateP != null) {
+    const ratio = lastLp.phytateP > 0 ? relP / lastLp.phytateP * 100 : Infinity;
+    phyNote = `<br>• Phytate-P ในสูตรปัจจุบัน (หน้า 04) = <b>${lastLp.phytateP.toFixed(3)}%</b> ค่า matrix P คิดเป็น <b>${ratio.toFixed(0)}%</b> ของ Phytate-P ${ratio > 50 ? '<span class="flag f-WARN">— สูงเมื่อเทียบกับ substrate ที่มี ควรลดค่า matrix ลง</span>' : ''}`;
+  }
+  $('enz-out').innerHTML = `<div class="note ${net >= 0 ? 'e' : 'w'}" style="margin:0"><b class="h">ผลต่ออาหาร 1 ตัน · ROI ${roi.toFixed(1)} : 1</b>
+   • ต้นทุนเอนไซม์ <b>${enzCost.toFixed(2)} ฿</b><br>
+   • ถอน DCP <b>${dcpKg.toFixed(2)} kg</b> · Ca ที่หายไปสุทธิ ${caLostKg.toFixed(2)} kg จึงต้อง${limeKg >= 0 ? 'เติม' : 'ลด'}หินปูน <b>${Math.abs(limeKg).toFixed(2)} kg</b> · เติมข้าวโพดแทนที่ว่าง ${cornFill.toFixed(2)} kg → ประหยัดด้านแร่ธาตุ <b>${saveMin.toFixed(2)} ฿</b><br>
+   • NE +${relNe} kcal/kg เทียบเท่าการสลับน้ำมันเป็นข้าวโพด <b>${oilKg.toFixed(2)} kg</b> → <b>${saveEn.toFixed(2)} ฿</b><br>
+   • <b>สุทธิ <span style="color:${net >= 0 ? 'var(--ok)' : 'var(--bad)'}">${net >= 0 ? '+' : ''}${net.toFixed(2)} ฿/ตัน</span></b>${phyNote}
+   <div class="ps" style="margin-top:6px">ค่า Matrix เป็นค่าที่ผู้ผลิตเอนไซม์เสนอ ขึ้นกับขนาดการใช้ ชนิดสัตว์ และ Phytate-P ในสูตร การคิดพลังงานเป็นการประมาณแบบสลับน้ำมันกับข้าวโพด ส่วนผลที่แม่นยำกว่าควรรัน LP ใหม่โดยใส่ Matrix ของเอนไซม์เข้าไปในสูตร</div></div>`;
+}
+
+/* ============================================================
+   4. LEAST-COST LP
+============================================================ */
+const LP_NEL_MAP = { corn:1.80,cassava:1.73,broken_rice:1.82,ffrb:1.63,dfrb:1.30,crbo:5.10,sbm44:1.74,sbm48:1.83,ffsb:2.10,fsbm:1.85,ddgs:1.80,pkm:1.56,canola:1.54,fishmeal60:1.72,feather_meal:1.65,dcp18:0 };
+const LP_DEFAULT_PRICES = { corn:11.50,cassava:7.80,broken_rice:13.80,ffrb:10.50,dfrb:8.20,crbo:38.00,sbm44:18.10,sbm48:19.50,ffsb:23.80,fsbm:29.50,ddgs:11.90,pkm:6.90,canola:14.80,fishmeal60:36.50,feather_meal:24.50,dcp18:26.50 };
+const Z = { cp:0,ee:0,cf:0,ndf:0,adf:0,starch:0,c182:0,neSwine:0,meSwine:0,amenPoultry:0,nelDairy:0,ca:0,totalP:0,phytateP:0,avP:0,sttdP:0,sidLys:0,sidMet:0,sidMetCys:0,sidThr:0,sidTrp:0,sidVal:0,sidIle:0 };
+const LP_MICRO = [
+ { ...Z, id:'limestone', nameTh:'หินปูนบด (CaCO₃ 38% Ca)', ifnClass:'6', defaultPrice:2.50, dm:99.0, ash:95, ca:38.0 },
+ { ...Z, id:'salt', nameTh:'เกลือ (NaCl)', ifnClass:'6', defaultPrice:4.50, dm:99.5, ash:99 },
+ { ...Z, id:'premix', nameTh:'พรีมิกซ์วิตามิน-แร่ธาตุ', ifnClass:'6', defaultPrice:85.00, dm:98.0, ash:60, ca:12.0 },
+ { ...Z, id:'l_lys_hcl', nameTh:'L-Lysine HCl (78.8%)', ifnClass:'5', defaultPrice:58.00, dm:98.5, ash:0.3, cp:94.4, neSwine:3520, amenPoultry:3680, sidLys:78.8, isSynthAA:true },
+ { ...Z, id:'dl_met', nameTh:'DL-Methionine (99%)', ifnClass:'5', defaultPrice:98.00, dm:99.0, ash:0.1, cp:58.1, neSwine:4150, amenPoultry:4350, sidMet:99, sidMetCys:99, isSynthAA:true },
+ { ...Z, id:'l_thr', nameTh:'L-Threonine (98.5%)', ifnClass:'5', defaultPrice:64.00, dm:99.0, ash:0.1, cp:72.4, neSwine:3120, amenPoultry:3350, sidThr:98.5, isSynthAA:true },
+ { ...Z, id:'l_trp', nameTh:'L-Tryptophan (98%)', ifnClass:'5', defaultPrice:290.00, dm:99.0, ash:0.1, cp:84.0, neSwine:4300, amenPoultry:4500, sidTrp:98, isSynthAA:true },
+ { ...Z, id:'l_val', nameTh:'L-Valine (96.5%)', ifnClass:'5', defaultPrice:135.00, dm:99.0, ash:0.1, cp:72.1, neSwine:3850, amenPoultry:4050, sidVal:96.5, isSynthAA:true }
+];
+const SYN_MAX = { l_lys_hcl:0.50, dl_met:0.35, l_thr:0.25, l_trp:0.10, l_val:0.15 };
+const VERIFY = ' <span class="ps">(สเปกจากชุดข้อมูลต้นฉบับ ให้ตรวจกับคู่มือฉบับล่าสุดก่อนใช้งานจริง)</span>';
+const MICRO_MAX = (lime) => ({ limestone:lime, salt:0.35, premix:0.50, l_lys_hcl:0.55, dl_met:0.35, l_thr:0.30, l_trp:0.12, l_val:0.20 });
+const LP_PRESETS = {
+ swine_nursery_7_11:{ label:'สุกรอนุบาล 7–11 kg · NE 2,448 · SID Lys 1.35%', group:'สุกร (NRC 2012)', mode:'swine', qc:'swine_young', refDM:90,
+  prov:'<b>NRC (2012) สุกร 7–11 kg (90% DM)</b> · NE 2,448 kcal/kg, STTD P 0.40%, SID Lys 1.35% · จำกัดวัตถุดิบเยื่อใยสูงเพื่อสุขภาพลำไส้',
+  specs:{en:2448,lys:1.35,cpMin:19.5,cpMax:23,caMin:0.80,caMax:0.90,p:0.40,cf:3.8},
+  ratios:{sidMet:29,sidMetCys:58,sidThr:63,sidTrp:18,sidVal:67,sidIle:52},
+  max:{corn:55,cassava:15,broken_rice:65,ffrb:5,dfrb:0,crbo:5,sbm44:15,sbm48:22,ffsb:18,fsbm:15,ddgs:8,pkm:0,canola:4,fishmeal60:8,feather_meal:0,dcp18:2.5,...MICRO_MAX(2)}, min:{salt:0.35,premix:0.50} },
+ swine_nursery_11_25:{ label:'สุกรอนุบาล 11–25 kg · NE 2,412 · SID Lys 1.23%', group:'สุกร (NRC 2012)', mode:'swine', qc:'swine_young', refDM:90,
+  prov:'<b>NRC (2012) สุกร 11–25 kg</b> · NE 2,412, STTD P 0.33%, Ca 0.70%, SID Lys 1.23%',
+  specs:{en:2412,lys:1.23,cpMin:18,cpMax:21.5,caMin:0.70,caMax:0.80,p:0.33,cf:4.5},
+  ratios:{sidMet:29,sidMetCys:55,sidThr:59,sidTrp:16.5,sidVal:64,sidIle:51},
+  max:{corn:65,cassava:25,broken_rice:60,ffrb:10,dfrb:5,crbo:5,sbm44:22,sbm48:28,ffsb:18,fsbm:12,ddgs:12,pkm:0,canola:6,fishmeal60:6,feather_meal:0,dcp18:2.5,...MICRO_MAX(2)}, min:{salt:0.35,premix:0.50} },
+ swine_grower_25_50:{ label:'สุกรรุ่น 25–50 kg · NE 2,475 · SID Lys 0.98%', group:'สุกร (NRC 2012)', mode:'swine', qc:'swine_fin', refDM:90,
+  prov:'<b>NRC (2012) สุกร 25–50 kg</b> · NE 2,475, STTD P 0.31%, Ca 0.66%, SID Lys 0.98%',
+  specs:{en:2475,lys:0.98,cpMin:15,cpMax:18.5,caMin:0.66,caMax:0.76,p:0.31,cf:5.5},
+  ratios:{sidMet:29,sidMetCys:56,sidThr:60,sidTrp:17,sidVal:65,sidIle:52},
+  max:{corn:70,cassava:40,broken_rice:60,ffrb:20,dfrb:12,crbo:5.5,sbm44:30,sbm48:32,ffsb:15,fsbm:8,ddgs:20,pkm:6,canola:12,fishmeal60:4,feather_meal:2,dcp18:2.2,...MICRO_MAX(2)}, min:{salt:0.35,premix:0.50} },
+ swine_fin1:{ label:'สุกรขุน 50–75 kg · NE 2,475 · SID Lys 0.85%', group:'สุกร (NRC 2012)', mode:'swine', qc:'swine_fin', refDM:90,
+  prov:'<b>NRC (2012) สุกร 50–75 kg</b> · NE 2,475, STTD P 0.27%, Ca 0.59%, SID Lys 0.85%',
+  specs:{en:2475,lys:0.85,cpMin:13.5,cpMax:17,caMin:0.59,caMax:0.70,p:0.27,cf:6.0},
+  ratios:{sidMet:29,sidMetCys:57,sidThr:61,sidTrp:18,sidVal:66,sidIle:53},
+  max:{corn:70,cassava:48,broken_rice:60,ffrb:25,dfrb:18,crbo:5.5,sbm44:32,sbm48:32,ffsb:15,fsbm:5,ddgs:22,pkm:8,canola:15,fishmeal60:3,feather_meal:3,dcp18:2.0,...MICRO_MAX(2)}, min:{salt:0.35,premix:0.50} },
+ swine_fin2:{ label:'สุกรขุน 75–100 kg · NE 2,475 · SID Lys 0.73%', group:'สุกร (NRC 2012)', mode:'swine', qc:'swine_fin', refDM:90,
+  prov:'<b>NRC (2012) สุกร 75–100 kg</b> · NE 2,475, STTD P 0.24%, Ca 0.52%, SID Lys 0.73% · จำกัด DDGS/FFSB/ปลาป่นเพื่อคุมคุณภาพไขมันและกลิ่นซาก',
+  specs:{en:2475,lys:0.73,cpMin:12.2,cpMax:15.8,caMin:0.52,caMax:0.64,p:0.24,cf:6.5},
+  ratios:{sidMet:29,sidMetCys:58,sidThr:63,sidTrp:18,sidVal:67,sidIle:53},
+  max:{corn:70,cassava:50,broken_rice:60,ffrb:22,dfrb:20,crbo:5,sbm44:30,sbm48:30,ffsb:8,fsbm:0,ddgs:10,pkm:10,canola:15,fishmeal60:2,feather_meal:3,dcp18:2.0,...MICRO_MAX(2)}, min:{salt:0.35,premix:0.50} },
+ broiler_st:{ label:'ไก่เนื้อ Starter 0–10 วัน · AMEn 3,000 · SID Lys 1.28%', group:'สัตว์ปีก', mode:'poultry', qc:'poultry', refDM:88,
+  prov:'<b>Ross 308 Starter</b> · AMEn 3,000, AvP 0.48%, Ca 0.96%, C18:2 ≥1.25%, SID Lys 1.28%',
+  specs:{en:3000,lys:1.28,cpMin:21.5,cpMax:24,caMin:0.96,caMax:1.05,p:0.48,cf:4.0,c182:1.25},
+  ratios:{sidMet:40,sidMetCys:74,sidThr:67,sidTrp:16,sidVal:75,sidIle:67},
+  max:{corn:65,cassava:15,broken_rice:50,ffrb:6,dfrb:0,crbo:5.5,sbm44:20,sbm48:38,ffsb:20,fsbm:12,ddgs:6,pkm:0,canola:5,fishmeal60:6,feather_meal:0,dcp18:2.5,...MICRO_MAX(2.2),dl_met:0.50}, min:{salt:0.35,premix:0.50} },
+ broiler_gr:{ label:'ไก่เนื้อ Grower 11–24 วัน · AMEn 3,100 · SID Lys 1.15%', group:'สัตว์ปีก', mode:'poultry', qc:'poultry', refDM:88,
+  prov:'<b>Ross 308 Grower</b> · AMEn 3,100, AvP 0.435%, Ca 0.87%, SID Lys 1.15%',
+  specs:{en:3100,lys:1.15,cpMin:19.5,cpMax:22.5,caMin:0.87,caMax:0.96,p:0.435,cf:4.5,c182:1.20},
+  ratios:{sidMet:41,sidMetCys:76,sidThr:67,sidTrp:16,sidVal:76,sidIle:68},
+  max:{corn:65,cassava:25,broken_rice:50,ffrb:10,dfrb:5,crbo:6,sbm44:25,sbm48:38,ffsb:22,fsbm:8,ddgs:10,pkm:3,canola:8,fishmeal60:5,feather_meal:2,dcp18:2.5,...MICRO_MAX(2.2),dl_met:0.50}, min:{salt:0.35,premix:0.50} },
+ broiler_fn:{ label:'ไก่เนื้อ Finisher 25 วัน–จับ · AMEn 3,200 · SID Lys 1.03%', group:'สัตว์ปีก', mode:'poultry', qc:'poultry', refDM:88,
+  prov:'<b>Ross 308 Finisher</b> · AMEn 3,200, AvP 0.395%, Ca 0.79%, SID Lys 1.03% · ปลาป่น ≤2.5%',
+  specs:{en:3200,lys:1.03,cpMin:18,cpMax:21,caMin:0.79,caMax:0.88,p:0.395,cf:5.0,c182:1.00},
+  ratios:{sidMet:42,sidMetCys:78,sidThr:67,sidTrp:16,sidVal:76,sidIle:69},
+  max:{corn:68,cassava:30,broken_rice:50,ffrb:10,dfrb:5,crbo:6.5,sbm44:25,sbm48:36,ffsb:22,fsbm:0,ddgs:12,pkm:5,canola:10,fishmeal60:2.5,feather_meal:3,dcp18:2.2,...MICRO_MAX(2),dl_met:0.50}, min:{salt:0.35,premix:0.50} },
+ layer_peak:{ label:'ไก่ไข่ Peak 18–33 สัปดาห์ · AMEn 2,800 · Ca 3.7–3.9%', group:'สัตว์ปีก', mode:'poultry', qc:'poultry', refDM:88,
+  prov:'<b>Hy-Line Brown Peak (กิน 110 g/วัน)</b> · AMEn 2,800, Ca 3.70–3.90%, AvP 0.39%, C18:2 ≥1.45%, SID Lys 0.75% · คาโนลา ≤3.5%',
+  specs:{en:2800,lys:0.75,cpMin:16.2,cpMax:18.8,caMin:3.70,caMax:3.90,p:0.39,cf:5.5,c182:1.45},
+  ratios:{sidMet:50,sidMetCys:90,sidThr:70,sidTrp:21.5,sidVal:88,sidIle:80},
+  max:{corn:65,cassava:30,broken_rice:50,ffrb:18,dfrb:15,crbo:5,sbm44:28,sbm48:30,ffsb:15,fsbm:0,ddgs:15,pkm:8,canola:3.5,fishmeal60:3,feather_meal:2,dcp18:2.5,...MICRO_MAX(11),dl_met:0.45}, min:{salt:0.35,premix:0.50} },
+ dairy_18:{ label:'อาหารข้นโคนมระยะต้น 18% CP · NEL ≥1.62', group:'โคนม (Concentrate)', mode:'dairy', qc:'dairy',
+  prov:'<b>โหมดสัตว์เคี้ยวเอื้อง</b> · ระบบนี้ไม่มีโมเดล RDP/RUP/MP จึงตั้งสูตรอาหารข้นด้วย NEL, CP, NDF, EE, Ca, P เท่านั้น และปิด AA สังเคราะห์ที่ไม่เคลือบ โปรตีนจากสัตว์ตั้งไว้ 0% ตามนโยบายตัวอย่าง (ห้ามโปรตีนจากสัตว์เลี้ยงลูกด้วยนมตามกฎหมาย) ต้องประเมิน TMR ทั้งระบบร่วมกับอาหารหยาบ',
+  specs:{en:1.62,cpMin:18,cpMax:21,ndfMin:18,ndfMax:36,ee:5.5,caMin:0.80,caMax:1.15,p:0.50},
+  max:{corn:50,cassava:40,broken_rice:30,ffrb:25,dfrb:25,crbo:2,sbm44:30,sbm48:30,ffsb:12,fsbm:0,ddgs:30,pkm:42,canola:25,fishmeal60:0,feather_meal:0,dcp18:2.5,limestone:2.5,salt:0.5,premix:0.5,l_lys_hcl:0,dl_met:0,l_thr:0,l_trp:0,l_val:0}, min:{salt:0.50,premix:0.50} },
+ dairy_16:{ label:'อาหารข้นโคนมระยะกลาง–ปลาย 16% CP · NEL ≥1.55', group:'โคนม (Concentrate)', mode:'dairy', qc:'dairy',
+  prov:'<b>โหมดสัตว์เคี้ยวเอื้อง</b> · NEL ≥1.55, CP ≥16%, NDF 20–42% (เปิดให้ใช้ PKM ได้มาก), EE ≤5.5% · ข้อจำกัดเหมือนโหมด 18% CP',
+  specs:{en:1.55,cpMin:16,cpMax:19,ndfMin:20,ndfMax:42,ee:5.5,caMin:0.70,caMax:1.05,p:0.45},
+  max:{corn:50,cassava:45,broken_rice:30,ffrb:25,dfrb:30,crbo:2,sbm44:28,sbm48:28,ffsb:10,fsbm:0,ddgs:30,pkm:45,canola:25,fishmeal60:0,feather_meal:0,dcp18:2.5,limestone:2.5,salt:0.5,premix:0.5,l_lys_hcl:0,dl_met:0,l_thr:0,l_trp:0,l_val:0}, min:{salt:0.50,premix:0.50} }
+};
+let LP_POOL = [];
+function buildPool() {
+  return [...FEEDS.map(f => ({ ...f, defaultPrice: LP_DEFAULT_PRICES[f.id] ?? 15, nelDairy: LP_NEL_MAP[f.id] ?? 0, isSynthAA: false })), ...LP_MICRO, ...LOT_INGS];
+}
+(function initPresetSelect() {
+  const groups = {};
+  Object.entries(LP_PRESETS).forEach(([k, p]) => (groups[p.group] ||= []).push(`<option value="${k}">${p.label}</option>`));
+  $('lp-preset').innerHTML = Object.entries(groups).map(([g, o]) => `<optgroup label="${g}">${o.join('')}</optgroup>`).join('');
+  $('lp-preset').value = 'swine_grower_25_50';
+})();
+const SPEC_FIELDS = {
+  swine:[['en','Min NE สุกร (kcal/kg)',10],['lys','Min SID Lys (%)',0.01],['cpMin','Min CP (%)',0.2],['cpMax','Max CP (%)',0.5],['caMin','Min Ca (%)',0.02],['caMax','Max Ca (%)',0.02],['p','Min STTD P (%)',0.01],['cf','Max CF (%)',0.2]],
+  poultry:[['en','Min AMEn (kcal/kg)',10],['lys','Min SID Lys (%)',0.01],['cpMin','Min CP (%)',0.2],['cpMax','Max CP (%)',0.5],['caMin','Min Ca (%)',0.05],['caMax','Max Ca (%)',0.05],['p','Min AvP (%)',0.01],['c182','Min C18:2 (%)',0.05],['cf','Max CF (%)',0.2]],
+  dairy:[['en','Min NEL (Mcal/kg)',0.02],['cpMin','Min CP (%)',0.5],['cpMax','Max CP (%)',0.5],['ndfMin','Min NDF (%)',1],['ndfMax','Max NDF (%)',1],['ee','Max EE (%)',0.2],['caMin','Min Ca (%)',0.05],['caMax','Max Ca (%)',0.05],['p','Min Total P (%)',0.02]]
+};
+const AA_RATIO = [['sidMet','SID Met'],['sidMetCys','SID Met+Cys'],['sidThr','SID Thr'],['sidTrp','SID Trp'],['sidVal','SID Val'],['sidIle','SID Ile']];
+function loadPreset(key) {
+  const pr = LP_PRESETS[key];
+  $('lp-banner').className = 'note' + (pr.mode === 'dairy' ? ' w' : '');
+  $('lp-banner').innerHTML = pr.prov + VERIFY;
+  $('lp-specs').innerHTML = SPEC_FIELDS[pr.mode].map(([k, lab, st]) =>
+    `<div class="fld"><label>${lab}</label><input id="lp-s-${k}" class="num" type="number" step="${st}" value="${pr.specs[k]}" oninput="runLp()"></div>`).join('');
+  $('lp-dm-box').classList.toggle('hidden', pr.mode === 'dairy');
+  $('lp-refdm').value = pr.refDM ?? 90;
+  $('lp-ideal').classList.toggle('hidden', !pr.ratios);
+  $('lp-ratio-h').textContent = pr.ratios ? 'Ratio : Lys จริง' : '—';
+  if (pr.ratios) $('lp-ratios').innerHTML = AA_RATIO.map(([k, lab]) =>
+    `<div class="fld"><label>${lab} : Lys (%)</label><input id="lp-r-${k}" class="num" type="number" step="0.5" value="${pr.ratios[k]}" oninput="runLp()"></div>`).join('');
+  renderIngTable(false); runLp();
+}
+function renderIngTable(preserve) {
+  const pr = LP_PRESETS[$('lp-preset').value];
+  const saved = {};
+  if (preserve) LP_POOL.forEach(g => { if ($('lp-p-' + g.id)) saved[g.id] = [$('lp-p-' + g.id).value, $('lp-min-' + g.id).value, $('lp-max-' + g.id).value]; });
+  LP_POOL = buildPool();
+  $('lp-ing').innerHTML = LP_POOL.map(g => {
+    let mx = g.isLot ? (pr.max[g.baseId] ?? 100) : (pr.max[g.id] ?? 100);
+    let capNote = '';
+    if (g.isLot) { const cap = g.caps?.[pr.qc] ?? 100; if (cap < mx) { mx = +cap.toFixed(2); capNote = ` · จำกัดตามสารพิษ ${cap.toFixed(1)}%`; } }
+    const mn = g.isLot ? 0 : (pr.min[g.id] ?? 0);
+    const s = saved[g.id];
+    const cls = g.isLot ? 'cl' : g.ifnClass === '4' ? 'c4' : g.ifnClass === '5' ? 'c5' : 'c6';
+    return `<tr><td><span class="tag ${cls}">${g.isLot ? 'LOT' : 'C' + g.ifnClass}</span>${esc(g.nameTh)}${capNote ? `<div class="ps">${capNote}</div>` : ''}</td>
+      <td class="r"><input id="lp-p-${g.id}" class="mini" type="number" step="0.1" value="${s ? s[0] : g.defaultPrice.toFixed(2)}" oninput="runLp()"></td>
+      <td class="r"><input id="lp-min-${g.id}" class="mini" type="number" step="0.05" value="${s ? s[1] : mn.toFixed(2)}" oninput="runLp()"></td>
+      <td class="r"><input id="lp-max-${g.id}" class="mini" type="number" step="0.5" value="${s && !capNote ? s[2] : mx.toFixed(2)}" oninput="runLp()"></td></tr>`;
+  }).join('');
+}
+function toggleSynth(on) {
+  const pr = LP_PRESETS[$('lp-preset').value];
+  if (pr.mode === 'dairy' && on) return;
+  LP_MICRO.filter(g => g.isSynthAA).forEach(g => $('lp-max-' + g.id).value = on ? (pr.max[g.id] || SYN_MAX[g.id]).toFixed(2) : '0.00');
+  runLp();
+}
+
+/* --- Two-phase simplex (dense tableau) with duals & reduced costs --- */
+function simplexSolve(n, cons, cost, forbid) {
+  const m = cons.length;
+  const rows = cons.map(c => {
+    let a = c.a.slice(), b = Math.abs(c.b) < 1e-12 ? 0 : c.b, t = c.type, flip = 1;
+    if (b < 0 || (b === 0 && t === 'GE')) { a = a.map(v => -v); b = b === 0 ? 0 : -b; t = t === 'GE' ? 'LE' : t === 'LE' ? 'GE' : 'EQ'; flip = -1; }
+    return { a, b, t, flip, label: c.label };
+  });
+  let nS = 0, nA = 0; rows.forEach(r => { if (r.t !== 'EQ') nS++; if (r.t !== 'LE') nA++; });
+  const N = n + nS + nA, T = [], basis = new Array(m), init = new Array(m), isArt = new Uint8Array(N), forb = new Uint8Array(N);
+  for (let j = 0; j < n; j++) if (forbid[j]) forb[j] = 1;
+  let s = n, ar = n + nS;
+  rows.forEach((r, i) => {
+    const row = new Float64Array(N + 1);
+    for (let j = 0; j < n; j++) row[j] = r.a[j];
+    row[N] = r.b;
+    if (r.t === 'LE') { row[s] = 1; basis[i] = init[i] = s++; }
+    else if (r.t === 'GE') { row[s++] = -1; row[ar] = 1; isArt[ar] = 1; basis[i] = init[i] = ar++; }
+    else { row[ar] = 1; isArt[ar] = 1; basis[i] = init[i] = ar++; }
+    T.push(row);
+  });
+  let iters = 0;
+  const pivot = (r, c) => {
+    const pr = T[r], pv = pr[c];
+    for (let j = 0; j <= N; j++) pr[j] /= pv;
+    for (let i = 0; i < m; i++) { if (i === r) continue; const f = T[i][c]; if (Math.abs(f) > 1e-14) { const row = T[i]; for (let j = 0; j <= N; j++) row[j] -= f * pr[j]; } }
+    basis[r] = c; iters++;
+  };
+  const reduced = c => {
+    const rc = new Float64Array(N);
+    for (let j = 0; j < N; j++) { let z = 0; for (let i = 0; i < m; i++) { const cb = c[basis[i]]; if (cb) z += cb * T[i][j]; } rc[j] = c[j] - z; }
+    return rc;
+  };
+  const run = (c, bar) => {
+    let degen = 0;
+    for (let guard = 0; guard < 6000; guard++) {
+      const rc = reduced(c), inB = new Uint8Array(N);
+      for (let i = 0; i < m; i++) inB[basis[i]] = 1;
+      let e = -1, best = -1e-9; const bland = degen > 10;
+      for (let j = 0; j < N; j++) {
+        if (inB[j] || forb[j] || bar[j] || rc[j] >= -1e-9) continue;
+        if (bland) { e = j; break; }
+        if (rc[j] < best) { best = rc[j]; e = j; }
+      }
+      if (e < 0) return { ok: true, rc };
+      let l = -1, ratio = Infinity;
+      for (let i = 0; i < m; i++) {
+        const v = T[i][e];
+        if (v > 1e-9) { const q = Math.max(0, T[i][N]) / v; if (q < ratio - 1e-12 || (Math.abs(q - ratio) <= 1e-12 && l >= 0 && basis[i] < basis[l])) { ratio = q; l = i; } }
+      }
+      if (l < 0) return { ok: false, why: 'UNBOUNDED' };
+      degen = ratio < 1e-11 ? degen + 1 : 0;
+      pivot(l, e);
+    }
+    return { ok: false, why: 'ITERATION LIMIT' };
+  };
+  if (nA) {
+    const c1 = new Float64Array(N); for (let j = 0; j < N; j++) if (isArt[j]) c1[j] = 1;
+    const r1 = run(c1, new Uint8Array(N));
+    if (!r1.ok) return { status: r1.why };
+    const infeas = basis.reduce((sum, b, i) => sum + (isArt[b] ? T[i][N] : 0), 0);
+    if (infeas > 1e-6) return { status: 'INFEASIBLE', conflicts: rows.filter((r, i) => isArt[basis[i]] && T[i][N] > 1e-6).map(r => r.label) };
+    for (let i = 0; i < m; i++) if (isArt[basis[i]]) {
+      for (let j = 0; j < n + nS; j++) if (!forb[j] && Math.abs(T[i][j]) > 1e-9) { pivot(i, j); break; }
+    }
+  }
+  const c2 = new Float64Array(N); for (let j = 0; j < n; j++) c2[j] = cost[j];
+  const r2 = run(c2, isArt);
+  if (!r2.ok) return { status: r2.why };
+  const x = new Float64Array(n);
+  for (let i = 0; i < m; i++) if (basis[i] < n) x[basis[i]] = Math.max(0, T[i][N]);
+  const y = rows.map((r, i) => -r2.rc[init[i]] * r.flip);
+  return { status: 'OPTIMAL', x, rc: Array.from(r2.rc.slice(0, n)), y, obj: x.reduce((s2, v, j) => s2 + v * cost[j], 0), iters };
+}
+
+let lastSol = null;
+function runLp() {
+  if (!LP_POOL.length) return;
+  const pr = LP_PRESETS[$('lp-preset').value], n = LP_POOL.length;
+  const price = [], mn = [], mx = [], forbid = [];
+  for (let j = 0; j < n; j++) {
+    const id = LP_POOL[j].id;
+    price[j] = Math.max(0, num('lp-p-' + id)); mn[j] = Math.max(0, num('lp-min-' + id)); mx[j] = Math.max(0, num('lp-max-' + id));
+    if (mn[j] > mx[j] + 1e-9) return lpFail('ขอบเขตวัตถุดิบขัดแย้งกัน', [`${LP_POOL[j].nameTh}: Min ${mn[j]}% > Max ${mx[j]}%`]);
+    forbid[j] = mx[j] <= 1e-9 ? 1 : 0;
+  }
+  const cons = [], add = (a, type, b, label) => { cons.push({ a, type, b, label }); return cons.length - 1; };
+  const unit = j => LP_POOL.map((_, k) => k === j ? 1 : 0);
+  add(LP_POOL.map(() => 1), 'EQ', 100, 'ผลรวม = 100%');
+  for (let j = 0; j < n; j++) {
+    if (forbid[j]) continue;
+    if (mn[j] > 0) add(unit(j), 'GE', mn[j], `Min ${LP_POOL[j].nameTh} ${mn[j]}%`);
+    if (mx[j] < 100) add(unit(j), 'LE', mx[j], `Max ${LP_POOL[j].nameTh} ${mx[j]}%`);
+  }
+  const adjust = pr.mode !== 'dairy' && $('lp-dmadj').checked, refDM = num('lp-refdm', 90);
+  const specs = [];
+  const nut = (key, type, target, label, unitTxt, scale = 1, extra = {}) => {
+    const k = target / refDM;
+    const a = LP_POOL.map(g => { const v = +g[key] || 0; return (adjust ? v - k * (+g.dm || 0) : v) / 100 / scale; });
+    const idx = add(a, type, adjust ? 0 : target / scale, `${label} ${type === 'GE' ? '≥' : '≤'} ${target} ${unitTxt}`);
+    specs.push({ key, type, target, label, unitTxt, scale, idx, ...extra });
+  };
+  const S = k => num('lp-s-' + k);
+  if (pr.mode !== 'dairy') {
+    const sw = pr.mode === 'swine';
+    nut(sw ? 'neSwine' : 'amenPoultry', 'GE', S('en'), sw ? 'NE สุกร' : 'AMEn', 'kcal/kg', 1000);
+    nut('cp', 'GE', S('cpMin'), 'CP min', '%'); nut('cp', 'LE', S('cpMax'), 'CP max', '%');
+    nut('ca', 'GE', S('caMin'), 'Ca min', '%'); nut('ca', 'LE', S('caMax'), 'Ca max', '%');
+    nut(sw ? 'sttdP' : 'avP', 'GE', S('p'), sw ? 'STTD P' : 'Available P', '%');
+    if (!sw) nut('c182', 'GE', S('c182'), 'Linoleic C18:2', '%');
+    nut('cf', 'LE', S('cf'), 'CF max', '%');
+    const lys = S('lys');
+    nut('sidLys', 'GE', lys, 'SID Lys', '%', 1, { lysAnchor: true });
+    const strict = $('lp-strict').checked;
+    AA_RATIO.forEach(([k, lab]) => {
+      const r = num('lp-r-' + k);
+      let ratioIdx;
+      if (strict && r > 0) ratioIdx = add(LP_POOL.map(g => ((+g[k] || 0) - r / 100 * (+g.sidLys || 0)) / 100), 'GE', 0, `${lab} : Lys จริง ≥ ${r}%`);
+      nut(k, 'GE', +(r / 100 * lys).toFixed(4), `${lab} (${r}% Lys)`, '%', 1, { aa: true, pct: r, ratioIdx });
+    });
+  } else {
+    nut('nelDairy', 'GE', S('en'), 'NEL', 'Mcal/kg');
+    nut('cp', 'GE', S('cpMin'), 'CP min', '%'); nut('cp', 'LE', S('cpMax'), 'CP max', '%');
+    nut('ndf', 'GE', S('ndfMin'), 'NDF min', '%'); nut('ndf', 'LE', S('ndfMax'), 'NDF max', '%');
+    nut('ee', 'LE', S('ee'), 'EE max (รูเมน)', '%');
+    nut('ca', 'GE', S('caMin'), 'Ca min', '%'); nut('ca', 'LE', S('caMax'), 'Ca max', '%');
+    nut('totalP', 'GE', S('p'), 'Total P', '%');
+  }
+  const sol = simplexSolve(n, cons, price, forbid);
+  if (sol.status !== 'OPTIMAL') return lpFail(sol.status === 'INFEASIBLE' ? 'ไม่มีคำตอบที่เป็นไปได้ (Infeasible)' : 'Solver หยุดทำงาน: ' + sol.status,
+    sol.conflicts?.length ? sol.conflicts : ['ลองผ่อนเพดานวัตถุดิบ เปิด AA สังเคราะห์/น้ำมัน หรือลดสเปก']);
+
+  // independent verification
+  const x = sol.x, calc = key => LP_POOL.reduce((s, g, j) => s + (+g[key] || 0) * x[j] / 100, 0);
+  const dietDM = calc('dm'), errs = [];
+  const sum = x.reduce((a, b) => a + b, 0);
+  if (Math.abs(sum - 100) > 1e-3) errs.push(`ผลรวม ${sum.toFixed(4)}%`);
+  for (let j = 0; j < n; j++) if (x[j] < mn[j] - 1e-4 || x[j] > mx[j] + 1e-4) errs.push(`${LP_POOL[j].nameTh} = ${x[j].toFixed(4)}% อยู่นอก ${mn[j]}–${mx[j]}%`);
+  const achLys = calc('sidLys');
+  specs.forEach(sp => {
+    sp.eff = adjust ? sp.target * dietDM / refDM : sp.target;
+    sp.ach = calc(sp.key);
+    const tol = sp.scale === 1000 ? 0.5 : 1e-3;
+    if (sp.type === 'GE' ? sp.ach < sp.eff - tol : sp.ach > sp.eff + tol) errs.push(`${sp.label}: ได้ ${sp.ach.toFixed(4)} เกณฑ์ ${sp.eff.toFixed(4)}`);
+    if (sp.ratioIdx !== undefined && achLys > 0 && sp.ach < sp.pct / 100 * achLys - 1e-3) errs.push(`${sp.label}: อัตราส่วนต่อ Lys จริงต่ำกว่าเป้า`);
+  });
+  if (errs.length) return lpFail('ผลจาก Solver ไม่ผ่านการตรวจซ้ำ — ห้ามนำไปใช้', errs);
+  $('lp-alert').innerHTML = '';
+  lastSol = { x, price, mn, mx, forbid, sol, specs, dietDM, pr, adjust, refDM, calc };
+  lastLp = { phytateP: calc('phytateP') };
+  renderLp(); calcEnz();
+}
+function lpFail(title, list) {
+  lastSol = null;
+  $('lp-alert').innerHTML = `<div class="note d"><b class="h" style="color:var(--bad)">✗ ${esc(title)}</b>${list.map(e => '• ' + esc(e)).join('<br>')}</div>`;
+  $('lp-k-cost').className = 'kpi neg'; $('lp-cost').textContent = '—'; $('lp-cost-s').textContent = 'แก้เงื่อนไขแล้วระบบจะคำนวณใหม่';
+  $('lp-stat').textContent = 'NO SOLUTION'; $('lp-stat-s').textContent = '';
+  ['lp-sol', 'lp-sol-f', 'lp-audit', 'lp-excl'].forEach(id => $(id).innerHTML = '');
+}
+function renderLp() {
+  const { x, price, mn, mx, forbid, sol, specs, dietDM, pr, adjust, refDM, calc } = lastSol;
+  const batch = Math.max(1, num('lp-batch', 1000));
+  const costKg = sol.obj / 100;
+  $('lp-k-cost').className = 'kpi pos';
+  $('lp-cost').textContent = `${costKg.toFixed(3)} ฿/kg`;
+  $('lp-cost-s').textContent = `${Math.round(costKg * 1000).toLocaleString()} ฿/ตัน · ${Math.round(costKg * batch).toLocaleString()} ฿/batch ${batch.toLocaleString()} kg`;
+  $('lp-k-stat').className = 'kpi pos';
+  $('lp-stat').textContent = 'OPTIMAL ✓';
+  $('lp-stat-s').textContent = `ผ่านการตรวจซ้ำ · ${sol.iters} pivots · ${Array.from(x).filter(v => v > 5e-4).length} วัตถุดิบ`;
+  const cp = calc('cp'), lys = calc('sidLys');
+  if (pr.mode === 'dairy') {
+    $('lp-en').textContent = `${calc('nelDairy').toFixed(2)} Mcal · ${cp.toFixed(1)}% CP`;
+    $('lp-en-s').textContent = `NDF ${calc('ndf').toFixed(1)}% · EE ${calc('ee').toFixed(2)}% · DM ${dietDM.toFixed(1)}%`;
+  } else {
+    const en = calc(pr.mode === 'swine' ? 'neSwine' : 'amenPoultry');
+    $('lp-en').textContent = `${Math.round(en).toLocaleString()} kcal · ${cp.toFixed(1)}% CP`;
+    $('lp-en-s').textContent = `SID Lys ${lys.toFixed(3)}% (Lys:CP ${(lys / cp * 100).toFixed(2)}%) · DM สูตร ${dietDM.toFixed(1)}%${adjust ? ` (อ้างอิง ${refDM}%)` : ''}`;
+  }
+  // formula + batch sheet
+  let rowsHtml = '', tot = 0, totCost = 0;
+  const act = LP_POOL.map((g, j) => ({ g, j, v: x[j] })).filter(r => r.v > 5e-4).sort((a, b) => b.v - a.v);
+  act.forEach(({ g, j, v }) => {
+    const ct = v * 10 * price[j]; tot += v; totCost += ct;
+    let b = '<span class="flag f-PASS">Basic</span>';
+    if (mx[j] < 100 && Math.abs(v - mx[j]) < 1e-4) b = `<span class="flag f-WARN">ชน Max ${mx[j]}%</span>`;
+    else if (mn[j] > 0 && Math.abs(v - mn[j]) < 1e-4) b = `<span class="flag f-INFO">ชน Min ${mn[j]}%</span>`;
+    rowsHtml += `<tr><td>${g.isLot ? '<span class="tag cl">LOT</span>' : ''}<b>${esc(g.nameTh)}</b></td>
+      <td class="m r"><span class="bar"><i style="width:${Math.min(100, v)}%"></i></span>${v.toFixed(3)}</td>
+      <td class="m r">${(v * 10).toFixed(2)}</td><td class="m r"><b>${(v / 100 * batch).toFixed(v / 100 * batch < 10 ? 3 : 1)}</b></td>
+      <td class="m r">${price[j].toFixed(2)}</td><td class="m r">${ct.toFixed(2)}</td><td>${b}</td></tr>`;
+  });
+  $('lp-sol').innerHTML = rowsHtml;
+  $('lp-sol-f').innerHTML = `<tr style="background:#f1f5f9;font-weight:700"><td>รวม</td><td class="m r">${tot.toFixed(3)}</td><td class="m r">${(tot * 10).toFixed(1)}</td>
+    <td class="m r">${(tot / 100 * batch).toFixed(1)}</td><td class="m r">${costKg.toFixed(3)}</td><td class="m r">${totCost.toFixed(2)}</td><td><span class="flag f-PASS">Verified</span></td></tr>`;
+  // audit + duals
+  let top = { v: 0, name: 'ไม่มีข้อจำกัดโภชนะที่ตึงตัว', step: '' };
+  $('lp-audit').innerHTML = specs.map(sp => {
+    const d = sp.scale === 1000 ? 0 : sp.key === 'nelDairy' ? 3 : 3;
+    const dmV = dietDM > 0 ? sp.ach / (dietDM / 100) : null;
+    let ratio = '—';
+    if (pr.mode !== 'dairy') { if (sp.lysAnchor) ratio = '100 (อ้างอิง)'; else if (sp.aa && lys > 0) ratio = `${(sp.ach / lys * 100).toFixed(1)} <span class="ps">/ ${sp.pct}</span>`; }
+    const y = (sol.y[sp.idx] || 0) + (sp.ratioIdx !== undefined ? (sol.y[sp.ratioIdx] || 0) : 0);
+    const tight = Math.abs(sp.ach - sp.eff) <= (sp.scale === 1000 ? 1 : 2e-3);
+    let st = '<span class="flag f-PASS">ผ่าน (มีส่วนเกิน)</span>';
+    if (tight && Math.abs(y) > 1e-6) {
+      let step, impact;
+      if (sp.scale === 1000) { impact = Math.abs(y); step = `${y > 0 ? '+' : '−'}${impact.toFixed(1)} ฿/ตัน ต่อ 100 kcal`; }
+      else if (sp.unitTxt === 'Mcal/kg') { impact = Math.abs(y); step = `${y > 0 ? '+' : '−'}${impact.toFixed(1)} ฿/ตัน ต่อ 0.1 Mcal`; }
+      else { impact = Math.abs(y) * 0.1; step = `${y > 0 ? '+' : '−'}${impact.toFixed(2)} ฿/ตัน ต่อ 0.01%`; }
+      if (impact * (sp.scale === 1 && sp.unitTxt === '%' ? 10 : 1) > top.v) top = { v: impact * (sp.unitTxt === '%' ? 10 : 1), name: sp.label, step };
+      st = `<span class="flag f-WARN">BINDING · ${step}</span>`;
+    } else if (tight) st = '<span class="flag f-PASS">พอดีเกณฑ์</span>';
+    return `<tr><td><b>${esc(sp.label)}</b></td><td class="m r ps">${sp.type === 'GE' ? '≥' : '≤'} ${sp.eff.toFixed(d)}${adjust ? '*' : ''}</td>
+      <td class="m r">${sp.ach.toFixed(d)}</td><td class="m r">${fmt(dmV, d)}</td><td class="m r">${ratio}</td><td>${st}</td></tr>`;
+  }).join('') + (adjust ? `<tr><td colspan="6" class="ps">* สเปกถูกปรับตาม DM สูตร ${dietDM.toFixed(2)}% เทียบกับ DM อ้างอิง ${refDM}%</td></tr>` : '');
+  $('lp-top').textContent = top.name; $('lp-top-s').textContent = top.step || '—';
+  // excluded / shadow price
+  $('lp-excl').innerHTML = LP_POOL.map((g, j) => ({ g, j })).filter(({ j }) => x[j] <= 5e-4).map(({ g, j }) => {
+    const be = price[j] - sol.rc[j], drop = price[j] - be;
+    return { g, j, be, drop };
+  }).sort((a, b) => a.drop - b.drop).map(({ g, j, be, drop }) =>
+    `<tr><td>${esc(g.nameTh)}</td><td class="m r">${price[j].toFixed(2)}</td><td class="m r" style="color:var(--brand)">${be > 0 ? be.toFixed(2) : '≤ 0'}</td>
+     <td class="m r" style="color:${drop > 0 ? 'var(--bad)' : 'var(--ok)'}">${drop > 1e-6 ? '−' + drop.toFixed(2) : 'เข้าได้ทันที'}</td>
+     <td class="ps">${forbid[j] ? 'ตั้ง Max = 0 · เป็นราคาเงาหากเปิดให้ใช้' : 'ใช้ได้เฉพาะช่วงที่ฐานคำตอบยังไม่เปลี่ยน'}</td></tr>`).join('');
+}
+function exportBatch() {
+  if (!lastSol) return;
+  const { x, price } = lastSol, batch = Math.max(1, num('lp-batch', 1000));
+  const rows = [['ingredient', 'percent_asfed', 'kg_per_ton', `kg_per_batch_${batch}`, 'price_thb_kg', 'cost_thb_ton']];
+  LP_POOL.forEach((g, j) => { if (x[j] > 5e-4) rows.push([g.nameTh, x[j].toFixed(4), (x[j] * 10).toFixed(3), (x[j] / 100 * batch).toFixed(3), price[j].toFixed(2), (x[j] * 10 * price[j]).toFixed(2)]); });
+  download(`batch-sheet-${$('lp-preset').value}.csv`, toCsv(rows));
+}
+
+/* ============================================================
+   NAVIGATION + INIT
+============================================================ */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === t.dataset.t));
+  if (t.dataset.t === 'm1' && chart) chart.resize();
+}));
+document.querySelectorAll('#ifn-seg button').forEach(b => b.addEventListener('click', () => {
+  ifnFilter = b.dataset.ifn;
+  document.querySelectorAll('#ifn-seg button').forEach(x => x.classList.toggle('active', x === b));
+  renderMatrix();
+}));
+window.addEventListener('DOMContentLoaded', () => {
+  renderMatrix(); renderMono(); updateChart();
+  renderLotQueue(); renderCoa();
+  fillEqRows(false);
+  loadPreset('swine_grower_25_50');
+  applyEnzPreset();
+  updateStatus();
+});
+</script>
+</body>
+</html>

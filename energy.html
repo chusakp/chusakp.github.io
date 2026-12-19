@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พลังงานและระบบประเมินพลังงานในสุกรและสัตว์ปีก</title>
+<style>
+body{margin:0;background:#f3f7fc;color:#17212b;font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.75}
+header{background:#17324d;color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.45em}
+header p{margin:4px 0 0;color:#d6e3f0}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d6e0eb;padding:6px 8px;overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;margin:3px;padding:6px 11px;border-radius:8px;background:#eaf1fb;color:#17324d;text-decoration:none;font-weight:bold;font-size:.92em}
+nav a:hover{background:#17324d;color:#fff}
+main{max-width:1000px;margin:0 auto;padding:12px 12px 40px}
+section{scroll-margin-top:64px}
+.card{background:#fff;border:1px solid #d6e0eb;border-radius:12px;padding:16px 20px;margin:14px 0}
+h2{color:#17324d;margin:0 0 10px;font-size:1.3em}
+h3{color:#17324d;margin:14px 0 8px;font-size:1.08em}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{border:1px solid #d6e0eb;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eaf1fb;color:#17324d}
+.key{border-left:5px solid #0f766e;background:#ecfdf9;padding:10px 14px;border-radius:8px;margin:10px 0}
+.warn{border-left:5px solid #d97706;background:#fff7df;padding:10px 14px;border-radius:8px;margin:10px 0}
+.eq{background:#f5f8fc;border:1px dashed #9fb3c8;border-radius:8px;padding:8px 12px;margin:8px 0;font-weight:bold;color:#17324d}
+.muted{color:#526173;font-size:.92em}
+details{border:1px solid #d6e0eb;border-radius:10px;padding:8px 14px;margin:8px 0;background:#fafcff}
+summary{cursor:pointer;font-weight:bold;color:#17324d}
+label{display:inline-block;margin:5px 12px 5px 0}
+input[type=number],select{font:inherit;padding:5px 8px;border:1px solid #bccbd9;border-radius:6px;width:130px}
+button{border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;margin:6px 6px 0 0}
+.primary{background:#2563eb;color:#fff;font-weight:bold}
+.secondary{background:#dfe9f4;color:#17324d;font-weight:bold}
+.out{margin-top:10px;padding:10px 12px;border-radius:8px;background:#eaf1fb}
+.bad{background:#fff0ee;color:#8d1d16}
+.q{border-top:1px dashed #d6e0eb;padding:10px 0}
+.q p{margin:0 0 6px;font-weight:bold}
+.opt{display:block;border:1px solid #d6e0eb;border-radius:8px;padding:6px 10px;margin:5px 0;cursor:pointer}
+.right{background:#eaf7ef;border-color:#16794a}
+.wrong{background:#fff0ee;border-color:#b42318}
+.fb{margin-top:6px;padding:8px 10px;border-radius:8px;display:none}
+.barrow{margin:5px 0;font-size:.92em}
+.bar{height:16px;border-radius:5px}
+#jsWarn{background:#fff7df;border:2px solid #d97706;color:#6a4b00;padding:10px 14px;margin:12px;border-radius:10px}
+a{color:#1d4ed8}
+</style>
+</head>
+<body>
+<header>
+  <h1>พลังงานและระบบประเมินพลังงานในสุกรและสัตว์ปีก</h1>
+  <p>สื่อการสอนระดับปริญญาตรี • เนื้อหา • เครื่องคำนวณ • แบบฝึกหัด • แบบทดสอบ</p>
+</header>
+<nav>
+  <a href="#obj">วัตถุประสงค์</a><a href="#s1">1 แนวคิดพลังงาน</a><a href="#s2">2 ระบบสุกร</a><a href="#s3">3 ระบบสัตว์ปีก</a><a href="#s4">4 เปรียบเทียบ</a><a href="#s5">5 ความต้องการพลังงาน</a><a href="#s6">6 การนำไปใช้</a><a href="#calc">เครื่องคำนวณ</a><a href="#ex">แบบฝึกหัด</a><a href="#quiz">แบบทดสอบ</a><a href="#ref">อ้างอิง</a>
+</nav>
+<div id="jsWarn"><strong>หากเห็นกล่องนี้</strong> แปลว่าเครื่องคำนวณและแบบทดสอบยังไม่ทำงาน แต่ยังอ่านเนื้อหาและดูเฉลยแบบฝึกหัดได้ตามปกติ วิธีแก้: ดาวน์โหลดไฟล์ลงเครื่อง แล้วเปิดด้วย Chrome หรือ Edge</div>
+<main>
+
+<section id="obj"><div class="card">
+<h2>วัตถุประสงค์การเรียนรู้</h2>
+<ol>
+<li>อธิบายการแบ่งพลังงานในอาหาร (energy partitioning) ของสุกรและสัตว์ปีก</li>
+<li>อธิบายนิยาม GE, DE, ME, NE และ AME, AMEn, TME, TMEn ได้ถูกต้อง</li>
+<li>อธิบายว่าเหตุใด NE จึงจัดลำดับคุณค่าพลังงานของวัตถุดิบต่างจาก DE และ ME</li>
+<li>คำนวณค่าพลังงานของอาหารและความต้องการพลังงานโดยใช้สมการจากมาตรฐานอ้างอิง</li>
+<li>ประยุกต์ใช้ค่าพลังงานในการประกอบสูตรอาหาร และรู้ข้อจำกัดของแต่ละระบบ</li>
+</ol>
+</div></section>
+
+<section id="s1"><div class="card">
+<h2>1. แนวคิดพื้นฐานเรื่องพลังงาน</h2>
+<p>พลังงานไม่ใช่สารอาหาร แต่เป็นคุณสมบัติของสารอาหารที่ให้พลังงานเมื่อถูกออกซิไดซ์ในร่างกาย ได้แก่ คาร์โบไฮเดรต ไขมัน และโปรตีน หน่วยที่ใช้คือ kcal หรือ MJ โดย <strong>1 kcal = 4.184 kJ</strong> และ 1 Mcal = 1,000 kcal</p>
+<h3>1.1 การแบ่งพลังงานในอาหาร</h3>
+<table>
+<tr><th>ขั้น</th><th>สิ่งที่หักออก</th><th>สุกร</th><th>สัตว์ปีก</th></tr>
+<tr><td>พลังงานรวม (GE)</td><td>—</td><td>GE</td><td>GE</td></tr>
+<tr><td>หลังหักพลังงานในมูล</td><td>พลังงานในมูล (FE)</td><td>DE</td><td>ไม่นิยมวัด เพราะมูลและปัสสาวะออกมารวมกัน</td></tr>
+<tr><td>หลังหักพลังงานในปัสสาวะและก๊าซ</td><td>UE และก๊าซ</td><td>ME</td><td>AME (หักพลังงานในสิ่งขับถ่ายรวมทีเดียว)</td></tr>
+<tr><td>หลังหัก Heat increment</td><td>HI</td><td>NE</td><td>NE (ยังใช้น้อย ส่วนใหญ่อยู่ในงานวิจัย)</td></tr>
+</table>
+<div class="key"><strong>Heat increment (HI)</strong> คือความร้อนที่เกิดเพิ่มขึ้นจากการกินอาหาร การย่อย การหมัก และเมตาบอลิซึมของสารอาหาร ซึ่งร่างกายนำไปใช้สร้างผลผลิตไม่ได้ ยกเว้นช่วยรักษาอุณหภูมิกายเมื่ออากาศหนาว</div>
+<h3>1.2 สัตว์กินอาหารเพื่อให้ได้พลังงาน</h3>
+<p>สุกรและสัตว์ปีกมีแนวโน้มปรับปริมาณอาหารที่กินตามความเข้มข้นพลังงานของอาหาร แนวโน้มนี้เห็นชัดในไก่ไข่และแม่สุกร แต่ในไก่เนื้อสายพันธุ์ปัจจุบันและสุกรอายุน้อยอาจปรับได้ไม่สมบูรณ์ การกินอาหารยังถูกจำกัดด้วยความจุทางเดินอาหาร อุณหภูมิ สุขภาพ และความน่ากินด้วย</p>
+<div class="eq">พลังงานที่ได้รับต่อวัน = ปริมาณอาหารที่กินต่อวัน (kg) × ความเข้มข้นพลังงานของอาหาร (kcal/kg) โดยต้องใช้ระบบพลังงานเดียวกัน</div>
+</div></section>
+
+<section id="s2"><div class="card">
+<h2>2. ระบบประเมินพลังงานในสุกร</h2>
+<table>
+<tr><th>ค่า</th><th>นิยาม</th><th>ข้อสังเกต</th></tr>
+<tr><td><strong>GE</strong></td><td>พลังงานจากการเผาไหม้อาหารจนสมบูรณ์ในบอมบ์แคลอรีมิเตอร์</td><td>วัตถุดิบส่วนใหญ่มี GE ใกล้เคียงกัน (ยกเว้นไขมันที่สูงกว่ามาก) GE จึงแยกคุณค่าของวัตถุดิบไม่ได้</td></tr>
+<tr><td><strong>DE</strong></td><td>DE = GE − FE</td><td>การสูญเสียทางมูลเป็นการสูญเสียที่มากที่สุดและผันแปรมากที่สุด โดยเฉพาะในวัตถุดิบที่มีใยอาหารสูง</td></tr>
+<tr><td><strong>ME</strong></td><td>ME = DE − UE − พลังงานในก๊าซ</td><td>ในอาหารสุกรทั่วไป ME ใกล้เคียง DE มาก (ประมาณ 96% ของ DE) แต่ UE จะเพิ่มขึ้นเมื่อมีโปรตีนส่วนเกิน เพราะไนโตรเจนส่วนเกินถูกขับเป็นยูเรีย แม่สุกรสูญเสียมีเทนมากกว่าสุกรรุ่นเพราะหมักใยอาหารได้มากกว่า</td></tr>
+<tr><td><strong>NE</strong></td><td>NE = ME − HI<br>NE = NEm + NEp</td><td>NEm คือพลังงานสุทธิสำหรับดำรงชีพ ส่วน NEp คือพลังงานที่สะสมเป็นผลผลิต เช่น โปรตีนและไขมันในร่างกาย หรือน้ำนม</td></tr>
+</table>
+<h3>2.1 ทำไม NE จึงจัดลำดับวัตถุดิบต่างจาก ME</h3>
+<p>สัดส่วน NE/ME เรียกว่า <strong>k</strong> หรือประสิทธิภาพการใช้ ME เพื่อเป็น NE ค่า k ขึ้นกับว่าพลังงานมาจากสารอาหารชนิดใด (Noblet และคณะ 1994)</p>
+<table>
+<tr><th>แหล่ง ME</th><th>k โดยประมาณ</th><th>เหตุผล</th></tr>
+<tr><td>ไขมัน</td><td>~90%</td><td>นำไปสะสมเป็นไขมันในร่างกายได้โดยตรง เกิดความร้อนน้อย</td></tr>
+<tr><td>แป้ง</td><td>~82%</td><td>ย่อยเป็นกลูโคสได้ดีในลำไส้เล็ก</td></tr>
+<tr><td>โปรตีน</td><td>~60%</td><td>การสลายกรดอะมิโนและสร้างยูเรียใช้พลังงานมาก</td></tr>
+<tr><td>ใยอาหาร</td><td>~60%</td><td>ได้พลังงานจากการหมักในลำไส้ใหญ่ ซึ่งสูญเสียความร้อนและก๊าซ</td></tr>
+<tr><td>อาหารสุกรทั่วไป</td><td>74–75%</td><td>ค่าเฉลี่ยของสูตรอาหารที่ใช้ทั่วไป</td></tr>
+</table>
+<div class="key"><strong>ผลที่ตามมา:</strong> หากใช้ระบบ DE หรือ ME จะประเมินคุณค่าของวัตถุดิบที่มีโปรตีนหรือใยอาหารสูงไว้สูงเกินจริง เช่น กากถั่วเหลือง และประเมินไขมันและแป้งไว้ต่ำกว่าจริง ระบบ NE จึงทำนายการเจริญเติบโตได้ใกล้เคียงกว่า และช่วยให้ลดโปรตีนในสูตรอาหารได้</div>
+<h3>ตัวอย่าง</h3>
+<p>อาหาร A และ B มี ME 3,300 kcal/kg เท่ากัน อาหาร A มีแป้งและไขมันสูง (k = 0.78) ส่วนอาหาร B มีโปรตีนและใยอาหารสูง (k = 0.70)</p>
+<p>NE ของ A = 3,300 × 0.78 = <strong>2,574 kcal/kg</strong> • NE ของ B = 3,300 × 0.70 = <strong>2,310 kcal/kg</strong> → ต่างกัน 264 kcal/kg แม้ ME จะเท่ากัน</p>
+<div class="warn">ค่า NE ของวัตถุดิบส่วนใหญ่ <strong>คำนวณจากสมการทำนาย</strong> โดยใช้องค์ประกอบทางเคมีที่ย่อยได้ ไม่ได้วัดตรงจากสัตว์ทุกครั้ง จึงควรใช้ค่าจากฐานข้อมูลเดียวกันทั้งสูตรอาหาร เช่น NRC 2012, INRA–CIRAD–AFZ หรือ CVB</div>
+</div></section>
+
+<section id="s3"><div class="card">
+<h2>3. ระบบประเมินพลังงานในสัตว์ปีก</h2>
+<p>สัตว์ปีกขับมูลและปัสสาวะ (ซึ่งส่วนใหญ่อยู่ในรูปกรดยูริก) ออกมารวมกันทางโคลเอกา จึงวัดพลังงานจาก <strong>สิ่งขับถ่ายรวม</strong> ไม่แยกคำนวณ DE</p>
+<table>
+<tr><th>ค่า</th><th>นิยาม / สมการ</th></tr>
+<tr><td><strong>AME</strong><br>Apparent ME</td><td>AME = (GE ที่กิน − GE ในสิ่งขับถ่าย) ÷ อาหารที่กิน (kg)<br>คำว่า "ปรากฏ" (apparent) หมายถึงยังไม่ได้หักพลังงานที่ร่างกายขับออกมาเองซึ่งไม่ได้มาจากอาหาร</td></tr>
+<tr><td><strong>AMEn</strong></td><td>AMEn = AME − [8.22 × N สะสม (g) ÷ อาหารที่กิน (kg)]<br>8.22 kcal/g N คือพลังงานในกรดยูริกที่จะถูกขับออกมา หากไนโตรเจนที่สะสมไว้ถูกสลาย (Hill และ Anderson 1958) ค่านี้ใช้ปรับให้เทียบที่ภาวะสมดุลไนโตรเจนเป็นศูนย์</td></tr>
+<tr><td><strong>TME</strong><br>True ME</td><td>TME = (GE ที่กิน − GE ในสิ่งขับถ่าย + พลังงานที่สูญเสียจากภายในร่างกาย) ÷ อาหารที่กิน<br>วิธีของ Sibbald (1976): ให้ไก่ตัวผู้ที่อดอาหารไว้กินอาหารปริมาณที่กำหนดผ่านการป้อน แล้ววัดพลังงานที่สูญเสียจากภายในร่างกายจากไก่ที่อดอาหาร</td></tr>
+<tr><td><strong>TMEn</strong></td><td>TME ที่ปรับแก้ตามสมดุลไนโตรเจนแบบเดียวกับ AMEn</td></tr>
+</table>
+<h3>3.1 ประเด็นที่ต้องเข้าใจ</h3>
+<ul>
+<li><strong>ทำไมใช้ AMEn เป็นมาตรฐาน:</strong> สัตว์อายุน้อยสะสมไนโตรเจนมาก ทำให้ AME สูงกว่าค่าของสัตว์ที่โตแล้ว การปรับเป็น AMEn ช่วยให้เปรียบเทียบอาหารระหว่างการทดลองได้ ตาราง NRC (1994) แสดงพลังงานเป็น ME ในความหมายของ AMEn</li>
+<li><strong>ถ้าไนโตรเจนสะสมเป็นบวก</strong> AMEn จะต่ำกว่า AME แต่ถ้าสมดุลไนโตรเจนเป็นลบ AMEn จะสูงกว่า AME</li>
+<li><strong>AME ขึ้นกับปริมาณอาหารที่กิน:</strong> ถ้าสัตว์กินอาหารน้อย พลังงานที่ร่างกายขับออกมาเองจะคิดเป็นสัดส่วนที่ใหญ่ขึ้น AME จึงต่ำลง ขณะที่ TME ปรับผลนี้แล้ว TME จึงมักสูงกว่า AME</li>
+<li><strong>NE ในสัตว์ปีก:</strong> มีการพัฒนาระบบ NE สำหรับสัตว์ปีกในงานวิจัย แต่ระบบที่ใช้ประกอบสูตรอาหารในทางปฏิบัติส่วนใหญ่ยังเป็น AMEn</li>
+</ul>
+<h3>ตัวอย่าง AME และ AMEn</h3>
+<p>ไก่กินอาหาร 0.50 kg (GE 4,000 kcal/kg) และขับสิ่งขับถ่าย 0.14 kg (GE 3,500 kcal/kg) ไนโตรเจนที่กิน 16 g ไนโตรเจนที่ขับออก 9 g</p>
+<ul>
+<li>พลังงานที่กิน = 0.50 × 4,000 = 2,000 kcal • พลังงานในสิ่งขับถ่าย = 0.14 × 3,500 = 490 kcal</li>
+<li>AME = (2,000 − 490) ÷ 0.50 = <strong>3,020 kcal/kg</strong></li>
+<li>N สะสม = 16 − 9 = 7 g → ค่าปรับ = 8.22 × 7 ÷ 0.50 = 115.1 kcal/kg</li>
+<li>AMEn = 3,020 − 115.1 = <strong>2,904.9 kcal/kg</strong></li>
+</ul>
+</div></section>
+
+<section id="s4"><div class="card">
+<h2>4. เปรียบเทียบระบบพลังงานของสุกรและสัตว์ปีก</h2>
+<table>
+<tr><th>ประเด็น</th><th>สุกร</th><th>สัตว์ปีก</th></tr>
+<tr><td>การเก็บสิ่งขับถ่าย</td><td>เก็บมูลและปัสสาวะแยกกันได้</td><td>มูลและปัสสาวะออกมารวมกันทางโคลเอกา</td></tr>
+<tr><td>รูปของไนโตรเจนที่ขับออก</td><td>ยูเรีย</td><td>กรดยูริก</td></tr>
+<tr><td>ระบบที่ใช้ประกอบสูตรอาหาร</td><td>DE, ME หรือ NE ขึ้นกับประเทศและฐานข้อมูล โดยมีแนวโน้มเปลี่ยนมาใช้ NE</td><td>AMEn เป็นหลัก</td></tr>
+<tr><td>การปรับไนโตรเจน</td><td>มักไม่ปรับในการประกอบสูตรอาหาร</td><td>ปรับเป็นมาตรฐานด้วย 8.22 kcal/g N</td></tr>
+<tr><td>Heat increment</td><td>หักในระบบ NE</td><td>AMEn ไม่ได้หัก</td></tr>
+<tr><td>การหมักใยอาหาร</td><td>หมักในลำไส้ใหญ่ได้มาก โดยเฉพาะในแม่สุกร</td><td>หมักได้จำกัด (ส่วนใหญ่ในไส้ตัน) อาหารผ่านทางเดินอาหารเร็ว</td></tr>
+</table>
+<div class="key"><strong>ข้อสรุป:</strong> ห้ามนำ NE ของสุกรไปเทียบตรงกับ AMEn ของสัตว์ปีก และห้ามใช้ค่าพลังงานของวัตถุดิบในสุกรแทนค่าในสัตว์ปีก แม้หน่วยจะเป็น kcal/kg เหมือนกัน เพราะนิยามต่างกัน และสัตว์ทั้งสองชนิดย่อยวัตถุดิบเดียวกันได้ไม่เท่ากัน</div>
+</div></section>
+
+<section id="s5"><div class="card">
+<h2>5. ความต้องการพลังงาน (Factorial approach)</h2>
+<p>ความต้องการพลังงานคำนวณแยกส่วนแล้วนำมารวมกัน:</p>
+<div class="eq">ความต้องการ ME = ME เพื่อการดำรงชีพ (MEm) + ME เพื่อการสร้างผลผลิต (การเจริญเติบโต การตั้งท้อง น้ำนม หรือไข่)</div>
+<p>ค่าการดำรงชีพแปรผันตาม <strong>น้ำหนักตัวทางเมตาบอลิซึม</strong> (BW ยกกำลัง b) ไม่ได้แปรผันตรงกับน้ำหนักตัว เพราะสัตว์ตัวใหญ่ใช้พลังงานต่อกิโลกรัมน้อยกว่าสัตว์ตัวเล็ก</p>
+<h3>5.1 สุกร — NRC (2012)</h3>
+<table>
+<tr><th>กลุ่มสุกร</th><th>สมการ MEm (kcal ME/day)</th><th>ตัวอย่าง</th></tr>
+<tr><td>สุกรรุ่น–ขุน</td><td>197 × BW<sup>0.60</sup></td><td>50 kg → 197 × 10.46 ≈ <strong>2,060</strong></td></tr>
+<tr><td>แม่สุกรตั้งท้อง</td><td>100 × BW<sup>0.75</sup></td><td>200 kg → 100 × 53.18 ≈ <strong>5,318</strong></td></tr>
+<tr><td>แม่สุกรให้นม</td><td>110 × BW<sup>0.75</sup></td><td>200 kg → 110 × 53.18 ≈ <strong>5,850</strong></td></tr>
+</table>
+<p class="muted">ค่า 197 เป็นค่าเฉลี่ย ในการศึกษาต่าง ๆ พบตั้งแต่ 191 ถึง 216 kcal/kg BW<sup>0.60</sup> และอาจต่างกันตามสายพันธุ์และเพศ สุกรต้องการพลังงานเพื่อการเจริญเติบโตเพิ่มอีกตามอัตราการสะสมโปรตีนและไขมัน จึงควรใช้แบบจำลองหรือตารางของ NRC (2012) โดยระบุช่วงน้ำหนักให้ชัด</p>
+<h3>5.2 ไก่ไข่ — NRC (1994)</h3>
+<div class="eq">ME (kcal/ตัว/วัน) = W<sup>0.75</sup> × (173 − 1.95T) + 5.5ΔW + 2.07EE</div>
+<p class="muted">W = น้ำหนักตัว (kg), T = อุณหภูมิ (°C), ΔW = น้ำหนักที่เปลี่ยน (g/day), EE = มวลไข่ (g/day)</p>
+<p><strong>ตัวอย่าง:</strong> ไก่หนัก 1.8 kg เลี้ยงที่ 22°C น้ำหนักตัวคงที่ ให้มวลไข่ 50 g/day → ME = 1.554 × 130.1 + 0 + 103.5 ≈ <strong>306 kcal/day</strong> ถ้าอาหารมี 2,850 kcal/kg ไก่ต้องกินอาหารประมาณ 306 ÷ 2.85 ≈ <strong>107 g/day</strong></p>
+<p>เมื่ออุณหภูมิสูงขึ้น ความต้องการเพื่อดำรงชีพจะลดลง ไก่จึงกินอาหารน้อยลง ต้องเพิ่มความเข้มข้นของโปรตีนและแร่ธาตุในอาหารเพื่อให้ได้รับสารอาหารเพียงพอ</p>
+<h3>5.3 ไก่เนื้อ</h3>
+<p>ตาราง NRC (1994) แบ่งตามช่วงอายุ ไม่ได้ระบุน้ำหนักตัวหรือสายพันธุ์ ไก่เนื้อสายพันธุ์การค้าในปัจจุบันโตเร็วกว่าข้อมูลในปี 1994 มาก <strong>ในทางปฏิบัติจึงใช้คู่มือของสายพันธุ์นั้น ๆ</strong> โดยระบุชื่อคู่มือและปีให้ชัด</p>
+</div></section>
+
+<section id="s6"><div class="card">
+<h2>6. การนำไปใช้ประกอบสูตรอาหาร</h2>
+<h3>6.1 สัดส่วนกรดอะมิโนต่อพลังงาน</h3>
+<p>สัตว์กินอาหารตามพลังงานที่ต้องการ ถ้าเพิ่มพลังงานในอาหารโดยไม่ปรับกรดอะมิโนตาม สัตว์จะกินอาหารน้อยลงและได้รับกรดอะมิโนน้อยลง ความต้องการกรดอะมิโนจึงนิยมแสดงต่อหน่วยพลังงาน เช่น g SID ไลซีน/Mcal NE ในสุกร หรือ g ไลซีน/Mcal AMEn ในสัตว์ปีก</p>
+<p><strong>ตัวอย่าง:</strong> อาหารมี 2,400 kcal NE/kg และไลซีน 0.96% (9.6 g/kg) → 9.6 ÷ 2.4 = 4.0 g/Mcal NE ถ้าเพิ่มพลังงานเป็น 2,500 kcal NE/kg ไลซีนต้องเพิ่มเป็น 4.0 × 2.5 = 10.0 g/kg หรือ <strong>1.00%</strong> เพื่อคงสัดส่วนเดิม</p>
+<h3>6.2 ข้อควรปฏิบัติ</h3>
+<ol>
+<li>ระบุชนิดสัตว์ ระยะการผลิต น้ำหนักหรืออายุ ระบบพลังงาน และหน่วยทุกครั้ง เช่น kcal NE/kg หรือ kcal AMEn/kg</li>
+<li>ใช้ค่าพลังงานของวัตถุดิบและค่าความต้องการ <strong>จากระบบเดียวกันและฐานข้อมูลเดียวกัน</strong></li>
+<li>แยกให้ออกระหว่างความเข้มข้นพลังงาน (kcal/kg) กับพลังงานที่ได้รับต่อวัน (kcal/day)</li>
+<li>ค่าพลังงานของวัตถุดิบเปลี่ยนได้ตามการแปรรูป เช่น การอัดเม็ด การเอกซ์ทรูด การใช้เอนไซม์ และตามอายุของสัตว์</li>
+</ol>
+</div></section>
+
+<section id="calc"><div class="card">
+<h2>เครื่องคำนวณ</h2>
+<h3>A. สุกร: DE, ME และ NE (kcal/kg)</h3>
+<label>GE<br><input type="number" id="pGE" value="4000"></label>
+<label>พลังงานในมูล<br><input type="number" id="pFE" value="600"></label>
+<label>พลังงานในปัสสาวะ<br><input type="number" id="pUE" value="120"></label>
+<label>พลังงานในก๊าซ<br><input type="number" id="pCH" value="20"></label>
+<label>k = NE/ME (%)<br><input type="number" id="pK" value="75"></label><br>
+<button type="button" class="primary" id="pBtn">คำนวณ</button>
+<div id="pOut" class="out">กดคำนวณเพื่อดูผล</div>
+
+<h3>B. สัตว์ปีก: AME, AMEn และ TME</h3>
+<label>อาหารที่กิน (kg)<br><input type="number" id="bF" value="0.5" step="0.01"></label>
+<label>GE อาหาร (kcal/kg)<br><input type="number" id="bGE" value="4000"></label>
+<label>สิ่งขับถ่าย (kg)<br><input type="number" id="bE" value="0.14" step="0.01"></label>
+<label>GE สิ่งขับถ่าย (kcal/kg)<br><input type="number" id="bEGE" value="3500"></label>
+<label>N ที่กิน (g)<br><input type="number" id="bNi" value="16" step="0.1"></label>
+<label>N ที่ขับ (g)<br><input type="number" id="bNo" value="9" step="0.1"></label>
+<label>พลังงานที่สูญเสียจากภายในร่างกาย (kcal) ใส่ 0 ถ้าไม่มีข้อมูล<br><input type="number" id="bEnd" value="0"></label><br>
+<button type="button" class="primary" id="bBtn">คำนวณ</button>
+<div id="bOut" class="out">กดคำนวณเพื่อดูผล</div>
+
+<h3>C. สุกร: ME เพื่อการดำรงชีพ (NRC 2012)</h3>
+<label>กลุ่มสุกร<br><select id="mType"><option value="g">สุกรรุ่น–ขุน (197 × BW^0.60)</option><option value="s">แม่สุกรตั้งท้อง (100 × BW^0.75)</option><option value="l">แม่สุกรให้นม (110 × BW^0.75)</option></select></label>
+<label>น้ำหนักตัว (kg)<br><input type="number" id="mBW" value="50"></label><br>
+<button type="button" class="primary" id="mBtn">คำนวณ</button>
+<div id="mOut" class="out">กดคำนวณเพื่อดูผล</div>
+
+<h3>D. ไก่ไข่: ME ต่อวันและอาหารที่ต้องกิน (NRC 1994)</h3>
+<label>น้ำหนัก W (kg)<br><input type="number" id="hW" value="1.8" step="0.1"></label>
+<label>อุณหภูมิ T (°C)<br><input type="number" id="hT" value="22"></label>
+<label>ΔW (g/day)<br><input type="number" id="hDW" value="0" step="0.1"></label>
+<label>มวลไข่ EE (g/day)<br><input type="number" id="hEE" value="50"></label>
+<label>ME ของอาหาร (kcal/kg)<br><input type="number" id="hME" value="2850"></label><br>
+<button type="button" class="primary" id="hBtn">คำนวณ</button>
+<div id="hOut" class="out">กดคำนวณเพื่อดูผล ลองเปลี่ยนอุณหภูมิเป็น 30°C แล้วสังเกตผล</div>
+</div></section>
+
+<section id="ex"><div class="card">
+<h2>แบบฝึกหัดคำนวณ (ทำเองก่อน แล้วจึงกดดูเฉลย)</h2>
+<p><strong>1.</strong> อาหารสุกรมี GE 4,100 kcal/kg พลังงานในมูล 700 ในปัสสาวะ 130 และในก๊าซ 30 kcal/kg ถ้า k = 0.74 จงหา DE, ME, NE และ HI</p>
+<details><summary>เฉลย</summary>DE = 4,100 − 700 = 3,400 • ME = 3,400 − 130 − 30 = 3,240 • NE = 3,240 × 0.74 = 2,397.6 • HI = 3,240 − 2,397.6 = 842.4 kcal/kg</details>
+<p><strong>2.</strong> วัตถุดิบ A และ B มี ME 3,200 kcal/kg เท่ากัน A มี k = 0.79 ส่วน B มี k = 0.71 จงหา NE ของแต่ละวัตถุดิบ และอธิบายว่าวัตถุดิบใดน่าจะมีโปรตีนหรือใยอาหารสูงกว่า</p>
+<details><summary>เฉลย</summary>NE ของ A = 2,528 • NE ของ B = 2,272 kcal/kg (ต่างกัน 256) วัตถุดิบ B น่าจะมีโปรตีนหรือใยอาหารสูงกว่า เพราะพลังงานจากโปรตีนและใยอาหารเปลี่ยนเป็น NE ได้ประมาณ 60% ขณะที่แป้งได้ประมาณ 82% และไขมันประมาณ 90%</details>
+<p><strong>3.</strong> ไก่กินอาหาร 0.60 kg (GE 3,900 kcal/kg) ขับสิ่งขับถ่าย 0.17 kg (GE 3,400 kcal/kg) N ที่กิน 19.2 g N ที่ขับ 11.2 g จงหา AME และ AMEn</p>
+<details><summary>เฉลย</summary>พลังงานที่กิน 2,340 • พลังงานในสิ่งขับถ่าย 578 → AME = 1,762 ÷ 0.60 = 2,936.7 • N สะสม 8 g → ค่าปรับ 8.22 × 8 ÷ 0.60 = 109.6 → AMEn = 2,827.1 kcal/kg</details>
+<p><strong>4.</strong> ทดสอบ TME ด้วยไก่ตัวผู้ที่อดอาหาร ป้อนอาหาร 25 g (GE 4,000 kcal/kg) พลังงานในสิ่งขับถ่ายของไก่ที่ได้กินอาหาร 22 kcal และพลังงานที่สูญเสียจากภายในร่างกายซึ่งวัดจากไก่ที่อดอาหาร 7 kcal จงหา AME และ TME</p>
+<details><summary>เฉลย</summary>พลังงานที่กิน = 0.025 × 4,000 = 100 kcal • AME = (100 − 22) ÷ 0.025 = 3,120 • TME = (100 − 22 + 7) ÷ 0.025 = 3,400 kcal/kg TME สูงกว่าเพราะไม่ได้นับพลังงานที่ร่างกายขับออกมาเองเป็นการสูญเสียจากอาหาร</details>
+<p><strong>5.</strong> จงคำนวณ MEm ของสุกรขุนหนัก 80 kg ตาม NRC (2012)</p>
+<details><summary>เฉลย</summary>80<sup>0.60</sup> ≈ 13.86 → 197 × 13.86 ≈ 2,731 kcal ME/day</details>
+<p><strong>6.</strong> ไก่ไข่หนัก 1.6 kg เลี้ยงที่ 25°C น้ำหนักเพิ่ม 1 g/day ให้มวลไข่ 52 g/day อาหารมี 2,800 kcal ME/kg จงหา ME ที่ต้องการต่อวันและปริมาณอาหารที่ต้องกิน</p>
+<details><summary>เฉลย</summary>1.6<sup>0.75</sup> ≈ 1.423 • 173 − 1.95 × 25 = 124.25 → 1.423 × 124.25 ≈ 176.8 • 5.5 × 1 = 5.5 • 2.07 × 52 = 107.6 • รวม ≈ 289.9 kcal/day • อาหาร = 289.9 ÷ 2.8 ≈ 103.5 g/day</details>
+<p><strong>7.</strong> อาหารสุกรมี 2,400 kcal NE/kg และ SID ไลซีน 0.96% ถ้าเพิ่มพลังงานเป็น 2,500 kcal NE/kg ต้องใช้ไลซีนกี่เปอร์เซ็นต์เพื่อคงสัดส่วนไลซีนต่อพลังงานเดิม</p>
+<details><summary>เฉลย</summary>9.6 g/kg ÷ 2.4 Mcal = 4.0 g/Mcal NE → 4.0 × 2.5 = 10.0 g/kg = 1.00%</details>
+<p><strong>8.</strong> นักศึกษาพบว่าข้าวโพดมี NE (สุกร) 2,670 kcal/kg และ AMEn (ไก่) 3,350 kcal/kg จึงสรุปว่า "ไก่ใช้พลังงานจากข้าวโพดได้มากกว่าสุกร" ข้อสรุปนี้ถูกต้องหรือไม่</p>
+<details><summary>เฉลย</summary>ไม่ถูกต้อง เพราะ NE หัก Heat increment แล้ว แต่ AMEn ยังไม่ได้หัก ค่าทั้งสองจึงอยู่คนละขั้นของการแบ่งพลังงาน ถ้าจะเปรียบเทียบ ต้องใช้ค่าในขั้นเดียวกัน เช่น ME ของสุกรกับ AMEn ของไก่ และต้องคำนึงถึงวิธีทดลองที่ต่างกันด้วย (ตัวเลขในข้อนี้เป็นตัวเลขสมมุติสำหรับฝึก)</details>
+</div></section>
+
+<section id="quiz"><div class="card">
+<h2>แบบทดสอบท้ายบท (15 ข้อ)</h2>
+<div id="quizBox"><p class="muted">แบบทดสอบต้องใช้ JavaScript หากไม่แสดง ให้เปิดไฟล์ด้วย Chrome หรือ Edge</p></div>
+<button type="button" class="primary" id="qCheck">ตรวจคำตอบ</button>
+<button type="button" class="secondary" id="qReset">เริ่มใหม่</button>
+<div id="qResult" class="out" style="display:none"></div>
+</div></section>
+
+<section id="ref"><div class="card">
+<h2>เอกสารอ้างอิง</h2>
+<ul>
+<li>National Research Council. 2012. <em>Nutrient Requirements of Swine</em>, 11th rev. ed. <a href="https://www.nationalacademies.org/publications/13298" target="_blank">National Academies Press</a></li>
+<li>National Research Council. 1994. <em>Nutrient Requirements of Poultry</em>, 9th rev. ed. <a href="https://nap.nationalacademies.org/catalog/2114/nutrient-requirements-of-poultry-ninth-revised-edition-1994" target="_blank">National Academies Press</a></li>
+<li>Noblet, J. Net energy evaluation of feeds and determination of net energy requirements for pigs. <a href="https://hal.inrae.fr/hal-02664527/document" target="_blank">HAL INRAE</a></li>
+<li>Velayudhan, D.E. et al. Feed energy evaluation for growing pigs. <em>Asian-Australas. J. Anim. Sci.</em> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4093404/" target="_blank">PMC</a></li>
+<li>Hill, F.W. and Anderson, D.L. 1958. Comparison of metabolizable energy and productive energy determinations with growing chicks. <em>J. Nutr.</em> 64:587–603.</li>
+<li>Sibbald, I.R. 1976. A bioassay for true metabolizable energy in feedingstuffs. <em>Poult. Sci.</em> 55:303–308.</li>
+</ul>
+<p class="muted">ตัวเลขในตัวอย่างและแบบฝึกหัดเป็นตัวเลขสำหรับฝึกคำนวณ ไม่ใช่ค่ามาตรฐานของวัตถุดิบ การประกอบสูตรอาหารจริงควรใช้ค่าจากฐานข้อมูลและคู่มือสายพันธุ์ที่ระบุชื่อและปีชัดเจน</p>
+</div></section>
+</main>
+
+<script>
+function $(id){return document.getElementById(id);}
+function v(id){var x=parseFloat($(id).value);return isNaN(x)?0:x;}
+function f(n,d){if(d===undefined){d=1;}var s=n.toFixed(d).split(".");s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return s.join(".");}
+function show(id,html,bad){var o=$(id);o.className="out"+(bad?" bad":"");o.innerHTML=html;}
+
+$("pBtn").onclick=function(){
+  var ge=v("pGE"),fe=v("pFE"),ue=v("pUE"),ch=v("pCH"),k=v("pK")/100;
+  var de=ge-fe,me=de-ue-ch,ne=me*k,hi=me-ne;
+  if(ge<=0||de<0||me<0||k<=0||k>1){show("pOut","ข้อมูลไม่สมเหตุสมผล: พลังงานที่สูญเสียต้องไม่เกิน GE และ k ต้องอยู่ระหว่าง 1 ถึง 100%",true);return;}
+  var rows=[["GE",ge,"#17324d"],["DE",de,"#2563eb"],["ME",me,"#0f766e"],["NE",ne,"#16794a"]],h="",i;
+  for(i=0;i<rows.length;i++){h+='<div class="barrow">'+rows[i][0]+" = "+f(rows[i][1])+" kcal/kg ("+f(rows[i][1]/ge*100,0)+'% ของ GE)<div class="bar" style="width:'+(rows[i][1]/ge*100)+'%;background:'+rows[i][2]+'"></div></div>';}
+  h+="HI = "+f(hi)+" kcal/kg • ME/DE = "+f(me/de*100)+"%<br><span class='muted'>ลองลด k เหลือ 70% เพื่อจำลองอาหารที่มีโปรตีนหรือใยอาหารสูง</span>";
+  show("pOut",h);
+};
+$("bBtn").onclick=function(){
+  var fd=v("bF"),ge=v("bGE"),ex=v("bE"),exge=v("bEGE"),ni=v("bNi"),no=v("bNo"),en=v("bEnd");
+  if(fd<=0){show("bOut","ปริมาณอาหารที่กินต้องมากกว่า 0",true);return;}
+  var gin=fd*ge,gex=ex*exge,ame=(gin-gex)/fd,nr=ni-no,cor=8.22*nr/fd,amen=ame-cor;
+  var h="พลังงานที่กิน = "+f(gin)+" kcal • พลังงานในสิ่งขับถ่าย = "+f(gex)+" kcal<br><strong>AME = "+f(ame)+" kcal/kg</strong><br>N สะสม = "+f(nr)+" g → ค่าปรับ = "+f(cor)+" kcal/kg<br><strong>AMEn = "+f(amen)+" kcal/kg</strong>";
+  if(en>0){h+="<br><strong>TME = "+f((gin-gex+en)/fd)+" kcal/kg</strong> (บวกพลังงานที่สูญเสียจากภายในร่างกายกลับ)";}
+  if(nr<0){h+="<br><span class='muted'>สมดุลไนโตรเจนเป็นลบ AMEn จึงสูงกว่า AME</span>";}
+  show("bOut",h);
+};
+$("mBtn").onclick=function(){
+  var t=$("mType").value,bw=v("mBW"),me,txt;
+  if(bw<=0){show("mOut","กรุณาใส่น้ำหนักตัวที่มากกว่า 0",true);return;}
+  if(t==="g"){me=197*Math.pow(bw,0.6);txt="197 × "+bw+"^0.60 = 197 × "+f(Math.pow(bw,0.6),2);}
+  else if(t==="s"){me=100*Math.pow(bw,0.75);txt="100 × "+bw+"^0.75 = 100 × "+f(Math.pow(bw,0.75),2);}
+  else{me=110*Math.pow(bw,0.75);txt="110 × "+bw+"^0.75 = 110 × "+f(Math.pow(bw,0.75),2);}
+  show("mOut",txt+" = <strong>"+f(me,0)+" kcal ME/day</strong><br><span class='muted'>เป็นเฉพาะความต้องการเพื่อการดำรงชีพ ยังไม่รวมพลังงานสำหรับการเจริญเติบโต การตั้งท้อง หรือการสร้างน้ำนม</span>");
+};
+$("hBtn").onclick=function(){
+  var w=v("hW"),t=v("hT"),dw=v("hDW"),ee=v("hEE"),dme=v("hME");
+  if(w<=0||dme<=0){show("hOut","กรุณาใส่น้ำหนักตัวและค่า ME ของอาหารให้มากกว่า 0",true);return;}
+  var mb=Math.pow(w,0.75),m=mb*(173-1.95*t),g=5.5*dw,e=2.07*ee,tot=m+g+e;
+  show("hOut","ส่วนดำรงชีพ = "+f(mb,3)+" × (173 − 1.95 × "+t+") = "+f(m)+"<br>ส่วนการเปลี่ยนแปลงน้ำหนัก = "+f(g)+" • ส่วนการสร้างไข่ = "+f(e)+"<br><strong>รวม ME = "+f(tot)+" kcal/ตัว/วัน</strong><br><strong>อาหารที่ต้องกิน ≈ "+f(tot/dme*1000)+" g/ตัว/วัน</strong>");
+};
+
+var Q=[
+{q:"ลำดับการแบ่งพลังงานในสุกรข้อใดถูกต้อง",o:["GE → DE → ME → NE","GE → ME → DE → NE","DE → GE → ME → NE","NE → ME → DE → GE"],a:0,e:"หักพลังงานในมูลได้ DE หักปัสสาวะและก๊าซได้ ME แล้วหัก HI ได้ NE"},
+{q:"ในวัตถุดิบที่มีใยอาหารสูง การสูญเสียพลังงานทางใดมากและผันแปรที่สุด",o:["ปัสสาวะ","มูล","ก๊าซมีเทน","เหงื่อ"],a:1,e:"การสูญเสียทางมูลเป็นตัวกำหนดหลักของค่า DE"},
+{q:"ทำไม ME ของอาหารสุกรทั่วไปจึงใกล้เคียง DE มาก",o:["เพราะสุกรไม่ขับปัสสาวะ","เพราะ HI มีค่าเป็นศูนย์","เพราะการสูญเสียทางปัสสาวะและก๊าซน้อยเมื่อเทียบกับทางมูล","เพราะ ME วัดด้วยบอมบ์แคลอรีมิเตอร์"],a:2,e:"ME มักเป็นประมาณ 96% ของ DE แต่ UE จะเพิ่มขึ้นเมื่อมีโปรตีนส่วนเกิน"},
+{q:"ME จากสารอาหารใดเปลี่ยนเป็น NE ได้อย่างมีประสิทธิภาพสูงที่สุดในสุกร",o:["โปรตีน","ใยอาหาร","ไขมัน","ทุกชนิดเท่ากัน"],a:2,e:"k ของไขมันประมาณ 90% แป้งประมาณ 82% โปรตีนและใยอาหารประมาณ 60%"},
+{q:"อาหารสองสูตรมี ME เท่ากัน สูตรที่มีโปรตีนและใยอาหารสูงกว่าจะมี NE เป็นอย่างไร",o:["สูงกว่า","ต่ำกว่า","เท่ากัน","ประเมินไม่ได้"],a:1,e:"โปรตีนและใยอาหารให้ HI สูง จึงมี NE ต่ำกว่าเมื่อ ME เท่ากัน"},
+{q:"NE ประกอบด้วยส่วนใด",o:["NE สำหรับการดำรงชีพ + NE สำหรับการสร้างผลผลิต","DE + HI","GE − ME","ME + UE"],a:0,e:"NE = NEm + NEp"},
+{q:"เหตุผลหลักที่สัตว์ปีกใช้ระบบ AME แทน DE คือข้อใด",o:["สัตว์ปีกไม่มีลำไส้ใหญ่","มูลและปัสสาวะออกมารวมกันทางโคลเอกา","สัตว์ปีกไม่สูญเสียพลังงานทางมูล","AME ไม่ต้องวัด GE"],a:1,e:"การแยกเก็บมูลออกจากปัสสาวะในสัตว์ปีกทำได้ยาก จึงวัดพลังงานจากสิ่งขับถ่ายรวม"},
+{q:"ค่า 8.22 kcal ในการคำนวณ AMEn หมายถึงข้อใด",o:["พลังงานในกรดยูริกต่อไนโตรเจนที่สะสม 1 g","พลังงานต่อโปรตีน 1 g","HI ต่ออาหาร 1 g","พลังงานในมีเทนต่อ 1 L"],a:0,e:"ใช้ปรับค่าให้เทียบที่สมดุลไนโตรเจนเป็นศูนย์ (Hill และ Anderson 1958)"},
+{q:"ไก่กินอาหาร 0.4 kg (GE 4,000 kcal/kg) พลังงานในสิ่งขับถ่ายรวม 400 kcal ค่า AME เท่ากับเท่าใด",o:["1,200 kcal/kg","2,500 kcal/kg","3,000 kcal/kg","4,000 kcal/kg"],a:2,e:"(1,600 − 400) ÷ 0.4 = 3,000 kcal/kg"},
+{q:"ไก่ที่กำลังเจริญเติบโตและสะสมไนโตรเจนเป็นบวก จะมีค่า AMEn เทียบกับ AME อย่างไร",o:["ต่ำกว่า AME","สูงกว่า AME","เท่ากับ AME","เท่ากับ GE"],a:0,e:"ค่าปรับเป็นบวกและถูกหักออก AMEn จึงต่ำกว่า"},
+{q:"ข้อใดอธิบาย TME ได้ถูกต้อง",o:["หัก HI ออกแล้ว","ไม่ต้องเก็บสิ่งขับถ่าย","ปรับแก้พลังงานที่ร่างกายขับออกมาเอง จึงมักสูงกว่า AME","ใช้ได้เฉพาะในสุกร"],a:2,e:"วิธีของ Sibbald วัดพลังงานที่สูญเสียจากภายในร่างกายจากไก่ที่อดอาหาร แล้วบวกกลับ"},
+{q:"เปรียบเทียบ NE ของสุกรกับ AMEn ของไก่โดยตรงได้หรือไม่",o:["ได้ เพราะหน่วยเหมือนกัน","ไม่ได้ เพราะเป็นค่าคนละขั้นของการแบ่งพลังงานและวัดด้วยวิธีต่างกัน","ได้ ถ้า GE เท่ากัน","ได้เฉพาะในข้าวโพด"],a:1,e:"NE หัก HI แล้ว แต่ AMEn ยังไม่ได้หัก"},
+{q:"ตาม NRC (2012) MEm ของสุกรขุนหนัก 50 kg มีค่าประมาณเท่าใด",o:["985 kcal/day","2,060 kcal/day","5,318 kcal/day","9,850 kcal/day"],a:1,e:"197 × 50^0.60 = 197 × 10.46 ≈ 2,060 (ตัวเลือก 9,850 เป็นการคูณด้วยน้ำหนักตัวโดยตรง ซึ่งผิด)"},
+{q:"ตามสมการ NRC (1994) ถ้าโรงเรือนไก่ไข่ร้อนขึ้นจาก 22 เป็น 30°C จะเกิดอะไรขึ้น",o:["ความต้องการเพื่อดำรงชีพเพิ่มขึ้น","มวลไข่เพิ่มขึ้นแน่นอน","สมการไม่ขึ้นกับอุณหภูมิ","ความต้องการเพื่อดำรงชีพลดลง ไก่จึงกินอาหารน้อยลง"],a:3,e:"พจน์ (173 − 1.95T) ลดลงเมื่อ T สูงขึ้น จึงต้องเพิ่มความเข้มข้นของสารอาหารในอาหาร"},
+{q:"เมื่อเพิ่มความเข้มข้นพลังงานในอาหาร ควรปรับกรดอะมิโนอย่างไร",o:["เพิ่มกรดอะมิโนให้สัดส่วนต่อพลังงาน (g/Mcal) คงเดิม","ลดกรดอะมิโนลง","ไม่ต้องปรับ","ตัดกรดอะมิโนสังเคราะห์ออก"],a:0,e:"สัตว์จะกินอาหารน้อยลง จึงต้องเพิ่มความเข้มข้นของกรดอะมิโนเพื่อให้ได้รับเท่าเดิม"}
+];
+function renderQuiz(){
+  var box=$("quizBox"),i,j,d,p,lab,inp,fb;
+  box.innerHTML="";
+  for(i=0;i<Q.length;i++){
+    d=document.createElement("div");d.className="q";
+    p=document.createElement("p");p.textContent=(i+1)+". "+Q[i].q;d.appendChild(p);
+    for(j=0;j<Q[i].o.length;j++){
+      lab=document.createElement("label");lab.className="opt";lab.id="o"+i+"_"+j;
+      inp=document.createElement("input");inp.type="radio";inp.name="q"+i;inp.value=j;
+      lab.appendChild(inp);lab.appendChild(document.createTextNode(" "+Q[i].o[j]));d.appendChild(lab);
+    }
+    fb=document.createElement("div");fb.className="fb";fb.id="fb"+i;d.appendChild(fb);
+    box.appendChild(d);
+  }
+  $("qResult").style.display="none";
+}
+$("qCheck").onclick=function(){
+  var s=0,i,j,sel,ins,ok,fb,miss=0;
+  for(i=0;i<Q.length;i++){
+    sel=-1;ins=document.getElementsByName("q"+i);
+    for(j=0;j<ins.length;j++){if(ins[j].checked){sel=j;}ins[j].disabled=true;}
+    $("o"+i+"_"+Q[i].a).className="opt right";
+    ok=(sel===Q[i].a);
+    if(sel>-1&&!ok){$("o"+i+"_"+sel).className="opt wrong";}
+    if(sel===-1){miss++;}
+    if(ok){s++;}
+    fb=$("fb"+i);fb.style.display="block";
+    fb.style.background=ok?"#eaf7ef":"#fff0ee";
+    fb.textContent=(ok?"ถูกต้อง • ":(sel===-1?"ยังไม่ได้ตอบ • ":"ยังไม่ถูก • "))+Q[i].e;
+  }
+  var r=$("qResult");r.style.display="block";
+  r.innerHTML="<strong>คะแนน "+s+" / "+Q.length+"</strong> ("+Math.round(s/Q.length*100)+"%)"+(miss?" • ไม่ได้ตอบ "+miss+" ข้อ":"")+"<br>"+(s>=12?"เข้าใจดีมาก":(s>=9?"เข้าใจส่วนใหญ่แล้ว ทบทวนข้อที่ผิดอีกครั้ง":"ควรทบทวนหัวข้อ 2–5 แล้วลองทำใหม่"));
+  r.scrollIntoView();
+};
+$("qReset").onclick=renderQuiz;
+renderQuiz();
+$("jsWarn").style.display="none";
+</script>
+</body>
+</html>

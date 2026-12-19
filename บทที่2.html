@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทที่ 2 โภชนะกลุ่มพลังงานและคาร์โบไฮเดรตในสุกร</title>
+<style>
+body{margin:0;background:#f3f7fc;color:#17212b;font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.7}
+header{background:#17324d;color:#fff;padding:16px 20px}
+header h1{margin:0;font-size:1.4em}
+#score{font-size:.92em;color:#cfe0f0}
+nav{background:#fff;border-bottom:1px solid #d6e0eb;padding:6px 10px;position:sticky;top:0;z-index:5;overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;margin:3px;padding:6px 12px;border-radius:8px;background:#eaf1fb;color:#17324d;text-decoration:none;font-weight:bold;font-size:.92em}
+nav a:hover{background:#17324d;color:#fff}
+main{max-width:980px;margin:0 auto;padding:16px 12px 40px}
+section{scroll-margin-top:70px}
+.card{background:#fff;border:1px solid #d6e0eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+h2{color:#17324d;margin:0 0 10px;font-size:1.35em}
+h3{color:#17324d;margin:6px 0 10px;font-size:1.1em}
+.key{border-left:5px solid #0f766e;background:#ecfdf9;padding:10px 14px;border-radius:8px;margin:10px 0}
+.warn{border-left:5px solid #d97706;background:#fff7df;padding:10px 14px;border-radius:8px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tile{border:1px solid #d6e0eb;border-radius:10px;padding:10px 12px;background:#fafcff}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{border:1px solid #d6e0eb;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eaf1fb;color:#17324d}
+details{border:1px solid #d6e0eb;border-radius:10px;padding:8px 14px;margin:8px 0;background:#fafcff}
+summary{cursor:pointer;font-weight:bold;color:#17324d}
+button{border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;margin:3px 4px 3px 0}
+.primary{background:#2563eb;color:#fff;font-weight:bold}
+.secondary{background:#dfe9f4;color:#17324d;font-weight:bold}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d6e0eb;color:#17212b;margin:5px 0}
+.choice:hover{background:#f2f7ff}
+.choice.right{background:#eaf7ef;border-color:#16794a}
+.choice.wrong{background:#fff0ee;border-color:#b42318}
+.fb{margin-top:8px;padding:10px 12px;border-radius:8px}
+.good{background:#eaf7ef;color:#105b38}
+.bad{background:#fff0ee;color:#8d1d16}
+.note{background:#fff7df;color:#6a4b00}
+.hide{display:none}
+.good-t{color:#16794a}
+.bad-t{color:#b42318}
+.q{border-top:1px dashed #d6e0eb;padding-top:10px;margin-top:10px}
+.qt{font-weight:bold;margin:0 0 6px}
+.muted{color:#526173;font-size:.92em}
+.meter{height:18px;background:#e5edf5;border-radius:99px;overflow:hidden;margin:8px 0}
+.meter span{display:block;height:100%;width:0;background:#0f766e}
+select,input[type=number],input[type=search],textarea{font:inherit;padding:6px 8px;border:1px solid #d6e0eb;border-radius:8px;background:#fff}
+textarea{width:100%;min-height:80px;box-sizing:border-box}
+label{display:inline-block;margin:4px 12px 4px 0}
+.box{display:inline-block;background:#17324d;color:#fff;border-radius:8px;padding:4px 12px;font-weight:bold;margin:3px 2px}
+.loss{display:inline-block;color:#b42318;font-size:.88em;margin:3px 2px}
+.barrow{margin:8px 0}
+.bar{height:20px;border-radius:6px}
+.term{padding:6px 0;border-bottom:1px solid #eef2f7}
+#jsWarn{background:#fff7df;border:2px solid #d97706;color:#6a4b00;padding:12px 16px;margin:12px;border-radius:10px}
+#errBox{display:none;background:#fff0ee;border:2px solid #b42318;color:#8d1d16;padding:12px 16px;margin:12px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="errBox"></div>
+<script>
+window.onerror = function (msg, src, line) {
+  var d = document.getElementById("errBox");
+  if (d) {
+    d.style.display = "block";
+    d.textContent = "พบข้อผิดพลาดของสคริปต์: " + msg + " (บรรทัด " + line + ") กรุณาแคปหน้าจอนี้ส่งให้ผู้จัดทำ";
+  }
+};
+</script>
+
+<header>
+  <h1>บทที่ 2 โภชนะกลุ่มพลังงานและคาร์โบไฮเดรตในสุกร</h1>
+  <div id="score">บทเรียนอินเทอร์แอกทีฟ</div>
+</header>
+
+<nav>
+  <a href="#home">เริ่มต้นบทเรียน</a>
+  <a href="#s21">2.1 พลังงานในสุกร</a>
+  <a href="#s22">2.2 ประเภทคาร์โบไฮเดรต</a>
+  <a href="#s23">2.3 การย่อยและเมตาบอลิซึม</a>
+  <a href="#s24">2.4 ใยอาหาร</a>
+  <a href="#s25">2.5 การประเมินพลังงาน</a>
+  <a href="#sum">สรุปและคำศัพท์</a>
+  <a href="#ex">แบบฝึกหัดท้ายบท</a>
+</nav>
+
+<div id="jsWarn">
+  <strong>ถ้าคุณเห็นกล่องสีเหลืองนี้</strong> แสดงว่ากิจกรรมโต้ตอบ เช่น ปุ่มตอบคำถามและเครื่องคำนวณ ยังไม่ทำงาน แต่ยังอ่านเนื้อหาได้ตามปกติ<br>
+  วิธีแก้: ดาวน์โหลดไฟล์ลงคอมพิวเตอร์ แล้วเปิดด้วย Google Chrome หรือ Microsoft Edge (อย่าเปิดผ่าน LINE, อีเมล หรือหน้าดูตัวอย่างของ Google Drive)
+</div>
+
+<main>
+
+<!-- ========== เริ่มต้น ========== -->
+<section id="home">
+  <div class="card">
+    <h2>ยินดีต้อนรับสู่บทเรียน</h2>
+    <p>บทเรียนนี้ครอบคลุมความหมายของพลังงาน ประเภทของคาร์โบไฮเดรต การย่อยและเมตาบอลิซึม บทบาทของใยอาหาร และระบบการประเมินค่าพลังงานในอาหารสุกร</p>
+    <h3>วัตถุประสงค์การเรียนรู้</h3>
+    <ol>
+      <li>อธิบายความหมายของพลังงานและปัจจัยที่มีผลต่อปริมาณการกินอาหารของสุกร</li>
+      <li>จำแนกคาร์โบไฮเดรตที่ย่อยได้ด้วยเอนไซม์ ใยอาหาร และสารที่ไม่ใช่คาร์โบไฮเดรต</li>
+      <li>อธิบายลำดับการย่อยแป้งและการเปลี่ยนกลูโคสเป็น ATP</li>
+      <li>อธิบายการหมักใยอาหารในลำไส้ใหญ่และประโยชน์ของกรดไขมันสายสั้น</li>
+      <li>คำนวณและแปลผลค่า GE, DE, ME และ NE</li>
+    </ol>
+    <h3>วิธีใช้บทเรียน</h3>
+    <ul>
+      <li>เลื่อนลงเพื่ออ่านตามลำดับ หรือกดเมนูด้านบนเพื่อไปยังหัวข้อที่ต้องการ</li>
+      <li>กดหัวข้อที่มีลูกศร ▶ เพื่อเปิดดูรายละเอียด</li>
+      <li>ท้ายแต่ละหัวข้อมี <strong>จุดตรวจสอบความเข้าใจ</strong> และคะแนนจะแสดงที่แถบด้านบน</li>
+      <li>ตัวเลขในตัวจำลองและเครื่องคำนวณเป็นตัวเลขสมมุติเพื่ออธิบายแนวคิด</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== 2.1 ========== -->
+<section id="s21">
+  <div class="card">
+    <h2>2.1 บทนำและความสำคัญของพลังงานในสุกร</h2>
+    <div class="key"><strong>แนวคิดหลัก:</strong> พลังงานไม่ใช่สารอาหารที่มีสูตรโมเลกุลเฉพาะ แต่เป็นความสามารถของสารอาหารที่จะให้พลังงานเมื่อถูกย่อย ดูดซึม และเผาผลาญ</div>
+    <h3>แหล่งพลังงานในอาหาร (กดเพื่อดูรายละเอียด)</h3>
+    <details><summary>คาร์โบไฮเดรต</summary>เป็นแหล่งพลังงานหลักของอาหารสุกร โดยเฉพาะแป้งจากธัญพืช เช่น ข้าวโพดและข้าว</details>
+    <details><summary>ไขมัน</summary>ให้พลังงานต่อหน่วยน้ำหนักสูงกว่าคาร์โบไฮเดรตและโปรตีนประมาณ 2.25 เท่า จึงใช้เพิ่มความหนาแน่นพลังงานของอาหาร</details>
+    <details><summary>โปรตีน</summary>ให้พลังงานได้ แต่มีบทบาทหลักในการสร้างและซ่อมแซมเนื้อเยื่อ การใช้โปรตีนเป็นแหล่งพลังงานหลักจึงไม่คุ้มค่า และเพิ่มการขับไนโตรเจนออกจากร่างกาย</details>
+    <h3>สุกรใช้พลังงานทำอะไร</h3>
+    <div class="grid">
+      <div class="tile"><strong>การดำรงชีพ</strong><br>การหายใจ การไหลเวียนเลือด การรักษาอุณหภูมิร่างกาย</div>
+      <div class="tile"><strong>การเคลื่อนไหว</strong><br>การยืน การเดิน และกิจกรรมต่าง ๆ</div>
+      <div class="tile"><strong>การเจริญเติบโต</strong><br>การสร้างกล้ามเนื้อและเนื้อเยื่อไขมัน</div>
+      <div class="tile"><strong>การตั้งท้อง</strong><br>การเจริญของลูกในท้องและเนื้อเยื่อที่เกี่ยวข้อง</div>
+      <div class="tile"><strong>การสร้างน้ำนม</strong><br>ช่วงเลี้ยงลูกเป็นช่วงที่แม่สุกรต้องการพลังงานสูง</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>ตัวจำลอง: ความหนาแน่นพลังงานกับปริมาณการกินอาหาร</h3>
+    <p class="muted">สมมุติว่าสุกรต้องการพลังงาน 8,000 kcal ME ต่อวัน และในสภาวะปกติกินอาหารได้สูงสุดประมาณ 3.2 กก. ต่อวัน (ตัวเลขสมมุติ)</p>
+    <p><strong>ความหนาแน่นพลังงานของอาหาร: <span id="densVal">3,200</span> kcal ME/กก.</strong></p>
+    <input type="range" id="density" min="2400" max="3600" step="100" value="3200" style="width:100%">
+    <p><label><input type="checkbox" id="heat"> สภาวะอากาศร้อนหรือสุกรสุขภาพไม่ดี (กินได้สูงสุดลดลงเหลือ 2.6 กก./วัน)</label></p>
+    <table>
+      <tr><th>ปริมาณอาหารที่ต้องกินเพื่อให้ได้พลังงานครบ</th><td id="simNeed">-</td></tr>
+      <tr><th>ปริมาณอาหารที่กินได้จริง</th><td id="simIntake">-</td></tr>
+      <tr><th>พลังงานที่ได้รับ (ร้อยละของความต้องการ)</th><td id="simEnergy">-</td></tr>
+    </table>
+    <div class="meter"><span id="simBar"></span></div>
+    <div id="simMsg" class="fb note">เลื่อนแถบด้านบนเพื่อทดลอง</div>
+    <div class="warn"><strong>ข้อควรจำ:</strong> สุกรมีแนวโน้มปรับปริมาณการกินตามความหนาแน่นพลังงาน แต่ชดเชยได้ไม่สมบูรณ์เสมอไป เพราะการกินอาหารยังขึ้นกับอายุ น้ำหนักตัว ระยะการผลิต อุณหภูมิ สุขภาพ ความน่ากิน และปริมาณใยอาหารหรือความฟูของอาหาร</div>
+  </div>
+  <div class="card cp" data-cp="s21"><p class="muted">กำลังโหลดจุดตรวจสอบความเข้าใจ...</p></div>
+</section>
+
+<!-- ========== 2.2 ========== -->
+<section id="s22">
+  <div class="card">
+    <h2>2.2 ประเภทและโครงสร้างของคาร์โบไฮเดรต</h2>
+    <table>
+      <tr><th>กลุ่ม</th><th>ตัวอย่าง</th><th>การใช้ประโยชน์ในสุกร</th></tr>
+      <tr><td><strong>คาร์โบไฮเดรตที่ย่อยได้ด้วยเอนไซม์</strong></td><td>น้ำตาลโมเลกุลเดี่ยว (กลูโคส ฟรุกโตส)<br>น้ำตาลโมเลกุลคู่ (ซูโครส มอลโตส แลคโตส)<br>แป้ง (อะไมโลส อะไมโลเพกทิน)</td><td>ย่อยและดูดซึมในลำไส้เล็กเป็นหลัก ใช้ประโยชน์ได้ดี</td></tr>
+      <tr><td><strong>คาร์โบไฮเดรตที่เป็นใยอาหาร</strong></td><td>เซลลูโลส เฮมิเซลลูโลส เพกทิน</td><td>สุกรไม่มีเอนไซม์ย่อยได้อย่างมีประสิทธิภาพ แต่จุลินทรีย์ในลำไส้ใหญ่หมักได้บางส่วน</td></tr>
+      <tr><td><strong>ไม่ใช่คาร์โบไฮเดรต</strong></td><td>ลิกนิน</td><td>เป็นส่วนของผนังเซลล์พืช สุกรใช้ประโยชน์ได้น้อยมาก</td></tr>
+    </table>
+    <details><summary>แลคโตสสำคัญต่อลูกสุกรอย่างไร</summary>แลคโตสเป็นน้ำตาลโมเลกุลคู่ในน้ำนม ต้องถูกย่อยด้วยเอนไซม์แลคเทสเป็นกลูโคสและกาแลคโตสก่อนดูดซึม ลูกสุกรดูดนมมีแลคเทสสูง แลคโตสจึงเป็นแหล่งพลังงานสำคัญ และนิยมใช้ในอาหารลูกสุกรหย่านมเพื่อช่วยช่วงปรับตัว</details>
+    <details><summary>อะไมโลสกับอะไมโลเพกทินต่างกันอย่างไร</summary>อะไมโลสเป็นสายกลูโคสที่ส่วนใหญ่ไม่แตกกิ่ง ส่วนอะไมโลเพกทินมีกิ่งก้านจำนวนมาก โดยทั่วไปแป้งที่มีอะไมโลสสูงจะถูกย่อยช้ากว่า เพราะโครงสร้างอัดตัวแน่นกว่า</details>
+    <details><summary>อายุของสุกรมีผลอย่างไร</summary>ลูกสุกรอายุน้อยยังมีเอนไซม์ย่อยแป้งไม่มากเท่าสุกรที่โตแล้ว แต่มีเอนไซม์ย่อยแลคโตสสูง เมื่ออายุมากขึ้น เอนไซม์ย่อยแป้งจะเพิ่มขึ้นและเอนไซม์ย่อยแลคโตสจะลดลง</details>
+  </div>
+
+  <div class="card">
+    <h3>กิจกรรม: จัดกลุ่มสารให้ถูกต้อง</h3>
+    <p class="muted">เลือกกลุ่มให้แต่ละสาร แล้วกด “ตรวจคำตอบ”</p>
+    <table>
+      <thead><tr><th>สาร</th><th>กลุ่ม</th><th>ผล</th></tr></thead>
+      <tbody id="sortBody"><tr><td colspan="3" class="muted">กำลังโหลดกิจกรรม...</td></tr></tbody>
+    </table>
+    <button type="button" class="primary" id="sortCheck">ตรวจคำตอบ</button>
+    <button type="button" class="secondary" id="sortReset">ล้างคำตอบ</button>
+    <div id="sortMsg" class="fb hide"></div>
+  </div>
+  <div class="card cp" data-cp="s22"><p class="muted">กำลังโหลดจุดตรวจสอบความเข้าใจ...</p></div>
+</section>
+
+<!-- ========== 2.3 ========== -->
+<section id="s23">
+  <div class="card">
+    <h2>2.3 การย่อยและเมตาบอลิซึมของคาร์โบไฮเดรต</h2>
+    <p>กดทีละขั้นเพื่อไล่ดูเส้นทางจาก <strong>แป้งในอาหาร</strong> ไปจนถึง <strong>ATP</strong></p>
+    <details><summary>ขั้นที่ 1: แป้งในอาหาร (ทางเดินอาหาร)</summary>แป้งจากธัญพืชประกอบด้วยอะไมโลสและอะไมโลเพกทิน ซึ่งเป็นสายของกลูโคสที่เชื่อมต่อกัน</details>
+    <details><summary>ขั้นที่ 2: ย่อยด้วยอะไมเลสจากตับอ่อน (ลำไส้เล็ก)</summary>อะไมเลสจากตับอ่อนตัดสายแป้งให้เป็นโมเลกุลเล็กลง เช่น มอลโตสและโอลิโกแซ็กคาไรด์</details>
+    <details><summary>ขั้นที่ 3: ย่อยต่อที่ผิวเซลล์ลำไส้ (เยื่อบุลำไส้เล็ก)</summary>เอนไซม์ที่ผิวเซลล์เยื่อบุลำไส้ เช่น มอลเทส ย่อยโมเลกุลเหล่านี้จนได้กลูโคส</details>
+    <details><summary>ขั้นที่ 4: ดูดซึมกลูโคส (ผนังลำไส้เล็กสู่กระแสเลือด)</summary>กลูโคสถูกดูดซึมผ่านผนังลำไส้เข้าสู่หลอดเลือดดำพอร์ทัลไปยังตับ แล้วกระจายไปยังเนื้อเยื่อต่าง ๆ</details>
+    <details><summary>ขั้นที่ 5: ไกลโคไลซิส (ไซโทซอล)</summary>กลูโคส 1 โมเลกุลถูกเปลี่ยนเป็นไพรูเวต 2 โมเลกุล ได้ ATP และ NADH จำนวนหนึ่ง</details>
+    <details><summary>ขั้นที่ 6: สร้างอะเซทิลโคเอ (ไมโทคอนเดรีย)</summary>เมื่อมีออกซิเจนเพียงพอ ไพรูเวตเข้าสู่ไมโทคอนเดรียและถูกเปลี่ยนเป็นอะเซทิลโคเอ พร้อมปล่อย CO₂</details>
+    <details><summary>ขั้นที่ 7: วัฏจักรกรดซิตริก หรือ Krebs cycle (เมทริกซ์ของไมโทคอนเดรีย)</summary>อะเซทิลโคเอถูกออกซิไดซ์ ได้ CO₂, NADH และ FADH₂ ซึ่งนำพลังงานไปใช้ในขั้นถัดไป</details>
+    <details><summary>ขั้นที่ 8: ห่วงโซ่การถ่ายทอดอิเล็กตรอน (เยื่อหุ้มชั้นในของไมโทคอนเดรีย)</summary>NADH และ FADH₂ ส่งอิเล็กตรอนให้ระบบนี้ ซึ่งใช้ O₂ และได้น้ำ ATP ส่วนใหญ่สร้างที่ขั้นนี้ เซลล์นำ ATP ไปใช้ในการหดตัวของกล้ามเนื้อ การสังเคราะห์โปรตีน และกิจกรรมอื่น</details>
+  </div>
+
+  <div class="card">
+    <h3>สถานการณ์: สุกรได้รับพลังงานเท่าใด</h3>
+    <details><summary>ได้รับน้อยกว่าความต้องการ</summary>ร่างกายดึงไกลโคเจนที่สะสมไว้มาใช้ก่อน ตามด้วยไขมันสะสม และอาจสลายโปรตีนจากเนื้อเยื่อ สุกรจึงเจริญเติบโตช้าลง หรือแม่สุกรมีน้ำหนักและสภาพร่างกายลดลง</details>
+    <details><summary>ได้รับพอดีกับความต้องการ</summary>กลูโคสถูกใช้สร้าง ATP สำหรับการดำรงชีพและการสร้างผลผลิต และมีบางส่วนเก็บเป็นไกลโคเจนในตับและกล้ามเนื้อ</details>
+    <details><summary>ได้รับเกินความต้องการ</summary>กลูโคสบางส่วนเก็บเป็นไกลโคเจนได้ แต่ความจุมีจำกัด พลังงานส่วนเกินอาจถูกเปลี่ยนเป็นไขมัน (de novo lipogenesis) และสะสมในเนื้อเยื่อไขมัน สัดส่วนที่เปลี่ยนเป็นไขมันขึ้นกับชนิดสารอาหาร พันธุกรรม และภาวะทางสรีรวิทยา ไม่ใช่ว่ากลูโคสส่วนเกินทั้งหมดจะกลายเป็นไขมันโดยตรง</details>
+  </div>
+  <div class="card cp" data-cp="s23"><p class="muted">กำลังโหลดจุดตรวจสอบความเข้าใจ...</p></div>
+</section>
+
+<!-- ========== 2.4 ========== -->
+<section id="s24">
+  <div class="card">
+    <h2>2.4 การใช้ประโยชน์จากใยอาหารในสุกร</h2>
+    <table>
+      <tr><th>ประเด็น</th><th>ลำไส้เล็ก</th><th>ลำไส้ใหญ่</th></tr>
+      <tr><td>กลไกหลัก</td><td>การย่อยด้วยเอนไซม์ของสุกร</td><td>การหมักโดยจุลินทรีย์</td></tr>
+      <tr><td>สารที่ถูกใช้</td><td>น้ำตาลและแป้ง</td><td>ใยอาหาร และแป้งที่หลุดรอดจากการย่อยในลำไส้เล็ก</td></tr>
+      <tr><td>ผลผลิตหลัก</td><td>กลูโคสและน้ำตาลโมเลกุลเดี่ยวอื่น</td><td>กรดไขมันสายสั้น (SCFAs หรือ VFAs) และก๊าซ</td></tr>
+    </table>
+    <h3>กรดไขมันสายสั้นจากการหมัก (กดเพื่อดูบทบาท)</h3>
+    <details><summary>อะซิเตต (Acetate)</summary>ผลิตได้มากที่สุดจากการหมัก ถูกดูดซึมเข้ากระแสเลือด แล้วใช้เป็นพลังงานในเนื้อเยื่อต่าง ๆ หรือใช้สังเคราะห์ไขมันได้</details>
+    <details><summary>โพรพิโอเนต (Propionate)</summary>ถูกนำไปที่ตับ และใช้เป็นสารตั้งต้นในการสร้างกลูโคสได้</details>
+    <details><summary>บิวทิเรต (Butyrate)</summary>เป็นแหล่งพลังงานสำคัญของเซลล์เยื่อบุลำไส้ใหญ่ และช่วยให้เยื่อบุลำไส้ทำงานเป็นปกติ</details>
+    <div class="key">พลังงานที่ได้จากการหมักใยอาหาร <strong>ไม่ใช่ค่าคงที่</strong> แต่ขึ้นกับชนิดและปริมาณใยอาหาร ระดับการหมัก อายุและระยะการผลิตของสุกร และความเร็วที่อาหารเคลื่อนผ่านทางเดินอาหาร</div>
+  </div>
+
+  <div class="card">
+    <h3>ตัวสำรวจ: ใยอาหารให้ผลต่างกันอย่างไร</h3>
+    <label>ระยะของสุกร<br><select id="fStage">
+      <option value="young">ลูกสุกรหย่านม</option>
+      <option value="grower">สุกรรุ่น–ขุน</option>
+      <option value="sow">แม่สุกรตั้งท้อง</option></select></label>
+    <label>ชนิดใยอาหาร<br><select id="fType">
+      <option value="ferm">หมักได้ดี (เช่น เพกทิน)</option>
+      <option value="visc">ละลายน้ำและหนืดสูง</option>
+      <option value="insol">ไม่ละลายน้ำ หมักได้น้อย (เช่น เซลลูโลส)</option></select></label>
+    <label>ระดับที่ใช้<br><select id="fLevel">
+      <option value="ok">เหมาะสม</option>
+      <option value="high">สูงเกินไป</option></select></label>
+    <label>การได้รับน้ำ<br><select id="fWater">
+      <option value="ok">เพียงพอ</option>
+      <option value="low">ไม่เพียงพอ</option></select></label>
+    <br><button type="button" class="primary" id="fiberBtn">แปลผล</button>
+    <div id="fiberOut" class="fb hide"></div>
+  </div>
+
+  <div class="card">
+    <h3>จริงหรือไม่จริง</h3>
+    <div id="mythBox"><p class="muted">กำลังโหลดกิจกรรม...</p></div>
+  </div>
+  <div class="card cp" data-cp="s24"><p class="muted">กำลังโหลดจุดตรวจสอบความเข้าใจ...</p></div>
+</section>
+
+<!-- ========== 2.5 ========== -->
+<section id="s25">
+  <div class="card">
+    <h2>2.5 การประเมินค่าพลังงานในอาหารสุกร</h2>
+    <p>
+      <span class="box">GE</span><span class="loss">− พลังงานในมูล →</span>
+      <span class="box">DE</span><span class="loss">− พลังงานในปัสสาวะและก๊าซ →</span>
+      <span class="box">ME</span><span class="loss">− ความร้อนจากการย่อยและเมตาบอลิซึม (HI) →</span>
+      <span class="box">NE</span>
+    </p>
+    <table>
+      <tr><th>ค่า</th><th>ความหมาย</th></tr>
+      <tr><td><strong>GE</strong> (Gross Energy)</td><td>พลังงานทั้งหมดที่ปลดปล่อยเมื่อเผาไหม้ตัวอย่างอาหารจนสมบูรณ์ในเครื่องบอมบ์แคลอรีมิเตอร์</td></tr>
+      <tr><td><strong>DE</strong> (Digestible Energy)</td><td>GE หักพลังงานที่สูญเสียทางมูล</td></tr>
+      <tr><td><strong>ME</strong> (Metabolizable Energy)</td><td>DE หักพลังงานที่สูญเสียทางปัสสาวะและก๊าซ ในสุกร การสูญเสียทางก๊าซมักมีน้อย</td></tr>
+      <tr><td><strong>NE</strong> (Net Energy)</td><td>ME หักความร้อนจากการย่อยและเมตาบอลิซึม (Heat increment) เหลือพลังงานสำหรับการดำรงชีพและการสร้างผลผลิต</td></tr>
+    </table>
+    <p class="muted">หน่วยที่ใช้บ่อยคือ kcal/kg และ MJ/kg โดย 1 kcal = 4.184 kJ การเลือกใช้ DE, ME หรือ NE ขึ้นกับระบบที่ใช้ในแต่ละประเทศและฐานข้อมูลวัตถุดิบ</p>
+  </div>
+
+  <div class="card">
+    <h3>เครื่องคำนวณพลังงาน (kcal/kg)</h3>
+    <label>GE<br><input type="number" id="cGE" value="4000" min="0"></label>
+    <label>พลังงานในมูล<br><input type="number" id="cFE" value="600" min="0"></label>
+    <label>พลังงานในปัสสาวะและก๊าซ<br><input type="number" id="cUE" value="150" min="0"></label>
+    <label>Heat increment (HI)<br><input type="number" id="cHI" value="800" min="0"></label>
+    <div id="calcBars"></div>
+    <div id="calcMsg" class="fb note">แก้ตัวเลขในช่องด้านบนเพื่อคำนวณ</div>
+  </div>
+
+  <div class="card">
+    <h3>กิจกรรม: จับคู่พลังงานที่สูญเสียกับขั้นตอน</h3>
+    <p>พลังงานในมูล ถูกหักออกในขั้น
+      <select id="m0"><option value="">— เลือก —</option><option>GE→DE</option><option>DE→ME</option><option>ME→NE</option></select></p>
+    <p>พลังงานในปัสสาวะและก๊าซ ถูกหักออกในขั้น
+      <select id="m1"><option value="">— เลือก —</option><option>GE→DE</option><option>DE→ME</option><option>ME→NE</option></select></p>
+    <p>ความร้อนจากการย่อยและเมตาบอลิซึม (HI) ถูกหักออกในขั้น
+      <select id="m2"><option value="">— เลือก —</option><option>GE→DE</option><option>DE→ME</option><option>ME→NE</option></select></p>
+    <button type="button" class="primary" id="matchCheck">ตรวจคำตอบ</button>
+    <div id="matchMsg" class="fb hide"></div>
+  </div>
+
+  <div class="card">
+    <h3>การแปลผล: วัตถุดิบ A กับ B</h3>
+    <table>
+      <tr><th>รายการ (kcal/kg)</th><th>วัตถุดิบ A</th><th>วัตถุดิบ B</th></tr>
+      <tr><td>GE</td><td>4,000</td><td>4,000</td></tr>
+      <tr><td>พลังงานในมูล</td><td>400</td><td>1,400</td></tr>
+    </table>
+    <p><strong>คำถาม:</strong> หากใช้ GE เป็นเกณฑ์เพียงอย่างเดียว วัตถุดิบทั้งสองดูเหมือนมีคุณค่าพลังงานเท่ากัน ข้อสรุปนี้ถูกต้องหรือไม่</p>
+    <details><summary>ดูการแปลผล</summary>
+      DE ของ A = 4,000 − 400 = <strong>3,600 kcal/kg</strong> ส่วน DE ของ B = 4,000 − 1,400 = <strong>2,600 kcal/kg</strong><br>
+      วัตถุดิบ B ถูกย่อยได้น้อยกว่ามาก ซึ่งมักพบในวัตถุดิบที่มีใยอาหารหรือลิกนินสูง GE จึงไม่สะท้อนพลังงานที่สุกรใช้ประโยชน์ได้จริง การเปรียบเทียบวัตถุดิบควรใช้ DE, ME หรือ NE ตามระบบที่ใช้ประกอบสูตรอาหาร
+    </details>
+  </div>
+  <div class="card cp" data-cp="s25"><p class="muted">กำลังโหลดจุดตรวจสอบความเข้าใจ...</p></div>
+</section>
+
+<!-- ========== สรุป ========== -->
+<section id="sum">
+  <div class="card">
+    <h2>สรุปสาระสำคัญ</h2>
+    <ul>
+      <li>พลังงานเป็นความสามารถของสารอาหารที่จะให้พลังงาน ไม่ใช่สารอาหารที่มีสูตรโมเลกุลเฉพาะ</li>
+      <li>สุกรมีแนวโน้มปรับปริมาณการกินตามความหนาแน่นพลังงาน แต่การชดเชยมีขีดจำกัดและขึ้นกับหลายปัจจัย</li>
+      <li>น้ำตาลและแป้งถูกย่อยด้วยเอนไซม์ของสุกรในลำไส้เล็กเป็นหลัก ส่วนใยอาหารต้องอาศัยการหมักในลำไส้ใหญ่</li>
+      <li>ลิกนินไม่ใช่คาร์โบไฮเดรต และสุกรใช้ประโยชน์ได้น้อยมาก</li>
+      <li>กลูโคสผ่านไกลโคไลซิส การสร้างอะเซทิลโคเอ วัฏจักรกรดซิตริก และห่วงโซ่การถ่ายทอดอิเล็กตรอน จนได้ ATP</li>
+      <li>พลังงานส่วนเกินเก็บเป็นไกลโคเจนได้จำกัด ส่วนที่เหลืออาจสะสมเป็นไขมัน</li>
+      <li>การหมักใยอาหารให้อะซิเตต โพรพิโอเนต และบิวทิเรต โดยพลังงานที่ได้แตกต่างตามชนิดใยอาหารและตัวสุกร</li>
+      <li>ลำดับการประเมินพลังงานคือ GE → DE → ME → NE โดย NE ใกล้เคียงพลังงานที่ใช้ดำรงชีพและสร้างผลผลิตมากที่สุด</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>คำศัพท์สำคัญ</h3>
+    <input type="search" id="gSearch" placeholder="พิมพ์เพื่อค้นหาคำศัพท์..." style="width:100%;box-sizing:border-box">
+    <div id="glossary">
+      <div class="term"><strong>พลังงานรวม (GE)</strong> — พลังงานทั้งหมดในอาหาร วัดด้วยเครื่องบอมบ์แคลอรีมิเตอร์</div>
+      <div class="term"><strong>พลังงานย่อยได้ (DE)</strong> — GE หักพลังงานในมูล</div>
+      <div class="term"><strong>พลังงานใช้ประโยชน์ได้ (ME)</strong> — DE หักพลังงานในปัสสาวะและก๊าซ</div>
+      <div class="term"><strong>พลังงานสุทธิ (NE)</strong> — ME หัก Heat increment</div>
+      <div class="term"><strong>Heat increment (HI)</strong> — ความร้อนที่เกิดจากการย่อย การดูดซึม และเมตาบอลิซึมของสารอาหาร</div>
+      <div class="term"><strong>ความหนาแน่นพลังงาน</strong> — ปริมาณพลังงานต่อหน่วยน้ำหนักอาหาร เช่น kcal/kg</div>
+      <div class="term"><strong>อะไมโลส</strong> — องค์ประกอบของแป้ง เป็นสายกลูโคสที่ส่วนใหญ่ไม่แตกกิ่ง</div>
+      <div class="term"><strong>อะไมโลเพกทิน</strong> — องค์ประกอบของแป้ง เป็นสายกลูโคสที่แตกกิ่ง</div>
+      <div class="term"><strong>อะไมเลส</strong> — เอนไซม์ย่อยแป้ง ในสุกรมาจากตับอ่อนเป็นหลัก</div>
+      <div class="term"><strong>แลคโตส</strong> — น้ำตาลโมเลกุลคู่ในน้ำนม ย่อยด้วยเอนไซม์แลคเทส</div>
+      <div class="term"><strong>ลิกนิน</strong> — สารในผนังเซลล์พืชที่ไม่ใช่คาร์โบไฮเดรต และสุกรใช้ประโยชน์ได้น้อยมาก</div>
+      <div class="term"><strong>ใยอาหาร</strong> — คาร์โบไฮเดรตในผนังเซลล์พืชที่สุกรย่อยด้วยเอนไซม์ของตนเองไม่ได้ เช่น เซลลูโลส เฮมิเซลลูโลส เพกทิน</div>
+      <div class="term"><strong>กรดไขมันสายสั้น (SCFAs หรือ VFAs)</strong> — อะซิเตต โพรพิโอเนต และบิวทิเรต ที่เกิดจากการหมักใยอาหาร</div>
+      <div class="term"><strong>ไกลโคไลซิส</strong> — กระบวนการในไซโทซอลที่เปลี่ยนกลูโคสเป็นไพรูเวต</div>
+      <div class="term"><strong>อะเซทิลโคเอ</strong> — สารที่ได้จากไพรูเวต แล้วเข้าสู่วัฏจักรกรดซิตริก</div>
+      <div class="term"><strong>วัฏจักรกรดซิตริก</strong> — วัฏจักรในไมโทคอนเดรียที่ออกซิไดซ์อะเซทิลโคเอ</div>
+      <div class="term"><strong>ไกลโคเจน</strong> — รูปสะสมของกลูโคสในตับและกล้ามเนื้อ เก็บได้ในปริมาณจำกัด</div>
+      <div class="term"><strong>De novo lipogenesis</strong> — การสังเคราะห์ไขมันขึ้นใหม่จากสารตั้งต้น เช่น กลูโคส</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== แบบฝึกหัด ========== -->
+<section id="ex">
+  <div class="card">
+    <h2>แบบฝึกหัดท้ายบทที่ 2</h2>
+    <p class="muted">พิมพ์คำตอบของตนเองก่อน แล้วจึงเปิดดูแนวคำตอบเพื่อเปรียบเทียบ</p>
+
+    <div class="q"><p class="qt">1. อธิบายความแตกต่างระหว่างคาร์โบไฮเดรตที่ย่อยได้ด้วยเอนไซม์ของสุกรกับใยอาหาร พร้อมยกตัวอย่างและผลต่อการใช้ประโยชน์ของสุกร</p>
+      <textarea placeholder="พิมพ์คำตอบของคุณที่นี่..."></textarea>
+      <details><summary>ดูแนวคำตอบ</summary>คาร์โบไฮเดรตที่ย่อยได้ด้วยเอนไซม์ เช่น กลูโคส ซูโครส แลคโตส และแป้ง ถูกย่อยและดูดซึมในลำไส้เล็กเป็นหลัก จึงให้พลังงานได้ดีและรวดเร็ว ส่วนใยอาหาร เช่น เซลลูโลส เฮมิเซลลูโลส และเพกทิน สุกรย่อยด้วยเอนไซม์ของตนเองไม่ได้ ต้องอาศัยการหมักของจุลินทรีย์ในลำไส้ใหญ่ จึงใช้ประโยชน์ด้านพลังงานได้จำกัดและแตกต่างตามชนิด แต่ใยอาหารมีบทบาทต่อการทำงานของทางเดินอาหาร ความอิ่ม และสมดุลจุลินทรีย์ ส่วนลิกนินไม่ใช่คาร์โบไฮเดรตและใช้ประโยชน์ได้น้อยมาก</details></div>
+
+    <div class="q"><p class="qt">2. กรดไขมันสายสั้นที่เกิดจากการหมักใยอาหารในลำไส้ใหญ่มีความสำคัญต่อสุกรอย่างไร และปัจจัยใดบ้างมีผลต่อปริมาณพลังงานที่ได้รับ</p>
+      <textarea placeholder="พิมพ์คำตอบของคุณที่นี่..."></textarea>
+      <details><summary>ดูแนวคำตอบ</summary>กรดไขมันสายสั้น ได้แก่ อะซิเตต โพรพิโอเนต และบิวทิเรต ถูกดูดซึมและใช้เป็นพลังงานเสริมได้ บิวทิเรตเป็นแหล่งพลังงานสำคัญของเซลล์เยื่อบุลำไส้ใหญ่ โพรพิโอเนตใช้สร้างกลูโคสที่ตับได้ และอะซิเตตใช้เป็นพลังงานในเนื้อเยื่อต่าง ๆ หรือใช้สังเคราะห์ไขมัน ปัจจัยที่มีผล ได้แก่ ชนิดและปริมาณใยอาหาร ความสามารถในการหมัก อายุและระยะการผลิตของสุกร และความเร็วที่อาหารเคลื่อนผ่านทางเดินอาหาร</details></div>
+
+    <div class="q"><p class="qt">3. อธิบายความแตกต่างระหว่าง GE, DE, ME และ NE พร้อมเรียงลำดับการหักพลังงานที่สูญเสียออกจากร่างกาย</p>
+      <textarea placeholder="พิมพ์คำตอบของคุณที่นี่..."></textarea>
+      <details><summary>ดูแนวคำตอบ</summary>GE คือพลังงานทั้งหมดที่วัดด้วยบอมบ์แคลอรีมิเตอร์ DE คือ GE หักพลังงานในมูล ME คือ DE หักพลังงานในปัสสาวะและก๊าซ และ NE คือ ME หักความร้อนจากการย่อยและเมตาบอลิซึม (Heat increment) ลำดับคือ GE → (หักมูล) → DE → (หักปัสสาวะและก๊าซ) → ME → (หัก HI) → NE โดย NE ใกล้เคียงพลังงานที่ใช้ดำรงชีพและสร้างผลผลิตมากที่สุด</details></div>
+
+    <div class="q"><p class="qt">4. เพราะเหตุใด GE จึงไม่เพียงพอสำหรับเปรียบเทียบคุณค่าพลังงานของวัตถุดิบอาหารสุกร</p>
+      <textarea placeholder="พิมพ์คำตอบของคุณที่นี่..."></textarea>
+      <details><summary>ดูแนวคำตอบ</summary>GE บอกเพียงพลังงานทั้งหมดจากการเผาไหม้ แต่ไม่สะท้อนว่าสุกรย่อยและใช้ประโยชน์ได้เท่าใด วัตถุดิบที่มี GE เท่ากันอาจมี DE, ME หรือ NE ต่างกันมาก เช่น วัตถุดิบที่มีใยอาหารหรือลิกนินสูงจะสูญเสียพลังงานทางมูลมาก จึงควรเปรียบเทียบด้วย DE, ME หรือ NE ตามระบบที่ใช้ประกอบสูตรอาหาร โดย NE สะท้อนความแตกต่างของ Heat increment ระหว่างวัตถุดิบได้ดีที่สุด</details></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) { e.className = cls; }
+  if (text !== undefined && text !== null) { e.textContent = text; }
+  return e;
+}
+function btn(text, cls, fn) {
+  var b = el("button", cls, text);
+  b.type = "button";
+  b.onclick = fn;
+  return b;
+}
+function fmt(n) {
+  n = Math.round(n);
+  var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return (n < 0 ? "-" : "") + s;
+}
+function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+
+/* ===== จุดตรวจสอบความเข้าใจ ===== */
+var CP = {
+  s21: [
+    { q: "ข้อใดอธิบายพลังงานในโภชนศาสตร์สุกรได้ถูกต้องที่สุด",
+      o: ["เป็นสารอาหารที่มีสูตรโมเลกุลเฉพาะ", "เป็นความสามารถของสารอาหารที่จะให้พลังงานเมื่อถูกย่อยและเผาผลาญ", "พบเฉพาะในไขมัน", "เป็นแร่ธาตุชนิดหนึ่ง"],
+      a: 1, w: "พลังงานได้จากการย่อยและเผาผลาญคาร์โบไฮเดรต ไขมัน และโปรตีน ไม่ใช่สารที่มีสูตรโมเลกุลเฉพาะ" },
+    { q: "หากเพิ่มความหนาแน่นพลังงานของอาหารโดยปัจจัยอื่นคงที่ สุกรมีแนวโน้มเป็นอย่างไร",
+      o: ["กินอาหาร (กก.) ลดลง แต่การปรับตัวอาจไม่สมบูรณ์", "กินอาหารเพิ่มขึ้นเสมอ", "กินเท่าเดิมทุกกรณี", "หยุดกินอาหาร"],
+      a: 0, w: "สุกรมีแนวโน้มกินน้อยลงเมื่ออาหารมีพลังงานสูง แต่เป็นแนวโน้ม ไม่ใช่กฎตายตัว" },
+    { q: "ในอากาศร้อน สุกรที่ได้รับอาหารพลังงานต่ำเสี่ยงได้รับพลังงานไม่พอ เพราะเหตุใด",
+      o: ["อากาศร้อนทำให้ GE ของอาหารลดลง", "การกินอาหารถูกจำกัด จึงชดเชยด้วยการกินเพิ่มได้ไม่เต็มที่", "สุกรไม่ต้องการพลังงานในอากาศร้อน", "อากาศร้อนเปลี่ยนแป้งเป็นลิกนิน"],
+      a: 1, w: "อากาศร้อนทำให้สุกรกินอาหารลดลง จึงกินอาหารพลังงานต่ำเพิ่มจนได้พลังงานครบไม่ได้" }
+  ],
+  s22: [
+    { q: "แลคโตสจัดอยู่ในกลุ่มใด",
+      o: ["น้ำตาลโมเลกุลเดี่ยว", "น้ำตาลโมเลกุลคู่", "ใยอาหาร", "ไม่ใช่คาร์โบไฮเดรต"],
+      a: 1, w: "แลคโตสเป็นน้ำตาลโมเลกุลคู่ในน้ำนม ประกอบด้วยกลูโคสและกาแลคโตส" },
+    { q: "ข้อใดกล่าวถึงลิกนินได้ถูกต้อง",
+      o: ["เป็นแป้งชนิดหนึ่ง", "เป็นใยอาหารที่หมักได้ดีที่สุด", "อยู่ในผนังเซลล์พืช แต่ไม่ใช่คาร์โบไฮเดรตและใช้ประโยชน์ได้น้อยมาก", "เป็นน้ำตาลในน้ำนม"],
+      a: 2, w: "ลิกนินเป็นสารประกอบของผนังเซลล์พืช ไม่ใช่คาร์โบไฮเดรต" },
+    { q: "แป้งต่างจากเซลลูโลสในด้านการใช้ประโยชน์ของสุกรอย่างไร",
+      o: ["ทั้งสองถูกย่อยด้วยอะไมเลสเหมือนกัน", "แป้งย่อยด้วยเอนไซม์ของสุกรในลำไส้เล็ก ส่วนเซลลูโลสต้องอาศัยการหมักและใช้ประโยชน์ได้จำกัด", "เซลลูโลสย่อยได้ดีกว่าแป้ง", "ทั้งสองไม่ให้พลังงานเลย"],
+      a: 1, w: "สุกรไม่มีเอนไซม์ย่อยพันธะของเซลลูโลส จึงต้องอาศัยจุลินทรีย์ในลำไส้ใหญ่" }
+  ],
+  s23: [
+    { q: "ไกลโคไลซิสเกิดขึ้นที่ใดในเซลล์",
+      o: ["ไซโทซอล", "นิวเคลียส", "เมทริกซ์ของไมโทคอนเดรีย", "ผนังเซลล์"],
+      a: 0, w: "ไกลโคไลซิสเกิดในไซโทซอล และเปลี่ยนกลูโคสเป็นไพรูเวต" },
+    { q: "สารใดเข้าสู่วัฏจักรกรดซิตริกโดยตรง",
+      o: ["กลูโคส", "อะเซทิลโคเอ", "แลคโตส", "บิวทิเรต"],
+      a: 1, w: "ไพรูเวตถูกเปลี่ยนเป็นอะเซทิลโคเอในไมโทคอนเดรีย แล้วเข้าสู่วัฏจักรกรดซิตริก" },
+    { q: "เมื่อสุกรได้รับพลังงานเกินความต้องการ ข้อใดถูกต้องที่สุด",
+      o: ["กลูโคสทั้งหมดถูกขับออกทางมูล", "เก็บเป็นไกลโคเจนได้ไม่จำกัด", "เก็บเป็นไกลโคเจนได้จำกัด ส่วนเกินอาจสะสมเป็นไขมัน", "กลูโคสทั้งหมดเปลี่ยนเป็นโปรตีน"],
+      a: 2, w: "ตับและกล้ามเนื้อเก็บไกลโคเจนได้จำกัด พลังงานส่วนเกินอาจสะสมเป็นไขมัน" }
+  ],
+  s24: [
+    { q: "ข้อใดเป็นกรดไขมันสายสั้นหลักจากการหมักใยอาหาร",
+      o: ["อะซิเตต โพรพิโอเนต บิวทิเรต", "ไลซีน เมไทโอนีน ทรีโอนีน", "อะไมโลส อะไมโลเพกทิน กลูโคส", "แคลเซียม ฟอสฟอรัส โซเดียม"],
+      a: 0, w: "การหมักใยอาหารให้อะซิเตต โพรพิโอเนต และบิวทิเรตเป็นหลัก" },
+    { q: "กรดไขมันสายสั้นชนิดใดเป็นแหล่งพลังงานสำคัญของเซลล์เยื่อบุลำไส้ใหญ่",
+      o: ["อะซิเตต", "โพรพิโอเนต", "บิวทิเรต", "แลคเตต"],
+      a: 2, w: "บิวทิเรตเป็นแหล่งพลังงานหลักของเซลล์เยื่อบุลำไส้ใหญ่" },
+    { q: "หากใช้ใยอาหารที่ละลายน้ำและหนืดสูงในระดับสูงกับลูกสุกรหย่านม อาจเกิดผลใด",
+      o: ["การย่อยได้ของสารอาหารและการกินอาหารอาจลดลง", "ได้พลังงานจากการหมักเพิ่มเป็นสองเท่าเสมอ", "ไม่มีผลใด ๆ", "ลูกสุกรย่อยใยอาหารด้วยเอนไซม์ของตนเองได้ดีขึ้น"],
+      a: 0, w: "ใยอาหารหนืดสูงทำให้อาหารในลำไส้หนืดขึ้น จึงอาจลดการย่อยและดูดซึม และลูกสุกรยังหมักใยอาหารได้จำกัด" }
+  ],
+  s25: [
+    { q: "ME คำนวณจาก DE โดยหักพลังงานส่วนใด",
+      o: ["พลังงานในมูล", "พลังงานในปัสสาวะและก๊าซ", "Heat increment", "พลังงานในน้ำนม"],
+      a: 1, w: "ME = DE − (พลังงานในปัสสาวะ + พลังงานในก๊าซ)" },
+    { q: "อาหารมี GE 3,900 kcal/kg พลังงานในมูล 600 และพลังงานในปัสสาวะรวมก๊าซ 150 kcal/kg ค่า ME เท่ากับเท่าใด",
+      o: ["3,300 kcal/kg", "3,150 kcal/kg", "3,750 kcal/kg", "2,550 kcal/kg"],
+      a: 1, w: "DE = 3,900 − 600 = 3,300 และ ME = 3,300 − 150 = 3,150 kcal/kg" },
+    { q: "NE ต่างจาก ME อย่างไร",
+      o: ["NE หักความร้อนจากการย่อยและเมตาบอลิซึมออกแล้ว", "NE รวมพลังงานในมูลด้วย", "NE วัดด้วยบอมบ์แคลอรีมิเตอร์โดยตรง", "NE มีค่ามากกว่า ME เสมอ"],
+      a: 0, w: "NE = ME − Heat increment จึงใกล้เคียงพลังงานที่ใช้ดำรงชีพและสร้างผลผลิตมากกว่า" }
+  ]
+};
+var state = {};
+
+function updateScore() {
+  var total = 0, n = 0, ok = 0, s, k;
+  for (s in CP) { if (CP.hasOwnProperty(s)) { total += CP[s].length; } }
+  for (k in state) { if (state.hasOwnProperty(k)) { n++; if (state[k]) { ok++; } } }
+  $("score").textContent = "จุดตรวจสอบความเข้าใจ: ตอบแล้ว " + n + "/" + total + " ข้อ • ตอบถูก " + ok + " ข้อ";
+}
+
+function makeChoice(item, j, key, opts, fb) {
+  var b = btn(item.o[j], "choice", function () {
+    if (state.hasOwnProperty(key)) { return; }
+    var ok = (j === item.a);
+    var all = opts.getElementsByTagName("button");
+    var k;
+    state[key] = ok;
+    for (k = 0; k < all.length; k++) {
+      all[k].disabled = true;
+      if (k === item.a) { all[k].className += " right"; }
+    }
+    if (!ok) { b.className += " wrong"; }
+    fb.className = "fb " + (ok ? "good" : "bad");
+    fb.textContent = (ok ? "ถูกต้อง • " : "ยังไม่ถูก • ") + item.w;
+    updateScore();
+  });
+  return b;
+}
+
+function renderCP(box) {
+  var set = box.getAttribute("data-cp");
+  var items = CP[set];
+  var i, j, wrap, opts, fb;
+  clear(box);
+  box.appendChild(el("h3", null, "จุดตรวจสอบความเข้าใจ"));
+  for (i = 0; i < items.length; i++) {
+    wrap = el("div", "q");
+    opts = el("div");
+    fb = el("div", "fb hide");
+    wrap.appendChild(el("p", "qt", (i + 1) + ". " + items[i].q));
+    for (j = 0; j < items[i].o.length; j++) {
+      opts.appendChild(makeChoice(items[i], j, set + "-" + i, opts, fb));
+    }
+    wrap.appendChild(opts);
+    wrap.appendChild(fb);
+    box.appendChild(wrap);
+  }
+  box.appendChild(btn("ทำจุดตรวจสอบนี้ใหม่", "secondary", function () {
+    var x;
+    for (x = 0; x < items.length; x++) { delete state[set + "-" + x]; }
+    renderCP(box);
+    updateScore();
+  }));
+}
+
+var cpBoxes = document.querySelectorAll(".cp");
+for (var ci = 0; ci < cpBoxes.length; ci++) { renderCP(cpBoxes[ci]); }
+updateScore();
+
+/* ===== 2.1 ตัวจำลอง ===== */
+function updateSim() {
+  var d = Number($("density").value);
+  var cap = $("heat").checked ? 2.6 : 3.2;
+  var req = 8000;
+  var need = req / d;
+  var intake = Math.min(need, cap);
+  var energy = intake * d;
+  var pct = energy / req * 100;
+  var m = $("simMsg");
+  $("densVal").textContent = fmt(d);
+  $("simNeed").textContent = need.toFixed(2) + " กก./วัน";
+  $("simIntake").textContent = intake.toFixed(2) + " กก./วัน";
+  $("simEnergy").textContent = fmt(energy) + " kcal/วัน (" + pct.toFixed(0) + "%)";
+  $("simBar").style.width = Math.min(pct, 100) + "%";
+  if (need <= cap) {
+    m.className = "fb good";
+    m.textContent = "สุกรมีแนวโน้มกินอาหารประมาณ " + need.toFixed(2) + " กก./วัน จึงได้รับพลังงานใกล้เคียงความต้องการ เมื่ออาหารมีพลังงานสูงขึ้น ปริมาณอาหารที่ต้องกินจะลดลง";
+  } else {
+    m.className = "fb bad";
+    m.textContent = "สุกรต้องกิน " + need.toFixed(2) + " กก./วัน แต่กินได้สูงสุดเพียง " + cap + " กก./วัน จึงได้รับพลังงานเพียง " + pct.toFixed(0) + "% ของความต้องการ แสดงว่าการชดเชยด้วยการกินเพิ่มมีขีดจำกัด";
+  }
+}
+$("density").oninput = updateSim;
+$("density").onchange = updateSim;
+$("heat").onchange = updateSim;
+updateSim();
+
+/* ===== 2.2 จัดกลุ่ม ===== */
+var GROUPS = [["enzyme", "ย่อยได้ด้วยเอนไซม์ของสุกร"], ["fiber", "ใยอาหาร (อาศัยการหมัก)"], ["noncarb", "ไม่ใช่คาร์โบไฮเดรต"]];
+var SORT = [
+  ["กลูโคส", "enzyme", "น้ำตาลโมเลกุลเดี่ยว ดูดซึมได้โดยตรง"],
+  ["ฟรุกโตส", "enzyme", "น้ำตาลโมเลกุลเดี่ยว"],
+  ["ซูโครส", "enzyme", "น้ำตาลโมเลกุลคู่ (กลูโคส + ฟรุกโตส)"],
+  ["มอลโตส", "enzyme", "น้ำตาลโมเลกุลคู่ เกิดระหว่างการย่อยแป้ง"],
+  ["แลคโตส", "enzyme", "น้ำตาลโมเลกุลคู่ในน้ำนม ย่อยด้วยแลคเทส"],
+  ["แป้ง (อะไมโลส + อะไมโลเพกทิน)", "enzyme", "ย่อยด้วยอะไมเลสจากตับอ่อนในลำไส้เล็ก"],
+  ["เซลลูโลส", "fiber", "ใยอาหารในผนังเซลล์ หมักได้ค่อนข้างช้า"],
+  ["เฮมิเซลลูโลส", "fiber", "ใยอาหารในผนังเซลล์ หมักได้บางส่วน"],
+  ["เพกทิน", "fiber", "ใยอาหารที่หมักได้ค่อนข้างดี"],
+  ["ลิกนิน", "noncarb", "อยู่ในผนังเซลล์ แต่ไม่ใช่คาร์โบไฮเดรต"]
+];
+function groupName(k) {
+  for (var g = 0; g < GROUPS.length; g++) { if (GROUPS[g][0] === k) { return GROUPS[g][1]; } }
+  return "";
+}
+function renderSort() {
+  var tb = $("sortBody"), r, g, tr, td, sel, opt;
+  clear(tb);
+  for (r = 0; r < SORT.length; r++) {
+    tr = el("tr");
+    tr.appendChild(el("td", null, SORT[r][0]));
+    td = el("td");
+    sel = el("select");
+    sel.id = "sort" + r;
+    opt = el("option", null, "— เลือก —");
+    opt.value = "";
+    sel.appendChild(opt);
+    for (g = 0; g < GROUPS.length; g++) {
+      opt = el("option", null, GROUPS[g][1]);
+      opt.value = GROUPS[g][0];
+      sel.appendChild(opt);
+    }
+    td.appendChild(sel);
+    tr.appendChild(td);
+    td = el("td");
+    td.id = "sortRes" + r;
+    tr.appendChild(td);
+    tb.appendChild(tr);
+  }
+  $("sortMsg").className = "fb hide";
+}
+$("sortCheck").onclick = function () {
+  var ok = 0, r, v, c, m = $("sortMsg");
+  for (r = 0; r < SORT.length; r++) {
+    v = $("sort" + r).value;
+    c = $("sortRes" + r);
+    if (v === SORT[r][1]) {
+      ok++;
+      c.className = "good-t";
+      c.textContent = "✓ ถูก — " + SORT[r][2];
+    } else {
+      c.className = "bad-t";
+      c.textContent = (v ? "✗ ยังไม่ถูก" : "✗ ยังไม่เลือก") + " — คำตอบ: " + groupName(SORT[r][1]);
+    }
+  }
+  m.className = "fb " + (ok === SORT.length ? "good" : "note");
+  m.textContent = "ถูก " + ok + "/" + SORT.length + " ข้อ" + (ok === SORT.length ? " ยอดเยี่ยม" : " ลองทบทวนตารางด้านบนแล้วทำใหม่");
+};
+$("sortReset").onclick = renderSort;
+renderSort();
+
+/* ===== 2.4 ตัวสำรวจใยอาหาร ===== */
+$("fiberBtn").onclick = function () {
+  var stage = $("fStage").value, type = $("fType").value, level = $("fLevel").value, water = $("fWater").value;
+  var stageText = {
+    young: "ลูกสุกรหย่านมยังมีลำไส้ใหญ่และจุลินทรีย์ที่พัฒนาไม่เต็มที่ จึงหมักใยอาหารได้จำกัด ควรใช้ใยอาหารอย่างระมัดระวัง",
+    grower: "สุกรรุ่น–ขุนหมักใยอาหารได้มากกว่าลูกสุกร แต่ใยอาหารที่เพิ่มขึ้นอาจลดความเข้มข้นพลังงานของอาหารและส่งผลต่อการเจริญเติบโต",
+    sow: "แม่สุกรหมักใยอาหารได้มากกว่าสุกรอายุน้อย ใยอาหารในระดับเหมาะสมอาจช่วยให้อิ่มและลดปัญหาท้องผูกได้"
+  };
+  var typeText = {
+    ferm: "ใยอาหารชนิดนี้หมักได้ค่อนข้างดี จึงผลิตกรดไขมันสายสั้นได้มากกว่า และอาจช่วยสนับสนุนสุขภาพเยื่อบุลำไส้",
+    visc: "ใยอาหารชนิดนี้ทำให้อาหารในลำไส้หนืดขึ้น ซึ่งอาจลดการย่อยและการดูดซึมสารอาหาร โดยเฉพาะเมื่อใช้ในระดับสูง",
+    insol: "ใยอาหารชนิดนี้หมักได้น้อย ให้พลังงานจากการหมักต่ำ แต่ช่วยเพิ่มปริมาตรมูลและการเคลื่อนตัวของทางเดินอาหาร"
+  };
+  var lines = [stageText[stage], typeText[type]];
+  if (level === "high") {
+    lines.push("การใช้ใยอาหารในระดับสูงเกินไปอาจทำให้ความเข้มข้นพลังงานของอาหารลดลง สารอาหารถูกย่อยได้น้อยลง หรือสุกรกินอาหารได้น้อยลง");
+  } else {
+    lines.push("การใช้ในระดับที่เหมาะสมช่วยให้ได้ประโยชน์ต่อทางเดินอาหาร โดยไม่ลดการใช้ประโยชน์สารอาหารมากเกินไป");
+  }
+  if (water === "low") {
+    lines.push("เมื่อได้รับน้ำไม่เพียงพอ ประโยชน์ต่อการขับถ่ายอาจลดลงและเสี่ยงท้องผูก ควรดูแลให้สุกรได้รับน้ำเพียงพอเสมอ");
+  }
+  var risky = (level === "high" || water === "low" || (stage === "young" && type === "visc"));
+  var out = $("fiberOut"), ul = el("ul"), i;
+  clear(out);
+  out.className = "fb " + (risky ? "note" : "good");
+  out.appendChild(el("strong", null, risky ? "ควรระวัง" : "เหมาะสม"));
+  for (i = 0; i < lines.length; i++) { ul.appendChild(el("li", null, lines[i])); }
+  out.appendChild(ul);
+  out.appendChild(el("span", "muted", "เป็นการแปลผลเชิงแนวคิด ผลจริงขึ้นกับวัตถุดิบและสภาพการเลี้ยง"));
+};
+
+/* ===== 2.4 จริงหรือไม่จริง ===== */
+var MYTHS = [
+  ["สุกรย่อยเซลลูโลสด้วยเอนไซม์ของตนเองได้ดี", false, "สุกรไม่มีเอนไซม์ย่อยเซลลูโลส ต้องอาศัยการหมักของจุลินทรีย์ในลำไส้ใหญ่"],
+  ["ลิกนินเป็นคาร์โบไฮเดรตชนิดหนึ่ง", false, "ลิกนินอยู่ในผนังเซลล์พืช แต่ไม่ใช่คาร์โบไฮเดรต"],
+  ["แม่สุกรหมักใยอาหารได้มากกว่าลูกสุกรอายุน้อย", true, "สุกรโตเต็มที่มีลำไส้ใหญ่ที่พัฒนาแล้วและอาหารค้างอยู่นานกว่า จึงหมักใยอาหารได้มากกว่า"],
+  ["ใยอาหารทุกชนิดให้ผลต่อสุกรเหมือนกัน", false, "ใยอาหารแต่ละชนิดละลายน้ำ มีความหนืด และหมักได้ต่างกัน จึงให้ผลต่างกัน"],
+  ["SCFAs และ VFAs ใช้เรียกกลุ่มกรดอะซิติก โพรพิโอนิก และบิวทิริกเหมือนกัน", true, "ทั้งสองชื่อใช้เรียกกลุ่มกรดไขมันสายสั้นที่เกิดจากการหมัก"],
+  ["พลังงานจากการหมักใยอาหารคิดเป็นสัดส่วนคงที่ในสุกรทุกตัว", false, "สัดส่วนนี้ขึ้นกับชนิดและปริมาณใยอาหาร อายุ และระยะการผลิต"]
+];
+function makeMyth(item) {
+  var wrap = el("div", "q"), fb = el("div", "fb hide");
+  function answer(val) {
+    var ok = (val === item[1]);
+    fb.className = "fb " + (ok ? "good" : "bad");
+    fb.textContent = (ok ? "ถูกต้อง • " : "ยังไม่ถูก • ") + (item[1] ? "ข้อความนี้จริง: " : "ข้อความนี้ไม่จริง: ") + item[2];
+  }
+  wrap.appendChild(el("p", "qt", item[0]));
+  wrap.appendChild(btn("จริง", "secondary", function () { answer(true); }));
+  wrap.appendChild(btn("ไม่จริง", "secondary", function () { answer(false); }));
+  wrap.appendChild(fb);
+  return wrap;
+}
+clear($("mythBox"));
+for (var mi = 0; mi < MYTHS.length; mi++) { $("mythBox").appendChild(makeMyth(MYTHS[mi])); }
+
+/* ===== 2.5 เครื่องคำนวณ ===== */
+function val(id) { var v = Number($(id).value); return (isNaN(v) || v < 0) ? 0 : v; }
+function updateCalc() {
+  var GE = val("cGE"), FE = val("cFE"), UE = val("cUE"), HI = val("cHI");
+  var DE = GE - FE, ME = DE - UE, NE = ME - HI;
+  var bars = $("calcBars"), msg = $("calcMsg");
+  var data = [["GE", GE, "#17324d"], ["DE", DE, "#2563eb"], ["ME", ME, "#0f766e"], ["NE", NE, "#16794a"]];
+  var i, row, bar, p;
+  clear(bars);
+  if (GE <= 0 || DE < 0 || ME < 0 || NE < 0) {
+    msg.className = "fb bad";
+    msg.textContent = "ค่าที่ใส่ไม่สมเหตุสมผล: พลังงานที่สูญเสียรวมต้องไม่เกิน GE และทุกค่าต้องไม่ติดลบ";
+    return;
+  }
+  for (i = 0; i < data.length; i++) {
+    p = data[i][1] / GE * 100;
+    row = el("div", "barrow");
+    row.appendChild(el("div", null, data[i][0] + " = " + fmt(data[i][1]) + " kcal/kg (" + p.toFixed(0) + "% ของ GE)"));
+    bar = el("div", "bar");
+    bar.style.width = p.toFixed(1) + "%";
+    bar.style.background = data[i][2];
+    row.appendChild(bar);
+    bars.appendChild(row);
+  }
+  msg.className = "fb note";
+  msg.textContent = "DE = " + fmt(GE) + " − " + fmt(FE) + " = " + fmt(DE) +
+    " • ME = " + fmt(DE) + " − " + fmt(UE) + " = " + fmt(ME) +
+    " • NE = " + fmt(ME) + " − " + fmt(HI) + " = " + fmt(NE) + " kcal/kg" +
+    " • ลองเพิ่มพลังงานในมูลเพื่อจำลองวัตถุดิบที่มีใยอาหารสูง แล้วสังเกตการเปลี่ยนแปลงของ NE";
+}
+var calcIds = ["cGE", "cFE", "cUE", "cHI"];
+for (var ki = 0; ki < calcIds.length; ki++) { $(calcIds[ki]).oninput = updateCalc; $(calcIds[ki]).onchange = updateCalc; }
+updateCalc();
+
+/* ===== 2.5 จับคู่ ===== */
+$("matchCheck").onclick = function () {
+  var ans = ["GE→DE", "DE→ME", "ME→NE"], ok = 0, i, m = $("matchMsg");
+  for (i = 0; i < ans.length; i++) { if ($("m" + i).value === ans[i]) { ok++; } }
+  m.className = "fb " + (ok === 3 ? "good" : "bad");
+  m.textContent = ok === 3
+    ? "ถูกครบทุกข้อ: มูล (GE→DE) • ปัสสาวะและก๊าซ (DE→ME) • Heat increment (ME→NE)"
+    : "ถูก " + ok + "/3 ข้อ ลองดูแผนภาพลำดับพลังงานด้านบนอีกครั้ง";
+};
+
+/* ===== ค้นหาคำศัพท์ ===== */
+$("gSearch").oninput = function () {
+  var f = this.value.toLowerCase();
+  var t = document.querySelectorAll("#glossary .term");
+  for (var i = 0; i < t.length; i++) {
+    t[i].style.display = (t[i].textContent.toLowerCase().indexOf(f) > -1) ? "" : "none";
+  }
+};
+
+/* ===== ทุกอย่างทำงานครบ: ซ่อนกล่องเตือน ===== */
+$("jsWarn").style.display = "none";
+</script>
+</body>
+</html>

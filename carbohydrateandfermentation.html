@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คาร์โบไฮเดรตและการหมักในสัตว์</title>
+<style>
+:root {
+  --ink:#19343a; --muted:#53686d; --paper:#f3f7f4; --white:#fff;
+  --green:#246b52; --green2:#e6f3eb; --blue:#27678b; --blue2:#e9f3f8;
+  --gold:#f0bd51; --line:#d5e1da; --red:#a13d3d;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+header { background:linear-gradient(130deg,#17483f,#318360); color:white; padding:1.5rem 1rem }
+.wrap { width:min(1050px,94%); margin:auto }
+header h1 { margin:.1rem 0; line-height:1.25; font-size:clamp(1.6rem,4vw,2.5rem) }
+header p { margin:.35rem 0 0; color:#edf8f1 }
+.toolbar {
+  position:sticky; top:0; z-index:10; background:#f3f7f4f2;
+  border-bottom:1px solid var(--line); padding:.5rem 0;
+}
+.progressrow { display:flex; gap:.7rem; align-items:center }
+progress { width:100%; height:12px; accent-color:var(--green) }
+#progressText { white-space:nowrap; color:var(--muted); font-size:.9rem }
+.layout { display:grid; grid-template-columns:205px 1fr; gap:1rem; padding:1rem 0 2rem }
+aside {
+  align-self:start; position:sticky; top:63px; background:white;
+  border:1px solid var(--line); border-radius:14px; padding:.7rem;
+}
+aside button {
+  display:block; width:100%; text-align:left; border:0; background:transparent;
+  padding:.55rem .6rem; border-radius:8px; color:var(--ink); cursor:pointer;
+  font:inherit; font-size:.92rem;
+}
+aside button:hover, aside button.active { background:var(--green2); color:var(--green); font-weight:700 }
+main { min-width:0 }
+.page {
+  display:none; background:white; border:1px solid var(--line); border-radius:16px;
+  padding:clamp(1rem,3vw,1.7rem); box-shadow:0 4px 15px #19343a0a;
+}
+.page.active { display:block; animation:fade .2s ease }
+@keyframes fade { from {opacity:.65; transform:translateY(4px)} to {opacity:1;transform:none} }
+h2 { margin:.1rem 0 .5rem; color:var(--green); line-height:1.3 }
+h3 { margin:1.2rem 0 .35rem; line-height:1.35 }
+.lead { color:var(--muted); margin-top:0 }
+.callout { background:#fff8e5; border-left:5px solid var(--gold); border-radius:8px; padding:.8rem 1rem; margin:1rem 0 }
+.note { background:var(--blue2); border-radius:9px; padding:.8rem 1rem; margin:.8rem 0 }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.75rem; margin:.8rem 0 }
+.card { border:1px solid var(--line); border-radius:12px; padding:.85rem; background:#fbfdfb }
+.card strong { color:var(--green) }
+table { width:100%; border-collapse:collapse; margin:.8rem 0 }
+th,td { padding:.65rem; border-bottom:1px solid var(--line); vertical-align:top; text-align:left }
+th { background:var(--green2) }
+.tag { display:inline-block; color:var(--blue); background:var(--blue2); padding:.1rem .45rem; border-radius:5px; font-weight:700 }
+.question { border:1px solid var(--line); border-radius:12px; padding:.9rem; margin:.9rem 0 }
+.question button, .action, .navbtn {
+  cursor:pointer; font:inherit; border:1px solid var(--line); background:#fff;
+  color:var(--ink); border-radius:9px; padding:.55rem .8rem;
+}
+.question button { display:block; width:100%; text-align:left; margin:.4rem 0 }
+.question button:hover, .action:hover, .navbtn:hover { border-color:var(--green); color:var(--green) }
+.question button.correct { background:#e5f4e9; border-color:#3b8b5f }
+.question button.wrong { background:#fff0ef; border-color:#bd5550 }
+.feedback { min-height:1.4rem; font-weight:650; color:var(--green); margin-top:.4rem }
+.answer { display:none; background:#f1f7f2; padding:.7rem; border-radius:8px; margin-top:.5rem }
+.answer.show { display:block }
+.reveal { border:1px solid var(--line); border-radius:10px; padding:.7rem .85rem; margin:.6rem 0 }
+.reveal summary { cursor:pointer; font-weight:700 }
+.diagram { background:#f8fbf9; border:1px solid var(--line); border-radius:12px; padding:.7rem; overflow-x:auto; margin:.8rem 0 }
+.diagram svg { display:block; width:100%; min-width:520px; height:auto }
+.navrow { display:flex; justify-content:space-between; gap:.7rem; margin-top:1rem }
+.navbtn.primary { background:var(--green); color:white; border-color:var(--green) }
+.small { font-size:.92rem; color:var(--muted) }
+.score { font-weight:750; color:var(--green); font-size:1.1rem }
+footer { color:var(--muted); font-size:.9rem; padding:0 0 2rem }
+@media(max-width:760px) {
+  .layout { grid-template-columns:1fr }
+  aside { position:static; display:flex; overflow-x:auto; gap:.3rem }
+  aside button { min-width:max-content; width:auto }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>คาร์โบไฮเดรตและการหมักในสัตว์</h1>
+    <p>เรียนรู้จากโครงสร้าง → การย่อยและการหมัก → การเลือกอาหารสัตว์</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap progressrow">
+    <progress id="progress" value="1" max="9" aria-label="ความคืบหน้าบทเรียน"></progress>
+    <span id="progressText">หน้า 1 จาก 9</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+<aside aria-label="สารบัญบทเรียน">
+  <button class="active" data-go="0">1. เริ่มบทเรียน</button>
+  <button data-go="1">2. คาร์โบไฮเดรตคืออะไร</button>
+  <button data-go="2">3. พันธะกับการย่อย</button>
+  <button data-go="3">4. แป้ง</button>
+  <button data-go="4">5. เยื่อใย</button>
+  <button data-go="5">6. การหมักและ VFA</button>
+  <button data-go="6">7. เปรียบเทียบสัตว์</button>
+  <button data-go="7">8. กรณีประยุกต์</button>
+  <button data-go="8">9. สรุปและทดสอบ</button>
+</aside>
+
+<main>
+  <!-- หน้า 1 -->
+  <section class="page active">
+    <h2>1. เริ่มบทเรียน: ทำไมโคกับไก่ใช้หญ้าไม่เหมือนกัน?</h2>
+    <p class="lead">ลองคิดก่อนเรียน: หญ้ามีคาร์โบไฮเดรตอยู่มาก แต่เหตุใดโคจึงใช้ประโยชน์จากหญ้าได้ดีกว่าไก่?</p>
+    <div class="callout"><strong>คำใบ้:</strong> อย่าพิจารณาเพียงว่าอาหารมีคาร์โบไฮเดรตมากหรือน้อย ให้คิดต่อว่าเป็นคาร์โบไฮเดรตชนิดใด มีพันธะแบบใด และสัตว์มีเอนไซม์หรือจุลินทรีย์ที่จัดการกับสารนั้นหรือไม่</div>
+
+    <h3>เป้าหมายการเรียนรู้</h3>
+    <ul>
+      <li>จำแนกคาร์โบไฮเดรตและยกตัวอย่างจากอาหารสัตว์ได้</li>
+      <li>อธิบายว่าพันธะไกลโคซิดิกมีผลต่อการย่อยอย่างไร</li>
+      <li>เปรียบเทียบการย่อยแป้งกับการหมักเยื่อใยได้</li>
+      <li>อธิบายบทบาทของจุลินทรีย์และกรดไขมันระเหยง่ายในสัตว์เคี้ยวเอื้องได้</li>
+      <li>ใช้ความรู้เรื่องคาร์โบไฮเดรตวิเคราะห์การเลือกอาหารสัตว์เบื้องต้นได้</li>
+    </ul>
+
+    <details class="reveal">
+      <summary>กดดูคำตอบเบื้องต้นของโจทย์ชวนคิด</summary>
+      <p>โคมีจุลินทรีย์ในรูเมนที่ช่วยหมักองค์ประกอบของผนังเซลล์พืช เช่น เซลลูโลสและเฮมิเซลลูโลส ส่วนไก่ไม่มีรูเมนและใช้ประโยชน์จากเยื่อใยได้จำกัดกว่า รายละเอียดจะอธิบายในหน้าการหมักและการเปรียบเทียบสัตว์</p>
+    </details>
+
+    <div class="note"><strong>เส้นทางการเรียน:</strong> รู้จักชนิดของคาร์โบไฮเดรต → เข้าใจพันธะ → เรียนการย่อยแป้งและเยื่อใย → เชื่อมสู่การหมักและการเลือกอาหาร</div>
+  </section>
+
+  <!-- หน้า 2 -->
+  <section class="page">
+    <h2>2. คาร์โบไฮเดรตคืออะไร?</h2>
+    <p class="lead">คาร์โบไฮเดรตเป็นสารอินทรีย์ที่ประกอบด้วยคาร์บอน ไฮโดรเจน และออกซิเจน เป็นแหล่งพลังงานสำคัญและเป็นองค์ประกอบของโครงสร้างพืช</p>
+
+    <p>คาร์โบไฮเดรตหลายชนิดมีอัตราส่วนไฮโดรเจนต่อออกซิเจนใกล้เคียง 2:1 จึงอาจเขียนสูตรอย่างง่ายเป็น Cₙ(H₂O)ₙ ได้ แต่สูตรนี้ไม่ครอบคลุมคาร์โบไฮเดรตทุกชนิด จึงไม่ควรใช้เป็นนิยามที่ตายตัว</p>
+
+    <div class="grid">
+      <div class="card"><strong>โมโนแซ็กคาไรด์</strong><br>น้ำตาลหน่วยเดียว เช่น กลูโคส ฟรุกโตส กาแลกโทส</div>
+      <div class="card"><strong>ไดแซ็กคาไรด์</strong><br>น้ำตาลสองหน่วย เช่น มอลโทส แลคโตส ซูโครส</div>
+      <div class="card"><strong>โอลิโกแซ็กคาไรด์</strong><br>น้ำตาลสายสั้น มีหน่วยน้ำตาลจำนวนไม่มาก</div>
+      <div class="card"><strong>โพลีแซ็กคาไรด์</strong><br>น้ำตาลจำนวนมากต่อกัน เช่น แป้ง ไกลโคเจน เซลลูโลส</div>
+    </div>
+
+    <h3>สองกลุ่มใหญ่ที่ควรแยกให้ออก</h3>
+    <table>
+      <thead><tr><th>กลุ่ม</th><th>ตัวอย่าง</th><th>แนวทางการใช้ประโยชน์</th></tr></thead>
+      <tbody>
+        <tr><td>คาร์โบไฮเดรตที่ย่อยได้</td><td>แป้งและน้ำตาลบางชนิด</td><td>ถูกย่อยด้วยเอนไซม์ของสัตว์ แล้วดูดซึมเป็นน้ำตาลโมเลกุลเดี่ยว</td></tr>
+        <tr><td>คาร์โบไฮเดรตที่ย่อยเองได้จำกัด</td><td>เซลลูโลสและเฮมิเซลลูโลส</td><td>อาจถูกจุลินทรีย์หมัก โดยประสิทธิภาพแตกต่างกันตามชนิดสัตว์</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout"><strong>กิจกรรมจัดหมวดหมู่:</strong> ลองจัด “แป้งในข้าวโพด” และ “เซลลูโลสในหญ้า” ว่าโดยทั่วไปสัตว์ใช้ผ่านการย่อยด้วยเอนไซม์ของตนเอง หรืออาศัยการหมักเป็นหลัก</div>
+    <details class="reveal">
+      <summary>เฉลยพร้อมเหตุผล</summary>
+      <p>แป้งในข้าวโพดโดยทั่วไปย่อยด้วยเอนไซม์ได้ โดยสัตว์กระเพาะเดี่ยวใช้การย่อยในลำไส้เล็กเป็นหลัก ส่วนเซลลูโลสในหญ้าสัตว์เลี้ยงลูกด้วยนมไม่มีเอนไซม์ cellulase ของตนเอง แต่จุลินทรีย์บางชนิดสามารถหมักได้</p>
+    </details>
+  </section>
+
+  <!-- หน้า 3 -->
+  <section class="page">
+    <h2>3. พันธะกำหนดการย่อยได้อย่างไร?</h2>
+    <p class="lead">หน่วยน้ำตาลเชื่อมต่อกันด้วยพันธะไกลโคซิดิก ตำแหน่งและทิศทางของพันธะเป็นส่วนหนึ่งที่กำหนดว่าเอนไซม์ใดจะย่อยสารนั้นได้</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 760 230" role="img" aria-label="แผนภาพเปรียบเทียบโซ่แป้งและเซลลูโลส">
+        <text x="25" y="34" font-size="20" font-weight="700" fill="#246b52">แป้ง: พันธะ α(1→4)</text>
+        <g fill="#e6f3eb" stroke="#246b52" stroke-width="2">
+          <circle cx="75" cy="85" r="25"/><circle cx="145" cy="85" r="25"/>
+          <circle cx="215" cy="85" r="25"/><circle cx="285" cy="85" r="25"/>
+          <circle cx="355" cy="85" r="25"/>
+        </g>
+        <g stroke="#246b52" stroke-width="4">
+          <line x1="100" y1="85" x2="120" y2="85"/><line x1="170" y1="85" x2="190" y2="85"/>
+          <line x1="240" y1="85" x2="260" y2="85"/><line x1="310" y1="85" x2="330" y2="85"/>
+        </g>
+        <text x="60" y="91" font-size="15">Glc</text><text x="130" y="91" font-size="15">Glc</text>
+        <text x="200" y="91" font-size="15">Glc</text><text x="270" y="91" font-size="15">Glc</text>
+        <text x="340" y="91" font-size="15">Glc</text>
+        <text x="420" y="91" font-size="16" fill="#53686d">อะไมเลสย่อยได้</text>
+
+        <text x="25" y="150" font-size="20" font-weight="700" fill="#27678b">เซลลูโลส: พันธะ β(1→4)</text>
+        <g fill="#e9f3f8" stroke="#27678b" stroke-width="2">
+          <rect x="50" y="170" width="50" height="38" rx="12"/><rect x="125" y="170" width="50" height="38" rx="12"/>
+          <rect x="200" y="170" width="50" height="38" rx="12"/><rect x="275" y="170" width="50" height="38" rx="12"/>
+          <rect x="350" y="170" width="50" height="38" rx="12"/>
+        </g>
+        <g stroke="#27678b" stroke-width="4">
+          <line x1="100" y1="189" x2="125" y2="189"/><line x1="175" y1="189" x2="200" y2="189"/>
+          <line x1="250" y1="189" x2="275" y2="189"/><line x1="325" y1="189" x2="350" y2="189"/>
+        </g>
+        <text x="430" y="194" font-size="16" fill="#53686d">สัตว์ไม่มี cellulase ของตนเอง</text>
+      </svg>
+    </div>
+
+    <table>
+      <thead><tr><th>พันธะ</th><th>พบใน</th><th>ข้อสังเกต</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag">α(1→4)</span></td><td>สายหลักของแป้ง</td><td>อะไมเลสของสัตว์ย่อยได้</td></tr>
+        <tr><td><span class="tag">α(1→6)</span></td><td>จุดแตกกิ่งของอะไมโลเพกทิน</td><td>ต้องมีเอนไซม์ที่จัดการจุดแตกกิ่ง</td></tr>
+        <tr><td><span class="tag">β(1→4)</span></td><td>เซลลูโลส</td><td>สัตว์เลี้ยงลูกด้วยนมย่อยเองไม่ได้ แต่จุลินทรีย์บางชนิดหมักได้</td></tr>
+        <tr><td><span class="tag">β(1→4)</span></td><td>แลคโตส</td><td>ย่อยได้ด้วยเอนไซม์แลคเตส</td></tr>
+      </tbody>
+    </table>
+
+    <div class="question" data-answer="b" data-explain="สัตว์เลี้ยงลูกด้วยนมไม่มี cellulase ของตนเอง แต่จุลินทรีย์บางชนิดหมักเซลลูโลสได้">
+      <strong>ตรวจความเข้าใจ:</strong> เหตุใดสัตว์เคี้ยวเอื้องจึงใช้ประโยชน์จากเซลลูโลสได้?
+      <button data-choice="a">ก. สัตว์สร้าง cellulase ได้เองในปริมาณสูง</button>
+      <button data-choice="b">ข. จุลินทรีย์ในรูเมนช่วยหมักเซลลูโลส</button>
+      <button data-choice="c">ค. เซลลูโลสดูดซึมผ่านผนังลำไส้ได้โดยตรง</button>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- หน้า 4 -->
+  <section class="page">
+    <h2>4. แป้ง: จากอาหารสู่กลูโคส</h2>
+    <p class="lead">แป้งเป็นคาร์โบไฮเดรตสะสมของพืช พบมากในเมล็ดธัญพืชและหัวพืช เช่น ข้าวโพด ข้าวสาลี ข้าว มันสำปะหลัง และมันฝรั่ง</p>
+
+    <div class="grid">
+      <div class="card"><strong>อะไมโลส</strong><p>สายกลูโคสค่อนข้างตรง เชื่อมด้วยพันธะ α(1→4) เป็นหลัก เมื่อสายเรียงตัวแน่น การเข้าถึงของเอนไซม์อาจลดลงและการย่อยอาจช้าลง</p></div>
+      <div class="card"><strong>อะไมโลเพกทิน</strong><p>มีสายหลัก α(1→4) และจุดแตกกิ่ง α(1→6) การย่อยต้องจัดการทั้งสายหลักและบริเวณจุดแตกกิ่ง</p></div>
+    </div>
+
+    <h3>ลำดับการย่อยแป้งในสัตว์กระเพาะเดี่ยว</h3>
+    <ol>
+      <li><strong>แป้งในอาหาร</strong> ถูกอะไมเลสจากตับอ่อนย่อยเป็นชิ้นเล็กลง</li>
+      <li>เกิดผลิตภัณฑ์ เช่น มอลโทส มอลโทไตรโอส และเดกซ์ทริน</li>
+      <li><strong>เอนไซม์บริเวณขอบแปรงของลำไส้เล็ก</strong> ย่อยต่อเป็นโมโนแซ็กคาไรด์</li>
+      <li>โมโนแซ็กคาไรด์ถูกดูดซึมผ่านผนังลำไส้เข้าสู่ร่างกาย</li>
+    </ol>
+
+    <div class="note"><strong>คำศัพท์สำคัญ — เจลาติไนเซชัน:</strong> เมื่อแป้งได้รับความร้อนร่วมกับน้ำ โครงสร้างเม็ดแป้งเปลี่ยนแปลงและอาจเข้าถึงเอนไซม์ได้ง่ายขึ้น แต่ผลจริงขึ้นกับชนิดวัตถุดิบและกระบวนการแปรรูป</div>
+
+    <h3>อะไรบ้างที่ทำให้การย่อยแป้งเปลี่ยนไป?</h3>
+    <ul>
+      <li>ชนิดของพืชและลักษณะเม็ดแป้ง</li>
+      <li>ขนาดอนุภาคและระดับการบด</li>
+      <li>การให้ความร้อน การอัดเม็ด และปริมาณน้ำระหว่างแปรรูป</li>
+      <li>สัดส่วนอะไมโลสกับอะไมโลเพกทิน</li>
+      <li>แป้งทนการย่อย หรือ resistant starch ซึ่งอาจผ่านไปถูกหมักในลำไส้ส่วนท้าย</li>
+    </ul>
+
+    <div class="question" data-answer="a" data-explain="อะไมเลสย่อยพันธะ α(1→4) ในแป้งได้เป็นหลัก ส่วนจุดแตกกิ่ง α(1→6) ต้องอาศัยเอนไซม์อื่นช่วย">
+      <strong>ตรวจความเข้าใจ:</strong> อะไมเลสย่อยพันธะใดในสายแป้งได้เป็นหลัก?
+      <button data-choice="a">ก. α(1→4)</button>
+      <button data-choice="b">ข. β(1→4)</button>
+      <button data-choice="c">ค. พันธะเปปไทด์</button>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- หน้า 5 -->
+  <section class="page">
+    <h2>5. เยื่อใยและผนังเซลล์พืช</h2>
+    <p class="lead">เยื่อใยไม่ใช่สารชนิดเดียว แต่เป็นกลุ่มขององค์ประกอบผนังเซลล์พืชที่มีโครงสร้างและความสามารถในการหมักต่างกัน</p>
+
+    <table>
+      <thead><tr><th>องค์ประกอบ</th><th>โครงสร้างโดยสรุป</th><th>ความหมายทางโภชนาการ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>เซลลูโลส</strong></td><td>กลูโคสต่อกันด้วยพันธะ β(1→4) เป็นสายตรง</td><td>สัตว์ไม่มี cellulase ของตนเอง จุลินทรีย์บางชนิดหมักได้</td></tr>
+        <tr><td><strong>เฮมิเซลลูโลส</strong></td><td>พอลิเมอร์ที่มีน้ำตาลหลายชนิดและมีการแตกกิ่ง</td><td>การย่อยได้แปรผันตามชนิดและโครงสร้าง</td></tr>
+        <tr><td><strong>เพกทิน</strong></td><td>มีกรดกาแลกทูโรนิกเป็นองค์ประกอบสำคัญ</td><td>โดยทั่วไปหมักได้ค่อนข้างรวดเร็ว</td></tr>
+        <tr><td><strong>ฟรุกแทน</strong></td><td>พอลิเมอร์ที่มีฟรุกโตสเป็นองค์ประกอบ</td><td>พบในพืชบางชนิดและหมักได้</td></tr>
+        <tr><td><strong>ลิกนิน</strong></td><td>พอลิเมอร์ฟีนอลิก ไม่ใช่คาร์โบไฮเดรต</td><td>ย่อยได้ต่ำมากในทางเดินอาหารสัตว์ และอาจลดการเข้าถึงเยื่อใยของจุลินทรีย์</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout"><strong>ประเด็นที่มักเข้าใจผิด:</strong> ลิกนินไม่ใช่คาร์โบไฮเดรต แต่สัมพันธ์กับการย่อยเยื่อใย เมื่อวัตถุดิบมีลิกนินสูง การย่อยได้ของผนังเซลล์มักลดลง</div>
+
+    <h3>กิจกรรม: เลือกคำอธิบายที่ถูกต้อง</h3>
+    <div class="question" data-answer="c" data-explain="ลิกนินเป็นพอลิเมอร์ฟีนอลิก ไม่ใช่คาร์โบไฮเดรต และย่อยได้ต่ำมากในระบบทางเดินอาหารสัตว์">
+      ข้อใดกล่าวถึงลิกนินได้ถูกต้อง?
+      <button data-choice="a">ก. เป็นน้ำตาลที่สัตว์ดูดซึมได้โดยตรง</button>
+      <button data-choice="b">ข. เป็นเอนไซม์ที่จุลินทรีย์ใช้ย่อยเซลลูโลส</button>
+      <button data-choice="c">ค. ไม่ใช่คาร์โบไฮเดรต และอาจลดการย่อยได้ของผนังเซลล์พืช</button>
+      <div class="feedback"></div>
+    </div>
+
+    <details class="reveal">
+      <summary>ทำไมจึงไม่ควรสรุปว่า “เยื่อใยทุกชนิดย่อยไม่ได้”?</summary>
+      <p>เพราะองค์ประกอบของเยื่อใยแตกต่างกัน บางส่วนถูกจุลินทรีย์หมักได้มาก บางส่วนหมักได้น้อย และความสามารถในการใช้ประโยชน์ยังขึ้นกับชนิดสัตว์ ตำแหน่งการหมัก และคุณสมบัติของวัตถุดิบ</p>
+    </details>
+  </section>
+
+  <!-- หน้า 6 -->
+  <section class="page">
+    <h2>6. การหมักในรูเมนและกรดไขมันระเหยง่าย</h2>
+    <p class="lead">จุลินทรีย์ในรูเมนเปลี่ยนคาร์โบไฮเดรตที่สัตว์ย่อยเองได้จำกัด ให้เป็นผลิตภัณฑ์ที่สัตว์ดูดซึมและใช้ประโยชน์ได้</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 820 250" role="img" aria-label="แผนภาพคาร์โบไฮเดรตถูกจุลินทรีย์หมักเป็นกรดไขมันระเหยง่าย">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#53686d"/>
+          </marker>
+        </defs>
+        <rect x="20" y="75" width="205" height="100" rx="18" fill="#e6f3eb" stroke="#246b52" stroke-width="2"/>
+        <text x="122" y="112" text-anchor="middle" font-size="19" font-weight="700" fill="#19343a">คาร์โบไฮเดรต</text>
+        <text x="122" y="145" text-anchor="middle" font-size="16" fill="#53686d">แป้ง / เยื่อใยบางส่วน</text>
+
+        <line x1="230" y1="125" x2="330" y2="125" stroke="#53686d" stroke-width="3" marker-end="url(#arrow)"/>
+        <text x="280" y="102" text-anchor="middle" font-size="15" fill="#53686d">จุลินทรีย์</text>
+
+        <rect x="340" y="75" width="185" height="100" rx="18" fill="#e9f3f8" stroke="#27678b" stroke-width="2"/>
+        <text x="432" y="112" text-anchor="middle" font-size="19" font-weight="700" fill="#19343a">การหมัก</text>
+        <text x="432" y="145" text-anchor="middle" font-size="16" fill="#53686d">ในสภาพแวดล้อมรูเมน</text>
+
+        <line x1="530" y1="125" x2="625" y2="125" stroke="#53686d" stroke-width="3" marker-end="url(#arrow)"/>
+        <text x="577" y="102" text-anchor="middle" font-size="15" fill="#53686d">เกิดผลิตภัณฑ์</text>
+
+        <rect x="635" y="35" width="165" height="180" rx="18" fill="#fff8e5" stroke="#d0a342" stroke-width="2"/>
+        <text x="717" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#19343a">VFA</text>
+        <text x="717" y="108" text-anchor="middle" font-size="16">อะซีเตต</text>
+        <text x="717" y="142" text-anchor="middle" font-size="16">โพรพิโอเนต</text>
+        <text x="717" y="176" text-anchor="middle" font-size="16">บิวทิเรต</text>
+      </svg>
+    </div>
+
+    <h3>VFA สำคัญ 3 ชนิด</h3>
+    <table>
+      <thead><tr><th>ผลิตภัณฑ์</th><th>บทบาทโดยสรุป</th><th>จำง่าย ๆ</th></tr></thead>
+      <tbody>
+        <tr><td>อะซีเตต (acetate)</td><td>เป็นแหล่งพลังงานและสารตั้งต้นในการสร้างไขมัน</td><td>เกี่ยวข้องกับการสร้างไขมัน</td></tr>
+        <tr><td>โพรพิโอเนต (propionate)</td><td>ถูกนำไปใช้ที่ตับ เป็นสารตั้งต้นสำคัญในการสร้างกลูโคส</td><td>เชื่อมโยงกับการสร้างกลูโคส</td></tr>
+        <tr><td>บิวทิเรต (butyrate)</td><td>เป็นแหล่งพลังงานของเนื้อเยื่อบางส่วน รวมถึงเยื่อบุรูเมน</td><td>เป็นพลังงานให้เนื้อเยื่อบางส่วน</td></tr>
+      </tbody>
+    </table>
+
+    <p>VFA ถูกดูดซึมผ่านผนังทางเดินอาหารและเป็นแหล่งพลังงานสำคัญของสัตว์เคี้ยวเอื้อง การหมักยังสร้างผลิตภัณฑ์อื่น เช่น ก๊าซ ความร้อน และมวลจุลินทรีย์ด้วย รูปแบบการหมักเปลี่ยนแปลงได้ตามชนิดอาหาร ปริมาณที่กิน และการจัดการให้อาหาร</p>
+
+    <div class="callout"><strong>บทบาทของเยื่อใยที่มีประสิทธิภาพทางกายภาพ:</strong> ช่วยกระตุ้นการเคี้ยวเอื้องและการหลั่งน้ำลาย ซึ่งมีส่วนช่วยสนับสนุนสภาพแวดล้อมในรูเมน</div>
+
+    <div class="question" data-answer="b" data-explain="โพรพิโอเนตถูกนำไปใช้ที่ตับและเป็นสารตั้งต้นสำคัญในการสร้างกลูโคสในสัตว์เคี้ยวเอื้อง">
+      VFA ชนิดใดเป็นสารตั้งต้นสำคัญสำหรับการสร้างกลูโคส?
+      <button data-choice="a">ก. อะซีเตต</button>
+      <button data-choice="b">ข. โพรพิโอเนต</button>
+      <button data-choice="c">ค. เซลลูโลส</button>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- หน้า 7 -->
+  <section class="page">
+    <h2>7. สัตว์ต่างชนิดใช้คาร์โบไฮเดรตต่างกันอย่างไร?</h2>
+    <p class="lead">ความแตกต่างเกี่ยวข้องกับเอนไซม์ที่สัตว์มี จุลินทรีย์ที่อาศัยอยู่ ตำแหน่งการหมัก และชนิดอาหาร ไม่ใช่เพียงชนิดของสัตว์อย่างเดียว</p>
+
+    <table>
+      <thead><tr><th>ประเด็น</th><th>โค: สัตว์เคี้ยวเอื้อง</th><th>สุกร: สัตว์กระเพาะเดี่ยว</th><th>ไก่: สัตว์ปีก</th></tr></thead>
+      <tbody>
+        <tr><td>บริเวณสำคัญ</td><td>รูเมนเป็นแหล่งหมักหลัก</td><td>ลำไส้เล็กย่อยแป้ง และลำไส้ส่วนท้ายหมักได้บางส่วน</td><td>ลำไส้เล็กย่อยแป้ง และซีคัมหมักได้บางส่วน</td></tr>
+        <tr><td>การใช้แป้ง</td><td>บางส่วนอาจหมักในรูเมน ส่วนที่เหลืออาจผ่านไปย่อยต่อ</td><td>ย่อยในลำไส้เล็กได้เป็นหลัก</td><td>ย่อยในลำไส้เล็กได้เป็นหลัก</td></tr>
+        <tr><td>การใช้เยื่อใย</td><td>จุลินทรีย์ช่วยหมักองค์ประกอบของผนังเซลล์พืช</td><td>โดยทั่วไปจำกัดกว่าโค</td><td>โดยทั่วไปจำกัดกว่าโค</td></tr>
+        <tr><td>ผลิตภัณฑ์ที่ใช้ได้</td><td>VFA จากการหมักเป็นแหล่งพลังงานสำคัญ</td><td>ดูดซึมน้ำตาลจากการย่อย และใช้ผลิตภัณฑ์การหมักได้บางส่วน</td><td>ย่อยแป้งและดูดซึมน้ำตาลเป็นหลัก หมักได้บางส่วน</td></tr>
+      </tbody>
+    </table>
+
+    <h3>ปัจจัยที่ทำให้การใช้ประโยชน์แตกต่าง</h3>
+    <ul>
+      <li>มีเอนไซม์สำหรับย่อยพันธะนั้นหรือไม่</li>
+      <li>มีจุลินทรีย์ที่สามารถหมักคาร์โบไฮเดรตชนิดนั้นหรือไม่</li>
+      <li>การหมักเกิดก่อนหรือหลังบริเวณดูดซึมสารอาหารหลัก</li>
+      <li>ชนิดและปริมาณอาหาร การแปรรูป และสภาวะของสัตว์</li>
+    </ul>
+
+    <div class="question" data-answer="a" data-explain="สุกรส่วนใหญ่ย่อยแป้งในลำไส้เล็ก และอาจมีการหมักคาร์โบไฮเดรตบางส่วนในลำไส้ส่วนท้าย">
+      ข้อใดอธิบายการใช้คาร์โบไฮเดรตของสุกรได้เหมาะสมที่สุด?
+      <button data-choice="a">ก. ย่อยแป้งในลำไส้เล็ก และหมักคาร์โบไฮเดรตบางส่วนในลำไส้ส่วนท้าย</button>
+      <button data-choice="b">ข. หมักเยื่อใยในรูเมนเป็นหลัก</button>
+      <button data-choice="c">ค. ใช้เยื่อใยได้เทียบเท่าโคเสมอ</button>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- หน้า 8 -->
+  <section class="page">
+    <h2>8. กรณีประยุกต์: ใช้ความรู้เลือกแนวทางอาหาร</h2>
+    <p class="lead">พิจารณาชนิดสัตว์ก่อน แล้วค่อยพิจารณาวัตถุดิบ รูปแบบคาร์โบไฮเดรต การย่อยหรือการหมัก และเป้าหมายการให้อาหาร</p>
+
+    <h3>สถานการณ์ A: อาหารสำหรับโค</h3>
+    <p>มีหญ้าแห้งซึ่งมีเยื่อใย และอาหารข้นที่มีแป้งเป็นองค์ประกอบหลัก จุดที่ควรพิจารณาคือสัดส่วนระหว่างอาหารหยาบกับอาหารข้น ความสามารถในการหมัก และการรักษาสภาพแวดล้อมในรูเมน</p>
+    <button class="action" data-reveal="caseA">ดูแนวคิดวิเคราะห์</button>
+    <div id="caseA" class="answer">
+      สำหรับโค ไม่ควรดูเพียงปริมาณแป้งหรือพลังงานรวม ควรพิจารณาเยื่อใยที่มีประสิทธิภาพทางกายภาพ การเคี้ยวเอื้อง และความสมดุลของคาร์โบไฮเดรตที่หมักได้ หากเพิ่มอาหารข้นหรือคาร์โบไฮเดรตที่หมักเร็ว ต้องประเมินทั้งสูตรและการจัดการให้อาหารร่วมด้วย
+    </div>
+
+    <h3>สถานการณ์ B: อาหารสำหรับสุกร</h3>
+    <p>มีวัตถุดิบธัญพืชที่เป็นแหล่งแป้ง และวัตถุดิบเยื่อใยสูง จุดที่ควรพิจารณาคือการย่อยแป้งในลำไส้เล็กและระดับเยื่อใยที่เหมาะสมกับสัตว์เป้าหมาย</p>
+    <button class="action" data-reveal="caseB">ดูแนวคิดวิเคราะห์</button>
+    <div id="caseB" class="answer">
+      สำหรับสุกร ควรให้ความสำคัญกับพลังงานและการย่อยได้ของวัตถุดิบ ตลอดจนผลของการบดและการแปรรูป เยื่อใยบางชนิดอาจมีประโยชน์ต่อระบบทางเดินอาหาร แต่การใช้ประโยชน์และระดับที่เหมาะสมขึ้นกับชนิดเยื่อใย อายุ และวัตถุประสงค์การเลี้ยง
+    </div>
+
+    <h3>สถานการณ์ C: อาหารสำหรับสัตว์ปีก</h3>
+    <p>สูตรอาหารมีแหล่งแป้งเป็นหลักและมีวัตถุดิบเยื่อใยสูงบางส่วน จุดที่ควรพิจารณาคือสัตว์ปีกใช้แป้งที่ย่อยได้เป็นหลัก แต่การใช้เยื่อใยมีข้อจำกัด</p>
+    <button class="action" data-reveal="caseC">ดูแนวคิดวิเคราะห์</button>
+    <div id="caseC" class="answer">
+      ควรประเมินคุณภาพวัตถุดิบ การย่อยได้ และปริมาณเยื่อใยให้เหมาะกับสัตว์ปีก อย่าสมมติว่าสัตว์ปีกจะใช้เยื่อใยได้เทียบเท่าโค แม้จุลินทรีย์ในซีคัมจะหมักสารบางส่วนได้ก็ตาม
+    </div>
+
+    <div class="callout"><strong>ขั้นตอนคิดสำหรับการเลือกวัตถุดิบ:</strong> 1) ระบุชนิดสัตว์ 2) ระบุคาร์โบไฮเดรตหลัก 3) ระบุว่าใช้เอนไซม์หรือการหมัก 4) พิจารณาการแปรรูปและข้อจำกัด 5) ตรวจสมดุลของสูตรอาหาร</div>
+    <p class="small">กรณีเหล่านี้เป็นแนวทางเรียนรู้หลักคิด ไม่ใช่สูตรอาหารสำเร็จรูป การจัดสูตรจริงต้องอาศัยข้อมูลความต้องการสารอาหาร ผลวิเคราะห์วัตถุดิบ และคำแนะนำทางวิชาชีพ</p>
+  </section>
+
+  <!-- หน้า 9 -->
+  <section class="page">
+    <h2>9. สรุปและทดสอบหลังเรียน</h2>
+    <div class="grid">
+      <div class="card"><strong>โครงสร้าง</strong><br>ชนิดและทิศทางของพันธะไกลโคซิดิกส่งผลต่อการย่อย</div>
+      <div class="card"><strong>แป้ง</strong><br>ส่วนใหญ่ย่อยด้วยเอนไซม์ แต่การย่อยขึ้นกับโครงสร้างและการแปรรูป</div>
+      <div class="card"><strong>เยื่อใย</strong><br>สัตว์ย่อยเองได้จำกัด จุลินทรีย์บางชนิดช่วยหมัก</div>
+      <div class="card"><strong>การหมัก</strong><br>สัตว์เคี้ยวเอื้องใช้ VFA จากรูเมนเป็นแหล่งพลังงานสำคัญ</div>
+    </div>
+
+    <div class="question" data-answer="b" data-explain="จุลินทรีย์ในรูเมนช่วยหมักองค์ประกอบของผนังเซลล์พืช และสร้าง VFA ที่สัตว์ดูดซึมไปใช้ได้">
+      <strong>ข้อ 1.</strong> เหตุใดโคจึงใช้ประโยชน์จากเยื่อใยได้มากกว่าสัตว์กระเพาะเดี่ยวส่วนใหญ่?
+      <button data-choice="a">ก. เพราะเซลล์ของโคดูดซึมเซลลูโลสได้โดยตรง</button>
+      <button data-choice="b">ข. เพราะจุลินทรีย์ในรูเมนช่วยหมักองค์ประกอบของผนังเซลล์พืช</button>
+      <button data-choice="c">ค. เพราะเยื่อใยทุกชนิดย่อยได้ด้วยอะไมเลส</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="c" data-explain="ลิกนินไม่ใช่คาร์โบไฮเดรต แต่มีผลต่อการเข้าถึงและการย่อยผนังเซลล์พืช">
+      <strong>ข้อ 2.</strong> ข้อใดกล่าวถึงลิกนินได้ถูกต้อง?
+      <button data-choice="a">ก. เป็นน้ำตาลชนิดหนึ่งที่ดูดซึมได้โดยตรง</button>
+      <button data-choice="b">ข. เป็นส่วนประกอบของพันธะเปปไทด์</button>
+      <button data-choice="c">ค. เป็นพอลิเมอร์ฟีนอลิก ไม่ใช่คาร์โบไฮเดรต และย่อยได้ต่ำมากในสัตว์</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="a" data-explain="โพรพิโอเนตเป็นสารตั้งต้นสำคัญในการสร้างกลูโคสที่ตับของสัตว์เคี้ยวเอื้อง">
+      <strong>ข้อ 3.</strong> VFA ชนิดใดเกี่ยวข้องกับการสร้างกลูโคสอย่างเด่นชัด?
+      <button data-choice="a">ก. โพรพิโอเนต</button>
+      <button data-choice="b">ข. เซลลูโลส</button>
+      <button data-choice="c">ค. อะไมโลส</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="b" data-explain="อะไมเลสย่อยพันธะ α(1→4) ในแป้งได้เป็นหลัก">
+      <strong>ข้อ 4.</strong> พันธะใดพบในสายหลักของแป้งและถูกอะไมเลสย่อยได้เป็นหลัก?
+      <button data-choice="a">ก. β(1→4)</button>
+      <button data-choice="b">ข. α(1→4)</button>
+      <button data-choice="c">ค. พันธะเอสเทอร์</button>
+      <div class="feedback"></div>
+    </div>
+
+    <p id="score" class="score">คะแนน: ยังไม่ได้ตอบ</p>
+    <button class="action" id="resetQuiz">เริ่มทำแบบทดสอบใหม่</button>
+    <div class="note"><strong>คำถามสรุปสำหรับอภิปราย:</strong> ถ้ามีวัตถุดิบชนิดเดียวกัน แต่ใช้เลี้ยงโคกับสุกร เราควรตรวจข้อมูลอะไรบ้างก่อนตัดสินว่าวัตถุดิบนั้นเหมาะสม?</div>
+  </section>
+
+  <div class="navrow">
+    <button class="navbtn" id="prev">← หน้าก่อนหน้า</button>
+    <button class="navbtn primary" id="next">หน้าถัดไป →</button>
+  </div>
+</main>
+</div>
+
+<footer class="wrap">
+  สื่อประกอบการเรียนระดับปริญญาตรี: โครงสร้างทางเคมีและหน้าที่ของสารอาหาร — คาร์โบไฮเดรตและการหมัก
+</footer>
+
+<script>
+const pages = [...document.querySelectorAll(".page")];
+const menu = [...document.querySelectorAll("aside button")];
+const progress = document.getElementById("progress");
+const progressText = document.getElementById("progressText");
+let current = 0;
+
+function showPage(index) {
+  current = Math.max(0, Math.min(index, pages.length - 1));
+  pages.forEach((page, i) => page.classList.toggle("active", i === current));
+  menu.forEach((button, i) => button.classList.toggle("active", i === current));
+  progress.value = current + 1;
+  progressText.textContent = `หน้า ${current + 1} จาก ${pages.length}`;
+  document.getElementById("prev").disabled = current === 0;
+  document.getElementById("next").disabled = current === pages.length - 1;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+menu.forEach(button => button.addEventListener("click", () => showPage(Number(button.dataset.go))));
+document.getElementById("prev").addEventListener("click", () => showPage(current - 1));
+document.getElementById("next").addEventListener("click", () => showPage(current + 1));
+
+document.querySelectorAll(".question").forEach(question => {
+  const buttons = [...question.querySelectorAll("button[data-choice]")];
+  buttons.forEach(button => button.addEventListener("click", () => {
+    if (question.dataset.done === "true") return;
+    question.dataset.done = "true";
+    const correct = button.dataset.choice === question.dataset.answer;
+    const feedback = question.querySelector(".feedback");
+    if (correct) {
+      button.classList.add("correct");
+      feedback.textContent = "ถูกต้อง — " + question.dataset.explain;
+    } else {
+      button.classList.add("wrong");
+      question.querySelector(`[data-choice="${question.dataset.answer}"]`).classList.add("correct");
+      feedback.textContent = "ยังไม่ถูก — " + question.dataset.explain;
+    }
+    buttons.forEach(item => item.disabled = true);
+    updateScore();
+  }));
+});
+
+function updateScore() {
+  const all = [...document.querySelectorAll("#score ~ .question")];
+  const quizQuestions = [...document.querySelectorAll(".page:last-of-type .question")];
+  const total = quizQuestions.length;
+  const answered = quizQuestions.filter(q => q.dataset.done === "true").length;
+  const correct = quizQuestions.filter(q =>
+    q.dataset.done === "true" &&
+    q.querySelector(".correct")?.dataset.choice === q.dataset.answer
+  ).length;
+  const score = document.getElementById("score");
+  score.textContent = answered === 0
+    ? "คะแนน: ยังไม่ได้ตอบ"
+    : answered < total
+      ? `ตอบแล้ว ${answered} / ${total} ข้อ`
+      : `คะแนนหลังเรียน: ${correct} / ${total} ข้อ`;
+}
+
+document.getElementById("resetQuiz").addEventListener("click", () => {
+  const quizQuestions = [...document.querySelectorAll(".page:last-of-type .question")];
+  quizQuestions.forEach(question => {
+    delete question.dataset.done;
+    question.querySelector(".feedback").textContent = "";
+    question.querySelectorAll("button[data-choice]").forEach(button => {
+      button.disabled = false;
+      button.classList.remove("correct", "wrong");
+    });
+  });
+  updateScore();
+});
+
+document.querySelectorAll("[data-reveal]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById(button.dataset.reveal).classList.toggle("show");
+  });
+});
+</script>
+</body>
+</html>

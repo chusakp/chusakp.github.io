@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แร่ธาตุในโภชนศาสตร์สัตว์</title>
+<style>
+:root {
+  --ink:#20313a; --muted:#596c73; --paper:#f3f7f6; --white:#fff;
+  --teal:#17695e; --teal-light:#e7f3ef; --blue:#285f7d; --blue-light:#e9f2f7;
+  --gold:#e6b84e; --gold-light:#fff7e3; --green:#2d754e; --green-light:#e8f4eb;
+  --red:#a14343; --red-light:#fff0ef; --line:#d7e2dd;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+header {
+  padding:1.55rem 1rem; color:white;
+  background:linear-gradient(130deg,#174a44,#267968);
+}
+.wrap { width:min(1140px,95%); margin:auto }
+header h1 { margin:.1rem 0; font-size:clamp(1.7rem,4vw,2.55rem); line-height:1.25 }
+header p { margin:.4rem 0 0; color:#ebf8f3 }
+.topbar {
+  position:sticky; top:0; z-index:10; padding:.55rem 0;
+  background:#f3f7f6f2; border-bottom:1px solid var(--line);
+}
+.progress-row { display:flex; align-items:center; gap:.75rem }
+progress { width:100%; height:12px; accent-color:var(--teal) }
+#page-count { white-space:nowrap; color:var(--muted); font-size:.92rem }
+.layout { display:grid; grid-template-columns:235px minmax(0,1fr); gap:1rem; padding:1rem 0 2rem }
+aside {
+  position:sticky; top:66px; align-self:start; padding:.65rem;
+  background:white; border:1px solid var(--line); border-radius:14px;
+}
+aside button {
+  display:block; width:100%; padding:.5rem .6rem; text-align:left;
+  color:var(--ink); font:inherit; font-size:.92rem;
+  background:transparent; border:0; border-radius:8px; cursor:pointer;
+}
+aside button:hover, aside button.active { background:var(--teal-light); color:var(--teal); font-weight:700 }
+main { min-width:0 }
+.page {
+  display:none; padding:clamp(1rem,3vw,1.7rem); background:white;
+  border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 16px #20313a0b;
+}
+.page.active { display:block; animation:appear .18s ease }
+@keyframes appear { from {opacity:.6;transform:translateY(4px)} to {opacity:1;transform:none} }
+h2 { color:var(--teal); margin:.05rem 0 .55rem; line-height:1.35 }
+h3 { margin:1.15rem 0 .4rem; line-height:1.35 }
+p { margin:.55rem 0 }
+.lead { margin-top:0; color:var(--muted) }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:.75rem; margin:.8rem 0 }
+.card { padding:.9rem; background:#fbfdfc; border:1px solid var(--line); border-radius:12px }
+.card strong { color:var(--teal) }
+.callout,.info,.warning { margin:.9rem 0; padding:.8rem 1rem; border-radius:9px }
+.callout { background:var(--gold-light); border-left:5px solid var(--gold) }
+.info { background:var(--blue-light); border-left:5px solid var(--blue) }
+.warning { background:var(--red-light); border-left:5px solid #c65b55 }
+table { width:100%; margin:.8rem 0; border-collapse:collapse }
+th,td { padding:.62rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--line) }
+th { background:var(--teal-light) }
+.diagram { overflow-x:auto; margin:.8rem 0; padding:.65rem; background:#fafdfc; border:1px solid var(--line); border-radius:12px }
+.diagram svg { display:block; width:100%; min-width:520px; height:auto }
+.activity { margin:1rem 0; padding:.9rem; background:#fcfdfd; border:1px solid var(--line); border-radius:12px }
+.activity button,.action,.navbtn {
+  padding:.55rem .8rem; color:var(--ink); font:inherit; background:white;
+  border:1px solid var(--line); border-radius:9px; cursor:pointer;
+}
+.activity button { display:block; width:100%; margin:.4rem 0; text-align:left }
+.activity button:hover,.action:hover,.navbtn:hover { color:var(--teal); border-color:var(--teal) }
+.activity button.correct { background:var(--green-light); border-color:#4d9165 }
+.activity button.wrong { background:var(--red-light); border-color:#c65b55 }
+.feedback { min-height:1.45rem; margin-top:.4rem; color:var(--green); font-weight:650 }
+details { margin:.65rem 0; padding:.65rem .85rem; border:1px solid var(--line); border-radius:10px }
+summary { cursor:pointer; font-weight:700 }
+.navrow { display:flex; justify-content:space-between; gap:.7rem; margin-top:1rem }
+.navbtn.primary { color:white; background:var(--teal); border-color:var(--teal) }
+.navbtn:disabled { opacity:.45; cursor:not-allowed }
+.checkline { display:block; padding:.17rem 0 }
+.score { color:var(--teal); font-size:1.12rem; font-weight:750 }
+input[type="number"] { width:110px; padding:.45rem; font:inherit; border:1px solid var(--line); border-radius:8px }
+footer { padding:0 0 2rem; color:var(--muted); font-size:.9rem }
+@media(max-width:780px) {
+  .layout { grid-template-columns:1fr }
+  aside { position:static; display:flex; gap:.2rem; overflow-x:auto }
+  aside button { width:auto; min-width:max-content }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>แร่ธาตุในโภชนศาสตร์สัตว์</h1>
+    <p>จากธาตุและรูปสารประกอบ สู่การดูดซึม หน้าที่ และการใช้ประโยชน์</p>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap progress-row">
+    <progress id="progress" value="1" max="9" aria-label="ความคืบหน้าบทเรียน"></progress>
+    <span id="page-count">หน้า 1 จาก 9</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside aria-label="สารบัญบทเรียน">
+    <button class="active" data-page="0">1. เริ่มบทเรียน</button>
+    <button data-page="1">2. ธาตุ รูปสาร และหน่วย</button>
+    <button data-page="2">3. แคลเซียมและฟอสฟอรัส</button>
+    <button data-page="3">4. Na, K, Cl, Mg และ S</button>
+    <button data-page="4">5. Fe, Zn และ Cu</button>
+    <button data-page="5">6. Mn, Se, I, Co และ Mo</button>
+    <button data-page="6">7. ปฏิสัมพันธ์และชีวประสิทธิผล</button>
+    <button data-page="7">8. กรณีศึกษาและฝึกคำนวณ</button>
+    <button data-page="8">9. แบบทดสอบท้ายบท</button>
+  </aside>
+
+  <main>
+    <!-- หน้า 1 -->
+    <section class="page active">
+      <h2>1. เริ่มบทเรียน: แร่ธาตุเป็นมากกว่าตัวเลขบนฉลาก</h2>
+      <p class="lead">แร่ธาตุแต่ละชนิดมีหน้าที่เฉพาะ และรูปที่อยู่ในอาหารมีผลต่อการดูดซึมและการใช้ประโยชน์ของสัตว์</p>
+
+      <div class="callout">
+        <strong>โจทย์ชวนคิด:</strong>
+        หากอาหารมีแคลเซียมตามตัวเลขที่กำหนดแล้ว เหตุใดการเจริญของกระดูกหรือคุณภาพเปลือกไข่อาจยังไม่เป็นไปตามคาด?
+      </div>
+
+      <h3>เป้าหมายการเรียนรู้</h3>
+      <ul>
+        <li>แยกความหมายของธาตุ แหล่งแร่ธาตุ และสารประกอบที่มีธาตุนั้นได้</li>
+        <li>แปลงปริมาณสารประกอบเป็นปริมาณธาตุได้</li>
+        <li>อธิบายหน้าที่ของแร่ธาตุหลักและแร่ธาตุปริมาณน้อยได้</li>
+        <li>อธิบายผลของ phytate และปฏิสัมพันธ์ระหว่างแร่ธาตุได้</li>
+        <li>วิเคราะห์สูตรอาหารโดยคำนึงถึงชนิดสัตว์และความต้องการได้</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card"><strong>ธาตุและรูปสาร</strong><br>ธาตุเดียวกันอาจอยู่ในรูปไอออน เกลือ ผลึก หรือเป็นส่วนของโมเลกุลชีวภาพ</div>
+        <div class="card"><strong>ปริมาณกับการใช้ได้</strong><br>ปริมาณรวมในอาหารไม่เท่ากับปริมาณที่สัตว์ดูดซึมและนำไปใช้ได้เสมอ</div>
+        <div class="card"><strong>ขาดและเกิน</strong><br>ทั้งการได้รับไม่พอและได้รับมากเกินไปอาจเป็นอันตราย</div>
+      </div>
+
+      <details>
+        <summary>ดูแนวคิดตอบโจทย์ชวนคิด</summary>
+        <p>เพราะการสร้างกระดูกและเปลือกไข่ขึ้นกับมากกว่าปริมาณแคลเซียมรวม เช่น ปริมาณฟอสฟอรัสที่ใช้ได้ วิตามิน D การดูดซึม สุขภาพ และความสมดุลของอาหาร อีกทั้งค่ารวมของแร่ธาตุไม่ได้บอกชีวประสิทธิผลทั้งหมด</p>
+      </details>
+    </section>
+
+    <!-- หน้า 2 -->
+    <section class="page">
+      <h2>2. ธาตุ รูปสารประกอบ และหน่วย</h2>
+      <p class="lead">การเรียนแร่ธาตุให้เริ่มจากแยก “ธาตุที่ร่างกายต้องการ” ออกจาก “สารประกอบที่ใช้เป็นแหล่งของธาตุ”</p>
+
+      <h3>แร่ธาตุอยู่ในรูปใดได้บ้าง?</h3>
+      <div class="grid">
+        <div class="card"><strong>ไอออนมีน้ำล้อมรอบ</strong><br>เช่น Na⁺, K⁺ และ Ca²⁺ ในของเหลวร่างกาย</div>
+        <div class="card"><strong>เกลือหรือผลึก</strong><br>เช่น CaCO₃ ในหินปูน หรือแร่ธาตุในกระดูก</div>
+        <div class="card"><strong>สารประกอบเชิงซ้อน</strong><br>ธาตุจับกับโมเลกุลอื่นในอาหารหรือร่างกาย</div>
+        <div class="card"><strong>ส่วนของโมเลกุลชีวภาพ</strong><br>เช่น Fe ใน heme และ Co ในวิตามิน B₁₂</div>
+      </div>
+
+      <div class="info">
+        <strong>ข้อควรจำ:</strong> คำว่าแร่ธาตุในโภชนศาสตร์หมายถึงธาตุที่จำเป็น ไม่ได้หมายความว่าสารทุกชนิดที่เป็นแหล่งแร่ธาตุต้องไม่มีคาร์บอน ตัวอย่างเช่น CaCO₃ มีคาร์บอนและออกซิเจน แต่เป็นแหล่งแคลเซียมได้
+      </div>
+
+      <h3>แร่ธาตุหลักและแร่ธาตุปริมาณน้อย</h3>
+      <table>
+        <thead><tr><th>กลุ่ม</th><th>ตัวอย่างธาตุ</th><th>หลักการจำแนก</th></tr></thead>
+        <tbody>
+          <tr><td>แร่ธาตุหลัก</td><td>Ca, P, Mg, Na, K, Cl, S</td><td>ต้องการในปริมาณค่อนข้างมาก</td></tr>
+          <tr><td>แร่ธาตุปริมาณน้อย</td><td>Fe, Zn, Cu, Mn, I, Se, Co, Mo</td><td>ต้องการในปริมาณน้อย แต่มีหน้าที่จำเพาะ</td></tr>
+        </tbody>
+      </table>
+      <p>การแบ่งกลุ่มอิงปริมาณที่ต้องการ ไม่ใช่ระดับความสำคัญ และไม่ได้หมายความว่าทุกชนิดสัตว์ต้องเสริมธาตุทุกตัวในระดับเดียวกัน</p>
+
+      <h3>หน่วยที่พบบ่อย</h3>
+      <div class="callout"><strong>1 mg/kg = 1 ppm</strong> เมื่อเทียบมวลต่อมวลบนฐานเดียวกัน เช่น ต่อกิโลกรัมอาหารฐานเดียวกัน</div>
+      <p>ควรตรวจว่าเป็นค่าต่ออาหารที่ให้จริงหรือบนฐานวัตถุแห้ง และต้องทราบว่าเป็นค่าความต้องการของสัตว์ชนิดและระยะการผลิตใด</p>
+
+      <h3>ตัวอย่างสมดุลมวล: CaCO₃</h3>
+      <p>CaCO₃ บริสุทธิ์มีมวลสูตรประมาณ 100 หน่วย โดยมวลแคลเซียมประมาณ 40 หน่วย จึงมีแคลเซียมประมาณ 40% โดยมวล</p>
+      <div class="info"><strong>ตัวอย่าง:</strong> ต้องการแคลเซียม 4 kg จาก CaCO₃ ที่มี Ca 40% → ปริมาณ CaCO₃ = 4 ÷ 0.40 = 10 kg</div>
+      <p>เป็นตัวอย่างคำนวณเท่านั้น การจัดสูตรจริงต้องหักแคลเซียมจากวัตถุดิบอื่นและพิจารณาคุณภาพแหล่งแร่ธาตุด้วย</p>
+
+      <div class="activity" data-answer="b" data-explanation="สารประกอบมีมวลจากธาตุหลายชนิด จึงต้องคูณสัดส่วนธาตุในสารประกอบเพื่อหาปริมาณธาตุจริง">
+        <strong>ตรวจความเข้าใจ:</strong> ถ้าแหล่งแร่ธาตุมีธาตุเป้าหมาย 25% โดยมวล การเติมแหล่งนั้น 2 kg ให้ธาตุเป้าหมายเท่าใด?
+        <button data-choice="a">ก. 2 kg</button>
+        <button data-choice="b">ข. 0.5 kg</button>
+        <button data-choice="c">ค. 8 kg</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 3 -->
+    <section class="page">
+      <h2>3. แคลเซียมและฟอสฟอรัส</h2>
+      <p class="lead">Ca และ P เป็นองค์ประกอบสำคัญของกระดูก แต่ยังมีหน้าที่อื่นที่แตกต่างกัน</p>
+
+      <h3>กระดูกเป็นเนื้อเยื่อ ไม่ใช่ก้อนแร่ธาตุล้วน</h3>
+      <p>แร่ธาตุในกระดูกมีส่วนประกอบคล้าย hydroxyapatite ซึ่งมีสูตรอุดมคติ Ca₁₀(PO₄)₆(OH)₂ แต่กระดูกจริงประกอบด้วยแร่ธาตุ คอลลาเจน น้ำ และองค์ประกอบอื่นร่วมกัน กระดูกทำหน้าที่เป็นโครงสร้างและแหล่งสำรองแร่ธาตุบางชนิด</p>
+
+      <table>
+        <thead><tr><th>แคลเซียม (Ca)</th><th>ฟอสฟอรัส (P)</th></tr></thead>
+        <tbody>
+          <tr><td>กระดูกและฟัน</td><td>กระดูกและฟัน</td></tr>
+          <tr><td>การหดตัวของกล้ามเนื้อ</td><td>ATP และสารฟอสโฟรีเลต</td></tr>
+          <tr><td>สัญญาณภายในเซลล์</td><td>DNA และ RNA</td></tr>
+          <tr><td>การแข็งตัวของเลือด</td><td>ฟอสโฟลิพิดและระบบบัฟเฟอร์ฟอสเฟต</td></tr>
+          <tr><td>แคลเซียมคาร์บอเนตเป็นองค์ประกอบหลักของเปลือกไข่</td><td>จำเป็นต่อแม่ไก่ แต่ไม่ใช่องค์ประกอบหลักของเปลือกไข่</td></tr>
+        </tbody>
+      </table>
+
+      <h3>การควบคุมสมดุล Ca</h3>
+      <p>ระดับแคลเซียมในร่างกายถูกควบคุมร่วมกันโดยลำไส้ ไต กระดูก และฮอร์โมน เช่น parathyroid hormone และวิตามิน D รูปออกฤทธิ์ ความต้องการ Ca สูงเป็นพิเศษในสัตว์ที่กำลังสร้างกระดูกหรือผลิตเปลือกไข่</p>
+
+      <h3>ฟอสฟอรัสในพืชและ phytate</h3>
+      <p>เมล็ดพืชเก็บฟอสฟอรัสบางส่วนไว้ในรูป phytate ซึ่งเป็นสารที่มีหมู่ฟอสเฟตหลายหมู่เชื่อมกับวงแหวน inositol สัตว์บางชนิด โดยเฉพาะสุกรและสัตว์ปีก อาจใช้ฟอสฟอรัสจาก phytate ได้จำกัด</p>
+      <div class="info"><strong>บทบาทของ phytase:</strong> ช่วยปลดปล่อยฟอสเฟตจาก phytate แต่ไม่ได้เพิ่มฟอสฟอรัสใหม่เข้าไปในอาหาร</div>
+
+      <h3>อย่าดูแต่อัตราส่วน Ca:P</h3>
+      <ul>
+        <li>ต้องพิจารณาปริมาณ Ca และ P ที่ใช้ประโยชน์ได้ทั้งคู่</li>
+        <li>อัตราส่วนที่เหมาะสมไม่ช่วยหากปริมาณทั้งสองธาตุต่ำกว่าความต้องการ</li>
+        <li>ค่าฟอสฟอรัสรวมไม่เท่ากับค่าที่สัตว์ย่อยหรือใช้ประโยชน์ได้</li>
+        <li>ไม่ควรใช้อัตราส่วนเดียวกับสัตว์ทุกชนิดและทุกระยะการผลิต</li>
+      </ul>
+
+      <div class="activity" data-answer="c" data-explanation="Phytase ช่วยปลดปล่อยฟอสเฟตจาก phytate แต่ไม่ได้เพิ่มฟอสฟอรัสใหม่เข้าไปในอาหาร">
+        <strong>ตรวจความเข้าใจ:</strong> เอนไซม์ phytase ทำหน้าที่หลักอย่างไร?
+        <button data-choice="a">ก. สังเคราะห์ฟอสฟอรัสขึ้นใหม่</button>
+        <button data-choice="b">ข. เปลี่ยนแคลเซียมเป็นฟอสฟอรัส</button>
+        <button data-choice="c">ค. ช่วยปลดปล่อยฟอสเฟตจาก phytate</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 4 -->
+    <section class="page">
+      <h2>4. Na, K, Cl, Mg และ S</h2>
+      <p class="lead">แร่ธาตุหลักเกี่ยวข้องกับสมดุลของเหลว การส่งสัญญาณ ประสิทธิภาพเอนไซม์ กระดูก และสารประกอบอินทรีย์</p>
+
+      <h3>โซเดียม โพแทสเซียม และคลอไรด์</h3>
+      <div class="grid">
+        <div class="card"><strong>Na⁺</strong><br>เป็นแคตไอออนหลักของของเหลวนอกเซลล์โดยทั่วไป</div>
+        <div class="card"><strong>K⁺</strong><br>เป็นแคตไอออนหลักภายในเซลล์โดยทั่วไป</div>
+        <div class="card"><strong>Cl⁻</strong><br>เป็นแอนไอออนสำคัญนอกเซลล์ และเป็นส่วนของกรดในกระเพาะอาหาร</div>
+      </div>
+      <p>Na⁺/K⁺-ATPase ช่วยคงความต่างของ Na⁺ และ K⁺ ระหว่างสองด้านของเยื่อหุ้มเซลล์ ความต่างนี้มีส่วนต่อศักย์ไฟฟ้า การทำงานของประสาทและกล้ามเนื้อ การขนส่งสาร และสมดุลน้ำ</p>
+      <div class="info"><strong>เชื่อมโยงการดูดซึม:</strong> ตัวขนส่งบางชนิดในลำไส้ใช้ความชันของ Na⁺ ช่วยพากลูโคสเข้าสู่เซลล์ แร่ธาตุจึงเชื่อมโยงกับการใช้ประโยชน์จากคาร์โบไฮเดรต</div>
+      <p>เกลือแกง (NaCl) ให้โซเดียมและคลอไรด์ แต่ไม่ให้โพแทสเซียม การประเมินต้องนับรวมแร่ธาตุจากอาหารและน้ำดื่ม</p>
+
+      <h3>แมกนีเซียม</h3>
+      <p>Mg²⁺ เป็นโคแฟกเตอร์ของเอนไซม์หลายชนิด และช่วยให้ ATP อยู่ในรูปที่เอนไซม์จำนวนมากนำไปใช้ได้ แมกนีเซียมยังเกี่ยวข้องกับการทำงานของประสาท กล้ามเนื้อ และกระดูก</p>
+      <p>การได้รับหรือดูดซึม Mg ไม่เพียงพอในสัตว์เคี้ยวเอื้องอาจสัมพันธ์กับ hypomagnesemic tetany ความเสี่ยงขึ้นกับอาหาร การดูดซึม และสภาพสัตว์ ไม่ควรดูเฉพาะปริมาณ Mg รวม</p>
+
+      <h3>กำมะถัน</h3>
+      <p>กำมะถันเป็นองค์ประกอบของ methionine และ cysteine รวมถึงสารชีวภาพบางชนิด Cysteine สองตำแหน่งอาจสร้างพันธะไดซัลไฟด์ (–S–S–) ช่วยคงโครงสร้างโปรตีนบางชนิด</p>
+      <ul>
+        <li>สุกรและสัตว์ปีกต้องได้รับกรดอะมิโนที่มีกำมะถันเพียงพอ การเติมกำมะถันอนินทรีย์ไม่ทดแทน methionine ที่ขาดได้โดยตรง</li>
+        <li>จุลินทรีย์ในรูเมนอาจใช้แหล่งกำมะถันบางรูปได้ หากมีสภาวะเหมาะสม</li>
+        <li>กำมะถันรวมมากเกินไปอาจก่อผลเสีย โดยเฉพาะในสัตว์เคี้ยวเอื้อง จึงต้องนับรวมจากอาหารและน้ำ</li>
+      </ul>
+
+      <div class="activity" data-answer="a" data-explanation="NaCl เป็นแหล่งโซเดียมและคลอไรด์ แต่ไม่มีโพแทสเซียม">
+        <strong>ตรวจความเข้าใจ:</strong> เกลือแกง (NaCl) ให้แร่ธาตุใด?
+        <button data-choice="a">ก. Na และ Cl</button>
+        <button data-choice="b">ข. K และ Mg</button>
+        <button data-choice="c">ค. Ca และ P</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 5 -->
+    <section class="page">
+      <h2>5. เหล็ก สังกะสี และทองแดง</h2>
+      <p class="lead">ธาตุปริมาณน้อยเหล่านี้เป็นส่วนหนึ่งของโปรตีน เอนไซม์ และกระบวนการขนส่งสาร</p>
+
+      <h3>เหล็ก (Fe)</h3>
+      <p>เหล็กสลับระหว่าง Fe²⁺ และ Fe³⁺ ได้ จึงเกี่ยวข้องกับการรับ–ส่งอิเล็กตรอน</p>
+      <table>
+        <thead><tr><th>โปรตีนหรือเอนไซม์</th><th>หน้าที่โดยสรุป</th></tr></thead>
+        <tbody>
+          <tr><td>Hemoglobin</td><td>ลำเลียงออกซิเจนในเลือด</td></tr>
+          <tr><td>Myoglobin</td><td>จับและเก็บออกซิเจนในกล้ามเนื้อ</td></tr>
+          <tr><td>Cytochromes</td><td>ถ่ายทอดอิเล็กตรอน</td></tr>
+          <tr><td>Catalase และ peroxidases</td><td>เกี่ยวข้องกับการควบคุมสารออกซิเดชัน</td></tr>
+        </tbody>
+      </table>
+      <p>เหล็กที่ไม่ใช่ฮีมอาจผ่านการเปลี่ยนรูปก่อนดูดซึม ส่วนเหล็กใน heme มีเส้นทางการดูดซึมต่างออกไป หลังดูดซึม transferrin ช่วยขนส่งเหล็ก ส่วน ferritin เกี่ยวข้องกับการเก็บสะสม</p>
+      <div class="info"><strong>ตัวอย่าง:</strong> ลูกสุกรแรกเกิดมีแหล่งสะสมเหล็กจำกัดและน้ำนมแม่มีเหล็กไม่มากเมื่อเทียบกับการเติบโต จึงมีความเสี่ยงต่อโลหิตจาง การเสริมต้องทำตามคำแนะนำผลิตภัณฑ์และสัตวแพทย์</div>
+
+      <h3>สังกะสี (Zn)</h3>
+      <p>Zn²⁺ เป็นส่วนหนึ่งของเอนไซม์และโปรตีนหลายชนิด เช่น carbonic anhydrase, alkaline phosphatase และ zinc-finger proteins ซึ่งช่วยควบคุมการแสดงออกของยีน</p>
+      <p>ไฟเตตอาจจับสังกะสีและลดการดูดซึม การขาดสังกะสีในสุกรอาจสัมพันธ์กับ parakeratosis ซึ่งมีผิวหนังหนา แห้ง หรือเป็นสะเก็ด แต่ควรพิจารณาอาหารและสาเหตุอื่นร่วมด้วย</p>
+
+      <h3>ทองแดง (Cu)</h3>
+      <p>ทองแดงสลับระหว่าง Cu⁺ และ Cu²⁺ ได้ เอนไซม์หรือโปรตีนที่เกี่ยวข้อง ได้แก่ lysyl oxidase, ceruloplasmin, tyrosinase และ cytochrome c oxidase</p>
+      <ul>
+        <li><strong>Lysyl oxidase:</strong> ช่วยสร้างพันธะเชื่อมขวางในคอลลาเจนและอีลาสติน</li>
+        <li><strong>Ceruloplasmin:</strong> ช่วยออกซิไดซ์ Fe²⁺ เป็น Fe³⁺ และสนับสนุนการขนส่งเหล็ก</li>
+        <li><strong>Tyrosinase:</strong> เกี่ยวข้องกับการสร้างเม็ดสี</li>
+      </ul>
+      <div class="warning"><strong>ความปลอดภัย:</strong> แกะไวต่อพิษจากการสะสมทองแดงในตับมากกว่าสัตว์หลายชนิด จึงไม่ควรใช้สูตรแร่ธาตุสำหรับโคหรือสุกรกับแกะโดยไม่ตรวจสอบความเหมาะสม</div>
+
+      <div class="activity" data-answer="b" data-explanation="Transferrin ขนส่งเหล็ก ส่วน ferritin เกี่ยวข้องกับการเก็บสะสมเหล็ก">
+        <strong>ตรวจความเข้าใจ:</strong> โปรตีนใดเกี่ยวข้องกับการขนส่งเหล็กในเลือด?
+        <button data-choice="a">ก. Ferritin</button>
+        <button data-choice="b">ข. Transferrin</button>
+        <button data-choice="c">ค. Phytase</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 6 -->
+    <section class="page">
+      <h2>6. แมงกานีส ซีลีเนียม ไอโอดีน โคบอลต์ และโมลิบดีนัม</h2>
+      <p class="lead">แร่ธาตุแต่ละชนิดมีหน้าที่จำเพาะ และบางชนิดมีช่วงระหว่างระดับที่ต้องการกับระดับเป็นพิษค่อนข้างแคบ</p>
+
+      <h3>แมงกานีส (Mn)</h3>
+      <p>Mn เป็นโคแฟกเตอร์ของเอนไซม์บางชนิด เช่น Mn-superoxide dismutase และ glycosyltransferases บางชนิดที่เกี่ยวข้องกับการสร้างสารประกอบในกระดูกอ่อน การขาดอาจสัมพันธ์กับความผิดปกติของกระดูกหรือ perosis ในสัตว์ปีก แต่ไม่ใช่สาเหตุเดียวของอาการขาผิดปกติ</p>
+
+      <h3>ซีลีเนียม (Se)</h3>
+      <p>Se เป็นองค์ประกอบของ selenoproteins เช่น glutathione peroxidases ซึ่งใช้ glutathione ช่วยรีดิวซ์เปอร์ออกไซด์ และ iodothyronine deiodinases ซึ่งเกี่ยวข้องกับเมแทบอลิซึมฮอร์โมนไทรอยด์</p>
+      <p>การขาด Se และ/หรือวิตามิน E อาจสัมพันธ์กับ white muscle disease ในสัตว์บางชนิด ส่วน Se มากเกินไปอาจทำให้เกิด selenosis จึงควรนับปริมาณจากวัตถุดิบและแหล่งเสริมทั้งหมด</p>
+
+      <h3>ไอโอดีน (I)</h3>
+      <p>Iodide (I⁻) เป็นวัตถุดิบในการสร้างฮอร์โมนไทรอยด์ T₃ และ T₄ ฮอร์โมนเหล่านี้เกี่ยวข้องกับเมแทบอลิซึม การเจริญเติบโต และพัฒนาการ การขาดอาจทำให้เกิดคอพอกและรบกวนการทำงานของต่อมไทรอยด์</p>
+      <p>Goitrogens บางชนิดอาจรบกวนการนำไอโอดีนเข้าสู่ต่อมไทรอยด์หรือการสร้างฮอร์โมน สารไซยาโนเจนิกจากมันสำปะหลังอาจเกี่ยวข้องกับ thiocyanate ในบางสภาวะ แต่ผลขึ้นกับการแปรรูปและปริมาณที่ได้รับ</p>
+
+      <h3>โคบอลต์ (Co)</h3>
+      <p>ในสัตว์เคี้ยวเอื้อง จุลินทรีย์ในรูเมนต้องใช้โคบอลต์เพื่อสร้างวิตามิน B₁₂ วิตามิน B₁₂ เกี่ยวข้องกับปฏิกิริยาเมแทบอลิซึม เช่น การเปลี่ยน methylmalonyl-CoA เป็น succinyl-CoA การขาด Co จึงอาจลดการสร้าง B₁₂ ของจุลินทรีย์</p>
+
+      <h3>โมลิบดีนัม (Mo)</h3>
+      <p>Mo เป็นองค์ประกอบของเอนไซม์บางชนิด ในสัตว์เคี้ยวเอื้อง Mo อาจมีปฏิสัมพันธ์กับ S และ Cu ในรูเมน และลดการใช้ประโยชน์จากทองแดงได้ จึงควรพิจารณา Cu, Mo และ S ร่วมกัน</p>
+
+      <div class="activity" data-answer="c" data-explanation="จุลินทรีย์ในรูเมนใช้โคบอลต์ในการสร้างวิตามิน B₁₂ ซึ่งมีบทบาทในเมแทบอลิซึมของสัตว์เคี้ยวเอื้อง">
+        <strong>ตรวจความเข้าใจ:</strong> เหตุใดโคบอลต์จึงมีความสำคัญเป็นพิเศษในสัตว์เคี้ยวเอื้อง?
+        <button data-choice="a">ก. เป็นองค์ประกอบหลักของเปลือกไข่</button>
+        <button data-choice="b">ข. ใช้แทนฟอสฟอรัสในกระดูก</button>
+        <button data-choice="c">ค. จุลินทรีย์ในรูเมนใช้สร้างวิตามิน B₁₂</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 7 -->
+    <section class="page">
+      <h2>7. ปฏิสัมพันธ์ รูปแร่ธาตุ และชีวประสิทธิผล</h2>
+      <p class="lead">ปริมาณที่สัตว์นำไปใช้ได้ขึ้นกับทั้งระดับแร่ธาตุ รูปสาร และองค์ประกอบอื่นในอาหาร</p>
+
+      <table>
+        <thead><tr><th>ปฏิสัมพันธ์</th><th>ความสำคัญในการประเมิน</th></tr></thead>
+        <tbody>
+          <tr><td>Ca–P</td><td>พิจารณาปริมาณและแหล่งที่ใช้ได้ของทั้งสองธาตุ ไม่ดูอัตราส่วนอย่างเดียว</td></tr>
+          <tr><td>Phytate–Zn/P</td><td>ไฟเตตอาจจับสังกะสี และทำให้ฟอสฟอรัสจากพืชใช้ได้จำกัด</td></tr>
+          <tr><td>Cu–Mo–S</td><td>ในสัตว์เคี้ยวเอื้อง Mo และ S อาจลดการใช้ประโยชน์จาก Cu</td></tr>
+          <tr><td>Se–วิตามิน E</td><td>ทั้งคู่เกี่ยวข้องกับระบบป้องกันออกซิเดชัน แต่ทำงานคนละกลไก</td></tr>
+          <tr><td>Na–K–Cl</td><td>เกี่ยวข้องกับสมดุลของเหลว ศักย์ไฟฟ้าเยื่อหุ้มเซลล์ และสมดุลกรด–ด่าง</td></tr>
+          <tr><td>แร่ธาตุในน้ำ</td><td>น้ำดื่มอาจเป็นแหล่งแร่ธาตุ จึงควรนับรวมในการประเมิน</td></tr>
+        </tbody>
+      </table>
+
+      <h3>แหล่งอินทรีย์ไม่ได้ดีกว่าเสมอ</h3>
+      <p>แร่ธาตุชนิดเดียวกันอาจอยู่ในรูปเกลือหรือสารประกอบหลายชนิด รูปทางเคมีส่งผลต่อการละลายและการดูดซึม แหล่งแร่ธาตุอินทรีย์หรือคีเลตบางชนิดมีคุณสมบัติต่างจากเกลืออนินทรีย์ แต่ไม่ควรสรุปว่าดีกว่าในทุกกรณี ควรพิจารณาข้อมูลผลิตภัณฑ์ สัตว์เป้าหมาย ต้นทุน และสูตรอาหารจริง</p>
+
+      <h3>ขั้นตอนประเมินแร่ธาตุในอาหาร</h3>
+      <ol>
+        <li>ระบุชนิดสัตว์ อายุ ระยะการผลิต และเป้าหมาย</li>
+        <li>ตรวจค่าความต้องการจากแหล่งอ้างอิงที่เหมาะสม</li>
+        <li>รวมแร่ธาตุจากวัตถุดิบ น้ำ และแหล่งเสริม</li>
+        <li>แยกน้ำหนักของแหล่งแร่ธาตุออกจากน้ำหนักของธาตุ</li>
+        <li>พิจารณารูปทางเคมี การดูดซึม และสารที่รบกวน</li>
+        <li>ประเมินความเสี่ยงจากการได้รับมากเกินและผลต่อสิ่งแวดล้อม</li>
+      </ol>
+
+      <div class="activity" data-answer="a" data-explanation="การประเมินแร่ธาตุควรรวมแหล่งจากอาหาร น้ำ และแหล่งเสริม พร้อมพิจารณารูปและการดูดซึม">
+        <strong>ตรวจความเข้าใจ:</strong> ข้อใดเป็นแนวทางประเมินแร่ธาตุที่ดีที่สุด?
+        <button data-choice="a">ก. รวมแหล่งจากวัตถุดิบ น้ำ และอาหารเสริม พร้อมพิจารณารูปและการดูดซึม</button>
+        <button data-choice="b">ข. ดูเฉพาะตัวเลขบนถุงแร่ธาตุเสริม</button>
+        <button data-choice="c">ค. ใช้อัตราส่วนแร่ธาตุค่าเดียวกับสัตว์ทุกชนิด</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 8 -->
+    <section class="page">
+      <h2>8. กรณีศึกษาและฝึกคำนวณ</h2>
+      <p class="lead">ใช้หลักการจากบทเรียนเพื่อคิดเป็นขั้นตอน ไม่รีบสรุปจากตัวเลขหรืออาการเพียงอย่างเดียว</p>
+
+      <h3>กรณีศึกษา A: คำนวณแหล่งแคลเซียม</h3>
+      <p>ต้องการ Ca 4 kg จากแหล่ง CaCO₃ ที่มี Ca 40% โดยมวล ต้องใช้ CaCO₃ กี่กิโลกรัม?</p>
+      <p>
+        <label for="calc-ca">คำตอบ (kg): </label>
+        <input id="calc-ca" type="number" min="0" step="0.1" aria-label="คำตอบการคำนวณแคลเซียม">
+        <button class="action" id="check-calc">ตรวจคำตอบ</button>
+      </p>
+      <div id="calc-feedback" class="feedback" aria-live="polite"></div>
+      <details>
+        <summary>ดูวิธีทำ</summary>
+        <p>ปริมาณแหล่งแร่ธาตุ = ปริมาณธาตุที่ต้องการ ÷ สัดส่วนธาตุในแหล่งนั้น = 4 ÷ 0.40 = 10 kg</p>
+        <p>ในการจัดสูตรจริงต้องหักปริมาณ Ca ที่มาจากวัตถุดิบอื่น และพิจารณาคุณภาพแหล่งแร่ธาตุ</p>
+      </details>
+
+      <h3>กรณีศึกษา B: อาหารโคถูกนำไปใช้กับแกะ</h3>
+      <p>ก่อนให้อาหารต่อ ควรตรวจสอบอะไร?</p>
+      <button class="action" data-reveal="case-b">ดูแนวทางคิด</button>
+      <div id="case-b" style="display:none;padding:.8rem;margin:.6rem 0;background:var(--green-light);border-radius:9px">
+        ตรวจฉลากและระดับทองแดงในอาหาร รวมทั้งชนิดวัตถุดิบและปริมาณที่แกะได้รับจริง แกะไวต่อการสะสมทองแดง จึงไม่ควรถือว่าสูตรที่เหมาะกับโคจะเหมาะกับแกะด้วย ควรปรึกษาสัตวแพทย์หรือนักโภชนศาสตร์สัตว์ก่อนปรับอาหาร
+      </div>
+
+      <h3>กรณีศึกษา C: ฟอสฟอรัสจากธัญพืช</h3>
+      <p>อาหารมีฟอสฟอรัสรวมสูง แต่สัตว์ปีกยังอาจใช้ได้ไม่เพียงพอ เพราะเหตุใด?</p>
+      <button class="action" data-reveal="case-c">ดูแนวทางคิด</button>
+      <div id="case-c" style="display:none;padding:.8rem;margin:.6rem 0;background:var(--green-light);border-radius:9px">
+        ฟอสฟอรัสบางส่วนในเมล็ดพืชอยู่ในรูป phytate ซึ่งสัตว์ปีกอาจใช้ประโยชน์ได้จำกัด การประเมินจึงควรดูฟอสฟอรัสที่ใช้ได้และพิจารณาการใช้ phytase ตามสูตร ไม่ใช่ดูฟอสฟอรัสรวมอย่างเดียว
+      </div>
+
+      <h3>กิจกรรมเลือกแนวทางประเมิน</h3>
+      <p>เลือกสิ่งที่ควรตรวจในการประเมินสูตรแร่ธาตุ (เลือกได้หลายข้อ)</p>
+      <label class="checkline"><input type="checkbox" class="case-check" value="species"> ชนิดสัตว์ อายุ และระยะการผลิต</label>
+      <label class="checkline"><input type="checkbox" class="case-check" value="basis"> หน่วยและฐานที่ใช้รายงานค่า</label>
+      <label class="checkline"><input type="checkbox" class="case-check" value="all-sources"> แร่ธาตุจากวัตถุดิบ น้ำ และแหล่งเสริม</label>
+      <label class="checkline"><input type="checkbox" class="case-check" value="availability"> รูปเคมี การดูดซึม และปฏิสัมพันธ์</label>
+      <label class="checkline"><input type="checkbox" class="case-check" value="toxicity"> ความเสี่ยงจากการได้รับเกิน</label>
+      <label class="checkline"><input type="checkbox" class="case-check" value="single-ratio"> ใช้อัตราส่วนค่าเดียวแทนสัตว์ทุกชนิด</label>
+      <button class="action" id="check-case">ตรวจคำตอบ</button>
+      <div id="case-feedback" class="feedback" aria-live="polite"></div>
+
+      <div class="warning">
+        <strong>หมายเหตุ:</strong>
+        ตัวอย่างนี้ใช้ฝึกหลักการ ไม่ใช่สูตรอาหารหรือคำแนะนำการรักษาสัตว์จริง การจัดสูตรต้องอ้างอิงความต้องการเฉพาะของสัตว์ วัตถุดิบ และมาตรฐานที่ใช้
+      </div>
+    </section>
+
+    <!-- หน้า 9 -->
+    <section class="page">
+      <h2>9. แบบทดสอบหลังเรียน</h2>
+      <p class="lead">แบบทดสอบ 18 ข้อ ระบบจะแสดงคำตอบและเหตุผลทันทีหลังเลือกคำตอบ</p>
+      <div id="exam"></div>
+      <p id="exam-score" class="score">คะแนน: ยังไม่ได้ตอบ</p>
+      <button class="action" id="reset-exam">เริ่มทำแบบทดสอบใหม่</button>
+
+      <h3>สรุปท้ายบท</h3>
+      <ul>
+        <li>ธาตุที่สัตว์ต้องการอาจอยู่ในอาหารและร่างกายได้หลายรูปแบบ</li>
+        <li>น้ำหนักแหล่งแร่ธาตุไม่เท่ากับน้ำหนักธาตุที่ได้รับ</li>
+        <li>แร่ธาตุหลักและแร่ธาตุปริมาณน้อยจำแนกตามปริมาณความต้องการ</li>
+        <li>Ca และ P ต้องประเมินทั้งปริมาณและการใช้ประโยชน์</li>
+        <li>Na, K และ Cl เกี่ยวข้องกับสมดุลของเหลวและการทำงานของเซลล์</li>
+        <li>แร่ธาตุหลายชนิดมีปฏิสัมพันธ์ต่อกันและต่อองค์ประกอบอาหาร</li>
+        <li>การจัดสูตรต้องคำนึงถึงชนิดสัตว์ ระยะการผลิต น้ำดื่ม และความเสี่ยงจากการได้รับเกิน</li>
+      </ul>
+      <div class="info"><strong>แนวทางทบทวน:</strong> หากได้ต่ำกว่า 14 จาก 18 ข้อ ให้กลับไปทบทวนหัวข้อที่ตอบผิด แล้วทำแบบทดสอบซ้ำ</div>
+    </section>
+
+    <div class="navrow">
+      <button class="navbtn" id="previous">← หน้าก่อนหน้า</button>
+      <button class="navbtn primary" id="next">หน้าถัดไป →</button>
+    </div>
+  </main>
+</div>
+
+<footer class="wrap">
+  สื่อประกอบการเรียนระดับปริญญาตรี: แร่ธาตุในโภชนศาสตร์สัตว์
+</footer>
+
+<script>
+const pages = [...document.querySelectorAll(".page")];
+const menuButtons = [...document.querySelectorAll("aside button")];
+const progress = document.getElementById("progress");
+const pageCount = document.getElementById("page-count");
+let currentPage = 0;
+
+function showPage(index) {
+  currentPage = Math.max(0, Math.min(index, pages.length - 1));
+  pages.forEach((page, i) => page.classList.toggle("active", i === currentPage));
+  menuButtons.forEach((button, i) => button.classList.toggle("active", i === currentPage));
+  progress.value = currentPage + 1;
+  pageCount.textContent = `หน้า ${currentPage + 1} จาก ${pages.length}`;
+  document.getElementById("previous").disabled = currentPage === 0;
+  document.getElementById("next").disabled = currentPage === pages.length - 1;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+menuButtons.forEach(button => {
+  button.addEventListener("click", () => showPage(Number(button.dataset.page)));
+});
+document.getElementById("previous").addEventListener("click", () => showPage(currentPage - 1));
+document.getElementById("next").addEventListener("click", () => showPage(currentPage + 1));
+
+/* คำถามตรวจความเข้าใจในบทเรียน */
+document.querySelectorAll(".activity[data-answer]").forEach(activity => {
+  const buttons = [...activity.querySelectorAll("button[data-choice]")];
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      if (activity.dataset.done === "true") return;
+      activity.dataset.done = "true";
+
+      const correct = button.dataset.choice === activity.dataset.answer;
+      const feedback = activity.querySelector(".feedback");
+
+      if (correct) {
+        button.classList.add("correct");
+        feedback.textContent = "ถูกต้อง — " + activity.dataset.explanation;
+      } else {
+        button.classList.add("wrong");
+        activity.querySelector(
+          `[data-choice="${activity.dataset.answer}"]`
+        ).classList.add("correct");
+        feedback.textContent = "ยังไม่ถูก — " + activity.dataset.explanation;
+      }
+
+      buttons.forEach(item => item.disabled = true);
+    });
+  });
+});
+
+/* เปิด/ปิดแนวทางกรณีศึกษา */
+document.querySelectorAll("[data-reveal]").forEach(button => {
+  button.addEventListener("click", () => {
+    const answer = document.getElementById(button.dataset.reveal);
+    const open = answer.style.display === "block";
+    answer.style.display = open ? "none" : "block";
+    button.textContent = open ? "ดูแนวทางคิด" : "ซ่อนแนวทางคิด";
+  });
+});
+
+/* เครื่องมือตรวจโจทย์คำนวณ */
+document.getElementById("check-calc").addEventListener("click", () => {
+  const value = Number(document.getElementById("calc-ca").value);
+  const feedback = document.getElementById("calc-feedback");
+
+  if (!Number.isFinite(value) || value <= 0) {
+    feedback.textContent = "กรุณาป้อนตัวเลขที่มากกว่า 0";
+  } else if (Math.abs(value - 10) < 0.05) {
+    feedback.textContent = "ถูกต้อง — 4 ÷ 0.40 = 10 kg ของ CaCO₃ ตามสมมติฐานในโจทย์";
+  } else {
+    feedback.textContent = "ลองคำนวณใหม่: ปริมาณแหล่งแร่ธาตุ = ปริมาณ Ca ที่ต้องการ ÷ สัดส่วน Ca ในแหล่ง";
+  }
+});
+
+/* กิจกรรมเลือกหลายข้อ */
+document.getElementById("check-case").addEventListener("click", () => {
+  const selected = [...document.querySelectorAll(".case-check:checked")].map(x => x.value);
+  const required = ["species", "basis", "all-sources", "availability", "toxicity"];
+  const allRequired = required.every(item => selected.includes(item));
+  const choseIncorrect = selected.includes("single-ratio");
+
+  document.getElementById("case-feedback").textContent =
+    allRequired && !choseIncorrect
+      ? "ถูกต้อง — ประเมินชนิดสัตว์ หน่วย แหล่งทั้งหมด รูปและการดูดซึม รวมถึงความเสี่ยงจากการได้รับเกิน"
+      : "ยังไม่ครบ — เลือกข้อมูลเกี่ยวกับสัตว์ หน่วย แหล่งแร่ธาตุทั้งหมด การดูดซึม และความเสี่ยงจากการได้รับเกิน";
+});
+
+/* แบบทดสอบท้ายบท */
+const questions = [
+  {
+    q:"1. คำว่าแร่ธาตุในโภชนศาสตร์สัตว์หมายถึงอะไร?",
+    options:[
+      "ธาตุที่สัตว์ต้องการ โดยธาตุนั้นอาจอยู่ในอาหารหรือร่างกายในหลายรูป",
+      "สารประกอบทุกชนิดที่ไม่มีคาร์บอน",
+      "สารที่อยู่ในกระดูกเท่านั้น"
+    ],
+    answer:0,
+    explain:"แร่ธาตุหมายถึงธาตุที่สัตว์ต้องการ แต่ธาตุอาจอยู่ในรูปไอออน เกลือ ผลึก หรือเป็นส่วนของโมเลกุลชีวภาพ"
+  },
+  {
+    q:"2. ธาตุแคลเซียมใน CaCO₃ บริสุทธิ์มีประมาณกี่เปอร์เซ็นต์โดยมวล?",
+    options:["ประมาณ 10%","ประมาณ 40%","ประมาณ 100%"],
+    answer:1,
+    explain:"มวลอะตอม Ca ประมาณ 40 จากมวลสูตร CaCO₃ ประมาณ 100 จึงมี Ca ประมาณ 40% โดยทฤษฎี"
+  },
+  {
+    q:"3. หากต้องการ Ca 4 kg จากแหล่งที่มี Ca 40% ต้องใช้แหล่งนั้นเท่าใดตามโจทย์?",
+    options:["1 kg","10 kg","40 kg"],
+    answer:1,
+    explain:"คำนวณจาก 4 ÷ 0.40 = 10 kg ทั้งนี้เป็นตัวอย่างสมดุลมวล ไม่ใช่สูตรอาหารจริง"
+  },
+  {
+    q:"4. การแบ่งแร่ธาตุหลักกับแร่ธาตุปริมาณน้อยอิงจากอะไร?",
+    options:["ระดับความสำคัญต่อสัตว์","ปริมาณที่สัตว์ต้องการ","สีของสารประกอบ"],
+    answer:1,
+    explain:"การจัดกลุ่มอิงปริมาณที่ต้องการ ไม่ใช่ความสำคัญของธาตุ"
+  },
+  {
+    q:"5. แร่ธาตุหลักใดเป็นองค์ประกอบหลักของเปลือกไข่?",
+    options:["แคลเซียมในรูปแคลเซียมคาร์บอเนตเป็นหลัก","ฟอสฟอรัสเป็นหลัก","เหล็กเป็นหลัก"],
+    answer:0,
+    explain:"เปลือกไข่ประกอบด้วยแคลเซียมคาร์บอเนตเป็นส่วนใหญ่ ฟอสฟอรัสจำเป็นต่อแม่ไก่แต่ไม่ใช่องค์ประกอบหลักของเปลือก"
+  },
+  {
+    q:"6. ข้อใดอธิบายบทบาทของ phytase ได้ถูกต้อง?",
+    options:[
+      "เพิ่มฟอสฟอรัสใหม่ในอาหาร",
+      "ช่วยปลดปล่อยฟอสเฟตจาก phytate",
+      "เปลี่ยนฟอสฟอรัสเป็นแคลเซียม"
+    ],
+    answer:1,
+    explain:"Phytase ช่วยปลดปล่อยฟอสเฟตจาก phytate แต่ไม่ได้เพิ่มฟอสฟอรัสใหม่เข้าไป"
+  },
+  {
+    q:"7. เหตุใดจึงไม่ควรดูอัตราส่วน Ca:P เพียงอย่างเดียว?",
+    options:[
+      "เพราะอัตราส่วนที่เหมาะสมไม่ช่วย หากปริมาณทั้งสองธาตุต่ำกว่าความต้องการ",
+      "เพราะ Ca และ P ไม่มีความสัมพันธ์กับกระดูก",
+      "เพราะสัตว์ไม่ต้องการฟอสฟอรัส"
+    ],
+    answer:0,
+    explain:"ต้องพิจารณาปริมาณและส่วนที่ใช้ประโยชน์ได้ของทั้ง Ca และ P ไม่ใช่อัตราส่วนอย่างเดียว"
+  },
+  {
+    q:"8. โดยทั่วไป Na⁺ และ K⁺ มีตำแหน่งเด่นอย่างไร?",
+    options:[
+      "Na⁺ เด่นใน ECF และ K⁺ เด่นใน ICF",
+      "K⁺ เด่นใน ECF และ Na⁺ เด่นใน ICF",
+      "ทั้งคู่พบเฉพาะในกระดูก"
+    ],
+    answer:0,
+    explain:"โดยทั่วไป Na⁺ เป็นไอออนหลักนอกเซลล์ ส่วน K⁺ เป็นไอออนหลักภายในเซลล์"
+  },
+  {
+    q:"9. NaCl ให้ธาตุใด?",
+    options:["Na และ Cl","K และ Mg","Ca และ P"],
+    answer:0,
+    explain:"โซเดียมคลอไรด์ประกอบด้วยโซเดียมและคลอไรด์ ไม่ได้ให้โพแทสเซียม"
+  },
+  {
+    q:"10. Mg²⁺ เกี่ยวข้องกับ ATP อย่างไร?",
+    options:[
+      "ช่วยให้ ATP อยู่ในรูปที่เอนไซม์หลายชนิดนำไปใช้ได้",
+      "เปลี่ยน ATP เป็นแคลเซียม",
+      "ทำให้ ATP ไม่สามารถทำปฏิกิริยาได้"
+    ],
+    answer:0,
+    explain:"แมกนีเซียมเป็นโคแฟกเตอร์สำคัญของเอนไซม์หลายชนิด และ ATP ในหลายปฏิกิริยาทำงานในรูปที่จับกับ Mg²⁺"
+  },
+  {
+    q:"11. เหตุใดกำมะถันอนินทรีย์จึงทดแทน methionine ที่ขาดในสุกรหรือสัตว์ปีกไม่ได้โดยตรง?",
+    options:[
+      "เพราะสัตว์ต้องได้รับกรดอะมิโนที่มีกำมะถันตามความต้องการ ไม่ใช่กำมะถันอย่างเดียว",
+      "เพราะ methionine ไม่มีอะตอมกำมะถัน",
+      "เพราะกำมะถันเป็นวิตามิน"
+    ],
+    answer:0,
+    explain:"สุกรและสัตว์ปีกต้องได้รับกรดอะมิโนที่มีกำมะถันอย่างเพียงพอ การเติมกำมะถันอนินทรีย์ไม่ทดแทน methionine ที่ขาดได้โดยตรง"
+  },
+  {
+    q:"12. โปรตีนใดเกี่ยวข้องกับการขนส่งเหล็กในเลือด?",
+    options:["Transferrin","Ferritin","Phytase"],
+    answer:0,
+    explain:"Transferrin ช่วยขนส่งเหล็กในเลือด ส่วน ferritin เกี่ยวข้องกับการเก็บสะสม"
+  },
+  {
+    q:"13. ไฟเตตอาจลดการใช้ประโยชน์จากแร่ธาตุใด?",
+    options:["สังกะสี และฟอสฟอรัสจากพืชบางส่วน","ออกซิเจน","น้ำ"],
+    answer:0,
+    explain:"Phytate จับสังกะสีได้ และฟอสฟอรัสใน phytate อาจใช้ประโยชน์ได้จำกัดในสัตว์บางชนิด"
+  },
+  {
+    q:"14. เหตุใดจึงต้องระวังการใช้อาหารที่มีทองแดงสูงกับแกะ?",
+    options:[
+      "แกะอาจสะสมทองแดงในตับและไวต่อพิษ",
+      "แกะใช้ทองแดงไม่ได้เลย",
+      "ทองแดงเป็นพิษต่อสัตว์ทุกชนิดในระดับเดียวกัน"
+    ],
+    answer:0,
+    explain:"แกะไวต่อพิษจากการสะสมทองแดงมากกว่าสัตว์หลายชนิด แต่ระดับความเสี่ยงขึ้นกับปริมาณและอาหาร"
+  },
+  {
+    q:"15. Pyruvate carboxylase ใช้โคแฟกเตอร์ใด?",
+    options:["ไบโอติน","แมงกานีสเท่านั้น","ไอโอดีน"],
+    answer:0,
+    explain:"Pyruvate carboxylase ใช้ไบโอตินเป็นโคแฟกเตอร์ จึงไม่ควรระบุว่าเป็นเอนไซม์ที่ต้องใช้แมงกานีส"
+  },
+  {
+    q:"16. GPx ใช้สารใดช่วยรีดิวซ์เปอร์ออกไซด์?",
+    options:["Glutathione","Transferrin","Phytate"],
+    answer:0,
+    explain:"Glutathione peroxidase ใช้ glutathione ช่วยรีดิวซ์ไฮโดรเจนเปอร์ออกไซด์และ lipid hydroperoxides"
+  },
+  {
+    q:"17. เหตุใดโคบอลต์จึงมีความสำคัญเป็นพิเศษในสัตว์เคี้ยวเอื้อง?",
+    options:[
+      "จุลินทรีย์ในรูเมนใช้ในการสร้างวิตามิน B₁₂",
+      "ใช้สร้างเปลือกไข่",
+      "เป็นองค์ประกอบหลักของฮีโมโกลบิน"
+    ],
+    answer:0,
+    explain:"จุลินทรีย์ในรูเมนต้องการโคบอลต์เพื่อสร้างวิตามิน B₁₂"
+  },
+  {
+    q:"18. ข้อใดเป็นแนวทางประเมินแร่ธาตุในสูตรอาหารที่เหมาะสมที่สุด?",
+    options:[
+      "ดูปริมาณรวมอย่างเดียว",
+      "ใช้อัตราส่วนเดียวกับสัตว์ทุกชนิด",
+      "พิจารณาชนิดสัตว์ หน่วย แหล่งทั้งหมด รูปเคมี การดูดซึม และความเสี่ยงจากการได้รับเกิน"
+    ],
+    answer:2,
+    explain:"การประเมินต้องพิจารณาความต้องการเฉพาะของสัตว์ ปริมาณจากทุกแหล่ง รูปทางเคมี ชีวประสิทธิผล ปฏิสัมพันธ์ และความปลอดภัย"
+  }
+];
+
+const examContainer = document.getElementById("exam");
+let answered = 0;
+let correctCount = 0;
+
+function updateScore() {
+  const score = document.getElementById("exam-score");
+  if (answered === 0) {
+    score.textContent = "คะแนน: ยังไม่ได้ตอบ";
+  } else if (answered < questions.length) {
+    score.textContent = `ตอบแล้ว ${answered} / ${questions.length} ข้อ`;
+  } else {
+    score.textContent = `คะแนนหลังเรียน: ${correctCount} / ${questions.length} ข้อ`;
+  }
+}
+
+function renderExam() {
+  examContainer.innerHTML = "";
+
+  questions.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "activity exam-question";
+
+    const title = document.createElement("strong");
+    title.textContent = item.q;
+    box.appendChild(title);
+
+    item.options.forEach((option, optionIndex) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.option = optionIndex;
+      button.textContent = String.fromCharCode(97 + optionIndex) + ". " + option;
+      box.appendChild(button);
+    });
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.setAttribute("aria-live", "polite");
+    box.appendChild(feedback);
+    examContainer.appendChild(box);
+
+    const buttons = [...box.querySelectorAll("button")];
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        if (box.dataset.done === "true") return;
+        box.dataset.done = "true";
+        answered++;
+
+        const selected = Number(button.dataset.option);
+        const feedbackBox = box.querySelector(".feedback");
+
+        if (selected === item.answer) {
+          correctCount++;
+          button.classList.add("correct");
+          feedbackBox.textContent = "ถูกต้อง — " + item.explain;
+        } else {
+          button.classList.add("wrong");
+          box.querySelector(`[data-option="${item.answer}"]`).classList.add("correct");
+          feedbackBox.textContent = "ยังไม่ถูก — " + item.explain;
+        }
+
+        buttons.forEach(choice => choice.disabled = true);
+        updateScore();
+      });
+    });
+  });
+
+  updateScore();
+}
+
+document.getElementById("reset-exam").addEventListener("click", () => {
+  answered = 0;
+  correctCount = 0;
+  renderExam();
+});
+
+showPage(0);
+renderExam();
+</script>
+</body>
+</html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โปรตีนและกรดอะมิโน | บทเรียนอินเตอร์แอกทีฟ</title>
+<style>
+:root {
+  --ink:#1b3039; --muted:#586b73; --paper:#f3f6f8; --white:#fff;
+  --blue:#245d79; --blue-light:#e8f2f7; --green:#28664f; --green-light:#e8f3ed;
+  --gold:#f0bd52; --line:#d8e1e5; --red:#9e3939; --red-light:#fff0ef;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+header {
+  padding:1.5rem 1rem;
+  color:white;
+  background:linear-gradient(130deg,#193e54,#276d68);
+}
+.wrap { width:min(1120px,95%); margin:auto }
+header h1 { margin:.1rem 0; font-size:clamp(1.7rem,4vw,2.55rem); line-height:1.25 }
+header p { margin:.4rem 0 0; color:#eef8f7 }
+.topbar {
+  position:sticky; top:0; z-index:20; padding:.55rem 0;
+  background:#f3f6f8f2; border-bottom:1px solid var(--line);
+}
+.progress-row { display:flex; align-items:center; gap:.75rem }
+progress { width:100%; height:12px; accent-color:var(--green) }
+#page-count { white-space:nowrap; color:var(--muted); font-size:.92rem }
+.layout { display:grid; grid-template-columns:220px minmax(0,1fr); gap:1rem; padding:1rem 0 2rem }
+aside {
+  align-self:start; position:sticky; top:65px; padding:.65rem;
+  background:white; border:1px solid var(--line); border-radius:14px;
+}
+aside button {
+  display:block; width:100%; text-align:left; font:inherit; font-size:.93rem;
+  color:var(--ink); border:0; background:transparent; border-radius:8px;
+  padding:.52rem .62rem; cursor:pointer;
+}
+aside button:hover, aside button.active { background:var(--blue-light); color:var(--blue); font-weight:700 }
+main { min-width:0 }
+.page {
+  display:none; padding:clamp(1rem,3vw,1.75rem); background:white;
+  border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 16px #1b30390b;
+}
+.page.active { display:block; animation:appear .2s ease }
+@keyframes appear { from { opacity:.6; transform:translateY(4px) } to { opacity:1; transform:none } }
+h2 { color:var(--blue); margin:.05rem 0 .55rem; line-height:1.35 }
+h3 { margin:1.2rem 0 .4rem; line-height:1.35 }
+p { margin:.55rem 0 }
+.lead { color:var(--muted); margin-top:0 }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.75rem; margin:.8rem 0 }
+.card { padding:.9rem; border:1px solid var(--line); background:#fbfcfd; border-radius:12px }
+.card strong { color:var(--green) }
+.callout, .info, .warning {
+  padding:.8rem 1rem; border-radius:9px; margin:.9rem 0;
+}
+.callout { background:#fff8e7; border-left:5px solid var(--gold) }
+.info { background:var(--blue-light); border-left:5px solid var(--blue) }
+.warning { background:var(--red-light); border-left:5px solid #c65b55 }
+table { width:100%; border-collapse:collapse; margin:.8rem 0 }
+th,td { text-align:left; vertical-align:top; padding:.65rem; border-bottom:1px solid var(--line) }
+th { background:var(--green-light) }
+.pill { display:inline-block; border-radius:6px; padding:.08rem .45rem; background:var(--blue-light); color:var(--blue); font-weight:700 }
+.diagram { overflow-x:auto; padding:.7rem; margin:.8rem 0; border:1px solid var(--line); border-radius:12px; background:#fafcfd }
+.diagram svg { display:block; width:100%; min-width:520px; height:auto }
+details { border:1px solid var(--line); border-radius:10px; padding:.65rem .85rem; margin:.65rem 0 }
+summary { cursor:pointer; font-weight:700 }
+.activity { border:1px solid var(--line); border-radius:12px; padding:.9rem; margin:1rem 0; background:#fcfdfd }
+.activity button, .action, .navbtn {
+  border:1px solid var(--line); border-radius:9px; background:white; color:var(--ink);
+  font:inherit; padding:.55rem .8rem; cursor:pointer;
+}
+.activity button { display:block; width:100%; text-align:left; margin:.4rem 0 }
+.activity button:hover, .action:hover, .navbtn:hover { border-color:var(--blue); color:var(--blue) }
+.activity button.correct { background:var(--green-light); border-color:#42835f }
+.activity button.wrong { background:var(--red-light); border-color:#c65b55 }
+.feedback { min-height:1.5rem; font-weight:650; color:var(--green); margin-top:.45rem }
+.reveal-box { display:none; padding:.75rem; background:var(--green-light); border-radius:9px; margin-top:.55rem }
+.reveal-box.show { display:block }
+.navrow { display:flex; justify-content:space-between; gap:.7rem; margin-top:1rem }
+.navbtn.primary { background:var(--blue); border-color:var(--blue); color:white }
+.navbtn:disabled { opacity:.45; cursor:not-allowed }
+.small { color:var(--muted); font-size:.92rem }
+.score { color:var(--green); font-size:1.12rem; font-weight:750 }
+footer { color:var(--muted); font-size:.9rem; padding:0 0 2rem }
+@media(max-width:780px) {
+  .layout { grid-template-columns:1fr }
+  aside { position:static; display:flex; gap:.2rem; overflow-x:auto }
+  aside button { min-width:max-content; width:auto }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>โปรตีนและกรดอะมิโน</h1>
+    <p>บทเรียนอินเตอร์แอกทีฟ: โครงสร้าง สมบัติ คุณภาพโปรตีน และการใช้ประโยชน์ในสัตว์</p>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap progress-row">
+    <progress id="progress" value="1" max="9" aria-label="ความคืบหน้าบทเรียน"></progress>
+    <span id="page-count">หน้า 1 จาก 9</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside aria-label="สารบัญบทเรียน">
+    <button class="active" data-page="0">1. เริ่มบทเรียน</button>
+    <button data-page="1">2. กรดอะมิโน</button>
+    <button data-page="2">3. L- และ D-form</button>
+    <button data-page="3">4. พันธะและโครงสร้างโปรตีน</button>
+    <button data-page="4">5. ความร้อนและเมลลาร์ด</button>
+    <button data-page="5">6. กรดอะมิโนจำเป็น</button>
+    <button data-page="6">7. โปรตีนดิบและ NPN</button>
+    <button data-page="7">8. สัตว์เคี้ยวเอื้องและการประยุกต์</button>
+    <button data-page="8">9. แบบทดสอบหลังเรียน</button>
+  </aside>
+
+  <main>
+    <!-- หน้า 1 -->
+    <section class="page active">
+      <h2>1. เริ่มบทเรียน: โปรตีนเท่ากับค่า CP หรือไม่?</h2>
+      <p class="lead">ลองคิดก่อนเรียน: อาหารสัตว์สองชนิดมีโปรตีนดิบเท่ากัน แต่อาหารชนิดหนึ่งมีกรดอะมิโนไม่สมดุลหรือผ่านความร้อนมากเกินไป สัตว์จะใช้ประโยชน์จากทั้งสองชนิดได้เท่ากันหรือไม่?</p>
+
+      <div class="callout"><strong>คำถามนำ:</strong> ค่าโปรตีนดิบ (CP) บอกปริมาณไนโตรเจนโดยประมาณ แต่บอกปริมาณกรดอะมิโนที่ย่อยได้และนำไปใช้ได้โดยตรงหรือไม่?</div>
+
+      <h3>เป้าหมายการเรียนรู้</h3>
+      <ul>
+        <li>อธิบายโครงสร้างกรดอะมิโน รวมถึงหมู่ R, zwitterion และ pI ได้</li>
+        <li>อธิบายพันธะเปปไทด์และโครงสร้างโปรตีนทั้ง 4 ระดับได้</li>
+        <li>อธิบายผลของการแปรรูปและปฏิกิริยาเมลลาร์ดต่อการใช้ประโยชน์จากโปรตีนได้</li>
+        <li>อธิบายกรดอะมิโนจำเป็นและกรดอะมิโนจำกัดได้</li>
+        <li>อธิบายข้อจำกัดของค่า CP และบทบาทของ NPN ได้</li>
+        <li>เปรียบเทียบการใช้ประโยชน์จากโปรตีนในสัตว์กระเพาะเดี่ยวกับสัตว์เคี้ยวเอื้องได้</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card"><strong>โครงสร้าง</strong><br>โปรตีนประกอบด้วยกรดอะมิโนที่เชื่อมกันเป็นสาย</div>
+        <div class="card"><strong>คุณภาพ</strong><br>ขึ้นกับชนิดและสมดุลของกรดอะมิโน รวมถึงการย่อยได้</div>
+        <div class="card"><strong>ชนิดสัตว์</strong><br>ระบบย่อยอาหารและจุลินทรีย์มีผลต่อแหล่งกรดอะมิโนที่สัตว์ได้รับ</div>
+      </div>
+
+      <details>
+        <summary>ดูคำตอบเบื้องต้นของคำถามนำ</summary>
+        <p>ไม่จำเป็นต้องใช้ประโยชน์ได้เท่ากัน เพราะ CP ไม่ได้บอกสมดุลกรดอะมิโนหรือการย่อยได้โดยตรง และความร้อนมากเกินไปอาจลดปริมาณไลซีนที่สัตว์ใช้ประโยชน์ได้ บทเรียนนี้จะค่อย ๆ อธิบายเหตุผล</p>
+      </details>
+    </section>
+
+    <!-- หน้า 2 -->
+    <section class="page">
+      <h2>2. โครงสร้างกรดอะมิโนและสมบัติของมัน</h2>
+      <p class="lead">กรดอะมิโนเป็นหน่วยย่อยของโปรตีน สมบัติของหมู่ข้างเป็นตัวแปรสำคัญที่ทำให้กรดอะมิโนแต่ละชนิดแตกต่างกัน</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 270" role="img" aria-label="แผนภาพโครงสร้างกรดอะมิโนทั่วไป">
+          <line x1="375" y1="126" x2="375" y2="55" stroke="#526b75" stroke-width="4"/>
+          <line x1="375" y1="126" x2="375" y2="205" stroke="#526b75" stroke-width="4"/>
+          <line x1="375" y1="126" x2="230" y2="126" stroke="#526b75" stroke-width="4"/>
+          <line x1="375" y1="126" x2="520" y2="126" stroke="#526b75" stroke-width="4"/>
+          <circle cx="375" cy="126" r="33" fill="#e8f2f7" stroke="#245d79" stroke-width="3"/>
+          <text x="375" y="134" text-anchor="middle" font-size="23" font-weight="700" fill="#1b3039">Cα</text>
+          <text x="375" y="43" text-anchor="middle" font-size="23" fill="#1b3039">H</text>
+          <text x="375" y="239" text-anchor="middle" font-size="22" fill="#1b3039">R group</text>
+          <text x="205" y="134" text-anchor="end" font-size="23" fill="#1b3039">H₃N⁺</text>
+          <text x="541" y="134" font-size="23" fill="#1b3039">COO⁻</text>
+          <text x="375" y="274" text-anchor="middle" font-size="14" fill="#586b73">รูปไอออนสองขั้วที่พบได้ทั่วไปใกล้สภาวะร่างกาย</text>
+        </svg>
+      </div>
+
+      <p>คาร์บอน α เชื่อมกับหมู่อะมิโน หมู่คาร์บอกซิล ไฮโดรเจน และหมู่ข้าง R กรดอะมิโนส่วนใหญ่มีคาร์บอน α ที่เป็นศูนย์ไครัล แต่ <strong>ไกลซีน</strong> เป็นข้อยกเว้น เพราะหมู่ R เป็นไฮโดรเจน จึงไม่มีศูนย์ไครัล</p>
+
+      <h3>หมู่ R ทำให้กรดอะมิโนมีสมบัติต่างกัน</h3>
+      <div class="grid">
+        <div class="card"><strong>ไม่มีขั้ว</strong><br>มักมีปฏิสัมพันธ์กับบริเวณที่ไม่ชอบน้ำ เช่น ลิวซีน</div>
+        <div class="card"><strong>มีขั้วแต่ไม่มีประจุ</strong><br>อาจสร้างพันธะไฮโดรเจนได้ เช่น ซีรีน</div>
+        <div class="card"><strong>มีประจุลบ</strong><br>เช่น แอสพาร์เทตและกลูตาเมต</div>
+        <div class="card"><strong>มีประจุบวก</strong><br>เช่น ไลซีนและอาร์จินีน</div>
+      </div>
+
+      <h3>Zwitterion และ pI</h3>
+      <p>กรดอะมิโนสามารถรับหรือให้โปรตอนได้ จึงมีสมบัติแอมโฟเทอริก ที่ pH ใกล้สภาวะร่างกาย หมู่หลักของกรดอะมิโนจำนวนมากอยู่ในรูป –NH₃⁺ และ –COO⁻ ซึ่งเรียกว่า <strong>zwitterion</strong> ประจุสุทธิยังขึ้นกับหมู่ R ด้วย</p>
+      <p><strong>จุดไอโซอิเล็กทริก (pI)</strong> คือค่า pH ที่โมเลกุลมีประจุสุทธิเฉลี่ยเป็นศูนย์ โปรตีนบางชนิดละลายได้น้อยลงใกล้ pI และอาจรวมตัวกัน แต่ไม่ได้หมายความว่าโปรตีนทุกชนิดจะตกตะกอนเสมอไป</p>
+
+      <div class="activity" data-answer="b" data-explanation="ไกลซีนมีหมู่ R เป็นไฮโดรเจน จึงมีไฮโดรเจนสองตำแหน่งที่คาร์บอน α และไม่เป็นศูนย์ไครัล">
+        <strong>เช็กความเข้าใจ:</strong> เหตุใดไกลซีนจึงไม่มีศูนย์ไครัลที่คาร์บอน α?
+        <button data-choice="a">ก. เพราะไม่มีหมู่คาร์บอกซิล</button>
+        <button data-choice="b">ข. เพราะหมู่ R เป็นไฮโดรเจนเหมือนกับหมู่ที่ติดกับคาร์บอน α อีกตำแหน่ง</button>
+        <button data-choice="c">ค. เพราะมีประจุสุทธิเป็นศูนย์เสมอ</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 3 -->
+    <section class="page">
+      <h2>3. รูป L และ D: สเตอริโอเคมีของกรดอะมิโน</h2>
+      <p class="lead">โมเลกุลบางชนิดมีองค์ประกอบเหมือนกัน แต่จัดเรียงตัวในสามมิติต่างกัน รูปแบบนี้มีผลต่อการรู้จำและการใช้โดยเอนไซม์</p>
+
+      <p>กรดอะมิโนส่วนใหญ่มีรูปไอโซเมอร์เชิงแสง ได้แก่ <strong>L-form</strong> และ <strong>D-form</strong> โปรตีนที่สัตว์สร้างจากไรโบโซมประกอบด้วยกรดอะมิโนรูป L เป็นหลัก ส่วนไกลซีนไม่มี L/D-isomer เพราะไม่มีศูนย์ไครัล</p>
+
+      <div class="info"><strong>หลักสำคัญ:</strong> เอนไซม์มีความจำเพาะต่อรูปร่างสามมิติของสาร จึงอาจใช้กรดอะมิโนรูป L และ D ได้แตกต่างกัน</div>
+
+      <h3>กรดอะมิโนสังเคราะห์ในอาหารสัตว์</h3>
+      <ul>
+        <li>กรดอะมิโนเกรดอาหารสัตว์หลายชนิดผลิตด้วยกระบวนการหมัก เช่น L-lysine, L-threonine, L-tryptophan และ L-valine</li>
+        <li>DL-methionine เป็นส่วนผสมของรูป D และ L สัตว์หลายชนิดสามารถใช้ D-methionine ได้หลังการเปลี่ยนรูปในร่างกาย</li>
+        <li>ระดับการใช้ประโยชน์จากรูป D อาจแตกต่างตามชนิดสัตว์ อายุ และสภาวะ จึงไม่ควรสรุปว่าเท่ากับรูป L ในทุกกรณี</li>
+        <li>MHA/HMTBa เป็นสารอนาล็อกของเมไทโอนีน ไม่ใช่ D/L-isomer ของเมไทโอนีนโดยตรง และต้องผ่านกระบวนการเปลี่ยนรูปก่อนนำไปใช้</li>
+      </ul>
+
+      <div class="activity" data-answer="c" data-explanation="โปรตีนที่สังเคราะห์โดยไรโบโซมของสัตว์ใช้กรดอะมิโนรูป L เป็นหลัก ส่วน MHA/HMTBa เป็นสารอนาล็อก ไม่ใช่ D/L-isomer โดยตรง">
+        <strong>ตรวจความเข้าใจ:</strong> ข้อใดถูกต้อง?
+        <button data-choice="a">ก. โปรตีนของสัตว์ประกอบด้วยกรดอะมิโน D เป็นหลัก</button>
+        <button data-choice="b">ข. ไกลซีนมี L-form และ D-form เพราะกรดอะมิโนทุกชนิดมีศูนย์ไครัล</button>
+        <button data-choice="c">ค. โปรตีนที่สัตว์สังเคราะห์ใช้กรดอะมิโน L เป็นหลัก และ MHA เป็นสารอนาล็อกคนละประเภทกับ D/L-isomer</button>
+        <div class="feedback"></div>
+      </div>
+
+      <details>
+        <summary>ดูรายละเอียดเสริมเรื่อง D-methionine</summary>
+        <p>D-methionine สามารถถูกเปลี่ยนผ่านตัวกลางเมแทบอลิซึมไปเป็นรูปที่ร่างกายนำไปใช้ได้ในสัตว์หลายชนิด แต่ความสามารถในการเปลี่ยนรูปและประสิทธิภาพการใช้ไม่ควรเหมารวมว่าเหมือนกันในทุกชนิดสัตว์</p>
+      </details>
+    </section>
+
+    <!-- หน้า 4 -->
+    <section class="page">
+      <h2>4. พันธะเปปไทด์และโครงสร้างโปรตีน 4 ระดับ</h2>
+      <p class="lead">หน้าที่ของโปรตีนขึ้นกับทั้งลำดับกรดอะมิโนและรูปร่างสามมิติที่เกิดจากการพับตัว</p>
+
+      <h3>พันธะเปปไทด์</h3>
+      <p>พันธะเปปไทด์เกิดระหว่างหมู่คาร์บอกซิลของกรดอะมิโนหนึ่งหน่วยกับหมู่อะมิโนของอีกหน่วยหนึ่ง เขียนเป็น –CO–NH– ในการสอนพื้นฐานอาจแสดงเป็นการรวมตัวพร้อมปลดน้ำ แต่การสังเคราะห์โปรตีนในเซลล์จริงเกิดผ่านไรโบโซมและกระบวนการหลายขั้นตอน</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 820 145" role="img" aria-label="ลำดับโครงสร้างโปรตีนจากกรดอะมิโนสู่โปรตีนหลายหน่วยย่อย">
+          <defs>
+            <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#586b73"/>
+            </marker>
+          </defs>
+          <text x="15" y="28" font-size="17" font-weight="700" fill="#245d79">Primary</text>
+          <g fill="#e8f2f7" stroke="#245d79" stroke-width="2">
+            <circle cx="65" cy="80" r="19"/><circle cx="112" cy="80" r="19"/><circle cx="159" cy="80" r="19"/>
+          </g>
+          <line x1="84" y1="80" x2="93" y2="80" stroke="#245d79" stroke-width="3"/>
+          <line x1="131" y1="80" x2="140" y2="80" stroke="#245d79" stroke-width="3"/>
+          <text x="65" y="86" text-anchor="middle" font-size="13">A</text>
+          <text x="112" y="86" text-anchor="middle" font-size="13">G</text>
+          <text x="159" y="86" text-anchor="middle" font-size="13">L</text>
+
+          <line x1="195" y1="80" x2="270" y2="80" stroke="#586b73" stroke-width="3" marker-end="url(#arr)"/>
+          <text x="230" y="61" text-anchor="middle" font-size="13">พับตัว</text>
+
+          <text x="290" y="28" font-size="17" font-weight="700" fill="#245d79">Secondary</text>
+          <path d="M290 85 C305 45,330 45,345 85 S385 125,400 85" fill="none" stroke="#28664f" stroke-width="5"/>
+          <line x1="410" y1="80" x2="475" y2="80" stroke="#586b73" stroke-width="3" marker-end="url(#arr)"/>
+
+          <text x="490" y="28" font-size="17" font-weight="700" fill="#245d79">Tertiary</text>
+          <path d="M510 62 C550 35,585 57,568 82 C550 110,600 115,610 81 C618 53,580 48,565 72" fill="none" stroke="#d18e25" stroke-width="6"/>
+          <line x1="620" y1="80" x2="675" y2="80" stroke="#586b73" stroke-width="3" marker-end="url(#arr)"/>
+
+          <text x="690" y="28" font-size="17" font-weight="700" fill="#245d79">Quaternary</text>
+          <circle cx="720" cy="70" r="18" fill="#e8f3ed" stroke="#28664f" stroke-width="3"/>
+          <circle cx="754" cy="70" r="18" fill="#e8f2f7" stroke="#245d79" stroke-width="3"/>
+          <circle cx="720" cy="104" r="18" fill="#fff1d2" stroke="#d18e25" stroke-width="3"/>
+          <circle cx="754" cy="104" r="18" fill="#f4e9f6" stroke="#855197" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <table>
+        <thead><tr><th>ระดับ</th><th>ความหมาย</th><th>สิ่งที่ช่วยคงโครงสร้าง</th></tr></thead>
+        <tbody>
+          <tr><td>ปฐมภูมิ</td><td>ลำดับกรดอะมิโนในสาย</td><td>พันธะเปปไทด์</td></tr>
+          <tr><td>ทุติยภูมิ</td><td>การจัดเรียงเฉพาะที่ เช่น α-helix และ β-sheet</td><td>พันธะไฮโดรเจนระหว่างส่วนของโครงกระดูกสาย</td></tr>
+          <tr><td>ตติยภูมิ</td><td>รูปร่างสามมิติของสายพอลิเพปไทด์หนึ่งสาย</td><td>แรงระหว่างหมู่ R เช่น แรงไม่ชอบน้ำ พันธะไฮโดรเจน แรงไอออนิก และพันธะไดซัลไฟด์</td></tr>
+          <tr><td>จตุรภูมิ</td><td>การรวมตัวของหลายสายพอลิเพปไทด์</td><td>แรงยึดเหนี่ยวระหว่างหน่วยย่อย เช่น ในฮีโมโกลบิน</td></tr>
+        </tbody>
+      </table>
+
+      <div class="activity" data-answer="a" data-explanation="โครงสร้างทุติยภูมิ เช่น α-helix และ β-sheet เกิดจากพันธะไฮโดรเจนระหว่างส่วนของโครงกระดูกสายพอลิเพปไทด์">
+        <strong>เช็กความเข้าใจ:</strong> โครงสร้างระดับใดรวมถึง α-helix และ β-sheet?
+        <button data-choice="a">ก. ทุติยภูมิ</button>
+        <button data-choice="b">ข. ปฐมภูมิ</button>
+        <button data-choice="c">ค. จตุรภูมิเท่านั้น</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 5 -->
+    <section class="page">
+      <h2>5. ความร้อน การเสียสภาพ และปฏิกิริยาเมลลาร์ด</h2>
+      <p class="lead">การแปรรูปอาหารอาจช่วยเพิ่มการใช้ประโยชน์จากโปรตีน แต่การให้ความร้อนมากเกินไปก็อาจทำให้คุณค่าทางโภชนาการลดลง</p>
+
+      <div class="grid">
+        <div class="card">
+          <strong>Denaturation: การเสียสภาพ</strong>
+          <p>โครงสร้างระดับทุติยภูมิ ตติยภูมิ หรือจตุรภูมิเปลี่ยนแปลง โดยพันธะเปปไทด์หลักไม่จำเป็นต้องขาด</p>
+          <p>ผลต่อการย่อยอาจเพิ่มหรือลด ขึ้นกับวัตถุดิบและกระบวนการ</p>
+        </div>
+        <div class="card">
+          <strong>Maillard reaction: ปฏิกิริยาเมลลาร์ด</strong>
+          <p>หมู่อะมิโนทำปฏิกิริยากับน้ำตาลรีดิวซ์ โดยมีความร้อนและเวลาเกี่ยวข้อง</p>
+          <p>อาจลดปริมาณไลซีนที่สัตว์นำไปใช้ได้</p>
+        </div>
+      </div>
+
+      <h3>ความร้อนที่เหมาะสมและความร้อนมากเกินไป</h3>
+      <p>การให้ความร้อนที่เหมาะสมกับวัตถุดิบ เช่น ถั่วเหลือง อาจช่วยลดสารต้านโภชนะที่เป็นโปรตีนบางชนิด เช่น trypsin inhibitors และเลกตินบางชนิด แต่ผลขึ้นกับเวลา ความชื้น อุณหภูมิ และระบบแปรรูป</p>
+      <p>หากให้ความร้อนมากเกินไปหรืออบแห้งนาน หมู่อะมิโนของไลซีนอาจทำปฏิกิริยากับน้ำตาลรีดิวซ์ ทำให้ปริมาณ <strong>ไลซีนที่ใช้ประโยชน์ได้</strong> ลดลง แม้ผลวิเคราะห์ไลซีนรวมหรือ CP จะไม่ได้สะท้อนการสูญเสียนี้ทั้งหมด</p>
+
+      <div class="info"><strong>ตัวชี้วัด:</strong> ฟูโรซีน (furosine) ใช้เป็นตัวชี้วัดหนึ่งของผลิตภัณฑ์ระยะแรกจากปฏิกิริยาเมลลาร์ด ส่วนการประเมินวัตถุดิบควรพิจารณาวิธีวิเคราะห์และสภาพตัวอย่างร่วมด้วย</div>
+
+      <div class="warning"><strong>อย่าจำอุณหภูมิเป็นค่าตายตัว:</strong> อุณหภูมิที่เหมาะสมไม่ใช่ค่าเดียวสำหรับวัตถุดิบทุกชนิด เพราะผลขึ้นกับทั้งเวลา ความชื้น แรงดัน และชนิดเครื่องจักร</div>
+
+      <div class="activity" data-answer="b" data-explanation="การเสียสภาพเปลี่ยนโครงสร้างระดับสูง แต่ไม่ได้หมายความว่าพันธะเปปไทด์หลักขาดเสมอไป ส่วนความร้อนมากเกินไปอาจทำให้ไลซีนใช้ประโยชน์ได้น้อยลง">
+        <strong>ตรวจความเข้าใจ:</strong> ข้อใดอธิบายผลของความร้อนได้เหมาะสมที่สุด?
+        <button data-choice="a">ก. ความร้อนทุกระดับทำให้โปรตีนย่อยได้ดีขึ้นเสมอ</button>
+        <button data-choice="b">ข. ความร้อนพอเหมาะอาจช่วยได้ แต่ความร้อนมากเกินไปอาจลดการใช้ประโยชน์จากไลซีน</button>
+        <button data-choice="c">ค. การเสียสภาพหมายถึงพันธะเปปไทด์ทุกพันธะขาด</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 6 -->
+    <section class="page">
+      <h2>6. กรดอะมิโนจำเป็นและโปรตีนอุดมคติ</h2>
+      <p class="lead">การมีโปรตีนรวมมากไม่ได้รับประกันว่าสัตว์จะได้รับกรดอะมิโนจำเป็นครบและสมดุล</p>
+
+      <p><strong>กรดอะมิโนจำเป็น</strong> คือกรดอะมิโนที่สัตว์สร้างเองไม่ได้ หรือสร้างได้ไม่เพียงพอกับความต้องการ จึงต้องได้รับจากอาหาร รายการและปริมาณที่ต้องการแตกต่างตามชนิดสัตว์ อายุ ระยะการเจริญเติบโต และสภาวะทางสรีรวิทยา</p>
+
+      <h3>ตัวอย่างกรดอะมิโนจำเป็นที่สำคัญ</h3>
+      <div class="grid">
+        <div class="card">ไลซีน (Lysine)</div>
+        <div class="card">เมไทโอนีน (Methionine)</div>
+        <div class="card">ทรีโอนีน (Threonine)</div>
+        <div class="card">ทริปโตเฟน (Tryptophan)</div>
+        <div class="card">วาลีนและไอโซลิวซีน</div>
+        <div class="card">ลิวซีนและฮิสติดีน</div>
+        <div class="card">ฟีนิลอะลานีน</div>
+        <div class="card">อาร์จินีน: จำเป็นสำหรับสัตว์ปีก</div>
+      </div>
+
+      <h3>กรดอะมิโนจำกัด</h3>
+      <p>กรดอะมิโนจำกัดคือกรดอะมิโนจำเป็นที่มีปริมาณต่ำเมื่อเทียบกับความต้องการของสัตว์ หากกรดอะมิโนชนิดหนึ่งขาด แม้กรดอะมิโนชนิดอื่นจะมีมาก การสร้างโปรตีนและการเจริญเติบโตก็อาจถูกจำกัดได้</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 200" role="img" aria-label="ภาพเปรียบเทียบถังไม้ที่มีแผ่นไม้หลายระดับ แสดงกรดอะมิโนจำกัด">
+          <text x="380" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#245d79">กรดอะมิโนจำกัด: ระดับต่ำที่สุดจำกัดการใช้ประโยชน์</text>
+          <path d="M195 70 L220 170 L540 170 L565 70" fill="#e8f2f7" stroke="#245d79" stroke-width="3"/>
+          <line x1="220" y1="170" x2="540" y2="170" stroke="#245d79" stroke-width="3"/>
+          <g stroke="#fff" stroke-width="4">
+            <line x1="260" y1="96" x2="260" y2="168"/>
+            <line x1="310" y1="78" x2="310" y2="168"/>
+            <line x1="360" y1="130" x2="360" y2="168"/>
+            <line x1="410" y1="82" x2="410" y2="168"/>
+            <line x1="460" y1="100" x2="460" y2="168"/>
+            <line x1="510" y1="72" x2="510" y2="168"/>
+          </g>
+          <text x="360" y="193" text-anchor="middle" font-size="14" fill="#586b73">แผ่นที่สั้นที่สุดเปรียบได้กับกรดอะมิโนที่ขาดหรือมีไม่พอ</text>
+        </svg>
+      </div>
+
+      <h3>แนวคิดโปรตีนอุดมคติ</h3>
+      <p>แนวคิด **ideal protein** จัดสัดส่วนกรดอะมิโนจำเป็นที่ย่อยได้ให้ใกล้เคียงกับความต้องการของสัตว์ โดยมักใช้ไลซีนเป็นกรดอะมิโนอ้างอิง แล้วกำหนดกรดอะมิโนตัวอื่นเป็นสัดส่วนเทียบกับไลซีน วิธีนี้ช่วยให้จัดสูตรได้เหมาะสมกว่าการตั้งเป้าจากค่า CP เพียงอย่างเดียว</p>
+
+      <div class="activity" data-answer="c" data-explanation="กรดอะมิโนจำกัดตัวใดตัวหนึ่งอาจเป็นคอขวดของการสร้างโปรตีน แม้กรดอะมิโนตัวอื่นจะมีเพียงพอ">
+        <strong>กิจกรรม:</strong> อาหารมีกรดอะมิโนจำเป็น 8 ชนิดเพียงพอ แต่ไลซีนต่ำกว่าความต้องการ ผลที่เป็นไปได้คืออะไร?
+        <button data-choice="a">ก. สัตว์จะสร้างโปรตีนได้เต็มที่ เพราะกรดอะมิโนส่วนใหญ่เพียงพอ</button>
+        <button data-choice="b">ข. ค่า CP จะกลายเป็นศูนย์</button>
+        <button data-choice="c">ค. ไลซีนอาจเป็นกรดอะมิโนจำกัดและจำกัดการสร้างโปรตีน</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 7 -->
+    <section class="page">
+      <h2>7. โปรตีนดิบ (CP) และไนโตรเจนที่ไม่ใช่โปรตีน</h2>
+      <p class="lead">ค่า CP เป็นค่าประมาณจากไนโตรเจนทั้งหมด จึงไม่ใช่การวัดกรดอะมิโนที่สัตว์ดูดซึมได้โดยตรง</p>
+
+      <div class="callout"><strong>สูตรทั่วไป:</strong> CP = ไนโตรเจนทั้งหมด × 6.25</div>
+      <p>ตัวคูณ 6.25 มาจากสมมติฐานว่าโปรตีนมีไนโตรเจนเฉลี่ย 16% เพราะ 100 ÷ 16 = 6.25 การวิเคราะห์ไนโตรเจนอาจใช้วิธี Kjeldahl หรือ Dumas</p>
+
+      <h3>ค่า CP บอกอะไรและไม่บอกอะไร?</h3>
+      <div class="grid">
+        <div class="card"><strong>บอกโดยประมาณ</strong><br>ปริมาณไนโตรเจนทั้งหมดในตัวอย่างที่คูณด้วยตัวคูณที่กำหนด</div>
+        <div class="card"><strong>ไม่ได้บอกโดยตรง</strong><br>ชนิดและสมดุลของกรดอะมิโน การย่อยได้ หรือปริมาณไลซีนที่ยังใช้ประโยชน์ได้</div>
+        <div class="card"><strong>ข้อจำกัด</strong><br>ไนโตรเจนบางส่วนอาจมาจากสารประกอบที่ไม่ใช่โปรตีนแท้</div>
+      </div>
+
+      <h3>NPN และตัวอย่างยูเรีย</h3>
+      <p><strong>NPN (non-protein nitrogen)</strong> คือสารประกอบที่มีไนโตรเจนแต่ไม่ใช่โปรตีนแท้ เช่น ยูเรียและแอมโมเนีย สารเหล่านี้อาจถูกนับรวมในไนโตรเจนทั้งหมดที่ใช้คำนวณ CP</p>
+      <p>ยูเรียมีไนโตรเจนประมาณ 46.6% เมื่อนำไปคูณ 6.25 จะได้ค่าเทียบเท่า CP ประมาณ 291% ตัวเลขดังกล่าว <strong>ไม่ได้หมายความว่ายูเรียเป็นโปรตีนจริง 291%</strong> แต่แสดงให้เห็นว่า CP จากไนโตรเจนทั้งหมดอาจทำให้เข้าใจผิด หากไม่คำนึงถึงแหล่งไนโตรเจน</p>
+
+      <div class="warning"><strong>ข้อควรจำ:</strong> ค่า CP สูงไม่ได้แปลว่าโปรตีนมีคุณภาพสูง หรือสัตว์จะได้รับกรดอะมิโนที่ย่อยได้เพียงพอ</div>
+
+      <div class="activity" data-answer="a" data-explanation="CP เป็นค่าประมาณจากไนโตรเจนทั้งหมด จึงอาจรวม NPN และไม่ได้บอกสมดุลหรือการย่อยได้ของกรดอะมิโนโดยตรง">
+        <strong>ตรวจความเข้าใจ:</strong> ข้อใดเป็นข้อจำกัดสำคัญของค่า CP?
+        <button data-choice="a">ก. แยกโปรตีนแท้ออกจาก NPN และประเมินกรดอะมิโนที่ย่อยได้โดยตรงไม่ได้</button>
+        <button data-choice="b">ข. ใช้คำนวณไนโตรเจนไม่ได้</button>
+        <button data-choice="c">ค. ใช้กับวัตถุดิบอาหารสัตว์ไม่ได้เลย</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 8 -->
+    <section class="page">
+      <h2>8. โปรตีนในสัตว์เคี้ยวเอื้องและการประยุกต์</h2>
+      <p class="lead">สัตว์เคี้ยวเอื้องมีจุลินทรีย์ในรูเมนที่เปลี่ยนแปลงโปรตีนและสารประกอบไนโตรเจนก่อนที่อาหารจะเข้าสู่ทางเดินอาหารส่วนล่าง</p>
+
+      <h3>RDP และ RUP</h3>
+      <div class="grid">
+        <div class="card">
+          <strong>RDP</strong><br>
+          <em>Rumen degradable protein</em>
+          <p>ส่วนของโปรตีนที่ถูกย่อยสลายในรูเมน ให้เปปไทด์ กรดอะมิโน หรือแอมโมเนียแก่จุลินทรีย์</p>
+        </div>
+        <div class="card">
+          <strong>RUP</strong><br>
+          <em>Rumen undegradable protein</em>
+          <p>ส่วนของโปรตีนที่ไม่ถูกย่อยในรูเมนและผ่านไปยังทางเดินอาหารส่วนล่าง แต่ต้องพิจารณาต่อว่าย่อยและดูดซึมได้หรือไม่</p>
+        </div>
+      </div>
+
+      <h3>จากไนโตรเจนสู่โปรตีนจุลินทรีย์</h3>
+      <div class="diagram">
+        <svg viewBox="0 0 820 190" role="img" aria-label="แผนภาพเส้นทางไนโตรเจนและพลังงานไปสู่โปรตีนจุลินทรีย์">
+          <defs>
+            <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#586b73"/>
+            </marker>
+          </defs>
+          <rect x="15" y="55" width="190" height="80" rx="14" fill="#e8f2f7" stroke="#245d79" stroke-width="2"/>
+          <text x="110" y="87" text-anchor="middle" font-size="17" font-weight="700">ยูเรีย / RDP</text>
+          <text x="110" y="112" text-anchor="middle" font-size="14">แหล่งไนโตรเจน</text>
+          <line x1="210" y1="95" x2="300" y2="95" stroke="#586b73" stroke-width="3" marker-end="url(#arr2)"/>
+
+          <rect x="310" y="55" width="190" height="80" rx="14" fill="#fff8e7" stroke="#d6a73e" stroke-width="2"/>
+          <text x="405" y="87" text-anchor="middle" font-size="17" font-weight="700">จุลินทรีย์ในรูเมน</text>
+          <text x="405" y="112" text-anchor="middle" font-size="14">ใช้ N + พลังงาน + โครงคาร์บอน</text>
+
+          <line x1="405" y1="48" x2="405" y2="20" stroke="#586b73" stroke-width="3" marker-end="url(#arr2)"/>
+          <text x="405" y="15" text-anchor="middle" font-size="13">คาร์โบไฮเดรตที่หมักได้</text>
+
+          <line x1="505" y1="95" x2="595" y2="95" stroke="#586b73" stroke-width="3" marker-end="url(#arr2)"/>
+          <rect x="605" y="55" width="200" height="80" rx="14" fill="#e8f3ed" stroke="#28664f" stroke-width="2"/>
+          <text x="705" y="87" text-anchor="middle" font-size="17" font-weight="700">โปรตีนจุลินทรีย์</text>
+          <text x="705" y="112" text-anchor="middle" font-size="14">ถูกย่อยต่อหลังรูเมน</text>
+        </svg>
+      </div>
+
+      <p>จุลินทรีย์สามารถนำแอมโมเนียไปสร้างโปรตีนจุลินทรีย์ได้เมื่อมีพลังงานที่หมักได้ โครงคาร์บอน และสารอาหารอื่นอย่างเหมาะสม หากไนโตรเจนกับพลังงานไม่สอดคล้องกัน การใช้ไนโตรเจนอาจไม่มีประสิทธิภาพ</p>
+
+      <h3>เปรียบเทียบแหล่งกรดอะมิโน</h3>
+      <table>
+        <thead><tr><th>ประเด็น</th><th>สัตว์กระเพาะเดี่ยว</th><th>สัตว์เคี้ยวเอื้อง</th></tr></thead>
+        <tbody>
+          <tr><td>แหล่งกรดอะมิโนหลัก</td><td>โปรตีนอาหารที่ย่อยและดูดซึมในทางเดินอาหาร</td><td>โปรตีนจุลินทรีย์และโปรตีนอาหารที่รอดจากรูเมน</td></tr>
+          <tr><td>การพิจารณาสูตร</td><td>สมดุลกรดอะมิโนที่ย่อยได้ เช่น SID</td><td>RDP, RUP, พลังงานที่หมักได้ และโปรตีนที่สัตว์นำไปใช้ได้ (MP)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="activity" data-answer="b" data-explanation="RUP คือโปรตีนที่ผ่านรูเมน แต่ไม่ได้แปลว่าจะถูกดูดซึมได้ทั้งหมด ต้องพิจารณาการย่อยได้ในทางเดินอาหารส่วนล่างด้วย">
+        <strong>กรณีสั้น:</strong> ข้อใดอธิบาย RUP ได้ถูกต้อง?
+        <button data-choice="a">ก. เป็นโปรตีนที่สัตว์ดูดซึมได้ทั้งหมดโดยไม่ต้องย่อย</button>
+        <button data-choice="b">ข. เป็นโปรตีนที่ผ่านรูเมน แต่ยังต้องพิจารณาการย่อยได้และการดูดซึมต่อ</button>
+        <button data-choice="c">ค. เป็นไนโตรเจนที่ไม่มีประโยชน์ต่อสัตว์เคี้ยวเอื้อง</button>
+        <div class="feedback"></div>
+      </div>
+
+      <details>
+        <summary>ดูแนวทางวิเคราะห์วัตถุดิบก่อนนำไปจัดสูตร</summary>
+        <ol>
+          <li>ดูปริมาณ CP แต่ไม่ใช้ CP เป็นเกณฑ์เดียว</li>
+          <li>ตรวจกรดอะมิโนและการย่อยได้ โดยเฉพาะสัตว์กระเพาะเดี่ยว</li>
+          <li>พิจารณาความเสียหายจากความร้อนและการเก็บรักษา</li>
+          <li>สำหรับสัตว์เคี้ยวเอื้อง พิจารณา RDP, RUP และพลังงานสำหรับจุลินทรีย์ร่วมกัน</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- หน้า 9 -->
+    <section class="page">
+      <h2>9. แบบทดสอบหลังเรียน</h2>
+      <p class="lead">เลือกคำตอบที่ดีที่สุด ระบบจะแสดงเฉลยและเหตุผลหลังตอบแต่ละข้อ</p>
+
+      <div id="exam"></div>
+
+      <p id="exam-score" class="score">คะแนน: ยังไม่ได้ตอบ</p>
+      <button class="action" id="reset-exam">เริ่มทำแบบทดสอบใหม่</button>
+
+      <h3>สรุปท้ายบท</h3>
+      <ul>
+        <li>หมู่ R กำหนดสมบัติของกรดอะมิโน และโปรตีนของสัตว์ประกอบด้วยกรดอะมิโนรูป L เป็นหลัก</li>
+        <li>ลำดับกรดอะมิโนและการพับตัวสัมพันธ์กับรูปร่างและหน้าที่ของโปรตีน</li>
+        <li>ความร้อนอาจช่วยลดสารต้านโภชนะบางชนิด แต่ความร้อนมากเกินไปอาจลดไลซีนที่ใช้ประโยชน์ได้</li>
+        <li>CP เป็นค่าประมาณจากไนโตรเจน ไม่ได้บอกคุณภาพโปรตีนหรือกรดอะมิโนที่ย่อยได้โดยตรง</li>
+        <li>สัตว์กระเพาะเดี่ยวเน้นสมดุลกรดอะมิโนที่ย่อยได้ ส่วนสัตว์เคี้ยวเอื้องต้องพิจารณาจุลินทรีย์ RDP, RUP และพลังงานในรูเมน</li>
+      </ul>
+
+      <div class="info"><strong>เกณฑ์ทบทวน:</strong> หากคะแนนต่ำกว่า 8 จาก 12 ข้อ แนะนำให้กลับไปทบทวนหัวข้อที่เฉลยอธิบายไว้ แล้วลองทำแบบทดสอบซ้ำ</div>
+    </section>
+
+    <div class="navrow">
+      <button class="navbtn" id="previous">← หน้าก่อนหน้า</button>
+      <button class="navbtn primary" id="next">หน้าถัดไป →</button>
+    </div>
+  </main>
+</div>
+
+<footer class="wrap">
+  สื่อประกอบการเรียนระดับปริญญาตรี: โปรตีนและกรดอะมิโนในโภชนศาสตร์สัตว์
+</footer>
+
+<script>
+const pages = [...document.querySelectorAll(".page")];
+const menuButtons = [...document.querySelectorAll("aside button")];
+const progress = document.getElementById("progress");
+const pageCount = document.getElementById("page-count");
+let currentPage = 0;
+
+function showPage(index) {
+  currentPage = Math.max(0, Math.min(index, pages.length - 1));
+  pages.forEach((page, i) => page.classList.toggle("active", i === currentPage));
+  menuButtons.forEach((button, i) => button.classList.toggle("active", i === currentPage));
+  progress.value = currentPage + 1;
+  pageCount.textContent = `หน้า ${currentPage + 1} จาก ${pages.length}`;
+  document.getElementById("previous").disabled = currentPage === 0;
+  document.getElementById("next").disabled = currentPage === pages.length - 1;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+menuButtons.forEach(button =>
+  button.addEventListener("click", () => showPage(Number(button.dataset.page)))
+);
+document.getElementById("previous").addEventListener("click", () => showPage(currentPage - 1));
+document.getElementById("next").addEventListener("click", () => showPage(currentPage + 1));
+
+/* กิจกรรมตรวจความเข้าใจระหว่างบท */
+document.querySelectorAll(".activity[data-answer]").forEach(activity => {
+  const buttons = [...activity.querySelectorAll("button[data-choice]")];
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      if (activity.dataset.done === "true") return;
+      activity.dataset.done = "true";
+      const correct = button.dataset.choice === activity.dataset.answer;
+      if (correct) {
+        button.classList.add("correct");
+        activity.querySelector(".feedback").textContent =
+          "ถูกต้อง — " + activity.dataset.explanation;
+      } else {
+        button.classList.add("wrong");
+        activity.querySelector(
+          `[data-choice="${activity.dataset.answer}"]`
+        ).classList.add("correct");
+        activity.querySelector(".feedback").textContent =
+          "ยังไม่ถูก — " + activity.dataset.explanation;
+      }
+      buttons.forEach(item => item.disabled = true);
+    });
+  });
+});
+
+/* แบบทดสอบท้ายบท */
+const questions = [
+  {
+    q:"1. หมู่ใดเป็นตัวแปรสำคัญที่ทำให้กรดอะมิโนแต่ละชนิดมีสมบัติต่างกัน?",
+    options:["หมู่ R","พันธะเปปไทด์","อะตอมออกซิเจนในน้ำ"],
+    answer:0,
+    explain:"หมู่ R หรือหมู่ข้างแตกต่างกันในกรดอะมิโนแต่ละชนิด และมีผลต่อขั้ว ประจุ และปฏิสัมพันธ์ของกรดอะมิโน"
+  },
+  {
+    q:"2. เหตุใดไกลซีนจึงไม่มีศูนย์ไครัลที่คาร์บอน α?",
+    options:["ไม่มีหมู่คาร์บอกซิล","มีหมู่ R เป็นไฮโดรเจน จึงมีหมู่เหมือนกันสองตำแหน่ง","ไม่มีไนโตรเจน"],
+    answer:1,
+    explain:"คาร์บอน α ของไกลซีนเชื่อมกับไฮโดรเจนสองตำแหน่ง จึงไม่เชื่อมกับหมู่ที่แตกต่างกันครบสี่หมู่"
+  },
+  {
+    q:"3. Zwitterion หมายถึงอะไร?",
+    options:["โมเลกุลที่มีประจุบวกและลบอยู่พร้อมกัน","โมเลกุลที่ไม่มีอะตอมไฮโดรเจน","โปรตีนที่มีพันธะเปปไทด์ขาด"],
+    answer:0,
+    explain:"Zwitterion มีทั้งประจุบวกและประจุลบในโมเลกุลเดียวกัน ส่วนประจุสุทธิขึ้นกับหมู่ข้างและ pH"
+  },
+  {
+    q:"4. ข้อใดอธิบายจุดไอโซอิเล็กทริก (pI) ได้เหมาะสมที่สุด?",
+    options:["pH ที่โปรตีนทุกชนิดละลายได้สูงสุด","pH ที่ประจุสุทธิเฉลี่ยของโมเลกุลเป็นศูนย์","ค่า pH ที่พันธะเปปไทด์แตกทั้งหมด"],
+    answer:1,
+    explain:"pI คือ pH ที่ประจุสุทธิเฉลี่ยเป็นศูนย์ โปรตีนบางชนิดอาจละลายลดลงใกล้ค่านี้ แต่ไม่ได้ตกตะกอนทุกชนิดเสมอไป"
+  },
+  {
+    q:"5. โปรตีนที่สังเคราะห์โดยไรโบโซมของสัตว์ประกอบด้วยกรดอะมิโนรูปใดเป็นหลัก?",
+    options:["L-form","D-form","ใช้ L และ D เท่ากันทุกกรดอะมิโน"],
+    answer:0,
+    explain:"โปรตีนที่ไรโบโซมของสัตว์สังเคราะห์ประกอบด้วยกรดอะมิโนรูป L เป็นหลัก"
+  },
+  {
+    q:"6. โครงสร้างระดับใดรวมถึง α-helix และ β-sheet?",
+    options:["ปฐมภูมิ","ทุติยภูมิ","จตุรภูมิ"],
+    answer:1,
+    explain:"α-helix และ β-sheet เป็นโครงสร้างทุติยภูมิ ซึ่งสัมพันธ์กับพันธะไฮโดรเจนระหว่างส่วนของโครงกระดูกสาย"
+  },
+  {
+    q:"7. การเสียสภาพของโปรตีนหมายถึงข้อใด?",
+    options:["โครงสร้างระดับสูงเปลี่ยนแปลง โดยพันธะเปปไทด์หลักไม่จำเป็นต้องขาด","กรดอะมิโนทุกชนิดเปลี่ยนเป็นน้ำตาล","โปรตีนถูกเปลี่ยนเป็นไนโตรเจนทั้งหมด"],
+    answer:0,
+    explain:"Denaturation คือการเปลี่ยนแปลงโครงสร้างระดับสูง เช่น ทุติยภูมิหรือตติยภูมิ โดยไม่จำเป็นต้องทำให้พันธะเปปไทด์ขาด"
+  },
+  {
+    q:"8. ปฏิกิริยาเมลลาร์ดอาจลดคุณค่าทางโภชนาการของกรดอะมิโนใดเด่นเป็นพิเศษ?",
+    options:["ไลซีน","ไกลซีน","ฮิสติดีนเท่านั้น"],
+    answer:0,
+    explain:"หมู่อะมิโนของไลซีนอาจทำปฏิกิริยากับน้ำตาลรีดิวซ์ ทำให้ปริมาณไลซีนที่สัตว์ใช้ประโยชน์ได้ลดลง"
+  },
+  {
+    q:"9. กรดอะมิโนจำกัดหมายถึงอะไร?",
+    options:["กรดอะมิโนที่ไม่มีไนโตรเจน","กรดอะมิโนจำเป็นที่มีปริมาณต่ำเมื่อเทียบกับความต้องการ","กรดอะมิโนที่สัตว์ไม่ดูดซึมเลย"],
+    answer:1,
+    explain:"กรดอะมิโนจำกัดมีปริมาณต่ำเมื่อเทียบกับความต้องการ และอาจจำกัดการสร้างโปรตีนแม้กรดอะมิโนชนิดอื่นเพียงพอ"
+  },
+  {
+    q:"10. ค่า CP ที่คำนวณจากไนโตรเจนทั้งหมดมีข้อจำกัดสำคัญอย่างไร?",
+    options:["บอกสมดุลกรดอะมิโนได้ครบถ้วน","แยกโปรตีนแท้จาก NPN และบอกการย่อยได้โดยตรงไม่ได้","ใช้กับอาหารสัตว์ไม่ได้เลย"],
+    answer:1,
+    explain:"ค่า CP เป็นค่าประมาณจากไนโตรเจนทั้งหมด จึงอาจรวม NPN และไม่ได้บอกชนิด สมดุล หรือการย่อยได้ของกรดอะมิโนโดยตรง"
+  },
+  {
+    q:"11. เหตุใดจึงไม่ควรตีความว่า “ยูเรียมี CP เทียบเท่า 291%” เป็นโปรตีนจริง?",
+    options:["เพราะตัวเลขนั้นได้จากการคูณไนโตรเจนด้วย 6.25 เท่านั้น","เพราะยูเรียไม่มีไนโตรเจน","เพราะยูเรียเป็นกรดอะมิโนจำเป็น"],
+    answer:0,
+    explain:"ตัวเลขดังกล่าวเป็นค่าเทียบเท่าจากสูตรคำนวณ CP ไม่ได้หมายความว่ายูเรียเป็นโปรตีนแท้"
+  },
+  {
+    q:"12. ข้อใดอธิบาย RUP ได้ถูกต้อง?",
+    options:["โปรตีนที่ผ่านรูเมนและถูกดูดซึมได้ทั้งหมดโดยไม่ต้องย่อย","โปรตีนที่ไม่ถูกย่อยในรูเมน แต่ยังต้องพิจารณาการย่อยและดูดซึมหลังรูเมน","ไนโตรเจนที่จุลินทรีย์ไม่สามารถใช้ได้ทุกกรณี"],
+    answer:1,
+    explain:"RUP คือโปรตีนที่ผ่านรูเมน แต่สัตว์ยังต้องย่อยและดูดซึมในทางเดินอาหารส่วนล่าง จึงไม่ได้ใช้ประโยชน์ได้ทั้งหมดโดยอัตโนมัติ"
+  }
+];
+
+const examContainer = document.getElementById("exam");
+let examAnswered = 0;
+let examCorrect = 0;
+
+function renderExam() {
+  examContainer.innerHTML = "";
+  questions.forEach((item, index) => {
+    const box = document.createElement("div");
+    box.className = "activity exam-question";
+    box.dataset.index = index;
+
+    const title = document.createElement("strong");
+    title.textContent = item.q;
+    box.appendChild(title);
+
+    item.options.forEach((option, optionIndex) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.option = optionIndex;
+      button.textContent = String.fromCharCode(97 + optionIndex) + ". " + option;
+      box.appendChild(button);
+    });
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.setAttribute("aria-live", "polite");
+    box.appendChild(feedback);
+    examContainer.appendChild(box);
+
+    const buttons = [...box.querySelectorAll("button")];
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        if (box.dataset.done === "true") return;
+        box.dataset.done = "true";
+        examAnswered++;
+        const selected = Number(button.dataset.option);
+
+        if (selected === item.answer) {
+          examCorrect++;
+          button.classList.add("correct");
+          feedback.textContent = "ถูกต้อง — " + item.explain;
+        } else {
+          button.classList.add("wrong");
+          box.querySelector(`[data-option="${item.answer}"]`).classList.add("correct");
+          feedback.textContent = "ยังไม่ถูก — " + item.explain;
+        }
+
+        buttons.forEach(b => b.disabled = true);
+        updateExamScore();
+      });
+    });
+  });
+  updateExamScore();
+}
+
+function updateExamScore() {
+  const score = document.getElementById("exam-score");
+  if (examAnswered === 0) {
+    score.textContent = "คะแนน: ยังไม่ได้ตอบ";
+  } else if (examAnswered < questions.length) {
+    score.textContent = `ตอบแล้ว ${examAnswered} / ${questions.length} ข้อ`;
+  } else {
+    score.textContent = `คะแนนหลังเรียน: ${examCorrect} / ${questions.length} ข้อ`;
+  }
+}
+
+document.getElementById("reset-exam").addEventListener("click", () => {
+  examAnswered = 0;
+  examCorrect = 0;
+  renderExam();
+});
+
+renderExam();
+showPage(0);
+</script>
+</body>
+</html>

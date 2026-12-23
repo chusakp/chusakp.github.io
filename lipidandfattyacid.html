@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไขมันและลิพิดในโภชนศาสตร์สัตว์</title>
+<style>
+:root {
+  --ink:#1d3037; --muted:#596d73; --paper:#f3f7f6; --white:#fff;
+  --teal:#176b63; --teal2:#e5f3ef; --blue:#285f80; --blue2:#eaf3f8;
+  --gold:#edbd58; --gold2:#fff7e4; --line:#d7e3df;
+  --red:#a23e3e; --red2:#fff0ef; --green:#2d754e; --green2:#e9f5ec;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+header {
+  color:white; padding:1.55rem 1rem;
+  background:linear-gradient(130deg,#164d49,#247a6b);
+}
+.wrap { width:min(1120px,95%); margin:auto }
+header h1 { margin:.1rem 0; font-size:clamp(1.65rem,4vw,2.55rem); line-height:1.25 }
+header p { margin:.4rem 0 0; color:#eaf8f4 }
+.topbar {
+  position:sticky; top:0; z-index:10; padding:.55rem 0;
+  background:#f3f7f6f2; border-bottom:1px solid var(--line);
+}
+.progress-row { display:flex; align-items:center; gap:.75rem }
+progress { width:100%; height:12px; accent-color:var(--teal) }
+#page-count { white-space:nowrap; color:var(--muted); font-size:.92rem }
+.layout { display:grid; grid-template-columns:225px minmax(0,1fr); gap:1rem; padding:1rem 0 2rem }
+aside {
+  align-self:start; position:sticky; top:66px; padding:.65rem;
+  background:white; border:1px solid var(--line); border-radius:14px;
+}
+aside button {
+  display:block; width:100%; text-align:left; font:inherit; font-size:.93rem;
+  color:var(--ink); border:0; background:transparent; border-radius:8px;
+  padding:.52rem .62rem; cursor:pointer;
+}
+aside button:hover, aside button.active {
+  background:var(--teal2); color:var(--teal); font-weight:700;
+}
+main { min-width:0 }
+.page {
+  display:none; padding:clamp(1rem,3vw,1.7rem); background:white;
+  border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 16px #1d30370b;
+}
+.page.active { display:block; animation:appear .18s ease }
+@keyframes appear { from {opacity:.65;transform:translateY(4px)} to {opacity:1;transform:none} }
+h2 { color:var(--teal); margin:.05rem 0 .55rem; line-height:1.35 }
+h3 { margin:1.15rem 0 .4rem; line-height:1.35 }
+p { margin:.55rem 0 }
+.lead { color:var(--muted); margin-top:0 }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.75rem; margin:.8rem 0 }
+.card { padding:.9rem; border:1px solid var(--line); background:#fbfdfc; border-radius:12px }
+.card strong { color:var(--teal) }
+.callout,.info,.warning {
+  padding:.8rem 1rem; border-radius:9px; margin:.9rem 0;
+}
+.callout { background:var(--gold2); border-left:5px solid var(--gold) }
+.info { background:var(--blue2); border-left:5px solid var(--blue) }
+.warning { background:var(--red2); border-left:5px solid #c65b55 }
+table { width:100%; border-collapse:collapse; margin:.8rem 0 }
+th,td { text-align:left; vertical-align:top; padding:.62rem; border-bottom:1px solid var(--line) }
+th { background:var(--teal2) }
+.pill { display:inline-block; border-radius:6px; padding:.08rem .45rem; background:var(--blue2); color:var(--blue); font-weight:700 }
+.diagram { overflow-x:auto; padding:.65rem; margin:.8rem 0; border:1px solid var(--line); border-radius:12px; background:#fafdfc }
+.diagram svg { display:block; width:100%; min-width:520px; height:auto }
+.activity { border:1px solid var(--line); border-radius:12px; padding:.9rem; margin:1rem 0; background:#fcfdfd }
+.activity button,.action,.navbtn {
+  border:1px solid var(--line); border-radius:9px; background:white; color:var(--ink);
+  font:inherit; padding:.55rem .8rem; cursor:pointer;
+}
+.activity button { display:block; width:100%; text-align:left; margin:.4rem 0 }
+.activity button:hover,.action:hover,.navbtn:hover { border-color:var(--teal); color:var(--teal) }
+.activity button.correct { background:var(--green2); border-color:#4b9364 }
+.activity button.wrong { background:var(--red2); border-color:#c65b55 }
+.feedback { min-height:1.45rem; font-weight:650; color:var(--green); margin-top:.4rem }
+.reveal { border:1px solid var(--line); border-radius:10px; padding:.65rem .85rem; margin:.65rem 0 }
+.reveal summary { cursor:pointer; font-weight:700 }
+.navrow { display:flex; justify-content:space-between; gap:.7rem; margin-top:1rem }
+.navbtn.primary { background:var(--teal); border-color:var(--teal); color:white }
+.navbtn:disabled { opacity:.45; cursor:not-allowed }
+.small { color:var(--muted); font-size:.92rem }
+.score { color:var(--teal); font-size:1.12rem; font-weight:750 }
+footer { color:var(--muted); font-size:.9rem; padding:0 0 2rem }
+select { font:inherit; border:1px solid var(--line); border-radius:8px; padding:.45rem }
+@media(max-width:780px) {
+  .layout { grid-template-columns:1fr }
+  aside { position:static; display:flex; gap:.2rem; overflow-x:auto }
+  aside button { min-width:max-content; width:auto }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>ไขมันและลิพิด</h1>
+    <p>เคมีของกรดไขมัน การออกซิเดชัน การย่อย และการเกิดไมเซลล์ในโภชนศาสตร์สัตว์</p>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap progress-row">
+    <progress id="progress" value="1" max="8" aria-label="ความคืบหน้าบทเรียน"></progress>
+    <span id="page-count">หน้า 1 จาก 8</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside aria-label="สารบัญบทเรียน">
+    <button class="active" data-page="0">1. เริ่มบทเรียน</button>
+    <button data-page="1">2. TAG และชื่อกรดไขมัน</button>
+    <button data-page="2">3. กรดไขมันจำเป็น</button>
+    <button data-page="3">4. cis/trans และรูเมน</button>
+    <button data-page="4">5. การออกซิเดชัน</button>
+    <button data-page="5">6. การย่อยและไมเซลล์</button>
+    <button data-page="6">7. พลังงานและประยุกต์</button>
+    <button data-page="7">8. แบบทดสอบ</button>
+  </aside>
+
+  <main>
+    <!-- หน้า 1 -->
+    <section class="page active">
+      <h2>1. เริ่มบทเรียน: ไขมันทุกชนิดเหมือนกันหรือไม่?</h2>
+      <p class="lead">น้ำมันพืช ไขมันสัตว์ และไขมันในอาหารสัตว์อาจมีปริมาณไขมันใกล้เคียงกัน แต่ชนิดกรดไขมันและการใช้ประโยชน์อาจแตกต่างกัน</p>
+
+      <div class="callout"><strong>โจทย์ชวนคิด:</strong> เพราะเหตุใดไขมันบางชนิดจึงเป็นของเหลวที่อุณหภูมิห้อง ขณะที่บางชนิดมีลักษณะแข็งกว่า? และสัตว์เคี้ยวเอื้องเปลี่ยนแปลงกรดไขมันจากอาหารอย่างไร?</div>
+
+      <h3>เป้าหมายการเรียนรู้</h3>
+      <ul>
+        <li>อธิบายโครงสร้างของ TAG และอ่านสัญลักษณ์กรดไขมันได้</li>
+        <li>แยกความหมายของระบบ Δ และระบบ n- ได้</li>
+        <li>อธิบายกรดไขมันจำเป็นและความแตกต่างระหว่างชนิดสัตว์ได้</li>
+        <li>อธิบาย cis/trans และ biohydrogenation ในรูเมนได้</li>
+        <li>เรียงลำดับการเกิดออกซิเดชันของไขมันได้</li>
+        <li>อธิบายบทบาทของน้ำดี ไลเปส ไมเซลล์ และไลโปโปรตีนได้</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card"><strong>โครงสร้าง</strong><br>จำนวนคาร์บอนและพันธะคู่มีผลต่อสมบัติของกรดไขมัน</div>
+        <div class="card"><strong>การเปลี่ยนแปลง</strong><br>ไขมันอาจถูกออกซิไดซ์ หรือถูกจุลินทรีย์เปลี่ยนในรูเมน</div>
+        <div class="card"><strong>การใช้ประโยชน์</strong><br>การย่อยและดูดซึมขึ้นกับชนิดไขมันและชนิดสัตว์</div>
+      </div>
+
+      <details class="reveal">
+        <summary>ดูคำตอบเบื้องต้นของโจทย์ชวนคิด</summary>
+        <p>กรดไขมันไม่อิ่มตัวแบบ cis มีการเปลี่ยนทิศทางของสายโซ่ ทำให้เรียงตัวแน่นได้ยากและมักมีจุดหลอมเหลวต่ำกว่า ส่วนในรูเมน กรดไขมันไม่อิ่มตัวบางส่วนถูกจุลินทรีย์เปลี่ยนผ่านกระบวนการ biohydrogenation</p>
+      </details>
+    </section>
+
+    <!-- หน้า 2 -->
+    <section class="page">
+      <h2>2. TAG และการอ่านชื่อกรดไขมัน</h2>
+      <p class="lead">ไตรเอซิลกลีเซอรอลเป็นรูปแบบสำคัญของไขมันในน้ำมันและไขมันสะสมหลายชนิด</p>
+
+      <h3>TAG ประกอบด้วยอะไร?</h3>
+      <p>TAG เกิดจากกลีเซอรอล 1 โมเลกุลเชื่อมกับกรดไขมัน 3 โมเลกุลด้วยพันธะเอสเทอร์ ตำแหน่งบนกลีเซอรอลอาจระบุเป็น sn-1, sn-2 และ sn-3</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 260" role="img" aria-label="โครงสร้างอย่างง่ายของไตรเอซิลกลีเซอรอล">
+          <text x="22" y="33" font-size="20" font-weight="700" fill="#176b63">แกนกลีเซอรอล</text>
+          <text x="80" y="88" font-size="18">sn-1</text>
+          <text x="80" y="148" font-size="18">sn-2</text>
+          <text x="80" y="208" font-size="18">sn-3</text>
+          <rect x="165" y="55" width="105" height="175" rx="12" fill="#e5f3ef" stroke="#176b63" stroke-width="2"/>
+          <text x="217" y="105" text-anchor="middle" font-size="17">กลีเซอรอล</text>
+          <text x="217" y="132" text-anchor="middle" font-size="17">3 ตำแหน่ง</text>
+          <line x1="270" y1="82" x2="350" y2="82" stroke="#596d73" stroke-width="3"/>
+          <line x1="270" y1="142" x2="350" y2="142" stroke="#596d73" stroke-width="3"/>
+          <line x1="270" y1="202" x2="350" y2="202" stroke="#596d73" stroke-width="3"/>
+          <rect x="350" y="55" width="100" height="175" rx="12" fill="#fff7e4" stroke="#d3a23d" stroke-width="2"/>
+          <text x="400" y="105" text-anchor="middle" font-size="17">พันธะ</text>
+          <text x="400" y="132" text-anchor="middle" font-size="17">เอสเทอร์</text>
+          <text x="400" y="162" text-anchor="middle" font-size="15">–COO–</text>
+          <line x1="450" y1="82" x2="520" y2="82" stroke="#596d73" stroke-width="3"/>
+          <line x1="450" y1="142" x2="520" y2="142" stroke="#596d73" stroke-width="3"/>
+          <line x1="450" y1="202" x2="520" y2="202" stroke="#596d73" stroke-width="3"/>
+          <text x="535" y="88" font-size="18">กรดไขมัน 1</text>
+          <text x="535" y="148" font-size="18">กรดไขมัน 2</text>
+          <text x="535" y="208" font-size="18">กรดไขมัน 3</text>
+        </svg>
+      </div>
+
+      <div class="info"><strong>สูตรแนวคิด:</strong> กลีเซอรอล + กรดไขมัน 3 โมเลกุล → TAG + น้ำ 3 โมเลกุล</div>
+
+      <h3>สัญลักษณ์ C:D</h3>
+      <p>สัญลักษณ์ <strong>C:D</strong> ระบุจำนวนคาร์บอนและจำนวนพันธะคู่ เช่น 18:2 หมายถึงมีคาร์บอน 18 อะตอมและมีพันธะคู่ 2 ตำแหน่ง</p>
+
+      <table>
+        <thead><tr><th>ระบบ</th><th>นับจากด้านใด?</th><th>ตัวอย่างการเขียน</th></tr></thead>
+        <tbody>
+          <tr><td>Δ (เดลตา)</td><td>ปลายหมู่คาร์บอกซิล</td><td>18:2 cis,cis-Δ9,12</td></tr>
+          <tr><td>n- หรือ ω (โอเมกา)</td><td>ปลายหมู่เมทิล</td><td>18:2 n-6</td></tr>
+        </tbody>
+      </table>
+
+      <div class="activity" data-answer="b" data-explanation="ในระบบ n- ให้นับตำแหน่งพันธะคู่แรกจากปลายเมทิลของกรดไขมัน">
+        <strong>กิจกรรม:</strong> 18:2 n-6 หมายถึงตำแหน่งแรกของพันธะคู่ถูกนับจากด้านใด?
+        <button data-choice="a">ก. ปลายหมู่คาร์บอกซิล</button>
+        <button data-choice="b">ข. ปลายหมู่เมทิล</button>
+        <button data-choice="c">ค. จากอะตอมออกซิเจนในพันธะเอสเทอร์</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 3 -->
+    <section class="page">
+      <h2>3. กรดไขมันจำเป็น</h2>
+      <p class="lead">สัตว์มีเอนไซม์สร้างพันธะคู่ได้บางตำแหน่ง แต่ไม่สามารถสร้างพันธะคู่ได้ทุกตำแหน่งที่ต้องใช้ในการสร้างกรดไขมันจำเป็น</p>
+
+      <p>สัตว์เลี้ยงลูกด้วยนมและสัตว์ปีกมีเอนไซม์ desaturase หลายชนิด แต่โดยทั่วไปไม่สามารถสร้างพันธะคู่ที่ตำแหน่ง Δ12 และ Δ15 ได้ จึงสร้างกรดไลโนเลอิกและแอลฟา-ไลโนเลนิกจากกรดไขมันอื่นเองไม่ได้เพียงพอ ทั้งสองชนิดจึงเป็นกรดไขมันจำเป็นที่ต้องได้รับจากอาหาร</p>
+
+      <table>
+        <thead><tr><th>กรดไขมัน</th><th>สัญลักษณ์</th><th>แหล่งหรือความสำคัญ</th></tr></thead>
+        <tbody>
+          <tr><td>Linoleic acid (LA)</td><td>18:2 n-6</td><td>พบในน้ำมันพืชหลายชนิด เป็นสารตั้งต้นในเส้นทางเมแทบอลิซึมของกรดไขมันกลุ่ม n-6</td></tr>
+          <tr><td>α-Linolenic acid (ALA)</td><td>18:3 n-3</td><td>พบในวัตถุดิบบางชนิด เช่น เมล็ดแฟลกซ์ และพืชอาหารสัตว์บางชนิด</td></tr>
+          <tr><td>Arachidonic acid (AA)</td><td>20:4 n-6</td><td>เป็นสารตั้งต้นของสารสื่อสัญญาณหลายชนิด แมวมีความสามารถจำกัดในการสร้างจาก LA</td></tr>
+          <tr><td>EPA และ DHA</td><td>20:5 n-3 และ 22:6 n-3</td><td>ความต้องการและความสามารถในการสร้างจาก ALA แตกต่างกันตามชนิดสัตว์</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout"><strong>จำไว้:</strong> แม้ ALA จะเป็นสารตั้งต้นในเส้นทางการสร้าง EPA และ DHA แต่การเปลี่ยนรูปมีประสิทธิภาพแตกต่างกันตามชนิดสัตว์ จึงไม่ควรถือว่า ALA ทดแทน EPA หรือ DHA ได้เต็มที่เสมอ</div>
+
+      <h3>เหตุใดความจำเป็นจึงต่างกัน?</h3>
+      <ul>
+        <li>ชนิดสัตว์มีเอนไซม์และความสามารถในการเปลี่ยนกรดไขมันต่างกัน</li>
+        <li>อายุ ระยะการเจริญเติบโต และภาวะสรีรวิทยามีผลต่อความต้องการ</li>
+        <li>องค์ประกอบของอาหารและแหล่งไขมันที่ได้รับมีผลต่อกรดไขมันในร่างกาย</li>
+      </ul>
+
+      <div class="activity" data-answer="a" data-explanation="สัตว์ไม่สามารถสร้างพันธะคู่ที่ตำแหน่ง Δ12 และ Δ15 ได้ จึงสร้าง LA และ ALA จากกรดไขมันอื่นเองไม่ได้เพียงพอ">
+        <strong>ตรวจความเข้าใจ:</strong> เหตุใด LA และ ALA จึงเป็นกรดไขมันจำเป็น?
+        <button data-choice="a">ก. สัตว์สร้างพันธะคู่ที่ตำแหน่ง Δ12 และ Δ15 ไม่ได้ จึงสร้างกรดไขมันเหล่านี้เองไม่เพียงพอ</button>
+        <button data-choice="b">ข. กรดไขมันเหล่านี้ไม่มีคาร์บอน</button>
+        <button data-choice="c">ค. สัตว์ไม่มีเอนไซม์ย่อยไขมันทุกชนิด</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 4 -->
+    <section class="page">
+      <h2>4. cis/trans และการเปลี่ยนแปลงในรูเมน</h2>
+      <p class="lead">รูปแบบของพันธะคู่มีผลต่อรูปร่างและการเรียงตัวของกรดไขมัน ส่วนจุลินทรีย์ในรูเมนสามารถเปลี่ยนแปลงกรดไขมันบางชนิดได้</p>
+
+      <div class="grid">
+        <div class="card">
+          <strong>พันธะคู่แบบ cis</strong>
+          <p>ทำให้สายกรดไขมันเปลี่ยนทิศทาง จัดเรียงตัวแน่นได้ยากขึ้น และมักสัมพันธ์กับจุดหลอมเหลวที่ต่ำลง</p>
+        </div>
+        <div class="card">
+          <strong>พันธะคู่แบบ trans</strong>
+          <p>สายกรดไขมันมีรูปร่างค่อนข้างตรงกว่าแบบ cis และอาจเรียงตัวได้แน่นกว่า</p>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 230" role="img" aria-label="เปรียบเทียบแนวสายกรดไขมันแบบ cis และ trans">
+          <text x="30" y="35" font-size="20" font-weight="700" fill="#176b63">cis: สายโซ่เปลี่ยนทิศทาง</text>
+          <polyline points="45,95 135,95 190,145 280,145 335,95 425,95"
+                    fill="none" stroke="#176b63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="190" cy="145" r="7" fill="#edbd58"/>
+          <text x="30" y="195" font-size="16" fill="#596d73">การเปลี่ยนทิศทางทำให้จัดเรียงแน่นได้ยากขึ้น</text>
+
+          <text x="455" y="35" font-size="20" font-weight="700" fill="#285f80">trans: สายโซ่ค่อนข้างตรง</text>
+          <polyline points="470,95 550,95 600,110 665,110 715,95"
+                    fill="none" stroke="#285f80" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="600" cy="110" r="7" fill="#edbd58"/>
+          <text x="455" y="195" font-size="16" fill="#596d73">รูปร่างใกล้เคียงสายตรงมากกว่า</text>
+        </svg>
+      </div>
+
+      <h3>Biohydrogenation ในสัตว์เคี้ยวเอื้อง</h3>
+      <p>ในรูเมน จุลินทรีย์ย่อยไขมันบางชนิดและปล่อยกรดไขมันอิสระ จากนั้นกรดไขมันไม่อิ่มตัวบางส่วนอาจผ่านกระบวนการ biohydrogenation ซึ่งเปลี่ยนตำแหน่งหรือรูปแบบของพันธะคู่ และเติมไฮโดรเจน ทำให้บางส่วนกลายเป็นกรดไขมันที่อิ่มตัวมากขึ้น เช่น stearic acid</p>
+
+      <div class="info"><strong>ตัวอย่างเส้นทางหนึ่ง:</strong> กรดไลโนเลอิกอาจเปลี่ยนเป็น CLA บางชนิด จากนั้นเป็น vaccenic acid และอาจถูกเติมไฮโดรเจนต่อเป็น stearic acid อย่างไรก็ตาม เส้นทางจริงขึ้นกับชนิดกรดไขมัน อาหาร และจุลินทรีย์</div>
+
+      <p>กรดไขมันไม่อิ่มตัวอิสระในระดับสูงอาจรบกวนจุลินทรีย์ที่เกี่ยวข้องกับการย่อยเยื่อใยได้ การเติมไฮโดรเจนในรูเมนทำให้ไขมันที่ผ่านออกจากรูเมนมีสัดส่วนกรดไขมันอิ่มตัวสูงขึ้นโดยทั่วไป แต่ไม่ควรสรุปว่าไขมันในซากสัตว์จะมีลักษณะเหมือนกันทุกตัว เพราะยังขึ้นกับอาหารและเมแทบอลิซึมของสัตว์ด้วย</p>
+
+      <div class="activity" data-answer="c" data-explanation="Biohydrogenation เป็นกระบวนการที่จุลินทรีย์ในรูเมนเปลี่ยนกรดไขมันไม่อิ่มตัวบางส่วนให้มีความอิ่มตัวมากขึ้น แต่เส้นทางไม่ได้เหมือนกันทุกกรณี">
+        <strong>ตรวจความเข้าใจ:</strong> ข้อใดอธิบาย biohydrogenation ได้เหมาะสมที่สุด?
+        <button data-choice="a">ก. เป็นกระบวนการที่ทำให้กรดไขมันทุกชนิดกลายเป็น PUFA</button>
+        <button data-choice="b">ข. เกิดเฉพาะในลำไส้เล็กของสัตว์ปีก</button>
+        <button data-choice="c">ค. จุลินทรีย์ในรูเมนอาจเปลี่ยนกรดไขมันไม่อิ่มตัวให้มีความอิ่มตัวมากขึ้น</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 5 -->
+    <section class="page">
+      <h2>5. การออกซิเดชันและการหืนของไขมัน</h2>
+      <p class="lead">ไขมันที่มี PUFA สูงมีตำแหน่งบางส่วนที่ไวต่อการถูกดึงไฮโดรเจน จึงเกิดปฏิกิริยาออกซิเดชันแบบลูกโซ่ได้ง่ายขึ้น</p>
+
+      <p>คาร์บอนที่อยู่ระหว่างพันธะคู่ใน PUFA เรียกว่า **ตำแหน่ง bis-allylic** พันธะ C–H บริเวณนี้ไวต่อการถูกดึงไฮโดรเจน ปัจจัยเร่งอาจรวมถึงออกซิเจน ความร้อน แสง และโลหะบางชนิด เช่น เหล็กหรือทองแดง</p>
+
+      <h3>ลำดับปฏิกิริยา</h3>
+      <div class="grid">
+        <div class="card">
+          <strong>1. Initiation</strong>
+          <p>มีการดึงไฮโดรเจนจากกรดไขมัน เกิดอนุมูลกรดไขมัน</p>
+          <p><span class="pill">RH → R•</span></p>
+        </div>
+        <div class="card">
+          <strong>2. Propagation</strong>
+          <p>อนุมูลทำปฏิกิริยากับ O₂ และก่อปฏิกิริยาต่อเนื่องกับกรดไขมันอื่น</p>
+          <p><span class="pill">R• + O₂ → ROO•</span></p>
+        </div>
+        <div class="card">
+          <strong>3. Decomposition</strong>
+          <p>ไฮโดรเปอร์ออกไซด์แตกตัวเป็นผลิตภัณฑ์ทุติยภูมิ เช่น aldehydes และ ketones</p>
+          <p><span class="pill">ROOH → ผลิตภัณฑ์หลายชนิด</span></p>
+        </div>
+        <div class="card">
+          <strong>4. Termination</strong>
+          <p>อนุมูลบางส่วนรวมตัวกัน ทำให้ปฏิกิริยาลูกโซ่สิ้นสุดลง</p>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 820 155" role="img" aria-label="แผนภาพลำดับการออกซิเดชันของไขมัน">
+          <defs>
+            <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#596d73"/>
+            </marker>
+          </defs>
+          <rect x="10" y="48" width="175" height="64" rx="12" fill="#eaf3f8" stroke="#285f80" stroke-width="2"/>
+          <text x="97" y="76" text-anchor="middle" font-size="17" font-weight="700">กรดไขมัน</text>
+          <text x="97" y="98" text-anchor="middle" font-size="14">RH</text>
+          <line x1="190" y1="80" x2="255" y2="80" stroke="#596d73" stroke-width="3" marker-end="url(#arr)"/>
+          <rect x="265" y="48" width="150" height="64" rx="12" fill="#fff7e4" stroke="#d3a23d" stroke-width="2"/>
+          <text x="340" y="76" text-anchor="middle" font-size="17" font-weight="700">อนุมูล R•</text>
+          <text x="340" y="98" text-anchor="middle" font-size="14">Initiation</text>
+          <line x1="420" y1="80" x2="485" y2="80" stroke="#596d73" stroke-width="3" marker-end="url(#arr)"/>
+          <rect x="495" y="48" width="150" height="64" rx="12" fill="#e5f3ef" stroke="#176b63" stroke-width="2"/>
+          <text x="570" y="76" text-anchor="middle" font-size="17" font-weight="700">ROOH</text>
+          <text x="570" y="98" text-anchor="middle" font-size="14">Propagation</text>
+          <line x1="650" y1="80" x2="710" y2="80" stroke="#596d73" stroke-width="3" marker-end="url(#arr)"/>
+          <text x="760" y="73" text-anchor="middle" font-size="15" font-weight="700">สารให้กลิ่น</text>
+          <text x="760" y="98" text-anchor="middle" font-size="15">หืน</text>
+        </svg>
+      </div>
+
+      <p>ผลิตภัณฑ์ออกซิเดชันบางชนิด เช่น MDA และ 4-HNE เกิดจาก PUFA บางกลุ่ม การออกซิเดชันอาจทำให้เกิดกลิ่นหืน ลดคุณภาพไขมัน และใช้สารต้านออกซิเดชันที่มีอยู่ในอาหาร เช่น วิตามิน E ทั้งนี้ผลต่อการกินอาหารและสุขภาพขึ้นกับระดับการออกซิเดชันและปริมาณที่ได้รับ</p>
+
+      <h3>ป้องกันการออกซิเดชันได้อย่างไร?</h3>
+      <ul>
+        <li>ลดการสัมผัสออกซิเจน แสง และความร้อนระหว่างเก็บรักษา</li>
+        <li>จัดเก็บวัตถุดิบและอาหารให้เหมาะสม</li>
+        <li>ใช้สารต้านออกซิเดชันตามข้อกำหนดและคำแนะนำของผลิตภัณฑ์</li>
+      </ul>
+
+      <div class="activity" data-answer="b" data-explanation="การออกซิเดชันมีทั้งขั้นเริ่มต้น ลุกลาม การแตกตัวของผลิตภัณฑ์ และการสิ้นสุดของอนุมูล">
+        <strong>เรียงแนวคิด:</strong> ขั้นใดสร้าง hydroperoxide จากปฏิกิริยาลูกโซ่?
+        <button data-choice="a">ก. Initiation เท่านั้น</button>
+        <button data-choice="b">ข. Propagation</button>
+        <button data-choice="c">ค. Termination เท่านั้น</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 6 -->
+    <section class="page">
+      <h2>6. การย่อยไขมันและพลศาสตร์ไมเซลล์</h2>
+      <p class="lead">น้ำมันกับน้ำผสมกันได้ไม่ดี ร่างกายจึงต้องช่วยให้เอนไซม์เข้าถึงไขมันและช่วยพาผลิตภัณฑ์การย่อยไปยังผิวลำไส้</p>
+
+      <h3>ลำดับการย่อยและดูดซึมไขมัน</h3>
+      <div class="diagram">
+        <svg viewBox="0 0 850 230" role="img" aria-label="แผนภาพการย่อยไขมัน เกิดไมเซลล์ และลำเลียงออกจากเซลล์ลำไส้">
+          <defs>
+            <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#596d73"/>
+            </marker>
+          </defs>
+          <rect x="10" y="70" width="145" height="82" rx="14" fill="#fff7e4" stroke="#d3a23d" stroke-width="2"/>
+          <text x="82" y="103" text-anchor="middle" font-size="17" font-weight="700">หยดไขมัน</text>
+          <text x="82" y="129" text-anchor="middle" font-size="14">TAG</text>
+          <line x1="160" y1="111" x2="225" y2="111" stroke="#596d73" stroke-width="3" marker-end="url(#arr3)"/>
+          <rect x="235" y="70" width="145" height="82" rx="14" fill="#eaf3f8" stroke="#285f80" stroke-width="2"/>
+          <text x="307" y="101" text-anchor="middle" font-size="17" font-weight="700">ลิเปส</text>
+          <text x="307" y="128" text-anchor="middle" font-size="14">ย่อย TAG</text>
+          <line x1="385" y1="111" x2="450" y2="111" stroke="#596d73" stroke-width="3" marker-end="url(#arr3)"/>
+          <rect x="460" y="70" width="150" height="82" rx="14" fill="#e5f3ef" stroke="#176b63" stroke-width="2"/>
+          <text x="535" y="101" text-anchor="middle" font-size="17" font-weight="700">ผลิตภัณฑ์</text>
+          <text x="535" y="128" text-anchor="middle" font-size="14">กรดไขมัน + MAG</text>
+          <line x1="615" y1="111" x2="675" y2="111" stroke="#596d73" stroke-width="3" marker-end="url(#arr3)"/>
+          <rect x="685" y="55" width="155" height="112" rx="14" fill="#f2eaf7" stroke="#88549a" stroke-width="2"/>
+          <text x="762" y="91" text-anchor="middle" font-size="17" font-weight="700">ไมเซลล์</text>
+          <text x="762" y="117" text-anchor="middle" font-size="14">พาไปยังผิว</text>
+          <text x="762" y="139" text-anchor="middle" font-size="14">เซลล์ลำไส้</text>
+          <text x="420" y="200" text-anchor="middle" font-size="15" fill="#596d73">น้ำดีช่วยกระจายไขมันและร่วมสร้างไมเซลล์ แต่ไม่ใช่เอนไซม์ย่อยไขมัน</text>
+        </svg>
+      </div>
+
+      <ol>
+        <li><strong>กระจายไขมัน:</strong> การเคลื่อนไหวของทางเดินอาหารและน้ำดีช่วยให้ไขมันกระจายเป็นหยดเล็ก เพิ่มพื้นที่ให้เอนไซม์เข้าถึง</li>
+        <li><strong>ย่อย TAG:</strong> ไลเปสและเอนไซม์ร่วมย่อย TAG ให้เป็นกรดไขมันและโมโนอะซิลกลีเซอรอล รวมถึงผลิตภัณฑ์อื่นตามสภาพการย่อย</li>
+        <li><strong>เกิดไมเซลล์ผสม:</strong> ผลิตภัณฑ์การย่อยรวมกับเกลือน้ำดีเป็นโครงสร้างที่ช่วยพาสารละลายน้ำได้น้อยไปใกล้ผิวเซลล์ลำไส้</li>
+        <li><strong>ดูดซึม:</strong> ผลิตภัณฑ์ไขมันออกจากไมเซลล์และเข้าสู่เซลล์เยื่อบุลำไส้ ส่วนเกลือน้ำดีส่วนใหญ่ทำหน้าที่ต่อในลำไส้</li>
+        <li><strong>ประกอบและลำเลียง:</strong> กรดไขมันสายยาวส่วนใหญ่ถูกนำกลับมาประกอบเป็น TAG และบรรจุในไลโปโปรตีน เช่น ไคโลไมครอน เพื่อขนส่งออกจากเซลล์</li>
+      </ol>
+
+      <div class="grid">
+        <div class="card"><strong>ไมเซลล์ผสม</strong><br>ช่วยพาผลิตภัณฑ์การย่อยไขมันไปยังผิวเซลล์ลำไส้</div>
+        <div class="card"><strong>ไคโลไมครอน</strong><br>ช่วยลำเลียงไขมันที่ถูกดูดซึมออกจากเซลล์ลำไส้</div>
+      </div>
+
+      <div class="info"><strong>ข้อควรจำ:</strong> ไมเซลล์ไม่ใช่ไลโปโปรตีน และไม่ใช่ว่าองค์ประกอบทั้งหมดในไมเซลล์จะเข้าสู่เซลล์พร้อมกันในลักษณะเดียวกัน</div>
+
+      <div class="activity" data-answer="a" data-explanation="น้ำดีช่วยกระจายไขมันและร่วมกับผลิตภัณฑ์การย่อยสร้างไมเซลล์ผสม แต่ไม่ได้ทำหน้าที่ย่อยพันธะเอสเทอร์ด้วยตัวเอง">
+        <strong>ตรวจความเข้าใจ:</strong> บทบาทหลักของน้ำดีในกระบวนการย่อยไขมันคืออะไร?
+        <button data-choice="a">ก. ช่วยกระจายไขมันและช่วยให้เกิดไมเซลล์ผสม</button>
+        <button data-choice="b">ข. ทำหน้าที่เป็นไลเปสและตัดพันธะเอสเทอร์</button>
+        <button data-choice="c">ค. เปลี่ยนกรดไขมันทั้งหมดเป็นกลูโคส</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 7 -->
+    <section class="page">
+      <h2>7. พลังงานจากไขมันและการเลือกวัตถุดิบ</h2>
+      <p class="lead">ไขมันมีพลังงานรวมต่อกรัมสูงกว่าคาร์โบไฮเดรตโดยทั่วไป แต่พลังงานที่สัตว์ใช้ได้จริงขึ้นกับการย่อยและการใช้ประโยชน์</p>
+
+      <h3>ทำไมไขมันให้พลังงานรวมสูง?</h3>
+      <p>กรดไขมันมีพันธะ C–H จำนวนมากและมีออกซิเจนในโมเลกุลน้อยกว่าเมื่อเทียบกับคาร์โบไฮเดรต จึงมีสภาพถูกรีดิวซ์มากกว่า เมื่อถูกออกซิไดซ์ในร่างกายจะเกิดพลังงานจากกระบวนการเมแทบอลิซึม</p>
+      <p>กรดไขมันถูกสลายผ่านกระบวนการ <strong>β-oxidation</strong> ให้ acetyl-CoA พร้อมสร้าง NADH และ FADH₂ ซึ่งเข้าสู่กระบวนการสร้างพลังงานในเซลล์ต่อไป</p>
+
+      <table>
+        <thead><tr><th>สารอาหาร</th><th>พลังงานรวมโดยประมาณ</th><th>ข้อควรพิจารณา</th></tr></thead>
+        <tbody>
+          <tr><td>ไขมัน</td><td>ประมาณ 9.4 kcal/g</td><td>การใช้ได้จริงขึ้นกับองค์ประกอบไขมันและความสามารถในการย่อย</td></tr>
+          <tr><td>คาร์โบไฮเดรต</td><td>ประมาณ 4.15 kcal/g</td><td>การใช้ได้จริงขึ้นกับชนิดคาร์โบไฮเดรตและชนิดสัตว์</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout"><strong>ตีความอย่างระมัดระวัง:</strong> ค่าเหล่านี้เป็นค่าพลังงานรวมโดยประมาณ ไม่ได้หมายความว่าไขมันให้พลังงานที่ใช้ได้จริงมากกว่าคาร์โบไฮเดรตเป็นสัดส่วนคงที่ในสัตว์ทุกชนิด</div>
+
+      <h3>กรอบคิดเลือกแหล่งไขมัน</h3>
+      <div class="grid">
+        <div class="card"><strong>1. ชนิดสัตว์</strong><br>ระบบย่อยอาหารและความสามารถในการใช้ไขมันต่างกัน</div>
+        <div class="card"><strong>2. องค์ประกอบกรดไขมัน</strong><br>ดูสัดส่วนอิ่มตัว MUFA, PUFA และกรดไขมันจำเป็น</div>
+        <div class="card"><strong>3. คุณภาพวัตถุดิบ</strong><br>ประเมินความสด กลิ่นหืน และการเก็บรักษา</div>
+        <div class="card"><strong>4. ผลต่อสูตรอาหาร</strong><br>พิจารณาการย่อยเยื่อใยในสัตว์เคี้ยวเอื้องและสมดุลสารอาหาร</div>
+      </div>
+
+      <h3>กิจกรรมประยุกต์</h3>
+      <p>เลือกปัจจัยที่ควรตรวจสอบก่อนใช้แหล่งไขมันในอาหารสัตว์ สามารถเลือกได้มากกว่าหนึ่งข้อ</p>
+      <label><input type="checkbox" class="apply-check" value="species"> ชนิดสัตว์และความสามารถในการย่อย</label><br>
+      <label><input type="checkbox" class="apply-check" value="fatty"> องค์ประกอบและชนิดกรดไขมัน</label><br>
+      <label><input type="checkbox" class="apply-check" value="oxidation"> ความสดและระดับการออกซิเดชัน</label><br>
+      <label><input type="checkbox" class="apply-check" value="balance"> สมดุลของสูตรและผลต่อการหมักในรูเมน</label><br>
+      <label><input type="checkbox" class="apply-check" value="color"> สีของภาชนะบรรจุเพียงอย่างเดียว</label><br>
+      <button class="action" id="check-application">ตรวจคำตอบ</button>
+      <div id="application-feedback" class="feedback" aria-live="polite"></div>
+
+      <details class="reveal">
+        <summary>ดูคำตอบและเหตุผล</summary>
+        <p>ควรพิจารณาชนิดสัตว์ องค์ประกอบกรดไขมัน ความสดหรือการออกซิเดชัน และผลต่อสมดุลสูตรอาหาร ส่วนสีของภาชนะเพียงอย่างเดียวไม่เพียงพอที่จะตัดสินคุณภาพไขมัน</p>
+      </details>
+    </section>
+
+    <!-- หน้า 8 -->
+    <section class="page">
+      <h2>8. แบบทดสอบหลังเรียน</h2>
+      <p class="lead">ตอบคำถามให้ครบ ระบบจะแสดงคำอธิบายหลังตอบแต่ละข้อ</p>
+      <div id="exam"></div>
+      <p id="exam-score" class="score">คะแนน: ยังไม่ได้ตอบ</p>
+      <button class="action" id="reset-exam">เริ่มทำแบบทดสอบใหม่</button>
+
+      <h3>สรุปก่อนปิดบท</h3>
+      <ul>
+        <li>TAG ประกอบด้วยกลีเซอรอลและกรดไขมัน 3 โมเลกุล</li>
+        <li>ระบบ Δ และ n- นับตำแหน่งพันธะคู่จากคนละด้านของกรดไขมัน</li>
+        <li>กรดไขมันจำเป็นและความสามารถในการเปลี่ยนกรดไขมันต่างกันตามชนิดสัตว์</li>
+        <li>Biohydrogenation ในรูเมนเปลี่ยนกรดไขมันไม่อิ่มตัวบางส่วน</li>
+        <li>การออกซิเดชันเป็นปฏิกิริยาลูกโซ่และอาจทำให้เกิดกลิ่นหืน</li>
+        <li>ไมเซลล์ช่วยพาผลิตภัณฑ์ย่อยไขมันไปยังผิวลำไส้ ส่วนไลโปโปรตีนช่วยลำเลียงไขมันออกจากเซลล์</li>
+      </ul>
+      <div class="info"><strong>แนวทางทบทวน:</strong> หากทำได้ต่ำกว่า 8 จาก 10 ข้อ ให้กลับไปอ่านหัวข้อที่เกี่ยวข้องกับคำตอบที่ผิด แล้วลองทำแบบทดสอบใหม่</div>
+    </section>
+
+    <div class="navrow">
+      <button class="navbtn" id="previous">← หน้าก่อนหน้า</button>
+      <button class="navbtn primary" id="next">หน้าถัดไป →</button>
+    </div>
+  </main>
+</div>
+
+<footer class="wrap">
+  สื่อประกอบการเรียนระดับปริญญาตรี: ไขมันและลิพิดในโภชนศาสตร์สัตว์
+</footer>
+
+<script>
+const pages = [...document.querySelectorAll(".page")];
+const menuButtons = [...document.querySelectorAll("aside button")];
+const progress = document.getElementById("progress");
+const pageCount = document.getElementById("page-count");
+let currentPage = 0;
+
+function showPage(index) {
+  currentPage = Math.max(0, Math.min(index, pages.length - 1));
+  pages.forEach((page, i) => page.classList.toggle("active", i === currentPage));
+  menuButtons.forEach((button, i) => button.classList.toggle("active", i === currentPage));
+  progress.value = currentPage + 1;
+  pageCount.textContent = `หน้า ${currentPage + 1} จาก ${pages.length}`;
+  document.getElementById("previous").disabled = currentPage === 0;
+  document.getElementById("next").disabled = currentPage === pages.length - 1;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+menuButtons.forEach(button =>
+  button.addEventListener("click", () => showPage(Number(button.dataset.page)))
+);
+document.getElementById("previous").addEventListener("click", () => showPage(currentPage - 1));
+document.getElementById("next").addEventListener("click", () => showPage(currentPage + 1));
+
+/* คำถามตรวจความเข้าใจระหว่างบท */
+document.querySelectorAll(".activity[data-answer]").forEach(activity => {
+  const buttons = [...activity.querySelectorAll("button[data-choice]")];
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      if (activity.dataset.done === "true") return;
+      activity.dataset.done = "true";
+      const correct = button.dataset.choice === activity.dataset.answer;
+      const feedback = activity.querySelector(".feedback");
+      if (correct) {
+        button.classList.add("correct");
+        feedback.textContent = "ถูกต้อง — " + activity.dataset.explanation;
+      } else {
+        button.classList.add("wrong");
+        activity.querySelector(
+          `[data-choice="${activity.dataset.answer}"]`
+        ).classList.add("correct");
+        feedback.textContent = "ยังไม่ถูก — " + activity.dataset.explanation;
+      }
+      buttons.forEach(item => item.disabled = true);
+    });
+  });
+});
+
+/* กิจกรรมประยุกต์แบบเลือกได้หลายข้อ */
+document.getElementById("check-application").addEventListener("click", () => {
+  const selected = [...document.querySelectorAll(".apply-check:checked")].map(x => x.value);
+  const required = ["species", "fatty", "oxidation", "balance"];
+  const correct = required.every(x => selected.includes(x)) && !selected.includes("color");
+  document.getElementById("application-feedback").textContent = correct
+    ? "ถูกต้อง — ควรพิจารณาทั้งชนิดสัตว์ องค์ประกอบกรดไขมัน คุณภาพการเก็บรักษา และสมดุลของสูตร"
+    : "ลองอีกครั้ง — เลือกปัจจัยที่เกี่ยวกับชนิดสัตว์ องค์ประกอบไขมัน การออกซิเดชัน และผลต่อสูตรอาหาร";
+});
+
+/* แบบทดสอบท้ายบท */
+const questions = [
+  {
+    q:"1. TAG ประกอบด้วยองค์ประกอบใด?",
+    options:["กลีเซอรอล 1 โมเลกุลและกรดไขมัน 3 โมเลกุล","กลูโคส 3 โมเลกุล","กรดอะมิโน 3 โมเลกุล"],
+    answer:0,
+    explain:"TAG ประกอบด้วยกลีเซอรอลที่เชื่อมกับกรดไขมัน 3 โมเลกุลด้วยพันธะเอสเทอร์"
+  },
+  {
+    q:"2. สัญลักษณ์ 18:2 หมายถึงอะไร?",
+    options:["คาร์บอน 18 อะตอมและพันธะคู่ 2 ตำแหน่ง","คาร์บอน 2 อะตอมและพันธะคู่ 18 ตำแหน่ง","กรดไขมัน 18 โมเลกุล"],
+    answer:0,
+    explain:"ตัวเลขตัวหน้าแสดงจำนวนคาร์บอน ส่วนตัวหลังแสดงจำนวนพันธะคู่"
+  },
+  {
+    q:"3. ระบบ n- นับตำแหน่งพันธะคู่จากด้านใด?",
+    options:["ปลายหมู่คาร์บอกซิล","ปลายหมู่เมทิล","ตำแหน่งกลีเซอรอล"],
+    answer:1,
+    explain:"ระบบ n- หรือโอเมกานับจากปลายหมู่เมทิลของสายกรดไขมัน"
+  },
+  {
+    q:"4. เหตุใด LA และ ALA จึงเป็นกรดไขมันจำเป็นสำหรับสัตว์หลายชนิด?",
+    options:["สัตว์สร้างพันธะคู่ที่ตำแหน่ง Δ12 และ Δ15 ไม่ได้","สัตว์ไม่มีเอนไซม์ไลเปส","กรดไขมันทั้งสองไม่มีพันธะคู่"],
+    answer:0,
+    explain:"สัตว์เลี้ยงลูกด้วยนมและสัตว์ปีกไม่สามารถสร้างพันธะคู่ที่ตำแหน่งดังกล่าว จึงสร้าง LA และ ALA เองไม่ได้เพียงพอ"
+  },
+  {
+    q:"5. พันธะคู่แบบ cis โดยทั่วไปมีผลต่อสายกรดไขมันอย่างไร?",
+    options:["ทำให้สายเปลี่ยนทิศทางและเรียงตัวแน่นได้ยากขึ้น","ทำให้สายไม่มีคาร์บอน","เปลี่ยนกรดไขมันเป็นโปรตีน"],
+    answer:0,
+    explain:"พันธะคู่แบบ cis ทำให้สายกรดไขมันเปลี่ยนทิศทาง จึงมักจัดเรียงแน่นได้ยากกว่า"
+  },
+  {
+    q:"6. Biohydrogenation เกิดขึ้นเด่นในบริเวณใดของสัตว์เคี้ยวเอื้อง?",
+    options:["รูเมน","กระเพาะแท้เท่านั้น","ไต"],
+    answer:0,
+    explain:"จุลินทรีย์ในรูเมนสามารถเปลี่ยนกรดไขมันไม่อิ่มตัวบางส่วนผ่านกระบวนการ biohydrogenation"
+  },
+  {
+    q:"7. ตำแหน่ง bis-allylic ใน PUFA สำคัญอย่างไร?",
+    options:["ไวต่อการถูกดึงไฮโดรเจนและเกิดออกซิเดชันได้ง่ายขึ้น","เป็นตำแหน่งที่สร้างกลูโคส","ทำให้ไขมันละลายน้ำได้ทั้งหมด"],
+    answer:0,
+    explain:"ตำแหน่ง bis-allylic มีแนวโน้มไวต่อการดึงไฮโดรเจน จึงมีส่วนต่อความไวของ PUFA ต่อการออกซิเดชัน"
+  },
+  {
+    q:"8. ขั้น propagation ของการออกซิเดชันเกี่ยวข้องกับข้อใด?",
+    options:["อนุมูลทำปฏิกิริยากับออกซิเจนและทำให้ปฏิกิริยาลูกโซ่ดำเนินต่อ","การดูดซึมกรดไขมันเข้าสู่เลือด","การสร้างพันธะเปปไทด์"],
+    answer:0,
+    explain:"ใน propagation อนุมูลทำปฏิกิริยากับออกซิเจนและสร้างอนุมูลที่ไปทำปฏิกิริยากับไขมันโมเลกุลอื่นต่อ"
+  },
+  {
+    q:"9. บทบาทหลักของไมเซลล์ผสมคืออะไร?",
+    options:["ช่วยพาผลิตภัณฑ์การย่อยไขมันไปใกล้ผิวเซลล์ลำไส้","ลำเลียงไขมันออกจากเซลล์ในกระแสเลือด","ย่อย TAG ด้วยตัวเอง"],
+    answer:0,
+    explain:"ไมเซลล์ผสมช่วยพาผลิตภัณฑ์ไขมันที่ละลายน้ำได้น้อยไปยังผิวเซลล์ลำไส้ ส่วนไลโปโปรตีนทำหน้าที่ลำเลียงไขมันออกจากเซลล์"
+  },
+  {
+    q:"10. ข้อใดอธิบายพลังงานจากไขมันได้เหมาะสมที่สุด?",
+    options:["ไขมันมีพลังงานรวมต่อกรัมสูงกว่าโดยทั่วไป แต่พลังงานที่สัตว์ใช้ได้จริงขึ้นกับการย่อยและชนิดสัตว์","ไขมันให้พลังงานเท่ากันกับน้ำเสมอ","สัตว์ทุกชนิดใช้ไขมันได้เท่ากันโดยไม่ขึ้นกับชนิดกรดไขมัน"],
+    answer:0,
+    explain:"ไขมันมีพลังงานรวมต่อกรัมสูงกว่าโดยทั่วไป แต่การย่อยได้และการใช้ประโยชน์จริงขึ้นกับชนิดไขมันและชนิดสัตว์"
+  }
+];
+
+const examContainer = document.getElementById("exam");
+let answered = 0;
+let correctCount = 0;
+
+function renderExam() {
+  examContainer.innerHTML = "";
+  questions.forEach((item, index) => {
+    const box = document.createElement("div");
+    box.className = "activity exam-question";
+    box.dataset.index = index;
+
+    const title = document.createElement("strong");
+    title.textContent = item.q;
+    box.appendChild(title);
+
+    item.options.forEach((option, optionIndex) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.option = optionIndex;
+      button.textContent = String.fromCharCode(97 + optionIndex) + ". " + option;
+      box.appendChild(button);
+    });
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.setAttribute("aria-live", "polite");
+    box.appendChild(feedback);
+    examContainer.appendChild(box);
+
+    const buttons = [...box.querySelectorAll("button")];
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        if (box.dataset.done === "true") return;
+        box.dataset.done = "true";
+        answered++;
+        const selected = Number(button.dataset.option);
+        const feedbackBox = box.querySelector(".feedback");
+
+        if (selected === item.answer) {
+          correctCount++;
+          button.classList.add("correct");
+          feedbackBox.textContent = "ถูกต้อง — " + item.explain;
+        } else {
+          button.classList.add("wrong");
+          box.querySelector(`[data-option="${item.answer}"]`).classList.add("correct");
+          feedbackBox.textContent = "ยังไม่ถูก — " + item.explain;
+        }
+        buttons.forEach(b => b.disabled = true);
+        updateScore();
+      });
+    });
+  });
+  updateScore();
+}
+
+function updateScore() {
+  const score = document.getElementById("exam-score");
+  if (answered === 0) {
+    score.textContent = "คะแนน: ยังไม่ได้ตอบ";
+  } else if (answered < questions.length) {
+    score.textContent = `ตอบแล้ว ${answered} / ${questions.length} ข้อ`;
+  } else {
+    score.textContent = `คะแนนหลังเรียน: ${correctCount} / ${questions.length} ข้อ`;
+  }
+}
+
+document.getElementById("reset-exam").addEventListener("click", () => {
+  answered = 0;
+  correctCount = 0;
+  renderExam();
+});
+
+showPage(0);
+renderExam();
+</script>
+</body>
+</html>

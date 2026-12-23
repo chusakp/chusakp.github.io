@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิตามินและสารอาหารที่เกี่ยวข้อง</title>
+<style>
+:root {
+  --ink:#20313a; --muted:#586b72; --paper:#f4f7f5; --white:#fff;
+  --green:#25664f; --green2:#e8f3ec; --blue:#285e7d; --blue2:#e9f2f7;
+  --gold:#e9b94e; --gold2:#fff7e5; --line:#d8e2dd; --red:#a14343;
+  --red2:#fff0ef;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+header {
+  color:white; padding:1.6rem 1rem;
+  background:linear-gradient(130deg,#194a42,#317a5d);
+}
+.wrap { width:min(1120px,95%); margin:auto }
+header h1 { margin:.1rem 0; line-height:1.25; font-size:clamp(1.7rem,4vw,2.55rem) }
+header p { margin:.45rem 0 0; color:#edf8f1 }
+.topbar {
+  position:sticky; top:0; z-index:10; padding:.55rem 0;
+  background:#f4f7f5f2; border-bottom:1px solid var(--line);
+}
+.progress-row { display:flex; align-items:center; gap:.75rem }
+progress { width:100%; height:12px; accent-color:var(--green) }
+#page-count { white-space:nowrap; color:var(--muted); font-size:.92rem }
+.layout { display:grid; grid-template-columns:225px minmax(0,1fr); gap:1rem; padding:1rem 0 2rem }
+aside {
+  align-self:start; position:sticky; top:66px; padding:.65rem;
+  background:white; border:1px solid var(--line); border-radius:14px;
+}
+aside button {
+  display:block; width:100%; text-align:left; font:inherit; font-size:.92rem;
+  color:var(--ink); border:0; background:transparent; border-radius:8px;
+  padding:.5rem .6rem; cursor:pointer;
+}
+aside button:hover, aside button.active {
+  background:var(--green2); color:var(--green); font-weight:700;
+}
+main { min-width:0 }
+.page {
+  display:none; padding:clamp(1rem,3vw,1.7rem); background:white;
+  border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 16px #20313a0b;
+}
+.page.active { display:block; animation:appear .18s ease }
+@keyframes appear { from {opacity:.6;transform:translateY(4px)} to {opacity:1;transform:none} }
+h2 { color:var(--green); margin:.05rem 0 .55rem; line-height:1.35 }
+h3 { margin:1.15rem 0 .4rem; line-height:1.35 }
+p { margin:.55rem 0 }
+.lead { color:var(--muted); margin-top:0 }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.75rem; margin:.8rem 0 }
+.card { padding:.9rem; border:1px solid var(--line); background:#fbfdfb; border-radius:12px }
+.card strong { color:var(--green) }
+.callout,.info,.warning { padding:.8rem 1rem; border-radius:9px; margin:.9rem 0 }
+.callout { background:var(--gold2); border-left:5px solid var(--gold) }
+.info { background:var(--blue2); border-left:5px solid var(--blue) }
+.warning { background:var(--red2); border-left:5px solid #c65b55 }
+table { width:100%; border-collapse:collapse; margin:.8rem 0 }
+th,td { text-align:left; vertical-align:top; padding:.62rem; border-bottom:1px solid var(--line) }
+th { background:var(--green2) }
+.pill { display:inline-block; border-radius:6px; padding:.08rem .45rem; background:var(--blue2); color:var(--blue); font-weight:700 }
+.diagram { overflow-x:auto; padding:.65rem; margin:.8rem 0; border:1px solid var(--line); border-radius:12px; background:#fafdfb }
+.diagram svg { display:block; width:100%; min-width:520px; height:auto }
+.activity { border:1px solid var(--line); border-radius:12px; padding:.9rem; margin:1rem 0; background:#fcfdfd }
+.activity button,.action,.navbtn {
+  border:1px solid var(--line); border-radius:9px; background:white; color:var(--ink);
+  font:inherit; padding:.55rem .8rem; cursor:pointer;
+}
+.activity button { display:block; width:100%; text-align:left; margin:.4rem 0 }
+.activity button:hover,.action:hover,.navbtn:hover { border-color:var(--green); color:var(--green) }
+.activity button.correct { background:var(--green2); border-color:#4c9166 }
+.activity button.wrong { background:var(--red2); border-color:#c65b55 }
+.feedback { min-height:1.45rem; font-weight:650; color:var(--green); margin-top:.4rem }
+details { border:1px solid var(--line); border-radius:10px; padding:.65rem .85rem; margin:.65rem 0 }
+summary { cursor:pointer; font-weight:700 }
+.navrow { display:flex; justify-content:space-between; gap:.7rem; margin-top:1rem }
+.navbtn.primary { background:var(--green); border-color:var(--green); color:white }
+.navbtn:disabled { opacity:.45; cursor:not-allowed }
+.small { color:var(--muted); font-size:.92rem }
+.score { color:var(--green); font-size:1.12rem; font-weight:750 }
+label.check { display:block; padding:.18rem 0 }
+footer { color:var(--muted); font-size:.9rem; padding:0 0 2rem }
+@media(max-width:780px) {
+  .layout { grid-template-columns:1fr }
+  aside { position:static; display:flex; gap:.2rem; overflow-x:auto }
+  aside button { min-width:max-content; width:auto }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>วิตามินและสารอาหารที่เกี่ยวข้อง</h1>
+    <p>โครงสร้าง กลไกการทำงาน ความคงตัว และการใช้ประโยชน์ในโภชนศาสตร์สัตว์</p>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap progress-row">
+    <progress id="progress" value="1" max="9" aria-label="ความคืบหน้าบทเรียน"></progress>
+    <span id="page-count">หน้า 1 จาก 9</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside aria-label="สารบัญบทเรียน">
+    <button class="active" data-page="0">1. เริ่มบทเรียน</button>
+    <button data-page="1">2. การจำแนกและวิตามิน A</button>
+    <button data-page="2">3. วิตามิน D</button>
+    <button data-page="3">4. วิตามิน E และ K</button>
+    <button data-page="4">5. วิตามิน B₁–B₃</button>
+    <button data-page="5">6. วิตามิน B₅–B₁₂</button>
+    <button data-page="6">7. วิตามิน C และโคลีน</button>
+    <button data-page="7">8. ความคงตัวและประยุกต์</button>
+    <button data-page="8">9. แบบทดสอบท้ายบท</button>
+  </aside>
+
+  <main>
+    <!-- หน้า 1 -->
+    <section class="page active">
+      <h2>1. เริ่มบทเรียน: วิตามินทำหน้าที่อะไร?</h2>
+      <p class="lead">วิตามินเป็นสารอินทรีย์ที่จำเป็นต่อการทำงานปกติของร่างกาย แต่แต่ละชนิดมีโครงสร้างและหน้าที่แตกต่างกัน</p>
+
+      <div class="callout"><strong>โจทย์ชวนคิด:</strong> วิตามินไม่ได้ให้พลังงานโดยตรง แล้วเหตุใดการขาดวิตามินเพียงชนิดเดียวจึงอาจรบกวนการเจริญเติบโต การสร้างเนื้อเยื่อ หรือการทำงานของระบบต่าง ๆ ได้?</div>
+
+      <h3>เป้าหมายการเรียนรู้</h3>
+      <ul>
+        <li>จำแนกวิตามินตามการละลายในไขมันและน้ำได้</li>
+        <li>อธิบายหน้าที่หลักของวิตามิน A, D, E, K และวิตามินบีได้</li>
+        <li>เชื่อมโยงรูปโคเอนไซม์กับปฏิกิริยาเมแทบอลิซึมได้</li>
+        <li>อธิบายความแตกต่างด้านความต้องการระหว่างชนิดสัตว์ได้</li>
+        <li>ระบุปัจจัยที่มีผลต่อความคงตัวของวิตามินในอาหารสัตว์ได้</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card"><strong>ไม่ใช่แหล่งพลังงานโดยตรง</strong><br>วิตามินไม่ใช่สารที่ร่างกายเผาผลาญเป็นแหล่ง ATP โดยตรง</div>
+        <div class="card"><strong>หน้าที่หลากหลาย</strong><br>บางชนิดเป็นส่วนของโคเอนไซม์ บางชนิดควบคุมยีนหรือต้านออกซิเดชัน</div>
+        <div class="card"><strong>ต้องพิจารณาชนิดสัตว์</strong><br>ความต้องการและการสร้างวิตามินโดยสัตว์หรือจุลินทรีย์ไม่เหมือนกันทุกชนิด</div>
+      </div>
+
+      <details>
+        <summary>ดูแนวคิดตอบโจทย์ชวนคิด</summary>
+        <p>วิตามินหลายชนิดช่วยให้เอนไซม์ทำงานหรือควบคุมกระบวนการสำคัญ เมื่อขาด ปฏิกิริยาหลายขั้นอาจทำงานได้ไม่เต็มที่ แม้วิตามินนั้นจะไม่ได้ให้พลังงานโดยตรงก็ตาม</p>
+      </details>
+    </section>
+
+    <!-- หน้า 2 -->
+    <section class="page">
+      <h2>2. การจำแนกวิตามินและวิตามิน A</h2>
+      <p class="lead">การแบ่งตามการละลายช่วยให้เข้าใจการดูดซึม การลำเลียง และการจัดการวิตามินในอาหารสัตว์</p>
+
+      <table>
+        <thead><tr><th>กลุ่ม</th><th>วิตามิน</th><th>ลักษณะโดยทั่วไป</th></tr></thead>
+        <tbody>
+          <tr><td>ละลายในไขมัน</td><td>A, D, E, K</td><td>การดูดซึมสัมพันธ์กับการย่อยไขมัน และอาจสะสมในร่างกายได้มากกว่าวิตามินละลายน้ำ</td></tr>
+          <tr><td>ละลายในน้ำ</td><td>วิตามินบีหลายชนิด และ C</td><td>หลายชนิดเกี่ยวข้องกับโคเอนไซม์ โดยทั่วไปสะสมน้อยกว่า แต่มีข้อยกเว้น เช่น B₁₂ สะสมในตับได้</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info">วิตามิน A, D, E และ K มีโครงสร้างทางเคมีต่างกัน ไม่ได้สร้างจากหน่วยไอโซพรีนเหมือนกันทั้งหมด การดูดซึมวิตามินละลายในไขมันสัมพันธ์กับการย่อยและดูดซึมไขมัน รวมถึงการเกิดไมเซลล์ผสมในลำไส้</div>
+
+      <h3>วิตามิน A: เรตินอยด์</h3>
+      <p>วิตามิน A เป็นกลุ่มสารที่เรียกว่า <strong>retinoids</strong> รูปสำคัญมีโครงสร้างที่ประกอบด้วยวงแหวน β-ionone และสายโซ่ที่มีพันธะคู่หลายตำแหน่ง รูปของวิตามิน A แต่ละชนิดมีหน้าที่เฉพาะแตกต่างกัน</p>
+
+      <div class="grid">
+        <div class="card">
+          <strong>11-cis-retinal</strong>
+          <p>ทำปฏิกิริยากับ opsin ในจอประสาทตา เมื่อได้รับแสงจะเปลี่ยนรูปเป็น all-trans-retinal และเริ่มกระบวนการรับรู้แสง</p>
+        </div>
+        <div class="card">
+          <strong>Retinoic acid</strong>
+          <p>จับกับตัวรับในนิวเคลียส เช่น RAR และ RXR มีบทบาทควบคุมการแสดงออกของยีน การเจริญเติบโต และการแยกหน้าที่ของเซลล์</p>
+        </div>
+        <div class="card">
+          <strong>บทบาทโดยรวม</strong>
+          <p>เกี่ยวข้องกับการมองเห็น การทำงานของเยื่อบุ การเจริญเติบโต และภูมิคุ้มกัน</p>
+        </div>
+      </div>
+
+      <h3>ความคงตัวของวิตามิน A</h3>
+      <p>โครงสร้างที่มีพันธะคู่หลายตำแหน่งไวต่อแสง ออกซิเจน ความร้อน และสภาวะที่ไม่เหมาะสม ในอาหารสัตว์จึงอาจใช้รูปเอสเทอร์ เช่น retinyl acetate หรือ retinyl palmitate รวมถึงผลิตภัณฑ์ที่เคลือบหรือห่อหุ้มเพื่อช่วยเพิ่มความคงตัว</p>
+
+      <div class="activity" data-answer="b" data-explanation="11-cis-retinal เป็นรูปที่เกี่ยวข้องกับการรับแสง ส่วน retinoic acid ทำงานผ่านตัวรับในนิวเคลียสเพื่อควบคุมการแสดงออกของยีน">
+        <strong>เช็กความเข้าใจ:</strong> รูปใดของวิตามิน A เกี่ยวข้องกับการรับแสงในจอประสาทตา?
+        <button data-choice="a">ก. Retinoic acid</button>
+        <button data-choice="b">ข. 11-cis-retinal</button>
+        <button data-choice="c">ค. Retinyl palmitate เท่านั้น</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 3 -->
+    <section class="page">
+      <h2>3. วิตามิน D: จากสารตั้งต้นสู่รูปออกฤทธิ์</h2>
+      <p class="lead">วิตามิน D เป็น secosteroid และต้องผ่านการเปลี่ยนแปลงในร่างกายก่อนเกิดรูปฮอร์โมนออกฤทธิ์สำคัญ</p>
+
+      <div class="grid">
+        <div class="card"><strong>วิตามิน D₂</strong><br>Ergocalciferol เกี่ยวข้องกับแหล่งจากพืชและยีสต์บางชนิด</div>
+        <div class="card"><strong>วิตามิน D₃</strong><br>Cholecalciferol เกี่ยวข้องกับแหล่งจากสัตว์ และการสร้างในผิวหนังของสัตว์บางชนิดเมื่อได้รับรังสี UV</div>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 850 210" role="img" aria-label="เส้นทางเปลี่ยนวิตามิน D ที่ตับและไต">
+          <defs>
+            <marker id="arrowD" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#586b72"/>
+            </marker>
+          </defs>
+          <rect x="20" y="60" width="185" height="85" rx="14" fill="#e8f3ec" stroke="#25664f" stroke-width="2"/>
+          <text x="112" y="94" text-anchor="middle" font-size="18" font-weight="700">Vitamin D₂ / D₃</text>
+          <text x="112" y="121" text-anchor="middle" font-size="14">จากอาหารหรือแหล่งอื่น</text>
+          <line x1="210" y1="102" x2="300" y2="102" stroke="#586b72" stroke-width="3" marker-end="url(#arrowD)"/>
+          <rect x="310" y="60" width="180" height="85" rx="14" fill="#e9f2f7" stroke="#285e7d" stroke-width="2"/>
+          <text x="400" y="94" text-anchor="middle" font-size="18" font-weight="700">ตับ</text>
+          <text x="400" y="121" text-anchor="middle" font-size="15">25-(OH)D</text>
+          <line x1="495" y1="102" x2="585" y2="102" stroke="#586b72" stroke-width="3" marker-end="url(#arrowD)"/>
+          <rect x="595" y="60" width="230" height="85" rx="14" fill="#fff7e5" stroke="#d5a842" stroke-width="2"/>
+          <text x="710" y="94" text-anchor="middle" font-size="18" font-weight="700">ไต</text>
+          <text x="710" y="121" text-anchor="middle" font-size="15">1,25-(OH)₂D (calcitriol)</text>
+          <text x="425" y="184" text-anchor="middle" font-size="14" fill="#586b72">PTH, แคลเซียม ฟอสฟอรัส และสัญญาณอื่นมีส่วนควบคุมการสร้างรูปออกฤทธิ์</text>
+        </svg>
+      </div>
+
+      <h3>หน้าที่</h3>
+      <p>Calcitriol จับกับตัวรับวิตามิน D และควบคุมการแสดงออกของยีนที่เกี่ยวข้องกับสมดุลแคลเซียมและฟอสฟอรัส รวมถึงการดูดซึมแร่ธาตุในลำไส้ โปรตีน เช่น calbindin มีส่วนในระบบลำเลียงแคลเซียม แต่ไม่ใช่กลไกเดียวในการดูดซึม</p>
+
+      <h3>ความแตกต่างระหว่างชนิดสัตว์</h3>
+      <p>สัตว์แต่ละชนิดใช้ประโยชน์จาก D₂ และ D₃ ได้ไม่เท่ากัน โดยทั่วไป D₃ มักมีประสิทธิภาพสูงกว่า D₂ ในสัตว์ปีก แต่ความแตกต่างขึ้นกับชนิดสัตว์ รูปวิตามิน และเงื่อนไขการทดลอง การเลือกรูปเสริมควรยึดตามความต้องการสัตว์ ข้อกำหนดที่เกี่ยวข้อง และข้อมูลของผลิตภัณฑ์</p>
+
+      <div class="activity" data-answer="a" data-explanation="วิตามิน D เปลี่ยนเป็น 25-(OH)D ที่ตับ แล้วเปลี่ยนเป็น 1,25-(OH)₂D ที่ไต ซึ่งเป็นรูปออกฤทธิ์สำคัญ">
+        <strong>ตรวจความเข้าใจ:</strong> ลำดับการเปลี่ยนวิตามิน D ที่ถูกต้องคือข้อใด?
+        <button data-choice="a">ก. วิตามิน D → ตับ → 25-(OH)D → ไต → 1,25-(OH)₂D</button>
+        <button data-choice="b">ข. วิตามิน D → ปอด → retinoic acid</button>
+        <button data-choice="c">ค. วิตามิน D ถูกใช้เป็นโคเอนไซม์โดยไม่ต้องเปลี่ยนรูป</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 4 -->
+    <section class="page">
+      <h2>4. วิตามิน E และ K: ต้านออกซิเดชันกับการแข็งตัวของเลือด</h2>
+      <p class="lead">แม้วิตามิน E และ K จะละลายในไขมันทั้งคู่ แต่ทำหน้าที่ทางชีวภาพต่างกัน</p>
+
+      <h3>วิตามิน E</h3>
+      <p>วิตามิน E ประกอบด้วย tocopherols และ tocotrienols มีส่วนหัว chromanol และสายโซ่ด้านข้าง Tocopherol มีสายโซ่ אิ่มตัว ส่วน tocotrienol มีพันธะคู่ในสายโซ่</p>
+      <ul>
+        <li>รูป RRR-α-tocopherol เป็นรูปธรรมชาติที่มีฤทธิ์ทางชีวภาพสูง</li>
+        <li>ผลิตภัณฑ์สังเคราะห์อาจอยู่ในรูป all-rac-α-tocopheryl acetate ซึ่งประกอบด้วยไอโซเมอร์หลายรูป</li>
+        <li>วิตามิน E ช่วยต้านออกซิเดชันในบริเวณที่มีไขมัน โดยหมู่ –OH สามารถให้อะตอมไฮโดรเจนแก่อนุมูลเปอร์ออกซิล</li>
+        <li>รูป acetate มีความคงตัวในอาหารมากกว่าบางรูป และถูกย่อยเพื่อปลดปล่อยวิตามินที่ร่างกายนำไปใช้ได้</li>
+      </ul>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 165" role="img" aria-label="วิตามิน E ช่วยหยุดปฏิกิริยาออกซิเดชันของไขมัน">
+          <defs>
+            <marker id="arrowE" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#586b72"/>
+            </marker>
+          </defs>
+          <rect x="20" y="48" width="200" height="70" rx="14" fill="#fff7e5" stroke="#d5a842" stroke-width="2"/>
+          <text x="120" y="78" text-anchor="middle" font-size="17" font-weight="700">Lipid radical</text>
+          <text x="120" y="101" text-anchor="middle" font-size="15">ปฏิกิริยาลูกโซ่</text>
+          <line x1="225" y1="83" x2="310" y2="83" stroke="#586b72" stroke-width="3" marker-end="url(#arrowE)"/>
+          <text x="267" y="63" text-anchor="middle" font-size="13">รับ H</text>
+          <rect x="320" y="48" width="200" height="70" rx="14" fill="#e8f3ec" stroke="#25664f" stroke-width="2"/>
+          <text x="420" y="78" text-anchor="middle" font-size="17" font-weight="700">Vitamin E</text>
+          <text x="420" y="101" text-anchor="middle" font-size="15">บริจาค H</text>
+          <line x1="525" y1="83" x2="610" y2="83" stroke="#586b72" stroke-width="3" marker-end="url(#arrowE)"/>
+          <rect x="620" y="48" width="120" height="70" rx="14" fill="#e9f2f7" stroke="#285e7d" stroke-width="2"/>
+          <text x="680" y="78" text-anchor="middle" font-size="16" font-weight="700">ชะลอ</text>
+          <text x="680" y="101" text-anchor="middle" font-size="15">ลูกโซ่</text>
+        </svg>
+      </div>
+
+      <h3>วิตามิน K</h3>
+      <p>วิตามิน K เป็นกลุ่มสารที่มีแกน naphthoquinone รูปสำคัญ ได้แก่ K₁ (phylloquinone), K₂ (menaquinones) และ K₃ (menadione) ซึ่งเป็นรูปสังเคราะห์ที่ใช้ในบางผลิตภัณฑ์ตามข้อกำหนดที่เกี่ยวข้อง</p>
+      <p>วิตามิน K เป็นโคแฟกเตอร์ของเอนไซม์ γ-glutamyl carboxylase ซึ่งช่วยเปลี่ยนกรดกลูตามิกบางตำแหน่งในโปรตีนให้เป็น γ-carboxyglutamate หรือ Gla ทำให้โปรตีนบางชนิดจับแคลเซียมได้ เช่น ปัจจัยการแข็งตัวของเลือด II, VII, IX และ X</p>
+
+      <div class="info">Warfarin และ dicoumarol รบกวนวงจรการนำวิตามิน K กลับมาใช้ใหม่ผ่านเอนไซม์ VKOR จึงอาจทำให้การทำงานของโปรตีนการแข็งตัวของเลือดผิดปกติ Dicoumarol อาจเกิดจาก sweet clover ที่เสื่อมคุณภาพหรือขึ้นรา</div>
+
+      <div class="activity" data-answer="b" data-explanation="วิตามิน E ช่วยชะลอปฏิกิริยาออกซิเดชันของไขมัน ส่วนวิตามิน K ช่วยให้โปรตีนบางชนิดเกิด Gla และจับแคลเซียมได้">
+        <strong>จับคู่หน้าที่:</strong> ข้อใดจับคู่ได้ถูกต้อง?
+        <button data-choice="a">ก. วิตามิน E — สร้าง Gla; วิตามิน K — รับแสงในจอประสาทตา</button>
+        <button data-choice="b">ข. วิตามิน E — ต้านออกซิเดชัน; วิตามิน K — เกี่ยวข้องกับการทำงานของโปรตีนการแข็งตัวของเลือด</button>
+        <button data-choice="c">ค. วิตามิน E และ K — เป็นแหล่งพลังงานหลัก</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 5 -->
+    <section class="page">
+      <h2>5. วิตามิน B₁–B₃: โคเอนไซม์ในเมแทบอลิซึม</h2>
+      <p class="lead">วิตามินบีหลายชนิดกลายเป็นส่วนหนึ่งของโคเอนไซม์ ซึ่งช่วยถ่ายโอนอิเล็กตรอนหรือหมู่เคมีในปฏิกิริยา</p>
+
+      <table>
+        <thead><tr><th>วิตามิน</th><th>รูปโคเอนไซม์</th><th>หน้าที่สำคัญ</th><th>ประเด็นที่ควรรู้</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>B₁<br>Thiamine</strong></td>
+            <td>TPP</td>
+            <td>เกี่ยวข้องกับ oxidative decarboxylation ของสารประกอบ α-keto เช่น ปฏิกิริยาของ pyruvate dehydrogenase และ α-ketoglutarate dehydrogenase</td>
+            <td>ปลาดิบบางชนิดมี thiaminase ซึ่งอาจทำลายวิตามิน B₁</td>
+          </tr>
+          <tr>
+            <td><strong>B₂<br>Riboflavin</strong></td>
+            <td>FMN, FAD</td>
+            <td>รับ–ส่งอิเล็กตรอนในปฏิกิริยาออกซิเดชัน–รีดักชัน เช่น ปฏิกิริยาในเมแทบอลิซึมไขมันและวัฏจักรกรดซิตริก</td>
+            <td>ไวต่อแสง ภาวะขาดในสัตว์ปีกอาจสัมพันธ์กับ curled-toe paralysis</td>
+          </tr>
+          <tr>
+            <td><strong>B₃<br>Niacin</strong></td>
+            <td>NAD⁺/NADH และ NADP⁺/NADPH</td>
+            <td>NAD เกี่ยวข้องกับปฏิกิริยาสลายสารอาหาร ส่วน NADPH เกี่ยวข้องกับการสังเคราะห์และระบบรีดอกซ์</td>
+            <td>ชีวประสิทธิผลของไนอะซินในวัตถุดิบบางชนิดอาจต่ำ และแตกต่างตามชนิดสัตว์กับสูตรอาหาร</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>รายละเอียดที่ควรเชื่อมโยง</h3>
+      <div class="grid">
+        <div class="card">
+          <strong>B₁ และพลังงาน</strong>
+          <p>TPP ช่วยให้ปฏิกิริยาบางขั้นของเมแทบอลิซึมคาร์โบไฮเดรตดำเนินได้ การขาดหรือถูกรบกวนอาจกระทบการทำงานของเนื้อเยื่อที่ต้องใช้พลังงาน</p>
+        </div>
+        <div class="card">
+          <strong>B₂ กับแสง</strong>
+          <p>Riboflavin ไวต่อแสง จึงควรคำนึงถึงการป้องกันแสงระหว่างการผลิตและการเก็บรักษา</p>
+        </div>
+        <div class="card">
+          <strong>B₃ กับไนโตรเจนจากอาหาร</strong>
+          <p>สัตว์บางชนิดสร้างไนอะซินจากทริปโตเฟนได้บางส่วน แต่ประสิทธิภาพขึ้นกับชนิดสัตว์และองค์ประกอบอาหาร</p>
+        </div>
+      </div>
+
+      <div class="warning"><strong>คำศัพท์ที่ต้องเขียนให้ถูก:</strong> โคเอนไซม์ของไนอะซินคือ NAD⁺/NADH และ NADP⁺/NADPH ไม่ใช่ NADSP</div>
+
+      <div class="activity" data-answer="c" data-explanation="Riboflavin เป็นสารตั้งต้นของ FMN และ FAD ซึ่งทำหน้าที่รับ–ส่งอิเล็กตรอนในหลายปฏิกิริยา">
+        <strong>ตรวจความเข้าใจ:</strong> วิตามิน B₂ เป็นสารตั้งต้นของโคเอนไซม์ใด?
+        <button data-choice="a">ก. TPP เท่านั้น</button>
+        <button data-choice="b">ข. PLP และ THF</button>
+        <button data-choice="c">ค. FMN และ FAD</button>
+        <div class="feedback"></div>
+      </div>
+
+      <details>
+        <summary>เสริม: PEM ในสัตว์เคี้ยวเอื้องเกี่ยวข้องกับอะไร?</summary>
+        <p>Polioencephalomalacia หรือ PEM มีหลายสาเหตุ ความผิดปกติของเมแทบอลิซึม thiamine เป็นหนึ่งในกลไกที่เกี่ยวข้อง แต่ไม่ควรสรุปว่าเกิดจาก thiaminase ในรูเมนทุกกรณี</p>
+      </details>
+    </section>
+
+    <!-- หน้า 6 -->
+    <section class="page">
+      <h2>6. วิตามิน B₅–B₁₂: การถ่ายโอนหมู่และเมแทบอลิซึม</h2>
+      <p class="lead">วิตามินกลุ่มนี้เกี่ยวข้องกับการถ่ายโอนหมู่อะซิล หมู่อะมิโน หน่วยคาร์บอน และปฏิกิริยาอื่นในเซลล์</p>
+
+      <table>
+        <thead><tr><th>วิตามิน</th><th>รูปออกฤทธิ์หรือโคเอนไซม์</th><th>หน้าที่เด่น</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>B₅<br>Pantothenic acid</strong></td>
+            <td>Coenzyme A และส่วนของ ACP</td>
+            <td>ช่วยถ่ายโอนหมู่อะซิล เช่น acetyl-CoA ในเมแทบอลิซึมหลายเส้นทาง</td>
+          </tr>
+          <tr>
+            <td><strong>B₆<br>Pyridoxine group</strong></td>
+            <td>PLP</td>
+            <td>เกี่ยวข้องกับ transamination, decarboxylation และปฏิกิริยาของกรดอะมิโน</td>
+          </tr>
+          <tr>
+            <td><strong>B₇<br>Biotin</strong></td>
+            <td>โคแฟกเตอร์ของ carboxylases</td>
+            <td>ช่วยถ่ายโอน CO₂ ในปฏิกิริยา carboxylation</td>
+          </tr>
+          <tr>
+            <td><strong>B₉<br>Folate</strong></td>
+            <td>THF</td>
+            <td>รับและส่งหน่วยคาร์บอนหนึ่งอะตอมที่เกี่ยวข้องกับการสร้าง DNA</td>
+          </tr>
+          <tr>
+            <td><strong>B₁₂<br>Cobalamin</strong></td>
+            <td>Methylcobalamin และ adenosylcobalamin</td>
+            <td>เกี่ยวข้องกับการสร้าง methionine และการเปลี่ยน methylmalonyl-CoA เป็น succinyl-CoA</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>B₅: ตัวพาหมู่อะซิล</h3>
+      <p>Coenzyme A มีหมู่ –SH ที่ช่วยจับและถ่ายโอนหมู่อะซิล เช่น ใน acetyl-CoA จึงเชื่อมโยงเมแทบอลิซึมของคาร์โบไฮเดรต ไขมัน และกรดอะมิโน</p>
+
+      <h3>B₆: เมแทบอลิซึมกรดอะมิโน</h3>
+      <p>PLP ช่วยในปฏิกิริยาของกรดอะมิโนหลายชนิด เช่น transamination และ decarboxylation ความต้องการอาจได้รับอิทธิพลจากชนิดสัตว์และองค์ประกอบของอาหาร ไม่ควรสรุปว่าเพิ่มตามระดับโปรตีนเป็นสัดส่วนตรงเสมอไป</p>
+
+      <h3>B₇: การเติมคาร์บอนไดออกไซด์</h3>
+      <p>Biotin เป็นโคแฟกเตอร์ของเอนไซม์ carboxylase เช่น pyruvate carboxylase และ acetyl-CoA carboxylase ส่วน avidin ในไข่ขาวดิบจับ biotin ได้แน่น การได้รับมากหรือนานอาจลดการดูดซึม biotin แต่ความร้อนช่วยทำให้ avidin เสียสภาพ</p>
+
+      <h3>B₉ และ B₁₂: หน่วยคาร์บอนและการเปลี่ยนแปลงสาร</h3>
+      <p>THF รับและส่งหน่วยคาร์บอนหนึ่งอะตอมซึ่งจำเป็นต่อการสร้างนิวคลีโอไทด์และ DNA ส่วน B₁₂ ทำงานร่วมกับปฏิกิริยาสำคัญ เช่น การเปลี่ยน homocysteine เป็น methionine และการเปลี่ยน methylmalonyl-CoA เป็น succinyl-CoA</p>
+
+      <div class="info"><strong>สัตว์เคี้ยวเอื้อง:</strong> จุลินทรีย์ในรูเมนต้องการโคบอลต์ในการสร้าง B₁₂ การขาดโคบอลต์อาจลดการสร้าง B₁₂ ของจุลินทรีย์ ส่วน propionate จากการหมักถูกเปลี่ยนผ่านหลายขั้นตอนก่อนเข้าสู่เส้นทางสร้างกลูโคส</div>
+
+      <div class="activity" data-answer="a" data-explanation="PLP เป็นรูปโคเอนไซม์ของวิตามิน B₆ และเกี่ยวข้องกับปฏิกิริยาของกรดอะมิโนหลายชนิด">
+        <strong>ตรวจความเข้าใจ:</strong> วิตามินใดเป็นสารตั้งต้นของ PLP?
+        <button data-choice="a">ก. วิตามิน B₆</button>
+        <button data-choice="b">ข. วิตามิน B₉</button>
+        <button data-choice="c">ค. วิตามิน K</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 7 -->
+    <section class="page">
+      <h2>7. วิตามิน C และโคลีน</h2>
+      <p class="lead">วิตามิน C และโคลีนมีบทบาทสำคัญ แต่การจัดกลุ่มและความจำเป็นแตกต่างจากวิตามินบีบางชนิด</p>
+
+      <h3>วิตามิน C (Ascorbic acid)</h3>
+      <p>วิตามิน C เป็นสารละลายน้ำและมีสมบัติเป็นสารรีดิวซ์ สามารถเปลี่ยนกลับไปมาระหว่าง ascorbate และ dehydroascorbic acid ได้</p>
+      <ul>
+        <li>ช่วยสนับสนุนเอนไซม์ที่เกี่ยวข้องกับการสร้างคอลลาเจน</li>
+        <li>เกี่ยวข้องกับการรักษาสภาพเหล็กที่เอนไซม์บางชนิดต้องใช้</li>
+        <li>มีส่วนในระบบต้านออกซิเดชัน</li>
+      </ul>
+      <p>สัตว์หลายชนิดสังเคราะห์วิตามิน C ได้ แต่มีข้อยกเว้นและความแตกต่างระหว่างชนิดสัตว์ โดยเฉพาะสัตว์น้ำที่มีความหลากหลายสูง การเสริมในภาวะเครียด เช่น ความเครียดจากความร้อน อาจมีประโยชน์ในบางสภาวะ ไม่ได้หมายความว่าต้องเสริมให้สัตว์ทุกชนิดเสมอไป</p>
+
+      <h3>โคลีน</h3>
+      <p>โคลีนมักจัดเป็น <strong>สารอาหารคล้ายวิตามิน</strong> ไม่ใช่วิตามินบีชนิดหนึ่งโดยตรง โคลีนมีบทบาทหลายด้าน ได้แก่</p>
+      <ul>
+        <li>เป็นองค์ประกอบของ phosphatidylcholine ในเยื่อหุ้มเซลล์</li>
+        <li>เกี่ยวข้องกับการสร้างไลโปโปรตีนและการลำเลียงไขมัน</li>
+        <li>เป็นสารตั้งต้นของสารสื่อประสาท acetylcholine</li>
+        <li>เปลี่ยนเป็น betaine ซึ่งมีส่วนในการถ่ายโอนหมู่เมทิล</li>
+      </ul>
+      <p>ความต้องการโคลีนและความสามารถในการสังเคราะห์แตกต่างตามชนิดสัตว์ อายุ และองค์ประกอบอาหาร ปัญหาไขมันสะสมในตับมีหลายปัจจัย จึงไม่ควรสรุปว่าเกิดจากการขาดโคลีนเพียงสาเหตุเดียว</p>
+
+      <div class="warning"><strong>การจัดการพรีมิกซ์:</strong> Choline chloride ดูดความชื้นได้ และอาจมีผลต่อความคงตัวของวิตามินบางชนิดเมื่อเก็บร่วมกัน ผลขึ้นกับสูตร ความชื้น บรรจุภัณฑ์ และระยะเวลาเก็บ การแยกเก็บหรือแยกเติมเป็นแนวทางที่อาจเหมาะในบางกระบวนการ ไม่ใช่ข้อกำหนดสากล</div>
+
+      <div class="activity" data-answer="c" data-explanation="โคลีนเป็นสารอาหารสำคัญที่เกี่ยวข้องกับเยื่อหุ้มเซลล์ acetylcholine และ betaine แต่มักแยกจากกลุ่มวิตามินบี">
+        <strong>ตรวจความเข้าใจ:</strong> ข้อใดอธิบายโคลีนได้ถูกต้อง?
+        <button data-choice="a">ก. เป็นวิตามินละลายในไขมันชนิดหนึ่ง</button>
+        <button data-choice="b">ข. เป็นเอนไซม์ที่ย่อยไขมันในลำไส้</button>
+        <button data-choice="c">ค. เป็นสารอาหารคล้ายวิตามินและมีบทบาทเป็นองค์ประกอบของ phosphatidylcholine</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 8 -->
+    <section class="page">
+      <h2>8. ความคงตัวและการประยุกต์ในอาหารสัตว์</h2>
+      <p class="lead">ปริมาณวิตามินในสูตรไม่ได้รับประกันว่าสัตว์จะได้รับวิตามินครบเสมอไป หากวิตามินเสื่อมระหว่างผลิตหรือเก็บรักษา</p>
+
+      <h3>ปัจจัยที่อาจทำให้วิตามินเสื่อม</h3>
+      <div class="grid">
+        <div class="card"><strong>แสง</strong><br>วิตามินบางชนิด เช่น riboflavin ไวต่อแสง</div>
+        <div class="card"><strong>ออกซิเจน</strong><br>อาจเร่งการออกซิเดชันของวิตามินและไขมัน</div>
+        <div class="card"><strong>ความร้อนและเวลา</strong><br>ผลขึ้นกับอุณหภูมิ ระยะเวลา และความชื้น</div>
+        <div class="card"><strong>สภาพพรีมิกซ์</strong><br>ความชื้น โลหะ และองค์ประกอบอื่นอาจมีผลต่อความคงตัว</div>
+      </div>
+
+      <h3>แนวทางคิดก่อนใช้วิตามินในสูตร</h3>
+      <ol>
+        <li>ระบุชนิดสัตว์ อายุ ระยะการผลิต และสภาพการเลี้ยง</li>
+        <li>ตรวจความต้องการและรูปแบบวิตามินที่เหมาะกับสัตว์เป้าหมาย</li>
+        <li>พิจารณาความคงตัวระหว่างการผสม อัดเม็ด และเก็บรักษา</li>
+        <li>อ่านข้อกำหนดของวัตถุดิบและผลิตภัณฑ์ รวมถึงกฎระเบียบที่เกี่ยวข้อง</li>
+        <li>ประเมินสูตรทั้งหมด ไม่พิจารณาวิตามินชนิดใดชนิดหนึ่งแยกจากบริบทอาหาร</li>
+      </ol>
+
+      <div class="callout"><strong>หลักคิด:</strong> ความต้องการวิตามินและการใช้ประโยชน์ขึ้นกับชนิดสัตว์ อายุ อาหาร การสร้างโดยร่างกายหรือจุลินทรีย์ และสภาวะสุขภาพ</div>
+
+      <h3>กิจกรรมประยุกต์: เลือกปัจจัยที่ควรตรวจสอบ</h3>
+      <p>ก่อนตัดสินใจใช้วิตามินในสูตรอาหารสัตว์ ควรพิจารณาข้อใดบ้าง? เลือกได้หลายข้อ</p>
+      <label class="check"><input type="checkbox" class="app-check" value="species"> ชนิดสัตว์ อายุ และระยะการผลิต</label>
+      <label class="check"><input type="checkbox" class="app-check" value="need"> ความต้องการและรูปแบบวิตามินที่ใช้</label>
+      <label class="check"><input type="checkbox" class="app-check" value="stability"> ความคงตัวระหว่างการผลิตและเก็บรักษา</label>
+      <label class="check"><input type="checkbox" class="app-check" value="regulation"> ข้อกำหนดของผลิตภัณฑ์และกฎระเบียบ</label>
+      <label class="check"><input type="checkbox" class="app-check" value="color"> สีของถุงอาหารเพียงอย่างเดียว</label>
+      <button class="action" id="check-app">ตรวจคำตอบ</button>
+      <div id="app-feedback" class="feedback" aria-live="polite"></div>
+
+      <details>
+        <summary>ดูคำตอบและเหตุผล</summary>
+        <p>ควรพิจารณาชนิดสัตว์ อายุและระยะการผลิต ความต้องการ รูปแบบวิตามิน ความคงตัว และข้อกำหนดที่เกี่ยวข้อง สีของถุงเพียงอย่างเดียวไม่เพียงพอที่จะตัดสินคุณภาพหรือความคงตัวของวิตามิน</p>
+      </details>
+
+      <h3>ทบทวนความเข้าใจ</h3>
+      <div class="activity" data-answer="a" data-explanation="ความต้องการและการสร้างวิตามินแตกต่างตามชนิดสัตว์ อายุ อาหาร จุลินทรีย์ และสภาพสุขภาพ">
+        <strong>ข้อใดเป็นหลักคิดที่เหมาะสมที่สุดในการประเมินความต้องการวิตามิน?</strong>
+        <button data-choice="a">ก. พิจารณาชนิดสัตว์ อายุ อาหาร และสภาพการเลี้ยงร่วมกัน</button>
+        <button data-choice="b">ข. ใช้ระดับเดียวกันกับสัตว์ทุกชนิด</button>
+        <button data-choice="c">ค. ใช้สีของวัตถุดิบเป็นตัวกำหนดความต้องการ</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 9 -->
+    <section class="page">
+      <h2>9. แบบทดสอบหลังเรียน</h2>
+      <p class="lead">ตอบให้ครบทุกข้อ ระบบจะแสดงเฉลยพร้อมเหตุผลหลังตอบ</p>
+
+      <div id="exam"></div>
+      <p id="exam-score" class="score">คะแนน: ยังไม่ได้ตอบ</p>
+      <button class="action" id="reset-exam">เริ่มทำแบบทดสอบใหม่</button>
+
+      <h3>สรุปท้ายบท</h3>
+      <ul>
+        <li>วิตามินแต่ละชนิดมีโครงสร้างและหน้าที่ต่างกัน</li>
+        <li>วิตามินละลายในไขมันสัมพันธ์กับการย่อยไขมันและการเกิดไมเซลล์</li>
+        <li>วิตามินบีหลายชนิดเป็นส่วนประกอบของโคเอนไซม์ในเมแทบอลิซึม</li>
+        <li>ความต้องการวิตามินไม่เหมือนกันในสัตว์ทุกชนิดและทุกช่วงวัย</li>
+        <li>การผลิตและเก็บรักษาอาหารมีผลต่อปริมาณวิตามินที่สัตว์ได้รับจริง</li>
+        <li>โคลีนเป็นสารอาหารสำคัญที่ควรแยกอธิบายจากวิตามินบี</li>
+      </ul>
+      <div class="info"><strong>แนวทางทบทวน:</strong> หากได้ต่ำกว่า 9 จาก 12 ข้อ ให้ย้อนอ่านหัวข้อที่เกี่ยวข้องกับคำตอบที่ผิด แล้วทำแบบทดสอบซ้ำ</div>
+    </section>
+
+    <div class="navrow">
+      <button class="navbtn" id="previous">← หน้าก่อนหน้า</button>
+      <button class="navbtn primary" id="next">หน้าถัดไป →</button>
+    </div>
+  </main>
+</div>
+
+<footer class="wrap">
+  สื่อประกอบการเรียนระดับปริญญาตรี: วิตามินและสารอาหารที่เกี่ยวข้องในโภชนศาสตร์สัตว์
+</footer>
+
+<script>
+const pages = [...document.querySelectorAll(".page")];
+const menuButtons = [...document.querySelectorAll("aside button")];
+const progress = document.getElementById("progress");
+const pageCount = document.getElementById("page-count");
+let currentPage = 0;
+
+function showPage(index) {
+  currentPage = Math.max(0, Math.min(index, pages.length - 1));
+  pages.forEach((page, i) => page.classList.toggle("active", i === currentPage));
+  menuButtons.forEach((button, i) => button.classList.toggle("active", i === currentPage));
+  progress.value = currentPage + 1;
+  pageCount.textContent = `หน้า ${currentPage + 1} จาก ${pages.length}`;
+  document.getElementById("previous").disabled = currentPage === 0;
+  document.getElementById("next").disabled = currentPage === pages.length - 1;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+menuButtons.forEach(button =>
+  button.addEventListener("click", () => showPage(Number(button.dataset.page)))
+);
+document.getElementById("previous").addEventListener("click", () => showPage(currentPage - 1));
+document.getElementById("next").addEventListener("click", () => showPage(currentPage + 1));
+
+/* คำถามตรวจความเข้าใจระหว่างบท */
+document.querySelectorAll(".activity[data-answer]").forEach(activity => {
+  const buttons = [...activity.querySelectorAll("button[data-choice]")];
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      if (activity.dataset.done === "true") return;
+      activity.dataset.done = "true";
+      const correct = button.dataset.choice === activity.dataset.answer;
+      const feedback = activity.querySelector(".feedback");
+      if (correct) {
+        button.classList.add("correct");
+        feedback.textContent = "ถูกต้อง — " + activity.dataset.explanation;
+      } else {
+        button.classList.add("wrong");
+        activity.querySelector(
+          `[data-choice="${activity.dataset.answer}"]`
+        ).classList.add("correct");
+        feedback.textContent = "ยังไม่ถูก — " + activity.dataset.explanation;
+      }
+      buttons.forEach(item => item.disabled = true);
+    });
+  });
+});
+
+/* กิจกรรมเลือกหลายคำตอบ */
+document.getElementById("check-app").addEventListener("click", () => {
+  const selected = [...document.querySelectorAll(".app-check:checked")].map(x => x.value);
+  const required = ["species", "need", "stability", "regulation"];
+  const correct = required.every(x => selected.includes(x)) && !selected.includes("color");
+  document.getElementById("app-feedback").textContent = correct
+    ? "ถูกต้อง — ควรพิจารณาชนิดสัตว์ ความต้องการ รูปวิตามิน ความคงตัว และข้อกำหนดที่เกี่ยวข้อง"
+    : "ยังไม่ครบ ลองพิจารณาชนิดสัตว์ ความต้องการ ความคงตัว และข้อกำหนดของผลิตภัณฑ์";
+});
+
+/* แบบทดสอบท้ายบท */
+const questions = [
+  {
+    q:"1. วิตามิน A, D, E และ K มีลักษณะร่วมกันอย่างไร?",
+    options:[
+      "โดยทั่วไปละลายในไขมันและการดูดซึมสัมพันธ์กับการย่อยไขมัน",
+      "มีโครงสร้างเป็นพอลิเมอร์ชนิดเดียวกัน",
+      "ทำหน้าที่เป็นแหล่งพลังงานหลัก"
+    ],
+    answer:0,
+    explain:"วิตามิน A, D, E และ K ละลายในไขมัน แต่มีโครงสร้างและหน้าที่แตกต่างกัน"
+  },
+  {
+    q:"2. วิตามิน A รูปใดเกี่ยวข้องกับการรับแสงในจอประสาทตา?",
+    options:["11-cis-retinal","Retinoic acid","Retinyl acetate เท่านั้น"],
+    answer:0,
+    explain:"11-cis-retinal ทำงานร่วมกับ opsin และเปลี่ยนรูปเมื่อได้รับแสง"
+  },
+  {
+    q:"3. รูปออกฤทธิ์สำคัญของวิตามิน D เกิดหลังการเปลี่ยนแปลงที่ใดตามลำดับ?",
+    options:["ตับแล้วไต","ไตแล้วปอด","ลำไส้แล้วกระเพาะ"],
+    answer:0,
+    explain:"วิตามิน D เปลี่ยนเป็น 25-(OH)D ที่ตับ แล้วเป็น 1,25-(OH)₂D ที่ไต"
+  },
+  {
+    q:"4. หน้าที่เด่นของวิตามิน E คือข้อใด?",
+    options:["เป็นโคแฟกเตอร์ของการแข็งตัวของเลือด","ช่วยต้านออกซิเดชันในบริเวณที่มีไขมัน","สร้างพันธะเปปไทด์"],
+    answer:1,
+    explain:"วิตามิน E ช่วยชะลอปฏิกิริยาออกซิเดชันแบบลูกโซ่ของไขมัน"
+  },
+  {
+    q:"5. วิตามิน K ช่วยให้โปรตีนบางชนิดจับแคลเซียมได้ผ่านกระบวนการใด?",
+    options:["สร้าง γ-carboxyglutamate","เปลี่ยนเป็น FAD","สร้าง acetyl-CoA"],
+    answer:0,
+    explain:"วิตามิน K เป็นโคแฟกเตอร์ของ γ-glutamyl carboxylase ซึ่งช่วยสร้าง Gla บนโปรตีนบางชนิด"
+  },
+  {
+    q:"6. วิตามิน B₂ เป็นสารตั้งต้นของโคเอนไซม์ใด?",
+    options:["FMN และ FAD","TPP และ PLP","THF และ CoA"],
+    answer:0,
+    explain:"Riboflavin เป็นสารตั้งต้นของ FMN และ FAD"
+  },
+  {
+    q:"7. NADP⁺/NADPH เกี่ยวข้องกับวิตามินใด?",
+    options:["B₃ (niacin)","B₁ (thiamine)","B₇ (biotin)"],
+    answer:0,
+    explain:"Niacin เป็นสารตั้งต้นของ NAD⁺/NADH และ NADP⁺/NADPH"
+  },
+  {
+    q:"8. รูปโคเอนไซม์สำคัญของวิตามิน B₆ คืออะไร?",
+    options:["PLP","TPP","Calcitriol"],
+    answer:0,
+    explain:"Pyridoxal 5′-phosphate หรือ PLP เป็นรูปโคเอนไซม์สำคัญของวิตามิน B₆"
+  },
+  {
+    q:"9. Biotin เกี่ยวข้องกับปฏิกิริยาประเภทใด?",
+    options:["Carboxylation","การรับแสง","การแข็งตัวของเลือด"],
+    answer:0,
+    explain:"Biotin เป็นโคแฟกเตอร์ของเอนไซม์ carboxylase ซึ่งช่วยถ่ายโอน CO₂"
+  },
+  {
+    q:"10. หน้าที่สำคัญของ THF ซึ่งเป็นรูปโคเอนไซม์ของ folate คืออะไร?",
+    options:["รับและส่งหน่วยคาร์บอนหนึ่งอะตอม","ลำเลียงไขมันออกจากลำไส้","สร้าง Gla"],
+    answer:0,
+    explain:"THF รับและส่งหน่วยคาร์บอนหนึ่งอะตอม ซึ่งเกี่ยวข้องกับการสร้างนิวคลีโอไทด์และ DNA"
+  },
+  {
+    q:"11. ข้อใดอธิบายวิตามิน B₁₂ ในสัตว์เคี้ยวเอื้องได้เหมาะสม?",
+    options:[
+      "จุลินทรีย์รูเมนต้องการโคบอลต์ในการสร้าง B₁₂",
+      "วิตามิน B₁₂ สร้างจากแคลเซียมโดยตรง",
+      "Propionate เปลี่ยนเป็นกลูโคสได้โดยไม่ต้องผ่านกระบวนการเมแทบอลิซึม"
+    ],
+    answer:0,
+    explain:"จุลินทรีย์ในรูเมนต้องการโคบอลต์ในการสร้าง B₁₂ และ B₁₂ เกี่ยวข้องกับขั้นตอนหนึ่งของเส้นทางใช้ propionate"
+  },
+  {
+    q:"12. ข้อใดกล่าวถึงโคลีนได้ถูกต้อง?",
+    options:[
+      "เป็นสารอาหารคล้ายวิตามินและเป็นองค์ประกอบของ phosphatidylcholine",
+      "เป็นวิตามินละลายในไขมันชนิดหนึ่งเสมอ",
+      "เป็นเอนไซม์ย่อยโปรตีน"
+    ],
+    answer:0,
+    explain:"โคลีนมักจัดเป็นสารอาหารคล้ายวิตามิน มีบทบาทเป็นองค์ประกอบของ phosphatidylcholine และเกี่ยวข้องกับ acetylcholine และ betaine"
+  }
+];
+
+const examContainer = document.getElementById("exam");
+let examAnswered = 0;
+let examCorrect = 0;
+
+function renderExam() {
+  examContainer.innerHTML = "";
+  questions.forEach((item, index) => {
+    const box = document.createElement("div");
+    box.className = "activity exam-question";
+
+    const title = document.createElement("strong");
+    title.textContent = item.q;
+    box.appendChild(title);
+
+    item.options.forEach((option, optionIndex) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.option = optionIndex;
+      button.textContent = String.fromCharCode(97 + optionIndex) + ". " + option;
+      box.appendChild(button);
+    });
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.setAttribute("aria-live", "polite");
+    box.appendChild(feedback);
+    examContainer.appendChild(box);
+
+    const buttons = [...box.querySelectorAll("button")];
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        if (box.dataset.done === "true") return;
+        box.dataset.done = "true";
+        examAnswered++;
+        const selected = Number(button.dataset.option);
+        const feedbackBox = box.querySelector(".feedback");
+
+        if (selected === item.answer) {
+          examCorrect++;
+          button.classList.add("correct");
+          feedbackBox.textContent = "ถูกต้อง — " + item.explain;
+        } else {
+          button.classList.add("wrong");
+          box.querySelector(`[data-option="${item.answer}"]`).classList.add("correct");
+          feedbackBox.textContent = "ยังไม่ถูก — " + item.explain;
+        }
+        buttons.forEach(b => b.disabled = true);
+        updateExamScore();
+      });
+    });
+  });
+  updateExamScore();
+}
+
+function updateExamScore() {
+  const score = document.getElementById("exam-score");
+  if (examAnswered === 0) {
+    score.textContent = "คะแนน: ยังไม่ได้ตอบ";
+  } else if (examAnswered < questions.length) {
+    score.textContent = `ตอบแล้ว ${examAnswered} / ${questions.length} ข้อ`;
+  } else {
+    score.textContent = `คะแนนหลังเรียน: ${examCorrect} / ${questions.length} ข้อ`;
+  }
+}
+
+document.getElementById("reset-exam").addEventListener("click", () => {
+  examAnswered = 0;
+  examCorrect = 0;
+  renderExam();
+});
+
+showPage(0);
+renderExam();
+</script>
+</body>
+</html>

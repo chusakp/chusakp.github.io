@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>น้ำในโภชนศาสตร์สัตว์ | บทเรียนอินเตอร์แอกทีฟ</title>
+<style>
+:root {
+  --ink:#20313a;
+  --muted:#5b6c73;
+  --paper:#f2f7f8;
+  --white:#fff;
+  --blue:#236282;
+  --blue-light:#e8f3f8;
+  --teal:#187568;
+  --teal-light:#e6f4ef;
+  --gold:#e6b84e;
+  --gold-light:#fff7e2;
+  --red:#a13f3f;
+  --red-light:#fff0ef;
+  --green:#2d754e;
+  --green-light:#e8f4eb;
+  --line:#d5e1e5;
+}
+* { box-sizing:border-box }
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+header {
+  padding:1.6rem 1rem;
+  color:#fff;
+  background:linear-gradient(130deg,#17465d,#19766a);
+}
+.wrap { width:min(1120px,95%); margin:auto }
+header h1 {
+  margin:.1rem 0;
+  font-size:clamp(1.65rem,4vw,2.55rem);
+  line-height:1.25;
+}
+header p { margin:.4rem 0 0; color:#edf8f6 }
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:10;
+  padding:.55rem 0;
+  background:#f2f7f8f2;
+  border-bottom:1px solid var(--line);
+}
+.progress-row { display:flex; align-items:center; gap:.75rem }
+progress { width:100%; height:12px; accent-color:var(--teal) }
+#page-count { white-space:nowrap; color:var(--muted); font-size:.92rem }
+.layout {
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr);
+  gap:1rem;
+  padding:1rem 0 2rem;
+}
+aside {
+  position:sticky;
+  top:66px;
+  align-self:start;
+  padding:.65rem;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+aside button {
+  display:block;
+  width:100%;
+  padding:.5rem .6rem;
+  color:var(--ink);
+  font:inherit;
+  font-size:.92rem;
+  text-align:left;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  cursor:pointer;
+}
+aside button:hover, aside button.active {
+  color:var(--blue);
+  background:var(--blue-light);
+  font-weight:700;
+}
+main { min-width:0 }
+.page {
+  display:none;
+  padding:clamp(1rem,3vw,1.7rem);
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 4px 16px #20313a0b;
+}
+.page.active { display:block; animation:appear .18s ease }
+@keyframes appear {
+  from { opacity:.65; transform:translateY(4px) }
+  to { opacity:1; transform:none }
+}
+h2 { margin:.05rem 0 .55rem; color:var(--blue); line-height:1.35 }
+h3 { margin:1.15rem 0 .4rem; line-height:1.35 }
+p { margin:.55rem 0 }
+.lead { margin-top:0; color:var(--muted) }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
+  gap:.75rem;
+  margin:.8rem 0;
+}
+.card {
+  padding:.9rem;
+  background:#fbfdfd;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+.card strong { color:var(--teal) }
+.callout,.info,.warning {
+  margin:.9rem 0;
+  padding:.8rem 1rem;
+  border-radius:9px;
+}
+.callout { background:var(--gold-light); border-left:5px solid var(--gold) }
+.info { background:var(--blue-light); border-left:5px solid var(--blue) }
+.warning { background:var(--red-light); border-left:5px solid #c65b55 }
+table { width:100%; margin:.8rem 0; border-collapse:collapse }
+th,td {
+  padding:.62rem;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid var(--line);
+}
+th { background:var(--teal-light) }
+.diagram {
+  overflow-x:auto;
+  margin:.8rem 0;
+  padding:.65rem;
+  background:#fafdfd;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+.diagram svg { display:block; width:100%; min-width:520px; height:auto }
+.activity {
+  margin:1rem 0;
+  padding:.9rem;
+  background:#fcfdfd;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+.activity button,.action,.navbtn {
+  padding:.55rem .8rem;
+  color:var(--ink);
+  font:inherit;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:9px;
+  cursor:pointer;
+}
+.activity button {
+  display:block;
+  width:100%;
+  margin:.4rem 0;
+  text-align:left;
+}
+.activity button:hover,.action:hover,.navbtn:hover {
+  color:var(--blue);
+  border-color:var(--blue);
+}
+.activity button.correct { background:var(--green-light); border-color:#4d9165 }
+.activity button.wrong { background:var(--red-light); border-color:#c65b55 }
+.feedback {
+  min-height:1.45rem;
+  margin-top:.4rem;
+  color:var(--green);
+  font-weight:650;
+}
+details {
+  margin:.65rem 0;
+  padding:.65rem .85rem;
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+summary { cursor:pointer; font-weight:700 }
+.navrow { display:flex; justify-content:space-between; gap:.7rem; margin-top:1rem }
+.navbtn.primary { color:#fff; background:var(--blue); border-color:var(--blue) }
+.navbtn:disabled { opacity:.45; cursor:not-allowed }
+.checkline { display:block; padding:.17rem 0 }
+.score { color:var(--teal); font-size:1.12rem; font-weight:750 }
+.small { color:var(--muted); font-size:.92rem }
+footer { padding:0 0 2rem; color:var(--muted); font-size:.9rem }
+@media(max-width:780px) {
+  .layout { grid-template-columns:1fr }
+  aside { position:static; display:flex; gap:.2rem; overflow-x:auto }
+  aside button { width:auto; min-width:max-content }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>น้ำ: ตัวกลางแห่งชีวิต</h1>
+    <p>ชีวฟิสิกส์ อุณหพลศาสตร์ สมดุลของเหลว และบทบาทในโภชนศาสตร์สัตว์</p>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap progress-row">
+    <progress id="progress" value="1" max="8" aria-label="ความคืบหน้าบทเรียน"></progress>
+    <span id="page-count">หน้า 1 จาก 8</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside aria-label="สารบัญบทเรียน">
+    <button class="active" data-page="0">1. เริ่มบทเรียน</button>
+    <button data-page="1">2. โครงสร้างของน้ำ</button>
+    <button data-page="2">3. สมบัติทางความร้อน</button>
+    <button data-page="3">4. การละลายและสารละลาย</button>
+    <button data-page="4">5. ของเหลวในร่างกาย</button>
+    <button data-page="5">6. งบดุลน้ำ</button>
+    <button data-page="6">7. ไฮโดรไลซิสและกรณีศึกษา</button>
+    <button data-page="7">8. แบบทดสอบท้ายบท</button>
+  </aside>
+
+  <main>
+    <!-- หน้า 1 -->
+    <section class="page active">
+      <h2>1. เริ่มบทเรียน: เหตุใดน้ำจึงสำคัญต่อสัตว์?</h2>
+      <p class="lead">น้ำเป็นองค์ประกอบสำคัญของของเหลวในร่างกาย ช่วยขนส่งสาร สนับสนุนปฏิกิริยาเคมี และมีส่วนควบคุมอุณหภูมิ</p>
+
+      <div class="callout">
+        <strong>โจทย์ชวนคิด:</strong>
+        ถ้าสัตว์ได้รับน้ำไม่เพียงพอ เหตุใดจึงกระทบได้ทั้งการกินอาหาร การไหลเวียนเลือด การทำงานของไต และการควบคุมอุณหภูมิ?
+      </div>
+
+      <h3>เป้าหมายการเรียนรู้</h3>
+      <ul>
+        <li>อธิบายโครงสร้างขั้วของน้ำและพันธะไฮโดรเจนได้</li>
+        <li>เชื่อมโยงสมบัติทางความร้อนของน้ำกับการระบายความร้อนของสัตว์ได้</li>
+        <li>อธิบายความแตกต่างระหว่าง ICF, ECF, osmolarity และ oncotic pressure ได้</li>
+        <li>ระบุแหล่งน้ำเข้าและทางสูญเสียน้ำของร่างกายได้</li>
+        <li>อธิบายน้ำเมแทบอลิซึมและบทบาทของน้ำในไฮโดรไลซิสได้</li>
+        <li>ประยุกต์ความรู้กับสถานการณ์ด้านการจัดการน้ำในฟาร์มได้</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card"><strong>น้ำเป็นสารอาหาร</strong><br>สัตว์ต้องการน้ำเพื่อรักษาสมดุลของร่างกายและดำเนินกระบวนการต่าง ๆ</div>
+        <div class="card"><strong>น้ำเป็นตัวกลาง</strong><br>สารจำนวนมากละลายและเคลื่อนที่ในของเหลวที่มีน้ำเป็นองค์ประกอบ</div>
+        <div class="card"><strong>น้ำมีผลต่อการผลิต</strong><br>การเข้าถึงน้ำและคุณภาพน้ำสัมพันธ์กับการกินอาหาร สุขภาพ และผลผลิต</div>
+      </div>
+
+      <div class="warning">
+        <strong>ข้อควรระวัง:</strong>
+        ไม่ควรกำหนดเปอร์เซ็นต์การสูญเสียน้ำค่าเดียวว่าเป็นระดับอันตรายหรือระดับเสียชีวิตสำหรับสัตว์ทุกชนิด ความรุนแรงขึ้นกับชนิดสัตว์ อายุ สุขภาพ ระยะเวลาที่ขาดน้ำ อุณหภูมิ และปัจจัยอื่น
+      </div>
+
+      <details>
+        <summary>ดูแนวคิดตอบโจทย์ชวนคิด</summary>
+        <p>น้ำเป็นส่วนของเลือดและของเหลวที่ช่วยขนส่งสาร ช่วยให้ไตขับของเสีย และเป็นตัวกลางของปฏิกิริยาหลายชนิด เมื่อขาดน้ำ ปริมาตรเลือดและการไหลเวียนอาจลดลง การทำงานของไตและการควบคุมอุณหภูมิถูกรบกวน และสัตว์อาจกินอาหารลดลง</p>
+      </details>
+    </section>
+
+    <!-- หน้า 2 -->
+    <section class="page">
+      <h2>2. โครงสร้างโมเลกุลและพันธะไฮโดรเจน</h2>
+      <p class="lead">รูปร่างและการกระจายประจุของน้ำช่วยอธิบายสมบัติสำคัญหลายประการของสารชนิดนี้</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 290" role="img" aria-label="โครงสร้างโมเลกุลน้ำแบบงอและประจุบางส่วน">
+          <line x1="380" y1="130" x2="270" y2="70" stroke="#526b73" stroke-width="5"/>
+          <line x1="380" y1="130" x2="490" y2="70" stroke="#526b73" stroke-width="5"/>
+          <circle cx="380" cy="130" r="47" fill="#e8f3f8" stroke="#236282" stroke-width="3"/>
+          <circle cx="255" cy="62" r="34" fill="#fff7e2" stroke="#e0ad3f" stroke-width="3"/>
+          <circle cx="505" cy="62" r="34" fill="#fff7e2" stroke="#e0ad3f" stroke-width="3"/>
+          <text x="380" y="138" text-anchor="middle" font-size="27" font-weight="700" fill="#20313a">O</text>
+          <text x="255" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#20313a">H</text>
+          <text x="505" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#20313a">H</text>
+          <text x="380" y="185" text-anchor="middle" font-size="16" fill="#236282">δ−</text>
+          <text x="255" y="111" text-anchor="middle" font-size="15" fill="#9a7425">δ+</text>
+          <text x="505" y="111" text-anchor="middle" font-size="15" fill="#9a7425">δ+</text>
+          <path d="M340 95 A50 50 0 0 1 420 95" fill="none" stroke="#187568" stroke-width="2" stroke-dasharray="5,5"/>
+          <text x="380" y="39" text-anchor="middle" font-size="15" fill="#5b6c73">มุม H–O–H ≈ 104.5°</text>
+          <text x="380" y="250" text-anchor="middle" font-size="16" fill="#5b6c73">
+            electron-domain geometry ≈ tetrahedral; molecular geometry = bent
+          </text>
+          <text x="380" y="274" text-anchor="middle" font-size="14" fill="#5b6c73">
+            รอบออกซิเจนมีพันธะ 2 คู่และ lone pairs 2 คู่
+          </text>
+        </svg>
+      </div>
+
+      <p>โมเลกุลน้ำมีออกซิเจนหนึ่งอะตอมเชื่อมกับไฮโดรเจนสองอะตอม รอบออกซิเจนมีคู่อิเล็กตรอนโดดเดี่ยวสองคู่ การจัดเรียงคู่อิเล็กตรอนโดยรวมใกล้เคียงทรงสี่หน้า แต่รูปร่างโมเลกุลเมื่อดูเฉพาะตำแหน่งอะตอมเป็นแบบงอ โดยมีมุม H–O–H ประมาณ 104.5°</p>
+
+      <h3>ทำไมน้ำจึงมีขั้ว?</h3>
+      <p>ออกซิเจนดึงดูดอิเล็กตรอนในพันธะได้มากกว่าไฮโดรเจน จึงมีประจุลบบางส่วน (δ−) ส่วนอะตอมไฮโดรเจนมีประจุบวกบางส่วน (δ+) การจัดวางที่ไม่เป็นเส้นตรงทำให้โมเลกุลมีขั้วโดยรวม</p>
+
+      <h3>พันธะไฮโดรเจน</h3>
+      <p>น้ำหนึ่งโมเลกุลอาจให้และรับพันธะไฮโดรเจนรวมได้สูงสุด 4 พันธะในโครงข่ายอุดมคติ แต่ในน้ำเหลวพันธะเหล่านี้เกิดและสลายตลอดเวลา จำนวนพันธะเฉลี่ยจึงต่ำกว่าค่าสูงสุดเชิงอุดมคติ</p>
+
+      <div class="activity" data-answer="b" data-explanation="คู่อิเล็กตรอนรอบออกซิเจนจัดเรียงใกล้เคียงทรงสี่หน้า แต่รูปร่างโมเลกุลเมื่อดูเฉพาะอะตอมเป็นแบบงอ">
+        <strong>เช็กความเข้าใจ:</strong> ข้อใดอธิบายรูปร่างของน้ำได้ถูกต้อง?
+        <button data-choice="a">ก. ทั้ง electron-domain geometry และ molecular geometry เป็นเส้นตรง</button>
+        <button data-choice="b">ข. electron-domain geometry ใกล้เคียงทรงสี่หน้า แต่ molecular geometry เป็นแบบงอ</button>
+        <button data-choice="c">ค. โมเลกุลน้ำไม่มีขั้วเพราะมีไฮโดรเจนสองอะตอม</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 3 -->
+    <section class="page">
+      <h2>3. สมบัติทางความร้อนและการควบคุมอุณหภูมิ</h2>
+      <p class="lead">น้ำช่วยรับและถ่ายเทความร้อน และการระเหยน้ำสามารถนำความร้อนออกจากร่างกายได้</p>
+
+      <h3>ความจุความร้อนจำเพาะสูง</h3>
+      <p>น้ำบริสุทธิ์มีความจุความร้อนจำเพาะประมาณ <strong>4.184 J/g·°C</strong> หรือประมาณ 1 cal/g·°C ใกล้อุณหภูมิห้อง ค่านี้เปลี่ยนเล็กน้อยตามอุณหภูมิ</p>
+      <p>น้ำในร่างกายช่วยลดอัตราการเปลี่ยนแปลงอุณหภูมิจากความร้อนที่เกิดในเมแทบอลิซึมและจากสิ่งแวดล้อม จึงมีส่วนช่วยรักษาอุณหภูมิร่างกาย อย่างไรก็ตาม ไม่ควรกล่าวว่าน้ำเป็นกลไกที่ดูดซับ heat increment of feeding โดยตรงเพียงอย่างเดียว</p>
+
+      <h3>ความร้อนแฝงของการกลายเป็นไอ</h3>
+      <p>การระเหยน้ำต้องใช้พลังงานจากความร้อนแฝง ค่าประมาณใกล้อุณหภูมิร่างกายสัตว์อยู่ราว <strong>2.4 kJ/g</strong> โดยค่าจริงขึ้นกับอุณหภูมิและเงื่อนไขการระเหย</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 810 220" role="img" aria-label="การระเหยน้ำช่วยระบายความร้อน">
+          <defs>
+            <marker id="arrowHeat" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#5b6c73"/>
+            </marker>
+          </defs>
+          <rect x="20" y="55" width="190" height="85" rx="15" fill="#fff7e2" stroke="#e6b84e" stroke-width="2"/>
+          <text x="115" y="90" text-anchor="middle" font-size="18" font-weight="700">ความร้อนในร่างกาย</text>
+          <text x="115" y="117" text-anchor="middle" font-size="14">เมแทบอลิซึม/สิ่งแวดล้อม</text>
+          <line x1="215" y1="98" x2="300" y2="98" stroke="#5b6c73" stroke-width="3" marker-end="url(#arrowHeat)"/>
+          <rect x="310" y="55" width="190" height="85" rx="15" fill="#e8f3f8" stroke="#236282" stroke-width="2"/>
+          <text x="405" y="90" text-anchor="middle" font-size="18" font-weight="700">น้ำระเหย</text>
+          <text x="405" y="117" text-anchor="middle" font-size="14">ผิวหนัง/ทางเดินหายใจ</text>
+          <line x1="505" y1="98" x2="590" y2="98" stroke="#5b6c73" stroke-width="3" marker-end="url(#arrowHeat)"/>
+          <rect x="600" y="55" width="190" height="85" rx="15" fill="#e6f4ef" stroke="#187568" stroke-width="2"/>
+          <text x="695" y="90" text-anchor="middle" font-size="18" font-weight="700">พาความร้อนออก</text>
+          <text x="695" y="117" text-anchor="middle" font-size="14">ช่วยลดอุณหภูมิร่างกาย</text>
+          <text x="405" y="183" text-anchor="middle" font-size="14" fill="#5b6c73">
+            ประสิทธิภาพขึ้นกับความชื้น อุณหภูมิ การไหลเวียนอากาศ และชนิดสัตว์
+          </text>
+        </svg>
+      </div>
+
+      <table>
+        <thead><tr><th>สัตว์หรือระบบ</th><th>แนวทางระบายความร้อนที่สำคัญ</th></tr></thead>
+        <tbody>
+          <tr><td>สัตว์ปีก</td><td>พึ่งการหอบและการระเหยน้ำจากทางเดินหายใจเป็นสำคัญ</td></tr>
+          <tr><td>สุกร</td><td>ความสามารถระบายความร้อนด้วยเหงื่อจำกัด จึงพึ่งการหอบและพฤติกรรมช่วยระบายความร้อน</td></tr>
+          <tr><td>โคและม้า</td><td>ใช้การระเหยน้ำจากผิวหนังผ่านเหงื่อได้มากกว่าสุกรโดยทั่วไป</td></tr>
+          <tr><td>Cooling pad</td><td>ทำให้อากาศในโรงเรือนเย็นลงด้วยการระเหยน้ำ ไม่ใช่การระเหยน้ำจากตัวสัตว์โดยตรง</td></tr>
+        </tbody>
+      </table>
+
+      <div class="activity" data-answer="c" data-explanation="การระเหยของน้ำใช้พลังงานความร้อน จึงช่วยนำความร้อนออกจากร่างกาย แต่ประสิทธิภาพขึ้นกับสิ่งแวดล้อมและชนิดสัตว์">
+        <strong>ตรวจความเข้าใจ:</strong> เหตุใดการระเหยน้ำจึงช่วยระบายความร้อน?
+        <button data-choice="a">ก. เพราะน้ำเพิ่มการสร้างความร้อนในกล้ามเนื้อ</button>
+        <button data-choice="b">ข. เพราะน้ำที่ระเหยเปลี่ยนเป็นออกซิเจน</button>
+        <button data-choice="c">ค. เพราะการกลายเป็นไอต้องใช้พลังงานความร้อนจากบริเวณนั้น</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 4 -->
+    <section class="page">
+      <h2>4. น้ำเป็นตัวทำละลายและการเคลื่อนที่ของน้ำ</h2>
+      <p class="lead">ความมีขั้วของน้ำทำให้น้ำละลายสารหลายชนิดและช่วยให้เกิดการเคลื่อนย้ายสารในร่างกาย</p>
+
+      <h3>Hydration shell</h3>
+      <p>น้ำมีค่าคงที่ไดอิเล็กทริกสูง ประมาณ <strong>78.5 ที่ 25°C</strong> จึงช่วยลดแรงดึงดูดระหว่างประจุตรงข้ามและจัดเรียงโมเลกุลน้ำรอบไอออน เกิดเป็น hydration shell น้ำจึงละลายสารไอออนิกและสารมีขั้วหลายชนิดได้ดี แต่ไม่สามารถละลายสารทุกชนิด</p>
+
+      <div class="grid">
+        <div class="card"><strong>ละลายได้ดีโดยทั่วไป</strong><br>สารไอออนิกและสารมีขั้ว เช่น เกลือ น้ำตาล และกรดอะมิโนบางชนิด</div>
+        <div class="card"><strong>ละลายได้ไม่ดีโดยทั่วไป</strong><br>สารไม่มีขั้วหลายชนิด เช่น ไขมันและน้ำมัน</div>
+      </div>
+
+      <h3>สารละลายกับออสโมซิส</h3>
+      <p>เมื่อมีเยื่อเลือกผ่านกั้นระหว่างสารละลายที่มีความเข้มข้นของอนุภาคต่างกัน น้ำมีแนวโน้มเคลื่อนผ่านเยื่อไปตามความต่างของศักย์น้ำ กระบวนการนี้เรียกว่า **ออสโมซิส (osmosis)** ผลที่เกิดกับเซลล์ขึ้นกับความเข้มข้นของสารละลายภายนอกเซลล์และสารที่ผ่านเยื่อได้หรือไม่ได้</p>
+
+      <table>
+        <thead><tr><th>สภาพแวดล้อมรอบเซลล์</th><th>แนวโน้มการเคลื่อนที่ของน้ำ</th><th>ผลที่อาจเกิดกับเซลล์สัตว์</th></tr></thead>
+        <tbody>
+          <tr><td>Hypotonic เมื่อเทียบกับเซลล์</td><td>น้ำมีแนวโน้มเข้าสู่เซลล์</td><td>เซลล์อาจบวม และหากรุนแรงอาจแตก</td></tr>
+          <tr><td>ใกล้ isotonic</td><td>ไม่มีการเคลื่อนที่สุทธิของน้ำเด่นชัด</td><td>ปริมาตรเซลล์ค่อนข้างคงที่</td></tr>
+          <tr><td>Hypertonic เมื่อเทียบกับเซลล์</td><td>น้ำมีแนวโน้มออกจากเซลล์</td><td>เซลล์อาจหดตัว</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info"><strong>คำศัพท์:</strong> Osmolarity คือจำนวนอนุภาคที่ออกฤทธิ์ทางออสโมซิสต่อปริมาตรสารละลาย มักรายงานเป็น mOsm/L ส่วน osmolality คือจำนวนอนุภาคต่อมวลตัวทำละลาย มักรายงานเป็น mOsm/kg</div>
+
+      <div class="activity" data-answer="a" data-explanation="น้ำมีขั้วและช่วยล้อมรอบไอออนหรือโมเลกุลมีขั้ว จึงละลายสารหลายชนิดได้ดี แต่ไม่ใช่สารทุกชนิด">
+        <strong>เช็กความเข้าใจ:</strong> ข้อใดอธิบายความสามารถในการละลายของน้ำได้ดีที่สุด?
+        <button data-choice="a">ก. น้ำเป็นตัวทำละลายที่ดีสำหรับสารไอออนิกและสารมีขั้วหลายชนิด แต่ไม่ละลายสารทุกชนิด</button>
+        <button data-choice="b">ข. น้ำละลายสารทุกชนิดได้เท่ากัน</button>
+        <button data-choice="c">ค. น้ำละลายได้เฉพาะไขมัน</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 5 -->
+    <section class="page">
+      <h2>5. ของเหลวในร่างกายและสมดุลออสโมซิส</h2>
+      <p class="lead">น้ำในร่างกายกระจายอยู่ในหลายช่อง โดยสัดส่วนและองค์ประกอบเปลี่ยนได้ตามชนิดสัตว์ อายุ และสภาพร่างกาย</p>
+
+      <h3>Total Body Water และเขตของเหลว</h3>
+      <p>น้ำรวมในร่างกาย (total body water; TBW) อาจอยู่ประมาณ 50–75% ของน้ำหนักตัวในสัตว์หลายชนิด แต่ค่าจริงขึ้นกับชนิดสัตว์ อายุ และองค์ประกอบร่างกาย สัตว์ที่มีสัดส่วนไขมันสูงมักมีน้ำต่อหน่วยน้ำหนักตัวน้อยกว่าสัตว์ที่มีสัดส่วนกล้ามเนื้อสูง</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 245" role="img" aria-label="การแบ่งน้ำในร่างกายเป็นของเหลวภายในและภายนอกเซลล์">
+          <rect x="20" y="50" width="760" height="55" rx="12" fill="#e8f3f8" stroke="#236282" stroke-width="2"/>
+          <text x="400" y="84" text-anchor="middle" font-size="19" font-weight="700">น้ำรวมในร่างกาย (TBW)</text>
+
+          <line x1="400" y1="105" x2="400" y2="137" stroke="#5b6c73" stroke-width="3"/>
+          <line x1="200" y1="137" x2="600" y2="137" stroke="#5b6c73" stroke-width="3"/>
+          <line x1="200" y1="137" x2="200" y2="157" stroke="#5b6c73" stroke-width="3"/>
+          <line x1="600" y1="137" x2="600" y2="157" stroke="#5b6c73" stroke-width="3"/>
+
+          <rect x="25" y="160" width="350" height="66" rx="12" fill="#e6f4ef" stroke="#187568" stroke-width="2"/>
+          <text x="200" y="188" text-anchor="middle" font-size="18" font-weight="700">ICF ≈ 2/3 ของ TBW</text>
+          <text x="200" y="211" text-anchor="middle" font-size="14">ภายในเซลล์: K⁺, Mg²⁺, ฟอสเฟต</text>
+
+          <rect x="425" y="160" width="350" height="66" rx="12" fill="#fff7e2" stroke="#e6b84e" stroke-width="2"/>
+          <text x="600" y="188" text-anchor="middle" font-size="18" font-weight="700">ECF ≈ 1/3 ของ TBW</text>
+          <text x="600" y="211" text-anchor="middle" font-size="14">ภายนอกเซลล์: Na⁺, Cl⁻, HCO₃⁻</text>
+        </svg>
+      </div>
+
+      <p>ในแบบจำลองทั่วไป ของเหลวภายในเซลล์ (ICF) มีสัดส่วนประมาณ 2/3 ของ TBW ส่วนของเหลวภายนอกเซลล์ (ECF) มีสัดส่วนประมาณ 1/3 ทั้งนี้เป็นค่าประมาณ ไม่ใช่ค่าคงที่สำหรับสัตว์ทุกชนิด</p>
+
+      <table>
+        <thead><tr><th>ช่องของเหลว</th><th>ส่วนประกอบ</th><th>ไอออนเด่นโดยทั่วไป</th></tr></thead>
+        <tbody>
+          <tr><td>ICF</td><td>ของเหลวภายในเซลล์</td><td>K⁺, Mg²⁺ และฟอสเฟต</td></tr>
+          <tr><td>ECF</td><td>พลาสมา ของเหลวระหว่างเซลล์ และของเหลวข้ามเซลล์ เช่น ของเหลวในทางเดินอาหาร</td><td>Na⁺, Cl⁻ และ HCO₃⁻</td></tr>
+        </tbody>
+      </table>
+
+      <h3>ออสโมซิสกับแรงดันออนโคติก</h3>
+      <p>ปริมาตรเซลล์ขึ้นกับความต่างของสารที่มีผลต่อออสโมซิสระหว่างภายในและภายนอกเซลล์ คุณสมบัติของเยื่อหุ้มเซลล์ และโครงร่างเซลล์ สัตว์ไม่มีผนังเซลล์แบบพืช จึงไม่ได้ใช้แรงดันเต่งแบบเซลล์พืช</p>
+      <p>แรงดันออนโคติกเกิดจากโปรตีนในพลาสมา โดยอัลบูมินมีบทบาทสำคัญต่อการแลกเปลี่ยนน้ำระหว่างหลอดเลือดกับช่องว่างระหว่างเซลล์ ไม่ใช่ตัวควบคุมรูปร่างเซลล์โดยตรง</p>
+
+      <div class="activity" data-answer="c" data-explanation="K⁺ เป็นไอออนหลักภายในเซลล์ ส่วน Na⁺ เป็นไอออนหลักในของเหลวภายนอกเซลล์โดยทั่วไป">
+        <strong>ตรวจความเข้าใจ:</strong> ข้อใดจับคู่ไอออนกับช่องของเหลวได้ถูกต้อง?
+        <button data-choice="a">ก. Na⁺ เป็นไอออนหลักใน ICF และ K⁺ เป็นไอออนหลักใน ECF</button>
+        <button data-choice="b">ข. Cl⁻ เป็นไอออนหลักใน ICF ทุกเซลล์</button>
+        <button data-choice="c">ค. K⁺ เด่นใน ICF ส่วน Na⁺ เด่นใน ECF โดยทั่วไป</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 6 -->
+    <section class="page">
+      <h2>6. งบดุลน้ำและน้ำเมแทบอลิซึม</h2>
+      <p class="lead">สถานะน้ำของสัตว์ขึ้นกับสมดุลระหว่างน้ำที่ได้รับกับน้ำที่สูญเสีย</p>
+
+      <div class="grid">
+        <div class="card">
+          <strong>แหล่งน้ำเข้า</strong>
+          <ul>
+            <li>น้ำดื่ม</li>
+            <li>ความชื้นในอาหาร</li>
+            <li>น้ำเมแทบอลิซึมจากการออกซิไดซ์สารอาหาร</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>ทางสูญเสียน้ำ</strong>
+          <ul>
+            <li>ปัสสาวะ</li>
+            <li>อุจจาระ</li>
+            <li>การระเหยจากผิวหนังและทางเดินหายใจ</li>
+            <li>น้ำนมในสัตว์ที่ให้นม</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>ปัจจัยที่เปลี่ยนความต้องการน้ำ</h3>
+      <ul>
+        <li>อุณหภูมิและความชื้นแวดล้อม</li>
+        <li>ชนิดสัตว์ อายุ และน้ำหนักตัว</li>
+        <li>ปริมาณวัตถุแห้งและเกลือในอาหาร</li>
+        <li>ระดับการกินอาหาร การเจริญเติบโต และการให้นม</li>
+        <li>สุขภาพ การทำงานของไต และการเข้าถึงน้ำสะอาด</li>
+      </ul>
+
+      <h3>น้ำเมแทบอลิซึม</h3>
+      <p>เมื่อสารอาหารถูกออกซิไดซ์อย่างสมบูรณ์ ไฮโดรเจนจากสารอาหารรวมกับออกซิเจนและเกิดน้ำ ปริมาณที่ได้แตกต่างตามองค์ประกอบของสารอาหารและวิธีคำนวณ</p>
+
+      <table>
+        <thead><tr><th>สารอาหาร</th><th>น้ำเมแทบอลิซึมโดยประมาณต่อสารอาหาร 1 กรัม</th><th>หมายเหตุ</th></tr></thead>
+        <tbody>
+          <tr><td>ไขมัน</td><td>ประมาณ 1.07 g H₂O</td><td>เป็นค่าโดยประมาณ แตกต่างตามองค์ประกอบของไขมัน</td></tr>
+          <tr><td>คาร์โบไฮเดรต</td><td>ประมาณ 0.60 g H₂O</td><td>ตัวอย่างจากการออกซิไดซ์กลูโคส</td></tr>
+          <tr><td>โปรตีน</td><td>ประมาณ 0.4 g H₂O</td><td>เป็นค่าประมาณ และขึ้นกับการจัดการไนโตรเจน</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info">
+        <strong>ตัวอย่างสมการกลูโคส:</strong>
+        C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O
+        <br>กลูโคส 180 g ให้ผลิตภัณฑ์น้ำ 108 g หรือประมาณ 0.60 g น้ำต่อกลูโคส 1 g
+      </div>
+
+      <p>โปรตีนหรือไนโตรเจนส่วนเกินอาจเพิ่มภาระการขับของเสีย เช่น ยูเรียในสัตว์เลี้ยงลูกด้วยนม หรือกรดยูริกในนก และอาจเพิ่มความต้องการน้ำ โดยเฉพาะเมื่อการเข้าถึงน้ำจำกัด อย่างไรก็ตาม ผลต่อสมดุลน้ำขึ้นกับชนิดสัตว์ รูปแบบของเสีย สภาพแวดล้อม และปริมาณน้ำที่ได้รับ</p>
+
+      <div class="activity" data-answer="b" data-explanation="สัตว์ได้รับน้ำจากการดื่ม อาหาร และน้ำเมแทบอลิซึม ส่วนการสูญเสียน้ำมีหลายทางและเปลี่ยนตามสภาพแวดล้อม">
+        <strong>เช็กความเข้าใจ:</strong> ข้อใดเป็นแหล่งน้ำเข้าของสัตว์?
+        <button data-choice="a">ก. น้ำดื่มเท่านั้น</button>
+        <button data-choice="b">ข. น้ำดื่ม น้ำในอาหาร และน้ำเมแทบอลิซึม</button>
+        <button data-choice="c">ค. น้ำที่ระเหยจากผิวหนังเท่านั้น</button>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- หน้า 7 -->
+    <section class="page">
+      <h2>7. น้ำในไฮโดรไลซิสและกรณีศึกษา</h2>
+      <p class="lead">น้ำเป็นทั้งตัวกลางของสารและสารตั้งต้นในปฏิกิริยาเคมีหลายชนิด</p>
+
+      <h3>Hydrolysis</h3>
+      <p>ไฮโดรไลซิสคือปฏิกิริยาที่ใช้โมเลกุลน้ำช่วยตัดพันธะเคมี องค์ประกอบจากน้ำจะเข้าไปอยู่ในผลิตภัณฑ์ที่เกิดจากการตัดพันธะ</p>
+      <div class="callout"><strong>แนวคิดทั่วไป:</strong> สารตั้งต้น + H₂O → ผลิตภัณฑ์ที่เกิดจากการตัดพันธะ</div>
+
+      <table>
+        <thead><tr><th>เอนไซม์ตัวอย่าง</th><th>สารที่ย่อย</th><th>ชนิดพันธะโดยสรุป</th></tr></thead>
+        <tbody>
+          <tr><td>Amylases</td><td>คาร์โบไฮเดรตบางชนิด</td><td>พันธะไกลโคซิดิก</td></tr>
+          <tr><td>Proteases</td><td>โปรตีน</td><td>พันธะเปปไทด์</td></tr>
+          <tr><td>Lipases</td><td>ไขมันบางชนิด</td><td>พันธะเอสเทอร์</td></tr>
+          <tr><td>Nucleases</td><td>กรดนิวคลีอิก</td><td>พันธะในโครงสร้างกรดนิวคลีอิก</td></tr>
+        </tbody>
+      </table>
+
+      <p>เอนไซม์ย่อยอาหารจำนวนมาก เช่น amylases, proteases, lipases และ nucleases อยู่ในกลุ่ม hydrolases แต่ไม่ควรสรุปว่าเอนไซม์ทุกชนิดที่เกี่ยวข้องกับระบบย่อยอาหารเป็น hydrolases ทั้งหมด</p>
+
+      <h3>กรณีศึกษา: อากาศร้อนและการกินอาหารลดลง</h3>
+      <p>ในวันที่อากาศร้อน สัตว์หอบมากขึ้น กินอาหารลดลง และปริมาณปัสสาวะอาจเปลี่ยนไป ปัจจัยใดควรพิจารณาเมื่อตรวจสอบการจัดการน้ำ?</p>
+      <button class="action" data-reveal="case-answer">แสดงแนวทางวิเคราะห์</button>
+      <div id="case-answer" style="display:none;padding:.8rem;margin:.6rem 0;background:var(--green-light);border-radius:9px">
+        พิจารณาความพร้อมและความสะอาดของน้ำ อัตราการไหลของหัวจ่าย จำนวนจุดให้น้ำ อุณหภูมิและความชื้น การระบายอากาศ ความหนาแน่นสัตว์ การกินอาหาร และอาการทางสุขภาพ การหอบช่วยระบายความร้อนผ่านการระเหย แต่เพิ่มการสูญเสียน้ำทางเดินหายใจได้ จึงต้องประเมินสภาพสัตว์และระบบน้ำร่วมกัน
+      </div>
+
+      <h3>กิจกรรมเลือกแนวทางตรวจสอบ</h3>
+      <p>ในกรณีข้างต้น ควรตรวจสอบข้อใดบ้าง? เลือกได้หลายข้อ</p>
+      <label class="checkline"><input type="checkbox" class="case-check" value="water"> น้ำสะอาดและอัตราการไหลของจุดให้น้ำ</label>
+      <label class="checkline"><input type="checkbox" class="case-check" value="climate"> อุณหภูมิ ความชื้น และการระบายอากาศ</label>
+      <label class="checkline"><input type="checkbox" class="case-check" value="animal"> พฤติกรรม การกินอาหาร และอาการของสัตว์</label>
+      <label class="checkline"><input type="checkbox" class="case-check" value="system"> จำนวนจุดให้น้ำและการเข้าถึงน้ำ</label>
+      <label class="checkline"><input type="checkbox" class="case-check" value="single"> สรุปสาเหตุจากอาการหอบอย่างเดียว</label>
+      <button class="action" id="check-case">ตรวจคำตอบ</button>
+      <div id="case-feedback" class="feedback" aria-live="polite"></div>
+
+      <div class="warning">
+        <strong>หมายเหตุ:</strong>
+        กรณีศึกษานี้ใช้ฝึกคิด ไม่ใช่คำแนะนำในการวินิจฉัยหรือรักษา หากสัตว์แสดงอาการป่วยหรือขาดน้ำรุนแรง ควรติดต่อสัตวแพทย์
+      </div>
+    </section>
+
+    <!-- หน้า 8 -->
+    <section class="page">
+      <h2>8. แบบทดสอบหลังเรียน</h2>
+      <p class="lead">มี 15 ข้อ เลือกคำตอบที่ดีที่สุด ระบบจะแสดงเฉลยพร้อมเหตุผลหลังตอบแต่ละข้อ</p>
+      <div id="exam"></div>
+      <p id="exam-score" class="score">คะแนน: ยังไม่ได้ตอบ</p>
+      <button class="action" id="reset-exam">เริ่มทำแบบทดสอบใหม่</button>
+
+      <h3>สรุปท้ายบท</h3>
+      <ul>
+        <li>โมเลกุลน้ำมีขั้ว รูปร่างงอ และสามารถสร้างพันธะไฮโดรเจนได้</li>
+        <li>น้ำมีความจุความร้อนจำเพาะและความร้อนแฝงของการกลายเป็นไอสูง</li>
+        <li>น้ำละลายสารไอออนิกและสารมีขั้วหลายชนิด แต่ไม่ใช่ทุกสาร</li>
+        <li>สัดส่วน ICF และ ECF เป็นค่าประมาณ และองค์ประกอบไอออนเด่นต่างกัน</li>
+        <li>Osmotic pressure และ oncotic pressure มีบทบาทเกี่ยวข้องกันแต่ไม่ใช่สิ่งเดียวกัน</li>
+        <li>งบดุลน้ำประกอบด้วยน้ำเข้า น้ำออก และน้ำเมแทบอลิซึม</li>
+        <li>น้ำเป็นสารตั้งต้นของไฮโดรไลซิส ซึ่งใช้ย่อยสารอาหารหลายชนิด</li>
+      </ul>
+      <div class="info"><strong>แนวทางทบทวน:</strong> หากได้ต่ำกว่า 12 จาก 15 ข้อ ให้กลับไปทบทวนหัวข้อที่ตอบผิด แล้วลองทำแบบทดสอบซ้ำ</div>
+    </section>
+
+    <div class="navrow">
+      <button class="navbtn" id="previous">← หน้าก่อนหน้า</button>
+      <button class="navbtn primary" id="next">หน้าถัดไป →</button>
+    </div>
+  </main>
+</div>
+
+<footer class="wrap">
+  สื่อประกอบการเรียนระดับปริญญาตรี: น้ำในโภชนศาสตร์สัตว์
+</footer>
+
+<script>
+const pages = [...document.querySelectorAll(".page")];
+const menuButtons = [...document.querySelectorAll("aside button")];
+const progress = document.getElementById("progress");
+const pageCount = document.getElementById("page-count");
+let currentPage = 0;
+
+function showPage(index) {
+  currentPage = Math.max(0, Math.min(index, pages.length - 1));
+  pages.forEach((page, i) => page.classList.toggle("active", i === currentPage));
+  menuButtons.forEach((button, i) => button.classList.toggle("active", i === currentPage));
+  progress.value = currentPage + 1;
+  pageCount.textContent = `หน้า ${currentPage + 1} จาก ${pages.length}`;
+  document.getElementById("previous").disabled = currentPage === 0;
+  document.getElementById("next").disabled = currentPage === pages.length - 1;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+menuButtons.forEach(button => {
+  button.addEventListener("click", () => showPage(Number(button.dataset.page)));
+});
+document.getElementById("previous").addEventListener("click", () => showPage(currentPage - 1));
+document.getElementById("next").addEventListener("click", () => showPage(currentPage + 1));
+
+/* คำถามตรวจความเข้าใจระหว่างบท */
+document.querySelectorAll(".activity[data-answer]").forEach(activity => {
+  const buttons = [...activity.querySelectorAll("button[data-choice]")];
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      if (activity.dataset.done === "true") return;
+      activity.dataset.done = "true";
+
+      const correct = button.dataset.choice === activity.dataset.answer;
+      const feedback = activity.querySelector(".feedback");
+
+      if (correct) {
+        button.classList.add("correct");
+        feedback.textContent = "ถูกต้อง — " + activity.dataset.explanation;
+      } else {
+        button.classList.add("wrong");
+        activity.querySelector(
+          `[data-choice="${activity.dataset.answer}"]`
+        ).classList.add("correct");
+        feedback.textContent = "ยังไม่ถูก — " + activity.dataset.explanation;
+      }
+
+      buttons.forEach(item => item.disabled = true);
+    });
+  });
+});
+
+/* เปิด/ปิดเฉลยกรณีศึกษา */
+document.querySelectorAll("[data-reveal]").forEach(button => {
+  button.addEventListener("click", () => {
+    const answer = document.getElementById(button.dataset.reveal);
+    const open = answer.style.display === "block";
+    answer.style.display = open ? "none" : "block";
+    button.textContent = open ? "แสดงแนวทางวิเคราะห์" : "ซ่อนแนวทางวิเคราะห์";
+  });
+});
+
+/* กิจกรรมเลือกหลายข้อ */
+document.getElementById("check-case").addEventListener("click", () => {
+  const selected = [...document.querySelectorAll(".case-check:checked")].map(x => x.value);
+  const required = ["water", "climate", "animal", "system"];
+  const allRequired = required.every(item => selected.includes(item));
+  const choseBad = selected.includes("single");
+
+  document.getElementById("case-feedback").textContent =
+    allRequired && !choseBad
+      ? "ถูกต้อง — ควรพิจารณาทั้งระบบน้ำ สิ่งแวดล้อม การเข้าถึงน้ำ และสภาพสัตว์"
+      : "ยังไม่ครบ — เลือกข้อมูลด้านน้ำ สิ่งแวดล้อม การเข้าถึงน้ำ และสภาพสัตว์ โดยไม่สรุปจากอาการเดียว";
+});
+
+/* แบบทดสอบท้ายบท */
+const questions = [
+  {
+    q:"1. รูปร่างโมเลกุลของน้ำเมื่อพิจารณาตำแหน่งอะตอมเป็นแบบใด?",
+    options:["เส้นตรง","งอ (bent/angular)","สามเหลี่ยมแบน"],
+    answer:1,
+    explain:"คู่อิเล็กตรอนรอบออกซิเจนจัดเรียงใกล้เคียงทรงสี่หน้า แต่รูปร่างโมเลกุลเมื่อดูตำแหน่งอะตอมเป็นแบบงอ"
+  },
+  {
+    q:"2. เหตุใดโมเลกุลน้ำจึงมีขั้ว?",
+    options:[
+      "ออกซิเจนดึงอิเล็กตรอนได้มากกว่าไฮโดรเจน และโมเลกุลมีรูปร่างงอ",
+      "ไฮโดรเจนมีอิเล็กตรอนมากกว่าออกซิเจน",
+      "น้ำมีรูปร่างเป็นเส้นตรงสมมาตร"
+    ],
+    answer:0,
+    explain:"การกระจายอิเล็กตรอนไม่เท่ากันทำให้เกิดประจุบางส่วน และรูปร่างงอทำให้ขั้วไม่หักล้างกัน"
+  },
+  {
+    q:"3. ในน้ำเหลว พันธะไฮโดรเจนมีลักษณะอย่างไร?",
+    options:[
+      "คงที่และไม่เปลี่ยนแปลง",
+      "เกิดและสลายอย่างต่อเนื่อง",
+      "เกิดเฉพาะระหว่างน้ำกับไขมัน"
+    ],
+    answer:1,
+    explain:"พันธะไฮโดรเจนในน้ำเหลวเป็นปฏิสัมพันธ์ที่เปลี่ยนแปลงตลอดเวลา"
+  },
+  {
+    q:"4. ความจุความร้อนจำเพาะของน้ำสูงมีผลอย่างไร?",
+    options:[
+      "ช่วยลดอัตราการเปลี่ยนแปลงอุณหภูมิ",
+      "ทำให้น้ำไม่สามารถระเหยได้",
+      "ทำให้น้ำไม่มีขั้ว"
+    ],
+    answer:0,
+    explain:"น้ำสามารถรับความร้อนได้มากเมื่อเทียบกับมวล ก่อนอุณหภูมิจะเปลี่ยนไปมาก"
+  },
+  {
+    q:"5. เหตุใดการระเหยของน้ำจากร่างกายจึงช่วยระบายความร้อน?",
+    options:[
+      "การกลายเป็นไอต้องใช้พลังงานความร้อน",
+      "ไอน้ำปล่อยออกซิเจนเข้าเลือด",
+      "น้ำที่ระเหยเพิ่มความร้อนในร่างกาย"
+    ],
+    answer:0,
+    explain:"การเปลี่ยนสถานะจากของเหลวเป็นไอต้องใช้พลังงาน ซึ่งดึงความร้อนออกจากบริเวณที่น้ำระเหย"
+  },
+  {
+    q:"6. Cooling pad ในโรงเรือนใช้หลักการใด?",
+    options:[
+      "การระเหยน้ำเพื่อลดอุณหภูมิของอากาศ",
+      "การดูดน้ำออกจากเลือดสัตว์",
+      "การเพิ่มความร้อนในอากาศ"
+    ],
+    answer:0,
+    explain:"Cooling pad ช่วยลดอุณหภูมิอากาศด้วยการระเหยน้ำ และไม่ใช่กลไกเดียวกับการระเหยน้ำจากตัวสัตว์"
+  },
+  {
+    q:"7. น้ำเป็นตัวทำละลายที่ดีสำหรับสารประเภทใดโดยทั่วไป?",
+    options:["สารไอออนิกและสารมีขั้วหลายชนิด","สารไม่มีขั้วทุกชนิด","เฉพาะไขมัน"],
+    answer:0,
+    explain:"ความมีขั้วและค่าคงที่ไดอิเล็กทริกสูงช่วยให้น้ำละลายสารไอออนิกและสารมีขั้วหลายชนิด"
+  },
+  {
+    q:"8. ไอออนใดเด่นในของเหลวภายในเซลล์โดยทั่วไป?",
+    options:["Na⁺","K⁺","Cl⁻"],
+    answer:1,
+    explain:"K⁺ เป็นไอออนหลักภายในเซลล์ ส่วน Na⁺ และ Cl⁻ เด่นกว่าในของเหลวภายนอกเซลล์โดยทั่วไป"
+  },
+  {
+    q:"9. แรงดันออนโคติกจากอัลบูมินมีบทบาทหลักอย่างไร?",
+    options:[
+      "ช่วยควบคุมการแลกเปลี่ยนน้ำระหว่างพลาสมากับช่องว่างระหว่างเซลล์",
+      "สร้างผนังเซลล์ให้สัตว์",
+      "กำหนดรูปร่างโมเลกุลน้ำ"
+    ],
+    answer:0,
+    explain:"โปรตีนพลาสมา โดยเฉพาะอัลบูมิน มีส่วนสร้างแรงดันออนโคติกและมีบทบาทต่อการเคลื่อนที่ของน้ำผ่านผนังหลอดเลือดฝอย"
+  },
+  {
+    q:"10. ข้อใดเป็นแหล่งน้ำเข้าของสัตว์?",
+    options:[
+      "น้ำดื่ม น้ำในอาหาร และน้ำเมแทบอลิซึม",
+      "ปัสสาวะและอุจจาระ",
+      "การหอบเพียงอย่างเดียว"
+    ],
+    answer:0,
+    explain:"สัตว์ได้รับน้ำจากการดื่ม ความชื้นในอาหาร และน้ำที่เกิดจากการออกซิไดซ์สารอาหาร"
+  },
+  {
+    q:"11. การออกซิไดซ์กลูโคส 180 g ให้ผลิตภัณฑ์น้ำประมาณเท่าใด?",
+    options:["18 g","60 g","108 g"],
+    answer:2,
+    explain:"สมการกลูโคสให้ 6 โมลน้ำ หรือ 108 g H₂O ต่อกลูโคส 180 g เท่ากับประมาณ 0.60 g/g"
+  },
+  {
+    q:"12. เหตุใดค่าการเกิดน้ำเมแทบอลิซึมจากสารอาหารจึงควรถือเป็นค่าประมาณ?",
+    options:[
+      "เพราะขึ้นกับองค์ประกอบของสารอาหารและวิธีคำนวณ",
+      "เพราะน้ำไม่มีมวล",
+      "เพราะเกิดเฉพาะจากโปรตีน"
+    ],
+    answer:0,
+    explain:"องค์ประกอบของไขมัน คาร์โบไฮเดรต และโปรตีนแตกต่างกัน รวมถึงการจัดการไนโตรเจนมีผลต่อค่าที่คำนวณ"
+  },
+  {
+    q:"13. การขาดน้ำรุนแรงอาจส่งผลอย่างไร?",
+    options:[
+      "ทำให้ปริมาตรเลือดและการไหลเวียนลดลง และอาจรบกวนการทำงานของไต",
+      "ไม่มีผลต่อการไหลเวียนเลือด",
+      "ทำให้สัตว์มีน้ำในร่างกายเพิ่มขึ้น"
+    ],
+    answer:0,
+    explain:"การขาดน้ำรุนแรงอาจลดปริมาตรเลือดและการไหลเวียน กระทบไตและการควบคุมอุณหภูมิ แต่ความรุนแรงขึ้นกับหลายปัจจัย"
+  },
+  {
+    q:"14. Hydrolysis หมายถึงปฏิกิริยาแบบใด?",
+    options:[
+      "ใช้โมเลกุลน้ำช่วยตัดพันธะเคมี",
+      "สร้างพันธะโดยไม่เกี่ยวข้องกับน้ำทุกกรณี",
+      "เปลี่ยนแร่ธาตุให้เป็นวิตามิน"
+    ],
+    answer:0,
+    explain:"ไฮโดรไลซิสใช้โมเลกุลน้ำช่วยตัดพันธะ และองค์ประกอบจากน้ำเข้าไปอยู่ในผลิตภัณฑ์"
+  },
+  {
+    q:"15. ข้อใดกล่าวถูกต้องเกี่ยวกับเอนไซม์ย่อยอาหาร?",
+    options:[
+      "เอนไซม์ย่อยอาหารทุกชนิดต้องเป็น hydrolases",
+      "เอนไซม์ย่อยอาหารหลายชนิด เช่น proteases, lipases และ amylases เป็น hydrolases แต่ไม่ควรเหมารวมทุกชนิด",
+      "เอนไซม์ย่อยอาหารไม่ใช้ปฏิกิริยาเคมี"
+    ],
+    answer:1,
+    explain:"เอนไซม์ย่อยอาหารหลักหลายชนิดใช้ไฮโดรไลซิส แต่ไม่ควรกล่าวว่าเอนไซม์ทุกชนิดที่เกี่ยวข้องกับระบบย่อยอาหารเป็น hydrolases"
+  }
+];
+
+const examContainer = document.getElementById("exam");
+let examAnswered = 0;
+let examCorrect = 0;
+
+function updateExamScore() {
+  const score = document.getElementById("exam-score");
+  if (examAnswered === 0) {
+    score.textContent = "คะแนน: ยังไม่ได้ตอบ";
+  } else if (examAnswered < questions.length) {
+    score.textContent = `ตอบแล้ว ${examAnswered} / ${questions.length} ข้อ`;
+  } else {
+    score.textContent = `คะแนนหลังเรียน: ${examCorrect} / ${questions.length} ข้อ`;
+  }
+}
+
+function renderExam() {
+  examContainer.innerHTML = "";
+
+  questions.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "activity exam-question";
+
+    const title = document.createElement("strong");
+    title.textContent = item.q;
+    box.appendChild(title);
+
+    item.options.forEach((option, optionIndex) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.option = optionIndex;
+      button.textContent = String.fromCharCode(97 + optionIndex) + ". " + option;
+      box.appendChild(button);
+    });
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.setAttribute("aria-live", "polite");
+    box.appendChild(feedback);
+    examContainer.appendChild(box);
+
+    const buttons = [...box.querySelectorAll("button")];
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        if (box.dataset.done === "true") return;
+        box.dataset.done = "true";
+        examAnswered++;
+
+        const selected = Number(button.dataset.option);
+        const feedbackBox = box.querySelector(".feedback");
+
+        if (selected === item.answer) {
+          examCorrect++;
+          button.classList.add("correct");
+          feedbackBox.textContent = "ถูกต้อง — " + item.explain;
+        } else {
+          button.classList.add("wrong");
+          box.querySelector(`[data-option="${item.answer}"]`).classList.add("correct");
+          feedbackBox.textContent = "ยังไม่ถูก — " + item.explain;
+        }
+
+        buttons.forEach(choice => choice.disabled = true);
+        updateExamScore();
+      });
+    });
+  });
+
+  updateExamScore();
+}
+
+document.getElementById("reset-exam").addEventListener("click", () => {
+  examAnswered = 0;
+  examCorrect = 0;
+  renderExam();
+});
+
+showPage(0);
+renderExam();
+</script>
+</body>
+</html>

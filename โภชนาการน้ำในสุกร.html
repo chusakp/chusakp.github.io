@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. น้ำในโภชนศาสตร์สัตว์</title>
+<style>
+:root{
+  --ink:#20313a;--muted:#5b6c73;--paper:#f2f7f8;--white:#fff;
+  --blue:#236282;--blue-light:#e8f3f8;--teal:#187568;--teal-light:#e6f4ef;
+  --gold:#e6b84e;--gold-light:#fff7e2;--red:#a13f3f;--red-light:#fff0ef;
+  --green:#2d754e;--green-light:#e8f4eb;--line:#d5e1e5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:1.6rem 1rem;color:#fff;background:linear-gradient(130deg,#17465d,#19766a)}
+.wrap{width:min(1140px,95%);margin:auto}
+header h1{margin:.1rem 0;font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.25}
+header p{margin:.4rem 0 0;color:#edf8f6}
+.topbar{position:sticky;top:0;z-index:10;padding:.55rem 0;background:#f2f7f8f2;border-bottom:1px solid var(--line)}
+.progress-row{display:flex;align-items:center;gap:.75rem}
+progress{width:100%;height:12px;accent-color:var(--teal)}
+#page-count{white-space:nowrap;color:var(--muted);font-size:.92rem}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:1rem;padding:1rem 0 2rem}
+aside{position:sticky;top:66px;align-self:start;padding:.65rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+aside button{display:block;width:100%;padding:.48rem .6rem;color:var(--ink);font:inherit;font-size:.9rem;text-align:left;border:0;border-radius:8px;background:transparent;cursor:pointer}
+aside button:hover,aside button.active{color:var(--blue);background:var(--blue-light);font-weight:700}
+main{min-width:0}
+.page{display:none;padding:clamp(1rem,3vw,1.8rem);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px #20313a0b}
+.page.active{display:block;animation:appear .18s ease}
+@keyframes appear{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{margin:.05rem 0 .55rem;color:var(--blue);line-height:1.35}
+h3{margin:1.25rem 0 .4rem;line-height:1.35}
+p{margin:.55rem 0}
+.lead{margin-top:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:.8rem 0}
+.card{padding:.9rem;background:#fbfdfd;border:1px solid var(--line);border-radius:12px}
+.card strong{color:var(--teal)}
+.callout,.info,.warning,.formula{margin:.9rem 0;padding:.8rem 1rem;border-radius:9px}
+.callout{background:var(--gold-light);border-left:5px solid var(--gold)}
+.info{background:var(--blue-light);border-left:5px solid var(--blue)}
+.warning{background:var(--red-light);border-left:5px solid #c65b55}
+.formula{background:#f6f8fa;border:1px dashed #9fb4bd;font-family:ui-monospace,Consolas,monospace;font-size:.95rem}
+table{width:100%;margin:.8rem 0;border-collapse:collapse}
+th,td{padding:.6rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--teal-light)}
+.diagram{overflow-x:auto;margin:.8rem 0;padding:.65rem;background:#fafdfd;border:1px solid var(--line);border-radius:12px}
+.diagram svg{display:block;width:100%;min-width:540px;height:auto}
+.activity,.calc{margin:1rem 0;padding:.9rem;background:#fcfdfd;border:1px solid var(--line);border-radius:12px}
+.calc{background:#f7fbff;border-color:#bcd6e4}
+.calc label{display:inline-block;margin:.25rem .6rem .25rem 0}
+.calc input{width:110px;padding:.4rem;font:inherit;border:1px solid var(--line);border-radius:8px}
+.activity button,.action,.navbtn{padding:.55rem .8rem;color:var(--ink);font:inherit;background:#fff;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.activity button{display:block;width:100%;margin:.4rem 0;text-align:left}
+.activity button:hover,.action:hover,.navbtn:hover{color:var(--blue);border-color:var(--blue)}
+.activity button.correct{background:var(--green-light);border-color:#4d9165}
+.activity button.wrong{background:var(--red-light);border-color:#c65b55}
+.feedback,.result{min-height:1.45rem;margin-top:.4rem;color:var(--green);font-weight:650}
+.result{color:var(--blue)}
+details{margin:.65rem 0;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px}
+summary{cursor:pointer;font-weight:700}
+.navrow{display:flex;justify-content:space-between;gap:.7rem;margin-top:1rem}
+.navbtn.primary{color:#fff;background:var(--blue);border-color:var(--blue)}
+.navbtn:disabled{opacity:.45;cursor:not-allowed}
+.checkline{display:block;padding:.17rem 0}
+.score{color:var(--teal);font-size:1.12rem;font-weight:750}
+.reveal{display:none;padding:.8rem;margin:.6rem 0;background:var(--green-light);border-radius:9px}
+.tag{display:inline-block;padding:.05rem .45rem;margin-left:.3rem;font-size:.8rem;color:var(--blue);background:var(--blue-light);border-radius:6px}
+footer{padding:0 0 2rem;color:var(--muted);font-size:.9rem}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;display:flex;gap:.2rem;overflow-x:auto}aside button{width:auto;min-width:max-content}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>บทที่ 1: น้ำ (Water)</h1>
+    <p>ชีวฟิสิกส์ อุณหพลศาสตร์ สมดุลของเหลว ความต้องการ และคุณภาพน้ำในโภชนศาสตร์สัตว์</p>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap progress-row">
+    <progress id="progress" value="1" max="10" aria-label="ความคืบหน้า"></progress>
+    <span id="page-count">หน้า 1 จาก 10</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside aria-label="สารบัญ">
+    <button class="active" data-page="0">1. บทนำและหน้าที่ของน้ำ</button>
+    <button data-page="1">2. โครงสร้างโมเลกุล</button>
+    <button data-page="2">3. สมบัติทางความร้อน</button>
+    <button data-page="3">4. การละลายและออสโมซิส</button>
+    <button data-page="4">5. ของเหลวในร่างกาย</button>
+    <button data-page="5">6. งบดุลน้ำและน้ำเมแทบอลิซึม</button>
+    <button data-page="6">7. ความต้องการน้ำและการขาดน้ำ</button>
+    <button data-page="7">8. คุณภาพน้ำ</button>
+    <button data-page="8">9. ไฮโดรไลซิสและกรณีศึกษา</button>
+    <button data-page="9">10. แบบทดสอบท้ายบท</button>
+  </aside>
+
+  <main>
+<!-- ===================== หน้า 1 ===================== -->
+<section class="page active">
+  <h2>1. บทนำ: น้ำคือสารอาหารที่สัตว์ต้องการมากที่สุด</h2>
+  <p class="lead">เมื่อวัดเป็นมวลต่อวัน สัตว์ต้องการน้ำมากกว่าสารอาหารอื่นทุกชนิด แต่น้ำมักถูกมองข้ามเพราะราคาถูกและหาได้ง่าย</p>
+
+  <div class="callout"><strong>โจทย์ชวนคิด:</strong> ถ้าสัตว์ได้รับน้ำไม่เพียงพอ ทำไมจึงกระทบทั้งการกินอาหาร การไหลเวียนเลือด การทำงานของไต และการควบคุมอุณหภูมิได้พร้อมกัน?</div>
+
+  <h3>เป้าหมายการเรียนรู้</h3>
+  <ol>
+    <li>อธิบายโครงสร้างโมเลกุล ความมีขั้ว และพันธะไฮโดรเจนของน้ำได้</li>
+    <li>เชื่อมโยงความจุความร้อนจำเพาะและความร้อนแฝงของการกลายเป็นไอกับการระบายความร้อนของสัตว์ได้ และคำนวณความร้อนที่ระบายออกจากการระเหยได้</li>
+    <li>อธิบายการละลาย ออสโมซิส osmolarity/osmolality และ tonicity ได้</li>
+    <li>อธิบาย TBW, ICF, ECF ไอออนหลัก และแรงดันออนโคติกได้ และคำนวณปริมาณน้ำในร่างกายได้</li>
+    <li>ระบุแหล่งน้ำเข้า ทางสูญเสียน้ำ และคำนวณน้ำเมแทบอลิซึมได้</li>
+    <li>อธิบายปัจจัยที่มีผลต่อความต้องการน้ำ อาการขาดน้ำ และเกณฑ์คุณภาพน้ำได้</li>
+    <li>อธิบายบทบาทของน้ำในปฏิกิริยาไฮโดรไลซิสได้</li>
+  </ol>
+
+  <h3>หน้าที่หลักของน้ำในร่างกายสัตว์</h3>
+  <div class="grid">
+    <div class="card"><strong>ตัวทำละลายและตัวกลาง</strong><br>เป็นตัวกลางของปฏิกิริยาเคมีในเซลล์ และละลายสารอาหาร ของเสีย และไอออน</div>
+    <div class="card"><strong>การขนส่ง</strong><br>เป็นส่วนหลักของเลือด น้ำเหลือง และน้ำย่อย ใช้ลำเลียงสารอาหาร ฮอร์โมน และของเสีย</div>
+    <div class="card"><strong>ควบคุมอุณหภูมิ</strong><br>ช่วยรับความร้อนและระบายความร้อนออกทางการระเหย</div>
+    <div class="card"><strong>สารตั้งต้นของปฏิกิริยา</strong><br>ใช้ในไฮโดรไลซิสเพื่อย่อยแป้ง โปรตีน และไขมัน</div>
+    <div class="card"><strong>ขับถ่ายของเสีย</strong><br>ไตต้องใช้น้ำในการขับยูเรีย เกลือ และสารอื่นออกทางปัสสาวะ</div>
+    <div class="card"><strong>หล่อลื่นและรองรับแรงกระแทก</strong><br>เป็นส่วนของน้ำในข้อต่อ น้ำไขสันหลัง น้ำคร่ำ และน้ำลาย</div>
+    <div class="card"><strong>ผลผลิต</strong><br>น้ำนมมีน้ำประมาณ 87% ไข่มีน้ำประมาณ 65–75% และเนื้อแดงมีน้ำราว 70–75%</div>
+    <div class="card"><strong>รักษารูปร่างเซลล์</strong><br>สมดุลน้ำและตัวถูกละลายช่วยรักษาปริมาตรเซลล์</div>
+  </div>
+
+  <div class="warning"><strong>ข้อควรระวัง:</strong> โดยทั่วไป สัตว์ทนการอดอาหารได้นานกว่าการขาดน้ำมาก เพราะสามารถดึงพลังงานสำรองจากไขมันและโปรตีนในร่างกายมาใช้ได้ แต่สำรองน้ำมีจำกัด อย่างไรก็ตาม ไม่ควรใช้เปอร์เซ็นต์การสูญเสียน้ำเพียงค่าเดียวเป็นเกณฑ์ตายตัวว่าอันตรายหรือถึงตายสำหรับสัตว์ทุกชนิด เพราะความรุนแรงขึ้นกับชนิดสัตว์ อายุ สุขภาพ อุณหภูมิ และความเร็วของการสูญเสียน้ำ</div>
+
+  <details><summary>ดูแนวคิดตอบโจทย์ชวนคิด</summary>
+  <p>น้ำเป็นส่วนหลักของเลือดและของเหลวในร่างกาย เมื่อขาดน้ำ ปริมาตรพลาสมาจะลดลง เลือดข้นขึ้น และการไหลเวียนลดลง ไตต้องประหยัดน้ำจึงขับของเสียได้น้อยลง การระบายความร้อนด้วยการระเหยลดลงเพราะมีน้ำให้ระเหยน้อย นอกจากนี้ สัตว์จะกินอาหารลดลงเพื่อลดภาระการย่อยและการขับของเสีย ผลกระทบจึงเกิดพร้อมกันหลายระบบ</p></details>
+
+  <div class="activity" data-answer="b" data-explanation="น้ำเป็นสารอาหารที่สัตว์ต้องการมากที่สุดเมื่อวัดเป็นมวลต่อวัน และทำหน้าที่ได้หลายด้าน เช่น ขนส่ง ควบคุมอุณหภูมิ และเป็นสารตั้งต้นของปฏิกิริยา">
+    <strong>เช็กความเข้าใจ:</strong> ข้อใดกล่าวถึงน้ำในโภชนศาสตร์สัตว์ได้ถูกต้องที่สุด?
+    <button data-choice="a">ก. น้ำไม่ถือเป็นสารอาหาร เพราะไม่ให้พลังงาน</button>
+    <button data-choice="b">ข. น้ำเป็นสารอาหารที่สัตว์ต้องการมากที่สุดเมื่อวัดเป็นมวลต่อวัน และมีหลายหน้าที่</button>
+    <button data-choice="c">ค. น้ำทำหน้าที่เฉพาะการขนส่งสารอาหาร</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 2 ===================== -->
+<section class="page">
+  <h2>2. โครงสร้างโมเลกุล ความมีขั้ว และพันธะไฮโดรเจน</h2>
+  <p class="lead">สมบัติพิเศษเกือบทั้งหมดของน้ำมีรากมาจากรูปร่างโมเลกุลและการกระจายประจุ</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 300" role="img" aria-label="โครงสร้างโมเลกุลน้ำแบบงอ">
+      <line x1="380" y1="140" x2="270" y2="80" stroke="#526b73" stroke-width="5"/>
+      <line x1="380" y1="140" x2="490" y2="80" stroke="#526b73" stroke-width="5"/>
+      <circle cx="380" cy="140" r="48" fill="#e8f3f8" stroke="#236282" stroke-width="3"/>
+      <circle cx="255" cy="72" r="34" fill="#fff7e2" stroke="#e0ad3f" stroke-width="3"/>
+      <circle cx="505" cy="72" r="34" fill="#fff7e2" stroke="#e0ad3f" stroke-width="3"/>
+      <ellipse cx="345" cy="200" rx="16" ry="10" fill="#c9dfe9"/><ellipse cx="415" cy="200" rx="16" ry="10" fill="#c9dfe9"/>
+      <text x="380" y="149" text-anchor="middle" font-size="28" font-weight="700">O</text>
+      <text x="255" y="80" text-anchor="middle" font-size="23" font-weight="700">H</text>
+      <text x="505" y="80" text-anchor="middle" font-size="23" font-weight="700">H</text>
+      <text x="460" y="205" font-size="14" fill="#236282">lone pairs 2 คู่</text>
+      <text x="380" y="240" text-anchor="middle" font-size="18" fill="#236282">δ−</text>
+      <text x="255" y="125" text-anchor="middle" font-size="16" fill="#9a7425">δ+</text>
+      <text x="505" y="125" text-anchor="middle" font-size="16" fill="#9a7425">δ+</text>
+      <text x="380" y="40" text-anchor="middle" font-size="15" fill="#5b6c73">มุม H–O–H ≈ 104.5°</text>
+      <text x="380" y="282" text-anchor="middle" font-size="15" fill="#5b6c73">electron-domain geometry ≈ tetrahedral  |  molecular geometry = bent</text>
+    </svg>
+  </div>
+
+  <h3>2.1 รูปร่างโมเลกุล</h3>
+  <p>ออกซิเจนสร้างพันธะโคเวเลนต์กับไฮโดรเจน 2 อะตอม และยังมีคู่อิเล็กตรอนโดดเดี่ยว (lone pairs) อีก 2 คู่ รวมเป็นกลุ่มอิเล็กตรอน 4 กลุ่ม ซึ่งจัดเรียงตัวใกล้เคียงทรงสี่หน้า (<strong>electron-domain geometry ≈ tetrahedral</strong>) แต่เมื่อพิจารณาเฉพาะตำแหน่งอะตอม รูปร่างโมเลกุลจะเป็นแบบ<strong>งอ (bent/angular)</strong></p>
+  <p>Lone pairs ผลักอิเล็กตรอนในพันธะได้แรงกว่า มุม H–O–H จึงแคบลงเหลือประมาณ <strong>104.5°</strong> ซึ่งเล็กกว่ามุมทรงสี่หน้าสมบูรณ์ที่ประมาณ 109.5°</p>
+
+  <h3>2.2 ความมีขั้ว (Polarity)</h3>
+  <p>ออกซิเจนมีค่าอิเล็กโทรเนกาติวิตีประมาณ 3.44 ส่วนไฮโดรเจนมีค่าประมาณ 2.20 ออกซิเจนจึงดึงอิเล็กตรอนในพันธะเข้าหาตัวเอง ทำให้ด้านออกซิเจนมีประจุลบบางส่วน (δ−) และไฮโดรเจนมีประจุบวกบางส่วน (δ+)</p>
+  <div class="info"><strong>จุดสำคัญ:</strong> น้ำมีขั้วโดยรวมได้เพราะมีทั้งความต่างของอิเล็กโทรเนกาติวิตีและ<em>รูปร่างงอ</em> หากโมเลกุลเป็นเส้นตรงแบบ CO₂ ขั้วของพันธะทั้งสองจะหักล้างกัน และโมเลกุลจะไม่มีขั้วโดยรวม</div>
+
+  <h3>2.3 พันธะไฮโดรเจน (Hydrogen bond)</h3>
+  <p>พันธะไฮโดรเจนคือแรงดึงดูดระหว่าง H (δ+) ของโมเลกุลหนึ่งกับ lone pair ของ O (δ−) ในอีกโมเลกุลหนึ่ง แรงนี้อ่อนกว่าพันธะโคเวเลนต์มาก แต่เมื่อเกิดขึ้นจำนวนมากพร้อมกันจะทำให้น้ำมีสมบัติพิเศษ</p>
+  <ul>
+    <li>ในโครงข่ายอุดมคติ เช่น น้ำแข็ง น้ำหนึ่งโมเลกุลเป็น<strong>ผู้ให้ 2 พันธะ</strong> ผ่าน H สองอะตอม และเป็น<strong>ผู้รับ 2 พันธะ</strong> ผ่าน lone pairs สองคู่ รวมสูงสุด <strong>4 พันธะ</strong></li>
+    <li>ในน้ำเหลว พันธะไฮโดรเจนเกิดและสลายอย่างต่อเนื่องในช่วงเวลาสั้นมาก จำนวนพันธะเฉลี่ยจึง<strong>ต่ำกว่า 4</strong> และไม่ใช่โครงข่ายคงที่</li>
+    <li>น้ำแข็งมีโครงข่ายพันธะไฮโดรเจนที่เป็นระเบียบและมีช่องว่าง จึงมีความหนาแน่นต่ำกว่าน้ำเหลวและลอยน้ำได้</li>
+  </ul>
+
+  <table>
+    <thead><tr><th>สมบัติของน้ำ</th><th>มาจากโครงสร้างอย่างไร</th><th>ความสำคัญต่อสัตว์</th></tr></thead>
+    <tbody>
+      <tr><td>ความจุความร้อนจำเพาะสูง</td><td>ต้องใช้พลังงานส่วนหนึ่งในการรบกวนพันธะไฮโดรเจน</td><td>อุณหภูมิร่างกายเปลี่ยนช้า</td></tr>
+      <tr><td>ความร้อนแฝงของการกลายเป็นไอสูง</td><td>ต้องสลายพันธะไฮโดรเจนเพื่อให้โมเลกุลหลุดเป็นไอ</td><td>ระบายความร้อนด้วยการระเหยได้ดี</td></tr>
+      <tr><td>เป็นตัวทำละลายที่ดีของสารมีขั้ว</td><td>ความมีขั้วและค่าคงที่ไดอิเล็กทริกสูง</td><td>ขนส่งสารอาหาร ไอออน และของเสียได้</td></tr>
+      <tr><td>แรงตึงผิวสูง</td><td>โมเลกุลที่ผิวยึดกันด้วยพันธะไฮโดรเจน</td><td>เกี่ยวข้องกับพฤติกรรมของของเหลวในท่อขนาดเล็ก</td></tr>
+    </tbody>
+  </table>
+
+  <div class="activity" data-answer="b" data-explanation="กลุ่มอิเล็กตรอนรอบ O จัดเรียงใกล้เคียงทรงสี่หน้า แต่รูปร่างของโมเลกุลเมื่อดูเฉพาะอะตอมเป็นแบบงอ มุม H–O–H ประมาณ 104.5°">
+    <strong>เช็กความเข้าใจ:</strong> ข้อใดอธิบายรูปร่างของน้ำได้ถูกต้อง?
+    <button data-choice="a">ก. ทั้ง electron-domain geometry และ molecular geometry เป็นเส้นตรง</button>
+    <button data-choice="b">ข. Electron-domain geometry ใกล้เคียงทรงสี่หน้า แต่ molecular geometry เป็นแบบงอ</button>
+    <button data-choice="c">ค. น้ำไม่มีขั้ว เพราะมีไฮโดรเจนสองอะตอมที่สมมาตรกัน</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="c" data-explanation="ในน้ำเหลว พันธะไฮโดรเจนเกิดและสลายตลอดเวลา จำนวนเฉลี่ยจึงต่ำกว่าค่าสูงสุดเชิงอุดมคติ 4 พันธะ">
+    <strong>เช็กความเข้าใจ:</strong> ข้อใดถูกต้องเกี่ยวกับพันธะไฮโดรเจนในน้ำเหลว?
+    <button data-choice="a">ก. ทุกโมเลกุลมีพันธะไฮโดรเจนคงที่ 4 พันธะตลอดเวลา</button>
+    <button data-choice="b">ข. พันธะไฮโดรเจนแข็งแรงกว่าพันธะโคเวเลนต์ O–H</button>
+    <button data-choice="c">ค. พันธะเกิดและสลายต่อเนื่อง และจำนวนเฉลี่ยต่ำกว่า 4</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 3 ===================== -->
+<section class="page">
+  <h2>3. สมบัติทางความร้อนและการควบคุมอุณหภูมิ</h2>
+  <p class="lead">น้ำช่วยให้อุณหภูมิร่างกายเปลี่ยนช้า และการระเหยน้ำเป็นช่องทางสำคัญในการระบายความร้อนเมื่ออากาศร้อน</p>
+
+  <h3>3.1 ความจุความร้อนจำเพาะ (Specific heat capacity)</h3>
+  <p>ความจุความร้อนจำเพาะคือพลังงานที่ทำให้สาร 1 กรัมมีอุณหภูมิเพิ่มขึ้น 1°C น้ำบริสุทธิ์ใกล้อุณหภูมิห้องมีค่าประมาณ <strong>4.184 J/g·°C (≈1 cal/g·°C)</strong> ซึ่งสูงกว่าของเหลวทั่วไปหลายชนิด ค่าจริงเปลี่ยนเล็กน้อยตามอุณหภูมิ</p>
+  <div class="formula">Q = m × c × ΔT<br>Q = พลังงาน (J), m = มวล (g), c = ความจุความร้อนจำเพาะ (J/g·°C), ΔT = อุณหภูมิที่เปลี่ยน (°C)</div>
+  <p><strong>ตัวอย่าง:</strong> เมื่อทำให้น้ำ 1,000 g ร้อนขึ้น 1°C ต้องใช้พลังงาน 1,000 × 4.184 × 1 ≈ 4,184 J หรือประมาณ 4.2 kJ</p>
+  <p>ร่างกายสัตว์มีน้ำเป็นองค์ประกอบมาก จึงช่วยลดอัตราการเปลี่ยนแปลงอุณหภูมิจากความร้อนที่เกิดในเมแทบอลิซึม รวมถึง heat increment of feeding และความร้อนจากสิ่งแวดล้อม น้ำจึงเป็นตัวกันชนทางความร้อน (thermal buffer) แต่ไม่ได้เป็นกลไกเดียวที่ดูดซับความร้อนจากการกินอาหาร ร่างกายยังต้องระบายความร้อนออกผ่านการแผ่รังสี การนำ การพา และการระเหยด้วย</p>
+
+  <h3>3.2 ความร้อนแฝงของการกลายเป็นไอ (Latent heat of vaporization)</h3>
+  <p>การเปลี่ยนน้ำจากของเหลวเป็นไอต้องใช้พลังงานในการสลายพันธะไฮโดรเจน โดยอุณหภูมิไม่เพิ่มขึ้น ที่อุณหภูมิใกล้ร่างกายสัตว์ ค่าความร้อนแฝงประมาณ <strong>2.4 kJ ต่อกรัมน้ำที่ระเหย</strong> ค่าจะลดลงเล็กน้อยเมื่ออุณหภูมิสูงขึ้น และที่ 100°C มีค่าประมาณ 2.26 kJ/g</p>
+  <div class="formula">ความร้อนที่ระบายออก (kJ) ≈ น้ำที่ระเหย (g) × 2.4 kJ/g</div>
+  <p><strong>ตัวอย่าง:</strong> ถ้าโคระเหยน้ำทางผิวหนังและทางเดินหายใจวันละ 10 kg หรือ 10,000 g ความร้อนที่ระบายออกตามทฤษฎีคือ 10,000 × 2.4 = 24,000 kJ หรือ 24 MJ ต่อวัน</p>
+  <div class="info"><strong>เงื่อนไขสำคัญ:</strong> ค่านี้ใช้ได้เมื่อน้ำ<em>ระเหยจริง</em> หากเหงื่อไหลหยดจากตัวโดยไม่ระเหย จะไม่ได้ช่วยระบายความร้อน ประสิทธิภาพของการระเหยขึ้นกับ<strong>ความชื้นสัมพัทธ์</strong> ความเร็วลม อุณหภูมิอากาศ และชนิดสัตว์ เมื่ออากาศร้อนชื้น น้ำระเหยได้ยาก สัตว์จึงเครียดจากความร้อนได้ง่ายกว่าอากาศร้อนแห้ง</div>
+
+  <div class="calc">
+    <strong>เครื่องคำนวณ: ความร้อนที่ระบายออกจากการระเหยน้ำ</strong><br>
+    <label>น้ำที่ระเหย (kg/วัน) <input id="evap-kg" type="number" min="0" step="0.1" value="5"></label>
+    <label>ค่าความร้อนแฝง (kJ/g) <input id="evap-lh" type="number" min="0" step="0.01" value="2.4"></label>
+    <button class="action" id="evap-btn">คำนวณ</button>
+    <div class="result" id="evap-out"></div>
+  </div>
+
+  <h3>3.3 ความแตกต่างระหว่างชนิดสัตว์</h3>
+  <table>
+    <thead><tr><th>สัตว์</th><th>กลไกระบายความร้อนด้วยการระเหยที่เด่น</th><th>ข้อสังเกต</th></tr></thead>
+    <tbody>
+      <tr><td>ม้า</td><td>เหงื่อมาก ร่วมกับการหายใจ</td><td>สูญเสียน้ำและอิเล็กโทรไลต์ทางเหงื่อได้มากเมื่อทำงานหนัก</td></tr>
+      <tr><td>โค</td><td>เหงื่อและการหอบ</td><td>อัตราการหายใจเป็นตัวชี้วัดความเครียดจากความร้อนที่ใช้บ่อย</td></tr>
+      <tr><td>สุกร</td><td>ต่อมเหงื่อทำงานจำกัด จึงพึ่งการหอบและพฤติกรรม เช่น นอนบนพื้นเปียกหรือคลุกโคลน</td><td>ไวต่อความร้อน การพ่นน้ำหรือหยดน้ำบนตัวช่วยเพิ่มการระเหยจากผิว</td></tr>
+      <tr><td>สัตว์ปีก</td><td>ไม่มีต่อมเหงื่อ จึงระบายความร้อนด้วยการหอบและการระเหยจากทางเดินหายใจ</td><td>การหอบนานอาจเสียน้ำและ CO₂ มาก จนรบกวนสมดุลกรด–ด่าง</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4 Evaporative cooling pad ในโรงเรือน</h3>
+  <p>ระบบ cooling pad ใช้พัดลมดูดอากาศผ่านแผ่นที่เปียกน้ำ น้ำระเหยโดยใช้ความร้อนจากอากาศ อากาศที่เข้าโรงเรือนจึงเย็นลง แต่ความชื้นสูงขึ้น ระบบนี้<strong>ลดอุณหภูมิอากาศ</strong> ไม่ใช่การระเหยน้ำจากตัวสัตว์โดยตรง และจะทำงานได้ดีน้อยลงเมื่ออากาศภายนอกมีความชื้นสูงอยู่แล้ว</p>
+
+  <div class="activity" data-answer="c" data-explanation="การกลายเป็นไอต้องใช้พลังงานความร้อนจากบริเวณที่น้ำระเหย จึงพาความร้อนออกจากร่างกาย ประมาณ 2.4 kJ ต่อกรัม">
+    <strong>เช็กความเข้าใจ:</strong> เหตุใดการระเหยน้ำจึงช่วยระบายความร้อน?
+    <button data-choice="a">ก. น้ำเพิ่มการสร้างความร้อนในกล้ามเนื้อ</button>
+    <button data-choice="b">ข. น้ำที่ระเหยเปลี่ยนเป็นออกซิเจน</button>
+    <button data-choice="c">ค. การกลายเป็นไอต้องดึงพลังงานความร้อนจากบริเวณที่น้ำระเหย</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="a" data-explanation="อากาศชื้นทำให้น้ำระเหยได้น้อย ทั้งเหงื่อ การหอบ และ cooling pad จึงระบายความร้อนได้ลดลง">
+    <strong>ฝึกคิด:</strong> เหตุใดสัตว์จึงเครียดจากความร้อนมากขึ้นในวันที่ร้อนและชื้น เมื่อเทียบกับวันที่ร้อนแต่แห้งในอุณหภูมิเดียวกัน?
+    <button data-choice="a">ก. ความชื้นสูงทำให้น้ำระเหยได้น้อยลง จึงระบายความร้อนได้ไม่ดี</button>
+    <button data-choice="b">ข. ความชื้นทำให้ความจุความร้อนจำเพาะของน้ำในร่างกายลดลง</button>
+    <button data-choice="c">ค. ความชื้นไม่เกี่ยวข้องกับการระบายความร้อน</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 4 ===================== -->
+<section class="page">
+  <h2>4. น้ำเป็นตัวทำละลาย และการเคลื่อนที่ของน้ำด้วยออสโมซิส</h2>
+  <p class="lead">ความมีขั้วของน้ำทำให้น้ำละลายสารได้หลายชนิด และความต่างของความเข้มข้นตัวถูกละลายเป็นตัวกำหนดทิศทางการเคลื่อนที่ของน้ำ</p>
+
+  <h3>4.1 ค่าคงที่ไดอิเล็กทริกและ hydration shell</h3>
+  <p>น้ำมีค่าคงที่ไดอิเล็กทริกสูง ประมาณ <strong>78.5 ที่ 25°C</strong> จึงลดแรงดึงดูดทางไฟฟ้าสถิตระหว่างไอออนบวกและไอออนลบได้มาก เมื่อเกลือละลาย โมเลกุลน้ำจะหันด้าน O (δ−) เข้าหาไอออนบวก เช่น Na⁺ และหันด้าน H (δ+) เข้าหาไอออนลบ เช่น Cl⁻ เกิดเป็นชั้นโมเลกุลน้ำล้อมรอบไอออน เรียกว่า <strong>hydration shell</strong></p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 200" role="img" aria-label="hydration shell รอบไอออนบวกและลบ">
+      <circle cx="200" cy="100" r="34" fill="#e6f4ef" stroke="#187568" stroke-width="3"/>
+      <text x="200" y="108" text-anchor="middle" font-size="22" font-weight="700">Na⁺</text>
+      <g font-size="14" fill="#236282">
+        <text x="200" y="40" text-anchor="middle">O(δ−)</text><text x="200" y="172" text-anchor="middle">O(δ−)</text>
+        <text x="118" y="105" text-anchor="middle">O(δ−)</text><text x="282" y="105" text-anchor="middle">O(δ−)</text>
+      </g>
+      <circle cx="560" cy="100" r="40" fill="#fff7e2" stroke="#e6b84e" stroke-width="3"/>
+      <text x="560" y="108" text-anchor="middle" font-size="22" font-weight="700">Cl⁻</text>
+      <g font-size="14" fill="#9a7425">
+        <text x="560" y="36" text-anchor="middle">H(δ+)</text><text x="560" y="176" text-anchor="middle">H(δ+)</text>
+        <text x="476" y="105" text-anchor="middle">H(δ+)</text><text x="646" y="105" text-anchor="middle">H(δ+)</text>
+      </g>
+      <text x="380" y="195" text-anchor="middle" font-size="14" fill="#5b6c73">น้ำหันด้านที่มีประจุตรงข้ามเข้าหาไอออน</text>
+    </svg>
+  </div>
+
+  <div class="grid">
+    <div class="card"><strong>ละลายน้ำได้ดี</strong><br>สารไอออนิกและสารมีขั้ว เช่น NaCl, KCl, กลูโคส, กรดอะมิโนหลายชนิด, ยูเรีย และวิตามินกลุ่มบีกับวิตามิน C</div>
+    <div class="card"><strong>ละลายน้ำได้ไม่ดี</strong><br>สารไม่มีขั้ว เช่น ไตรกลีเซอไรด์ คอเลสเตอรอล และวิตามิน A, D, E, K จึงต้องอาศัยไมเซลล์หรือไลโปโปรตีนในการขนส่ง</div>
+  </div>
+  <div class="info"><strong>หลีกเลี่ยงคำว่า “ตัวทำละลายสากล” ตามตัวอักษร:</strong> น้ำเป็นตัวทำละลายที่ดีสำหรับสารไอออนิกและสารมีขั้วหลายชนิด แต่ไม่ได้ละลายสารทุกชนิด เรื่องนี้เป็นเหตุผลที่ร่างกายต้องมีระบบพิเศษในการย่อยและขนส่งไขมัน</div>
+
+  <h3>4.2 ออสโมซิส (Osmosis)</h3>
+  <p>ออสโมซิสคือการเคลื่อนที่สุทธิของน้ำผ่านเยื่อเลือกผ่าน จากด้านที่ตัวถูกละลายเจือจางกว่าไปยังด้านที่ตัวถูกละลายเข้มข้นกว่า หรือจากด้านที่ศักย์น้ำสูงกว่าไปด้านที่ต่ำกว่า</p>
+
+  <h3>4.3 คำศัพท์ที่ต้องแยกให้ออก</h3>
+  <table>
+    <thead><tr><th>คำศัพท์</th><th>ความหมาย</th><th>หน่วยที่ใช้บ่อย</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Osmolarity</strong></td><td>จำนวนอนุภาคที่ออกฤทธิ์ทางออสโมซิสต่อ<em>ปริมาตรสารละลาย</em></td><td>mOsm/L</td></tr>
+      <tr><td><strong>Osmolality</strong></td><td>จำนวนอนุภาคที่ออกฤทธิ์ทางออสโมซิสต่อ<em>มวลตัวทำละลาย</em></td><td>mOsm/kg</td></tr>
+      <tr><td><strong>Tonicity</strong></td><td>ผลของสารละลายต่อปริมาตรเซลล์ โดยขึ้นกับตัวถูกละลายที่<em>ผ่านเยื่อหุ้มเซลล์ไม่ได้</em> (effective osmoles)</td><td>เปรียบเทียบ: hypo-, iso-, hypertonic</td></tr>
+      <tr><td><strong>Osmotic pressure</strong></td><td>ความดันที่ต้องใช้ต้านการเคลื่อนที่ของน้ำจากออสโมซิส</td><td>เช่น mmHg หรือ kPa</td></tr>
+    </tbody>
+  </table>
+  <p>ของเหลวในร่างกายสัตว์เลี้ยงลูกด้วยนมมี osmolality โดยประมาณ <strong>280–300 mOsm/kg</strong> ค่านี้เป็นค่าประมาณ และเปลี่ยนได้ตามชนิดสัตว์และสภาวะ ICF และ ECF มี osmolality ใกล้เคียงกันในภาวะสมดุล</p>
+  <p><strong>ตัวอย่าง:</strong> ยูเรียผ่านเยื่อหุ้มเซลล์ได้ค่อนข้างง่าย จึงเพิ่ม osmolality ได้ แต่มีผลต่อ tonicity น้อย ส่วน Na⁺ ถูกปั๊มออกนอกเซลล์ตลอดเวลา จึงทำหน้าที่เหมือนตัวถูกละลายที่ไม่ผ่านเยื่อและมีผลต่อ tonicity มาก</p>
+
+  <h3>4.4 ผลต่อเซลล์สัตว์</h3>
+  <table>
+    <thead><tr><th>สภาพแวดล้อมรอบเซลล์</th><th>การเคลื่อนที่สุทธิของน้ำ</th><th>ผลต่อเซลล์สัตว์</th></tr></thead>
+    <tbody>
+      <tr><td>Hypotonic</td><td>น้ำเข้าเซลล์</td><td>เซลล์บวม และอาจแตกได้ เช่น เม็ดเลือดแดงแตก (hemolysis)</td></tr>
+      <tr><td>Isotonic</td><td>ไม่มีการเคลื่อนที่สุทธิเด่นชัด</td><td>ปริมาตรเซลล์คงที่ เช่น สารละลาย NaCl 0.9%</td></tr>
+      <tr><td>Hypertonic</td><td>น้ำออกจากเซลล์</td><td>เซลล์เหี่ยวหรือหดตัว (crenation)</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>เปรียบเทียบกับพืช:</strong> เซลล์พืชมีผนังเซลล์ จึงรับแรงดันเต่ง (turgor pressure) ได้ เซลล์สัตว์ไม่มีผนังเซลล์ ปริมาตรเซลล์จึงขึ้นกับสมดุลของตัวถูกละลายที่มีผลต่อออสโมซิสระหว่างภายในกับภายนอกเซลล์ ร่วมกับการทำงานของปั๊มไอออน เช่น Na⁺/K⁺-ATPase</div>
+
+  <div class="activity" data-answer="b" data-explanation="สารละลายรอบเซลล์เข้มข้นกว่าภายในเซลล์ น้ำจึงเคลื่อนออก และเซลล์หดตัว">
+    <strong>เช็กความเข้าใจ:</strong> เม็ดเลือดแดงที่อยู่ในสารละลาย hypertonic จะเป็นอย่างไร?
+    <button data-choice="a">ก. น้ำเข้าเซลล์ และเซลล์บวมจนแตก</button>
+    <button data-choice="b">ข. น้ำออกจากเซลล์ และเซลล์หดตัว</button>
+    <button data-choice="c">ค. ไม่เกิดการเปลี่ยนแปลง เพราะเซลล์สัตว์มีผนังเซลล์</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="a" data-explanation="Osmolarity คิดต่อปริมาตรสารละลาย (mOsm/L) ส่วน osmolality คิดต่อมวลตัวทำละลาย (mOsm/kg)">
+    <strong>เช็กความเข้าใจ:</strong> ข้อใดจับคู่คำศัพท์กับหน่วยได้ถูกต้อง?
+    <button data-choice="a">ก. Osmolarity – mOsm/L; Osmolality – mOsm/kg</button>
+    <button data-choice="b">ข. Osmolarity – mOsm/kg; Osmolality – mOsm/L</button>
+    <button data-choice="c">ค. ทั้งสองคำมีความหมายเหมือนกันทุกกรณี</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 5 ===================== -->
+<section class="page">
+  <h2>5. น้ำในร่างกายและเขตของเหลว</h2>
+  <p class="lead">น้ำในร่างกายกระจายอยู่หลายช่อง แต่ละช่องมีองค์ประกอบไอออนต่างกัน และมีแรงคนละชนิดควบคุมการเคลื่อนที่ของน้ำ</p>
+
+  <h3>5.1 Total body water (TBW)</h3>
+  <p>TBW มักอยู่ประมาณ <strong>50–75% ของน้ำหนักตัว</strong> ในสัตว์หลายชนิด โดยมีปัจจัยกำหนดดังนี้</p>
+  <ul>
+    <li><strong>อายุ:</strong> สัตว์แรกเกิดมีสัดส่วนน้ำสูง และสัดส่วนนี้มักลดลงเมื่อสัตว์โตขึ้นและสะสมไขมัน</li>
+    <li><strong>ไขมันในร่างกาย:</strong> เนื้อเยื่อไขมันมีน้ำน้อยกว่ากล้ามเนื้อมาก สัตว์อ้วนจึงมี TBW ต่อน้ำหนักตัวต่ำกว่าสัตว์ผอม</li>
+    <li><strong>ความสัมพันธ์ที่ควรจำ:</strong> น้ำในร่างกายสัมพันธ์ใกล้ชิดกับ<em>มวลที่ปราศจากไขมัน (fat-free mass)</em> มากกว่าน้ำหนักตัวรวม หลักการนี้ใช้ในการประมาณองค์ประกอบร่างกายด้วยเทคนิค dilution</li>
+  </ul>
+
+  <div class="diagram">
+    <svg viewBox="0 0 800 260" role="img" aria-label="การแบ่งน้ำในร่างกาย">
+      <rect x="20" y="20" width="760" height="52" rx="12" fill="#e8f3f8" stroke="#236282" stroke-width="2"/>
+      <text x="400" y="53" text-anchor="middle" font-size="19" font-weight="700">น้ำรวมในร่างกาย (TBW) ≈ 50–75% ของน้ำหนักตัว</text>
+      <line x1="400" y1="72" x2="400" y2="95" stroke="#5b6c73" stroke-width="3"/>
+      <line x1="200" y1="95" x2="600" y2="95" stroke="#5b6c73" stroke-width="3"/>
+      <line x1="200" y1="95" x2="200" y2="112" stroke="#5b6c73" stroke-width="3"/>
+      <line x1="600" y1="95" x2="600" y2="112" stroke="#5b6c73" stroke-width="3"/>
+      <rect x="25" y="112" width="350" height="64" rx="12" fill="#e6f4ef" stroke="#187568" stroke-width="2"/>
+      <text x="200" y="140" text-anchor="middle" font-size="18" font-weight="700">ICF ≈ 2/3 ของ TBW</text>
+      <text x="200" y="163" text-anchor="middle" font-size="14">K⁺, Mg²⁺, ฟอสเฟต, โปรตีน</text>
+      <rect x="425" y="112" width="350" height="64" rx="12" fill="#fff7e2" stroke="#e6b84e" stroke-width="2"/>
+      <text x="600" y="140" text-anchor="middle" font-size="18" font-weight="700">ECF ≈ 1/3 ของ TBW</text>
+      <text x="600" y="163" text-anchor="middle" font-size="14">Na⁺, Cl⁻, HCO₃⁻</text>
+      <line x1="600" y1="176" x2="600" y2="196" stroke="#5b6c73" stroke-width="2"/>
+      <rect x="425" y="196" width="110" height="52" rx="10" fill="#fff" stroke="#e6b84e"/><text x="480" y="227" text-anchor="middle" font-size="14">พลาสมา</text>
+      <rect x="545" y="196" width="110" height="52" rx="10" fill="#fff" stroke="#e6b84e"/><text x="600" y="220" text-anchor="middle" font-size="13">ของเหลว</text><text x="600" y="238" text-anchor="middle" font-size="13">ระหว่างเซลล์</text>
+      <rect x="665" y="196" width="110" height="52" rx="10" fill="#fff" stroke="#e6b84e"/><text x="720" y="220" text-anchor="middle" font-size="13">ของเหลว</text><text x="720" y="238" text-anchor="middle" font-size="13">ข้ามเซลล์</text>
+    </svg>
+  </div>
+
+  <h3>5.2 ICF และ ECF</h3>
+  <table>
+    <thead><tr><th>ช่อง</th><th>สัดส่วนโดยประมาณ</th><th>ประกอบด้วย</th><th>ไอออนเด่น</th></tr></thead>
+    <tbody>
+      <tr><td>ICF (ภายในเซลล์)</td><td>≈ 2/3 ของ TBW</td><td>น้ำในเซลล์ทั้งหมด</td><td>K⁺, Mg²⁺, ฟอสเฟต และโปรตีนที่มีประจุลบ</td></tr>
+      <tr><td>ECF (ภายนอกเซลล์)</td><td>≈ 1/3 ของ TBW</td><td>พลาสมา ของเหลวระหว่างเซลล์ (interstitial fluid) และของเหลวข้ามเซลล์ (transcellular fluid) เช่น น้ำไขสันหลัง น้ำในข้อ และของเหลวในทางเดินอาหาร</td><td>Na⁺, Cl⁻, HCO₃⁻</td></tr>
+    </tbody>
+  </table>
+  <div class="info"><strong>สัตว์เคี้ยวเอื้อง:</strong> ของเหลวในรูเมนมีปริมาณมาก และเป็นทั้งแหล่งสำรองน้ำกับอิเล็กโทรไลต์ที่ดึงกลับมาใช้ได้เมื่อขาดน้ำในระยะสั้น สัดส่วน 2/3 กับ 1/3 จึงเป็นเพียงแบบจำลองทั่วไป ไม่ใช่ค่าคงที่</div>
+  <p>ความต่างของ Na⁺ กับ K⁺ ระหว่างภายในและภายนอกเซลล์ถูกรักษาไว้ด้วย <strong>Na⁺/K⁺-ATPase</strong> ซึ่งใช้ ATP ปั๊ม Na⁺ 3 ไอออนออกจากเซลล์ และนำ K⁺ 2 ไอออนเข้าเซลล์ในแต่ละรอบ</p>
+
+  <h3>5.3 แรงดันออนโคติกกับการแลกเปลี่ยนน้ำที่หลอดเลือดฝอย</h3>
+  <p>ผนังหลอดเลือดฝอยยอมให้น้ำและไอออนผ่านได้ค่อนข้างอิสระ แต่โปรตีนขนาดใหญ่ในพลาสมาผ่านได้น้อย โปรตีนจึงสร้างแรงดันออสโมซิสส่วนหนึ่งที่เรียกว่า <strong>แรงดันออนโคติก (oncotic หรือ colloid osmotic pressure)</strong> โดยมี<strong>อัลบูมิน</strong>เป็นตัวหลัก</p>
+  <div class="grid">
+    <div class="card"><strong>Hydrostatic pressure</strong><br>แรงดันจากเลือดที่ดันน้ำ<em>ออก</em>จากหลอดเลือดฝอยไปยังของเหลวระหว่างเซลล์</div>
+    <div class="card"><strong>Oncotic pressure</strong><br>แรงดึงน้ำ<em>กลับ</em>เข้าหลอดเลือด ซึ่งเกิดจากโปรตีนพลาสมา โดยเฉพาะอัลบูมิน</div>
+  </div>
+  <p>เมื่ออัลบูมินในเลือดต่ำ เช่น ขาดโปรตีนรุนแรง โรคตับ โรคไตที่ทำให้สูญเสียโปรตีน หรือพยาธิดูดเลือดในแกะและแพะ แรงดึงน้ำกลับเข้าหลอดเลือดจะลดลง น้ำจึงคั่งในช่องว่างระหว่างเซลล์และเกิด<strong>บวมน้ำ (edema)</strong> ได้ ตัวอย่างคืออาการบวมใต้คางในแกะที่มีพยาธิ <em>Haemonchus</em> หรือ bottle jaw</p>
+  <div class="warning"><strong>แยกให้ชัด:</strong> แรงดันออนโคติกมีบทบาทหลักต่อการกระจายน้ำระหว่าง<em>พลาสมากับของเหลวระหว่างเซลล์</em> ส่วนปริมาตรของเซลล์แต่ละเซลล์ถูกกำหนดหลักโดย effective osmoles ระหว่าง ICF กับ ECF แรงดันออนโคติกจึงไม่ได้เป็นตัวกำหนดรูปร่างเซลล์โดยตรง</div>
+
+  <div class="calc">
+    <strong>เครื่องคำนวณ: น้ำในร่างกายโดยประมาณ</strong><br>
+    <label>น้ำหนักตัว (kg) <input id="tbw-w" type="number" min="0" step="1" value="80"></label>
+    <label>TBW (% ของน้ำหนักตัว) <input id="tbw-p" type="number" min="0" max="100" step="1" value="60"></label>
+    <button class="action" id="tbw-btn">คำนวณ</button>
+    <div class="result" id="tbw-out"></div>
+    <p style="font-size:.9rem;color:var(--muted)">ใช้แบบจำลอง ICF ≈ 2/3 และ ECF ≈ 1/3 ของ TBW โดยถือว่าน้ำ 1 kg ≈ 1 L</p>
+  </div>
+
+  <div class="activity" data-answer="c" data-explanation="อัลบูมินต่ำทำให้แรงดันออนโคติกในพลาสมาลดลง น้ำจึงถูกดึงกลับเข้าหลอดเลือดได้น้อย และคั่งในช่องว่างระหว่างเซลล์">
+    <strong>ฝึกคิด:</strong> แกะที่มีพยาธิดูดเลือดรุนแรงจนอัลบูมินในเลือดต่ำ มีอาการบวมใต้คาง เพราะเหตุใด?
+    <button data-choice="a">ก. เซลล์สร้างผนังเซลล์เพิ่มขึ้น</button>
+    <button data-choice="b">ข. Hydrostatic pressure ลดลงเหลือศูนย์</button>
+    <button data-choice="c">ค. แรงดันออนโคติกในพลาสมาลดลง น้ำจึงคั่งในช่องว่างระหว่างเซลล์</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 6 ===================== -->
+<section class="page">
+  <h2>6. งบดุลน้ำและน้ำเมแทบอลิซึม</h2>
+  <p class="lead">สัตว์ที่สุขภาพปกติจะปรับให้น้ำเข้ากับน้ำออกใกล้เคียงกันในระยะยาว</p>
+
+  <div class="formula">งบดุลน้ำ: น้ำดื่ม + น้ำในอาหาร + น้ำเมแทบอลิซึม ≈ ปัสสาวะ + อุจจาระ + การระเหย + น้ำในผลผลิต (นม ไข่ และการเจริญเติบโต)</div>
+
+  <div class="grid">
+    <div class="card"><strong>แหล่งน้ำเข้า</strong>
+      <ul>
+        <li><strong>น้ำดื่ม:</strong> เป็นแหล่งหลักในสัตว์ส่วนใหญ่</li>
+        <li><strong>น้ำในอาหาร:</strong> อาหารข้นแห้งมีความชื้นราว 10–12% ส่วนหญ้าสดหรือพืชอาหารสัตว์สดอาจมีน้ำ 70–85% หรือมากกว่า สัตว์ที่กินพืชสดจึงดื่มน้ำน้อยลง</li>
+        <li><strong>น้ำเมแทบอลิซึม:</strong> เกิดจากการออกซิไดซ์สารอาหาร มักเป็นสัดส่วนน้อยของน้ำทั้งหมดในสัตว์เลี้ยงทั่วไป</li>
+      </ul></div>
+    <div class="card"><strong>ทางสูญเสียน้ำ</strong>
+      <ul>
+        <li><strong>ปัสสาวะ:</strong> ใช้ขับของเสียและเกลือส่วนเกิน และควบคุมด้วย ADH (vasopressin)</li>
+        <li><strong>อุจจาระ:</strong> เพิ่มขึ้นมากเมื่อท้องเสีย และในโคมีน้ำในมูลมาก</li>
+        <li><strong>การระเหย:</strong> ทางผิวหนังและทางเดินหายใจ เพิ่มขึ้นมากเมื่ออากาศร้อน</li>
+        <li><strong>ผลผลิต:</strong> น้ำนมมีน้ำประมาณ 87% จึงเป็นทางสูญเสียน้ำหลักของโครีดนม</li>
+      </ul></div>
+  </div>
+
+  <h3>6.1 การควบคุมโดยร่างกาย</h3>
+  <p>เมื่อสัตว์ขาดน้ำ osmolality ของพลาสมาจะสูงขึ้นและปริมาตรเลือดลดลง ร่างกายตอบสนองโดย (1) <strong>กระตุ้นการกระหายน้ำ</strong> (2) <strong>หลั่ง ADH (vasopressin)</strong> เพื่อเพิ่มการดูดน้ำกลับที่ท่อไต ทำให้ปัสสาวะเข้มข้นและมีปริมาตรน้อยลง และ (3) <strong>กระตุ้นระบบ renin–angiotensin–aldosterone</strong> เพื่อเก็บ Na⁺ และน้ำ</p>
+
+  <h3>6.2 น้ำเมแทบอลิซึม (Metabolic water)</h3>
+  <p>เมื่อสารอาหารถูกออกซิไดซ์อย่างสมบูรณ์ ไฮโดรเจนจากสารอาหารจะรวมกับ O₂ ที่ปลายห่วงโซ่การหายใจ และเกิดเป็นน้ำ</p>
+  <div class="formula">ตัวอย่างกลูโคส: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O<br>กลูโคส 180 g → น้ำ 6 × 18 = 108 g → 108/180 ≈ 0.60 g น้ำ/g กลูโคส</div>
+  <table>
+    <thead><tr><th>สารอาหาร (1 g)</th><th>น้ำเมแทบอลิซึมโดยประมาณ</th><th>เหตุผล</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ไขมัน</strong></td><td>≈ 1.07 g</td><td>มีไฮโดรเจนมากและออกซิเจนในโมเลกุลน้อย จึงให้น้ำมากที่สุดต่อกรัม ค่านี้ต่างกันได้ตามชนิดกรดไขมัน</td></tr>
+      <tr><td><strong>คาร์โบไฮเดรต</strong></td><td>≈ 0.56–0.60 g</td><td>กลูโคสให้ประมาณ 0.60 g ส่วนแป้งให้ประมาณ 0.56 g เพราะหน่วยกลูโคสในแป้งเสียน้ำไปแล้วตอนสร้างพันธะ</td></tr>
+      <tr><td><strong>โปรตีน</strong></td><td>≈ 0.40–0.42 g</td><td>ไนโตรเจนถูกขับออกในรูปยูเรียหรือกรดยูริก ซึ่งยังมีไฮโดรเจนอยู่ น้ำที่ได้จึงน้อยที่สุด</td></tr>
+    </tbody>
+  </table>
+  <div class="calc">
+    <strong>เครื่องคำนวณ: น้ำเมแทบอลิซึม</strong><br>
+    <label>ไขมัน (g) <input id="mw-f" type="number" min="0" value="100"></label>
+    <label>คาร์โบไฮเดรต (g) <input id="mw-c" type="number" min="0" value="0"></label>
+    <label>โปรตีน (g) <input id="mw-p" type="number" min="0" value="0"></label>
+    <button class="action" id="mw-btn">คำนวณ</button>
+    <div class="result" id="mw-out"></div>
+    <p style="font-size:.9rem;color:var(--muted)">ใช้ค่า ไขมัน 1.07, คาร์โบไฮเดรต 0.60 และโปรตีน 0.41 g/g (ค่าประมาณสำหรับการเรียน)</p>
+  </div>
+  <div class="info"><strong>ข้อสังเกตเชิงลึก:</strong> แม้ไขมันให้น้ำต่อกรัมมากที่สุด แต่การออกซิไดซ์ไขมันต้องใช้ O₂ มาก จึงต้องหายใจมากขึ้นและสูญเสียน้ำทางลมหายใจเพิ่มขึ้น ประโยชน์สุทธิต่องบดุลน้ำจึงไม่ได้สูงตามตัวเลขในตาราง ตัวอย่างที่รู้จักคือโหนกอูฐ ซึ่งเป็นแหล่งพลังงานสำรอง ไม่ใช่ถังเก็บน้ำ</div>
+
+  <h3>6.3 โปรตีน ไนโตรเจน และความต้องการน้ำ</h3>
+  <ul>
+    <li><strong>สัตว์เลี้ยงลูกด้วยนม</strong> ขับไนโตรเจนส่วนใหญ่ในรูป<strong>ยูเรีย</strong> ซึ่งละลายน้ำได้ดี แต่ต้องใช้น้ำในปัสสาวะในการขับออก</li>
+    <li><strong>สัตว์ปีก</strong> ขับไนโตรเจนส่วนใหญ่ในรูป<strong>กรดยูริก</strong> ซึ่งละลายน้ำได้น้อย และขับออกในรูปกึ่งของแข็งสีขาว จึงใช้น้ำในการขับน้อยกว่ายูเรีย</li>
+    <li>การได้รับโปรตีนเกินความต้องการจะเพิ่มของเสียไนโตรเจนที่ต้องขับออก และเพิ่มความต้องการน้ำ โดยเฉพาะเมื่อน้ำจำกัด แต่ผลต่องบดุลน้ำขึ้นกับชนิดสัตว์ สภาพแวดล้อม และปริมาณน้ำที่ได้รับ</li>
+    <li>อาหารที่มีเกลือ (Na) หรือโพแทสเซียมสูงก็เพิ่มการดื่มน้ำและปริมาณปัสสาวะได้เช่นกัน</li>
+  </ul>
+
+  <div class="activity" data-answer="b" data-explanation="กรดยูริกละลายน้ำได้น้อยและขับออกในรูปกึ่งของแข็ง จึงใช้น้ำในการขับน้อยกว่ายูเรีย">
+    <strong>เช็กความเข้าใจ:</strong> เหตุใดการขับไนโตรเจนของสัตว์ปีกจึงใช้น้ำน้อยกว่าสัตว์เลี้ยงลูกด้วยนม?
+    <button data-choice="a">ก. สัตว์ปีกไม่ได้ขับไนโตรเจนออกจากร่างกาย</button>
+    <button data-choice="b">ข. สัตว์ปีกขับไนโตรเจนเป็นกรดยูริก ซึ่งขับออกในรูปกึ่งของแข็งได้</button>
+    <button data-choice="c">ค. สัตว์ปีกขับไนโตรเจนเป็นยูเรียที่เจือจางมาก</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 7 ===================== -->
+<section class="page">
+  <h2>7. ความต้องการน้ำและภาวะขาดน้ำ</h2>
+  <p class="lead">ความต้องการน้ำไม่ใช่ค่าคงที่ แต่เปลี่ยนตามสัตว์ อาหาร และสิ่งแวดล้อม จึงต้องจัดให้สัตว์เข้าถึงน้ำสะอาดได้อย่างเพียงพอตลอดเวลา</p>
+
+  <h3>7.1 ปัจจัยที่มีผลต่อความต้องการน้ำ</h3>
+  <table>
+    <thead><tr><th>ปัจจัย</th><th>ผลต่อการดื่มน้ำ</th></tr></thead>
+    <tbody>
+      <tr><td>อุณหภูมิแวดล้อม</td><td>อากาศร้อนเพิ่มการสูญเสียน้ำจากการระเหย การดื่มน้ำจึงเพิ่มขึ้นมาก</td></tr>
+      <tr><td>ปริมาณอาหารที่กิน (DMI)</td><td>กินมากขึ้นทำให้ดื่มน้ำมากขึ้น ปริมาณน้ำที่ดื่มสัมพันธ์ใกล้ชิดกับปริมาณวัตถุแห้งที่กิน</td></tr>
+      <tr><td>ความชื้นในอาหาร</td><td>อาหารสดหรือหญ้าสดช่วยลดการดื่มน้ำ ส่วนอาหารแห้งทำให้ดื่มน้ำมากขึ้น</td></tr>
+      <tr><td>เกลือ โปรตีน และโพแทสเซียมในอาหาร</td><td>ระดับสูงทำให้ดื่มน้ำและปัสสาวะมากขึ้น</td></tr>
+      <tr><td>สภาพสรีระ</td><td>การให้นม การตั้งท้องระยะท้าย และการไข่เพิ่มความต้องการน้ำ</td></tr>
+      <tr><td>อายุและน้ำหนัก</td><td>สัตว์ใหญ่ดื่มน้ำมากกว่าในปริมาณรวม ส่วนสัตว์เล็กมีอัตราการหมุนเวียนน้ำต่อน้ำหนักตัวสูงกว่า</td></tr>
+      <tr><td>สุขภาพ</td><td>ท้องเสียหรือไข้ทำให้สูญเสียน้ำเพิ่ม ส่วนสัตว์ป่วยอาจดื่มน้ำลดลง</td></tr>
+      <tr><td>ระบบให้น้ำ</td><td>อัตราการไหลของหัวจ่ายต่ำ จุดให้น้ำไม่พอ หรือน้ำร้อนเกินไป ล้วนลดการดื่มน้ำ</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 ค่าประมาณเพื่อความเข้าใจ</h3>
+  <p>ค่าต่อไปนี้เป็นแนวทางคร่าว ๆ ในภาวะอากาศไม่ร้อน ไม่ใช่ค่ามาตรฐานสำหรับจัดการฟาร์มทุกแห่ง</p>
+  <ul>
+    <li><strong>ไก่:</strong> มักดื่มน้ำประมาณ 1.6–2 เท่าของน้ำหนักอาหารที่กิน และเพิ่มขึ้นชัดเจนเมื่ออากาศร้อน</li>
+    <li><strong>สุกรรุ่นถึงขุน:</strong> มักดื่มน้ำประมาณ 2–3 ลิตรต่ออาหาร 1 kg</li>
+    <li><strong>โครีดนม:</strong> ดื่มน้ำตามผลผลิตน้ำนม DMI และอุณหภูมิ ตัวที่ให้นมสูงอาจดื่มเกิน 100 ลิตรต่อวัน</li>
+  </ul>
+  <div class="info"><strong>ใช้การดื่มน้ำเป็นสัญญาณเตือน:</strong> ในฟาร์มสัตว์ปีกและสุกร ปริมาณน้ำที่ดื่มต่อวันจากมาตรวัดน้ำเป็นตัวชี้วัดที่ไวมาก การดื่มน้ำลดลงอย่างผิดปกติมักเกิดก่อนการกินอาหารลดลง และอาจเตือนถึงปัญหาสุขภาพ ระบบน้ำ หรือสภาพแวดล้อม</div>
+
+  <h3>7.3 ผลของการจำกัดน้ำ</h3>
+  <p>เมื่อน้ำไม่เพียงพอ สัตว์จะ<strong>กินอาหารลดลง</strong>ก่อน ซึ่งเป็นกลไกป้องกันตัว เพราะการย่อยและการขับของเสียต้องใช้น้ำ ผลที่ตามมาคืออัตราการเจริญเติบโต ผลผลิตน้ำนม และผลผลิตไข่ลดลง ดังนั้น<strong>น้ำไม่พอจึงจำกัดผลผลิตได้ แม้อาหารจะมีคุณภาพดี</strong></p>
+
+  <h3>7.4 อาการและการประเมินภาวะขาดน้ำ</h3>
+  <div class="grid">
+    <div class="card"><strong>อาการที่สังเกตได้</strong><br>ผิวหนังคืนตัวช้าเมื่อดึงขึ้น (skin tent) ตาลึกโหล เยื่อเมือกแห้ง ปัสสาวะน้อยและเข้มข้น ซึม และน้ำหนักลด</div>
+    <div class="card"><strong>ตัวชี้วัดจากเลือด</strong><br>ค่า PCV/hematocrit และโปรตีนรวมในพลาสมาสูงขึ้น เพราะเลือดข้นจากการเสียน้ำ (hemoconcentration)</div>
+    <div class="card"><strong>ผลต่อระบบไหลเวียน</strong><br>ปริมาตรเลือดลดลง (hypovolemia) ความดันเลือดและการไหลเวียนไปยังไตลดลง และหากรุนแรงอาจเกิดภาวะช็อก</div>
+  </div>
+  <div class="warning"><strong>ภาวะพิษจากเกลือ (sodium ion toxicity) ในสุกร:</strong> มักเกิดเมื่อสุกรขาดน้ำ เช่น ระบบน้ำขัดข้อง แล้วได้น้ำกลับมาอย่างรวดเร็ว หรือได้รับเกลือมากเกินโดยไม่มีน้ำเพียงพอ ความต่างของออสโมซิสอย่างฉับพลันทำให้น้ำเคลื่อนเข้าสู่เนื้อสมองและเกิดอาการทางประสาทได้ หากสุกรขาดน้ำมาระยะหนึ่ง การให้น้ำกลับควรค่อยเป็นค่อยไปตามคำแนะนำของสัตวแพทย์ เรื่องนี้แสดงให้เห็นว่าน้ำกับอิเล็กโทรไลต์ต้องประเมินร่วมกัน</div>
+
+  <div class="activity" data-answer="a" data-explanation="เมื่อน้ำจำกัด สัตว์จะกินอาหารลดลง เพราะการย่อยอาหารและการขับของเสียต้องใช้น้ำ ผลผลิตจึงลดลงด้วย">
+    <strong>เช็กความเข้าใจ:</strong> เมื่อสัตว์ได้รับน้ำไม่เพียงพอ การกินอาหารมักเปลี่ยนไปอย่างไร?
+    <button data-choice="a">ก. ลดลง ผลผลิตจึงลดลงตาม</button>
+    <button data-choice="b">ข. เพิ่มขึ้นเพื่อชดเชยน้ำเมแทบอลิซึม</button>
+    <button data-choice="c">ค. ไม่เปลี่ยนแปลง</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="c" data-explanation="เมื่อขาดน้ำ ปริมาตรพลาสมาลดลง เม็ดเลือดและโปรตีนจึงเข้มข้นขึ้น ค่า PCV และโปรตีนรวมสูงขึ้น">
+    <strong>เช็กความเข้าใจ:</strong> ผลเลือดของสัตว์ที่ขาดน้ำมักเปลี่ยนไปอย่างไร?
+    <button data-choice="a">ก. PCV และโปรตีนรวมลดลง</button>
+    <button data-choice="b">ข. ไม่มีการเปลี่ยนแปลง</button>
+    <button data-choice="c">ค. PCV และโปรตีนรวมสูงขึ้นจากภาวะเลือดข้น</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 8 ===================== -->
+<section class="page">
+  <h2>8. คุณภาพน้ำสำหรับสัตว์</h2>
+  <p class="lead">น้ำที่มีให้สัตว์อย่างเพียงพอแต่คุณภาพไม่ดี อาจลดการดื่ม ทำให้ป่วย หรือทำให้ได้รับแร่ธาตุเกินโดยไม่รู้ตัว</p>
+
+  <h3>8.1 ด้านที่ควรตรวจคุณภาพน้ำ</h3>
+  <table>
+    <thead><tr><th>ด้าน</th><th>สิ่งที่ตรวจ</th><th>ผลที่อาจเกิด</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ประสาทสัมผัส</strong></td><td>สี กลิ่น รส ความขุ่น และอุณหภูมิ</td><td>สัตว์ดื่มน้ำน้อยลง เมื่ออากาศร้อน น้ำที่เย็นกว่าช่วยกระตุ้นการดื่ม</td></tr>
+      <tr><td><strong>ความเค็ม/TDS</strong></td><td>ของแข็งละลายทั้งหมด (total dissolved solids) ซึ่งเป็นผลรวมของเกลือที่ละลายอยู่</td><td>หากสูงเกิน การดื่มน้ำและผลผลิตลดลง และอาจทำให้ท้องเสีย แนวทางทั่วไปที่ใช้บ่อยถือว่า TDS ต่ำกว่า 1,000 mg/L เหมาะสมกับปศุสัตว์และสัตว์ปีก ระดับที่สูงกว่านั้นต้องประเมินตามชนิดสัตว์และระยะการผลิต</td></tr>
+      <tr><td><strong>ไนเตรต/ไนไตรต์</strong></td><td>มักมาจากปุ๋ย มูลสัตว์ หรือน้ำบาดาลตื้น</td><td>ในสัตว์เคี้ยวเอื้อง จุลินทรีย์ในรูเมนเปลี่ยนไนเตรตเป็นไนไตรต์ ไนไตรต์เปลี่ยนฮีโมโกลบินเป็น<strong>เมทฮีโมโกลบิน</strong>ซึ่งขนออกซิเจนไม่ได้ เลือดจึงมีสีน้ำตาลคล้ำ ต้องนับรวมไนเตรตจากพืชอาหารสัตว์ด้วย</td></tr>
+      <tr><td><strong>ซัลเฟต</strong></td><td>พบมากในน้ำบาดาลบางแหล่ง</td><td>อาจทำให้ท้องเสีย และเพิ่มกำมะถันรวมในสัตว์เคี้ยวเอื้อง กำมะถันสูงสัมพันธ์กับความเสี่ยง polioencephalomalacia และลดการใช้ทองแดง ต้องนับรวมกับกำมะถันในอาหาร</td></tr>
+      <tr><td><strong>จุลินทรีย์</strong></td><td>โคลิฟอร์มและ <em>E. coli</em> ใช้เป็นตัวชี้วัดการปนเปื้อนจากอุจจาระ</td><td>ทำให้เกิดโรคทางเดินอาหาร ไบโอฟิล์มในท่อน้ำเป็นแหล่งสะสมเชื้อ จึงควรล้างทำความสะอาดระบบเป็นระยะ</td></tr>
+      <tr><td><strong>pH</strong></td><td>แนวทางทั่วไปมักใช้ช่วงประมาณ 6.5–8.5</td><td>ค่าที่ต่ำหรือสูงเกินไปอาจลดความน่ากิน กัดกร่อนอุปกรณ์ และรบกวนประสิทธิภาพของยา วัคซีน หรือสารฆ่าเชื้อที่ให้ทางน้ำ</td></tr>
+      <tr><td><strong>ความกระด้าง</strong></td><td>Ca²⁺ และ Mg²⁺ ที่ละลายอยู่</td><td>ส่วนใหญ่เป็นปัญหาต่ออุปกรณ์ เช่น ตะกรันอุดหัวจ่ายน้ำ มากกว่าเป็นปัญหาสุขภาพโดยตรง และอาจรบกวนการละลายของยาบางชนิดในน้ำ</td></tr>
+      <tr><td><strong>เหล็ก/แมงกานีส</strong></td><td>พบในน้ำบาดาลบางแหล่ง</td><td>มีรสโลหะ ทำให้เกิดคราบ และส่งเสริมแบคทีเรียบางชนิดในท่อ</td></tr>
+      <tr><td><strong>สารพิษอื่น</strong></td><td>เช่น สาหร่ายสีเขียวแกมน้ำเงิน (cyanobacteria) ในบ่อน้ำนิ่ง โลหะหนัก และสารเคมีเกษตร</td><td>อาจเป็นพิษเฉียบพลันได้ จึงควรจำกัดการเข้าถึงแหล่งน้ำที่มีสาหร่ายบลูม</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.2 น้ำเป็นแหล่งแร่ธาตุที่ต้องนับรวม</h3>
+  <p>แร่ธาตุในน้ำดื่มเข้าสู่ร่างกายสัตว์ได้จริง หากคำนวณจากอาหารอย่างเดียวอาจประเมินการได้รับต่ำกว่าความจริง</p>
+  <div class="formula">แร่ธาตุจากน้ำ (g/วัน) = ปริมาณน้ำที่ดื่ม (L/วัน) × ความเข้มข้น (mg/L) ÷ 1,000</div>
+  <p><strong>ตัวอย่าง:</strong> โคดื่มน้ำ 100 L/วัน และน้ำมี Na 200 mg/L จะได้รับ Na จากน้ำ 100 × 200 ÷ 1,000 = <strong>20 g/วัน</strong></p>
+  <div class="calc">
+    <strong>เครื่องคำนวณ: แร่ธาตุที่ได้รับจากน้ำดื่ม</strong><br>
+    <label>น้ำที่ดื่ม (L/วัน) <input id="wm-l" type="number" min="0" value="50"></label>
+    <label>ความเข้มข้น (mg/L) <input id="wm-c" type="number" min="0" value="300"></label>
+    <button class="action" id="wm-btn">คำนวณ</button>
+    <div class="result" id="wm-out"></div>
+  </div>
+
+  <h3>8.3 การเก็บตัวอย่างและการจัดการ</h3>
+  <ul>
+    <li>เก็บตัวอย่างทั้งที่<strong>แหล่งน้ำ</strong>และที่<strong>ปลายสาย</strong>หรือจุดที่สัตว์ดื่มจริง เพราะคุณภาพเปลี่ยนได้ระหว่างทาง</li>
+    <li>ตรวจอัตราการไหลของหัวจ่ายและจำนวนจุดให้น้ำต่อจำนวนสัตว์</li>
+    <li>ล้างระบบท่อและรางน้ำเป็นระยะ โดยเฉพาะหลังให้วิตามิน น้ำตาล หรือยาทางน้ำ เพราะสารเหล่านี้ส่งเสริมการเกิดไบโอฟิล์ม</li>
+    <li>ใช้เกณฑ์ตามมาตรฐานหรือคำแนะนำของหน่วยงานที่เกี่ยวข้องกับชนิดสัตว์ เกณฑ์ในบทเรียนนี้เป็นแนวทางทั่วไปเพื่อการศึกษา</li>
+  </ul>
+
+  <div class="activity" data-answer="b" data-explanation="จุลินทรีย์ในรูเมนเปลี่ยนไนเตรตเป็นไนไตรต์ ไนไตรต์เปลี่ยนฮีโมโกลบินเป็นเมทฮีโมโกลบินซึ่งขนออกซิเจนไม่ได้">
+    <strong>เช็กความเข้าใจ:</strong> เหตุใดไนเตรตในน้ำหรืออาหารจึงเป็นอันตรายต่อสัตว์เคี้ยวเอื้อง?
+    <button data-choice="a">ก. ไนเตรตเปลี่ยนเป็นกรดยูริกในรูเมน</button>
+    <button data-choice="b">ข. ไนเตรตถูกเปลี่ยนเป็นไนไตรต์ ซึ่งทำให้เกิดเมทฮีโมโกลบินที่ขนออกซิเจนไม่ได้</button>
+    <button data-choice="c">ค. ไนเตรตทำให้น้ำกระด้างและอุดหัวจ่ายน้ำ</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 9 ===================== -->
+<section class="page">
+  <h2>9. น้ำในปฏิกิริยาไฮโดรไลซิส และกรณีศึกษา</h2>
+  <p class="lead">น้ำไม่ได้เป็นเพียงตัวกลาง แต่เป็นสารตั้งต้นที่เข้าทำปฏิกิริยาโดยตรงในการย่อยอาหาร</p>
+
+  <h3>9.1 ไฮโดรไลซิส (Hydrolysis) และการสร้างพันธะแบบควบแน่น (Condensation)</h3>
+  <p>การสร้างโมเลกุลใหญ่จากหน่วยย่อย เช่น พันธะไกลโคซิดิก พันธะเปปไทด์ และพันธะเอสเทอร์ จะ<strong>ปล่อยน้ำออกมา</strong> เรียกว่า condensation หรือ dehydration synthesis ส่วนการย่อยกลับเป็นหน่วยย่อยจะ<strong>ใช้น้ำ</strong>ตัดพันธะ เรียกว่า hydrolysis โดยหมู่ –H และ –OH จากน้ำจะเติมเข้าที่ผลิตภัณฑ์คนละฝั่งของพันธะที่ถูกตัด</p>
+  <div class="formula">ไฮโดรไลซิสทั่วไป: R–X + H₂O → R–OH + H–X<br>ตัวอย่าง: มอลโทส + H₂O → กลูโคส + กลูโคส<br>ตัวอย่าง: ไดเปปไทด์ + H₂O → กรดอะมิโน + กรดอะมิโน<br>ตัวอย่าง: ไตรกลีเซอไรด์ + 2H₂O → 2-monoacylglycerol + กรดไขมันอิสระ 2 โมเลกุล (lipase ของตับอ่อน)</div>
+  <table>
+    <thead><tr><th>กลุ่มเอนไซม์</th><th>สารตั้งต้น</th><th>พันธะที่ถูกตัด</th></tr></thead>
+    <tbody>
+      <tr><td>Amylases และ disaccharidases</td><td>แป้งและน้ำตาลโมเลกุลคู่</td><td>พันธะไกลโคซิดิก</td></tr>
+      <tr><td>Proteases และ peptidases</td><td>โปรตีนและเปปไทด์</td><td>พันธะเปปไทด์</td></tr>
+      <tr><td>Lipases</td><td>ไตรกลีเซอไรด์</td><td>พันธะเอสเทอร์</td></tr>
+      <tr><td>Nucleases</td><td>กรดนิวคลีอิก</td><td>พันธะฟอสโฟไดเอสเทอร์</td></tr>
+    </tbody>
+  </table>
+  <p>เอนไซม์เหล่านี้อยู่ในกลุ่ม <strong>hydrolases (EC 3)</strong> ซึ่งเป็นเอนไซม์ย่อยอาหารหลักจำนวนมาก แต่ไม่ควรสรุปว่าเอนไซม์ทุกชนิดที่เกี่ยวข้องกับระบบย่อยอาหารเป็น hydrolases</p>
+
+  <h3>9.2 กรณีศึกษา</h3>
+  <div class="card">
+    <strong>กรณี A: ไก่เนื้อกินอาหารลดลงในวันอากาศร้อน</strong>
+    <p>ฟาร์มพบว่าไก่หอบมาก และกินอาหารลดลง มาตรวัดน้ำแสดงว่าการดื่มน้ำ<em>ไม่เพิ่มขึ้น</em>ตามที่ควรเป็นในวันร้อน ควรตรวจอะไร?</p>
+    <button class="action" data-reveal="case-a">ดูแนวทางคิด</button>
+    <div class="reveal" id="case-a">ในวันร้อน ไก่ควรดื่มน้ำมากขึ้น ถ้าการดื่มไม่เพิ่ม ให้สงสัยว่ามีปัญหาการเข้าถึงหรือความน่ากินของน้ำ ควรตรวจอัตราการไหลของหัวจ่าย แรงดันในสาย การอุดตันจากตะกรันหรือไบโอฟิล์ม อุณหภูมิน้ำในท่อ จำนวนหัวจ่ายต่อตัว และคุณภาพน้ำ ร่วมกับการระบายอากาศและระบบ cooling pad การหอบทำให้เสียน้ำทางลมหายใจเพิ่มขึ้น หากน้ำไม่พอ การกินอาหารจะลดลงตาม</div>
+  </div>
+  <div class="card">
+    <strong>กรณี B: โคนมผลผลิตน้ำนมลดลงหลังเปลี่ยนแหล่งน้ำ</strong>
+    <p>ฟาร์มเปลี่ยนมาใช้น้ำบาดาลใหม่ แล้วพบว่าโคดื่มน้ำน้อยลง มูลเหลว และผลผลิตน้ำนมลดลง ควรตรวจอะไร?</p>
+    <button class="action" data-reveal="case-b">ดูแนวทางคิด</button>
+    <div class="reveal" id="case-b">ควรส่งตัวอย่างน้ำตรวจ TDS ซัลเฟต ไนเตรต pH เหล็ก และจุลินทรีย์ น้ำบาดาลบางแหล่งมีซัลเฟตหรือเกลือสูง ทำให้น้ำไม่น่ากินและท้องเสีย โคนมจำเป็นต้องดื่มน้ำมากเพราะน้ำนมมีน้ำประมาณ 87% เมื่อดื่มน้อยลง ผลผลิตน้ำนมจึงลดลง นอกจากนี้ควรนับซัลเฟตจากน้ำรวมกับกำมะถันในอาหาร เพราะกำมะถันรวมที่สูงเพิ่มความเสี่ยงทางสุขภาพ และอาจรบกวนการใช้ทองแดง</div>
+  </div>
+  <div class="card">
+    <strong>กรณี C: ระบบน้ำในเล้าสุกรขัดข้องหนึ่งวัน</strong>
+    <p>หลังซ่อมเสร็จ ควรจัดการการให้น้ำอย่างไร?</p>
+    <button class="action" data-reveal="case-c">ดูแนวทางคิด</button>
+    <div class="reveal" id="case-c">สุกรที่ขาดน้ำมีความเสี่ยงต่อภาวะพิษจากเกลือ (sodium ion toxicity) เมื่อได้รับน้ำกลับมาอย่างรวดเร็วและมากเกินไป เพราะความต่างของออสโมซิสทำให้น้ำเคลื่อนเข้าสู่เนื้อสมอง จึงควรให้น้ำกลับอย่างค่อยเป็นค่อยไป สังเกตอาการทางประสาท และปรึกษาสัตวแพทย์ นอกจากนี้ควรมีระบบเตือนเมื่อแรงดันหรือการไหลของน้ำผิดปกติ</div>
+  </div>
+
+  <h3>9.3 กิจกรรม: เลือกสิ่งที่ควรตรวจเมื่อการดื่มน้ำผิดปกติ</h3>
+  <label class="checkline"><input type="checkbox" class="case-check" value="flow"> อัตราการไหลและจำนวนจุดให้น้ำ</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="quality"> คุณภาพน้ำ เช่น TDS ซัลเฟต ไนเตรต และจุลินทรีย์</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="climate"> อุณหภูมิ ความชื้น และการระบายอากาศ</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="animal"> สุขภาพ การกินอาหาร และอาการของสัตว์</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="single"> สรุปทันทีว่าเกิดจากอาหารคุณภาพต่ำ โดยไม่ตรวจระบบน้ำ</label>
+  <button class="action" id="check-case">ตรวจคำตอบ</button>
+  <div id="case-feedback" class="feedback" aria-live="polite"></div>
+
+  <div class="activity" data-answer="a" data-explanation="ไฮโดรไลซิสใช้น้ำตัดพันธะ ส่วนการสร้างพันธะแบบควบแน่นจะปล่อยน้ำออกมา">
+    <strong>เช็กความเข้าใจ:</strong> ข้อใดถูกต้องเกี่ยวกับไฮโดรไลซิส?
+    <button data-choice="a">ก. ใช้น้ำในการตัดพันธะ และเป็นปฏิกิริยาย้อนกลับของการสร้างพันธะที่ปล่อยน้ำออกมา</button>
+    <button data-choice="b">ข. ปล่อยน้ำออกมาเมื่อตัดพันธะเปปไทด์</button>
+    <button data-choice="c">ค. เอนไซม์ทุกชนิดในร่างกายเป็น hydrolases</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 10 ===================== -->
+<section class="page">
+  <h2>10. แบบทดสอบท้ายบท (20 ข้อ)</h2>
+  <p class="lead">เลือกคำตอบที่ดีที่สุด ระบบจะแสดงเฉลยพร้อมเหตุผลทันที เมื่อตอบครบ จะแสดงคะแนนและหน้าที่ควรกลับไปทบทวน</p>
+  <div id="exam"></div>
+  <p id="exam-score" class="score">คะแนน: ยังไม่ได้ตอบ</p>
+  <div id="review-box" class="info" style="display:none"></div>
+  <button class="action" id="reset-exam">เริ่มทำแบบทดสอบใหม่</button>
+
+  <h3>สรุปท้ายบท</h3>
+  <ul>
+    <li>น้ำมีกลุ่มอิเล็กตรอนจัดเรียงใกล้เคียงทรงสี่หน้า แต่รูปร่างโมเลกุลเป็นแบบงอ มุมประมาณ 104.5° จึงมีขั้วและสร้างพันธะไฮโดรเจนได้</li>
+    <li>ความจุความร้อนจำเพาะประมาณ 4.184 J/g·°C ช่วยให้อุณหภูมิร่างกายเปลี่ยนช้า และการระเหยน้ำ 1 g ระบายความร้อนได้ประมาณ 2.4 kJ เมื่อน้ำระเหยจริง</li>
+    <li>น้ำละลายสารไอออนิกและสารมีขั้วได้ดี แต่ไม่ละลายสารทุกชนิด การเคลื่อนที่ของน้ำระหว่างช่องต่าง ๆ เกิดจากออสโมซิส</li>
+    <li>TBW ≈ 50–75% ของน้ำหนักตัว แบ่งเป็น ICF ≈ 2/3 ซึ่งมี K⁺ เด่น และ ECF ≈ 1/3 ซึ่งมี Na⁺ เด่น ส่วนอัลบูมินสร้างแรงดันออนโคติก</li>
+    <li>น้ำเข้าร่างกายจากการดื่ม อาหาร และน้ำเมแทบอลิซึม โดยไขมันให้ประมาณ 1.07 g/g คาร์โบไฮเดรตประมาณ 0.6 g/g และโปรตีนประมาณ 0.4 g/g</li>
+    <li>ความต้องการน้ำขึ้นกับอุณหภูมิ ปริมาณอาหารที่กิน ผลผลิต เกลือในอาหาร และสุขภาพ เมื่อขาดน้ำ สัตว์จะกินอาหารลดลงก่อน</li>
+    <li>คุณภาพน้ำ เช่น TDS ไนเตรต ซัลเฟต จุลินทรีย์ และ pH มีผลต่อการดื่มและสุขภาพ และแร่ธาตุในน้ำต้องนับรวมในการประเมินสูตรอาหาร</li>
+    <li>น้ำเป็นสารตั้งต้นในไฮโดรไลซิส ซึ่งใช้ย่อยแป้ง โปรตีน ไขมัน และกรดนิวคลีอิก</li>
+  </ul>
+</section>
+
+    <div class="navrow">
+      <button class="navbtn" id="previous">← หน้าก่อนหน้า</button>
+      <button class="navbtn primary" id="next">หน้าถัดไป →</button>
+    </div>
+  </main>
+</div>
+
+<footer class="wrap">สื่อประกอบการเรียนระดับปริญญาตรี | บทที่ 1 จาก 6: น้ำในโภชนศาสตร์สัตว์ | ค่าตัวเลขในบทเรียนเป็นค่าประมาณเพื่อการศึกษา การจัดการฟาร์มจริงควรอ้างอิงมาตรฐานเฉพาะชนิดสัตว์</footer>
+
+<script>
+/* ---------- การนำทาง ---------- */
+const pages=[...document.querySelectorAll(".page")];
+const menu=[...document.querySelectorAll("aside button")];
+const progress=document.getElementById("progress");
+const pageCount=document.getElementById("page-count");
+let current=0;
+function showPage(i){
+  current=Math.max(0,Math.min(i,pages.length-1));
+  pages.forEach((p,k)=>p.classList.toggle("active",k===current));
+  menu.forEach((b,k)=>b.classList.toggle("active",k===current));
+  progress.max=pages.length; progress.value=current+1;
+  pageCount.textContent=`หน้า ${current+1} จาก ${pages.length}`;
+  document.getElementById("previous").disabled=current===0;
+  document.getElementById("next").disabled=current===pages.length-1;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+menu.forEach(b=>b.addEventListener("click",()=>showPage(Number(b.dataset.page))));
+document.getElementById("previous").addEventListener("click",()=>showPage(current-1));
+document.getElementById("next").addEventListener("click",()=>showPage(current+1));
+
+/* ---------- คำถามระหว่างบท ---------- */
+document.querySelectorAll(".activity[data-answer]").forEach(act=>{
+  const btns=[...act.querySelectorAll("button[data-choice]")];
+  btns.forEach(btn=>btn.addEventListener("click",()=>{
+    if(act.dataset.done==="true")return;
+    act.dataset.done="true";
+    const ok=btn.dataset.choice===act.dataset.answer;
+    const fb=act.querySelector(".feedback");
+    if(ok){btn.classList.add("correct");fb.style.color="var(--green)";fb.textContent="ถูกต้อง — "+act.dataset.explanation;}
+    else{btn.classList.add("wrong");act.querySelector(`[data-choice="${act.dataset.answer}"]`).classList.add("correct");fb.style.color="var(--red)";fb.textContent="ยังไม่ถูก — "+act.dataset.explanation;}
+    btns.forEach(b=>b.disabled=true);
+  }));
+});
+
+/* ---------- เปิด/ปิดเฉลยกรณีศึกษา ---------- */
+document.querySelectorAll("[data-reveal]").forEach(btn=>btn.addEventListener("click",()=>{
+  const box=document.getElementById(btn.dataset.reveal);
+  const open=box.style.display==="block";
+  box.style.display=open?"none":"block";
+  btn.textContent=open?"ดูแนวทางคิด":"ซ่อนแนวทางคิด";
+}));
+
+/* ---------- เครื่องคำนวณ ---------- */
+const num=id=>Number(document.getElementById(id).value);
+const fmt=(x,d=1)=>x.toLocaleString("th-TH",{maximumFractionDigits:d});
+document.getElementById("evap-btn").addEventListener("click",()=>{
+  const kg=num("evap-kg"),lh=num("evap-lh"),out=document.getElementById("evap-out");
+  if(!(kg>=0&&lh>0)){out.textContent="กรุณาใส่ตัวเลขที่ถูกต้อง";return;}
+  const kj=kg*1000*lh;
+  out.textContent=`น้ำ ${fmt(kg*1000,0)} g × ${lh} kJ/g = ${fmt(kj,0)} kJ (≈ ${fmt(kj/1000,2)} MJ) ต่อวัน ตามทฤษฎี เมื่อน้ำระเหยจริงทั้งหมด`;
+});
+document.getElementById("tbw-btn").addEventListener("click",()=>{
+  const w=num("tbw-w"),p=num("tbw-p"),out=document.getElementById("tbw-out");
+  if(!(w>0&&p>0&&p<=100)){out.textContent="กรุณาใส่น้ำหนักตัวและเปอร์เซ็นต์ที่ถูกต้อง";return;}
+  const tbw=w*p/100;
+  out.textContent=`TBW ≈ ${fmt(tbw)} kg | ICF ≈ ${fmt(tbw*2/3)} kg | ECF ≈ ${fmt(tbw/3)} kg`;
+});
+document.getElementById("mw-btn").addEventListener("click",()=>{
+  const f=num("mw-f"),c=num("mw-c"),p=num("mw-p"),out=document.getElementById("mw-out");
+  if([f,c,p].some(x=>!(x>=0))){out.textContent="กรุณาใส่ตัวเลขที่ไม่ติดลบ";return;}
+  const tot=f*1.07+c*0.60+p*0.41;
+  out.textContent=`ไขมัน ${fmt(f*1.07)} g + คาร์โบไฮเดรต ${fmt(c*0.60)} g + โปรตีน ${fmt(p*0.41)} g = น้ำเมแทบอลิซึมรวม ≈ ${fmt(tot)} g`;
+});
+document.getElementById("wm-btn").addEventListener("click",()=>{
+  const l=num("wm-l"),c=num("wm-c"),out=document.getElementById("wm-out");
+  if(!(l>=0&&c>=0)){out.textContent="กรุณาใส่ตัวเลขที่ไม่ติดลบ";return;}
+  out.textContent=`${fmt(l)} L × ${fmt(c)} mg/L ÷ 1,000 = ${fmt(l*c/1000,2)} g ต่อวัน`;
+});
+
+/* ---------- กิจกรรมเลือกหลายข้อ ---------- */
+document.getElementById("check-case").addEventListener("click",()=>{
+  const sel=[...document.querySelectorAll(".case-check:checked")].map(x=>x.value);
+  const need=["flow","quality","climate","animal"];
+  const ok=need.every(v=>sel.includes(v))&&!sel.includes("single");
+  const fb=document.getElementById("case-feedback");
+  fb.style.color=ok?"var(--green)":"var(--red)";
+  fb.textContent=ok?"ถูกต้อง — ต้องตรวจทั้งระบบน้ำ คุณภาพน้ำ สภาพแวดล้อม และตัวสัตว์ ไม่ควรสรุปจากปัจจัยเดียว"
+                   :"ยังไม่ครบ — ควรเลือกการไหลของน้ำ คุณภาพน้ำ สภาพแวดล้อม และสภาพสัตว์ และไม่ควรสรุปทันทีโดยไม่ตรวจระบบน้ำ";
+});
+
+/* ---------- แบบทดสอบ (page = หน้าที่ใช้ทบทวน) ---------- */
+const questions=[
+{q:"1. รูปร่างโมเลกุลของน้ำเมื่อพิจารณาตำแหน่งอะตอมเป็นแบบใด?",o:["เส้นตรง","งอ (bent) มุมประมาณ 104.5°","สามเหลี่ยมแบน มุม 120°"],a:1,page:2,e:"กลุ่มอิเล็กตรอนรอบ O จัดเรียงใกล้เคียงทรงสี่หน้า แต่รูปร่างโมเลกุลเป็นแบบงอ มุมประมาณ 104.5°"},
+{q:"2. ในน้ำเหลว ข้อใดถูกต้องเกี่ยวกับพันธะไฮโดรเจน?",o:["มีคงที่ 4 พันธะต่อโมเลกุลตลอดเวลา","เกิดและสลายต่อเนื่อง จำนวนเฉลี่ยต่ำกว่า 4","แข็งแรงกว่าพันธะโคเวเลนต์ O–H"],a:1,page:2,e:"ค่าสูงสุด 4 พันธะเป็นค่าในโครงข่ายอุดมคติ เช่น น้ำแข็ง ส่วนในน้ำเหลว พันธะเปลี่ยนแปลงตลอดเวลา"},
+{q:"3. ความจุความร้อนจำเพาะสูงของน้ำมีประโยชน์ต่อสัตว์อย่างไร?",o:["ทำให้อุณหภูมิร่างกายเปลี่ยนแปลงช้า","ทำให้น้ำระเหยไม่ได้","ทำให้สัตว์ไม่ต้องระบายความร้อน"],a:0,page:3,e:"น้ำรับความร้อนได้มากก่อนอุณหภูมิจะเปลี่ยนไปมาก จึงเป็นตัวกันชนทางความร้อน"},
+{q:"4. สุกรระเหยน้ำทางทางเดินหายใจ 500 g ระบายความร้อนออกได้ประมาณเท่าใด เมื่อใช้ค่าความร้อนแฝง 2.4 kJ/g?",o:["240 kJ","1,200 kJ","2,400 kJ"],a:1,page:3,e:"500 g × 2.4 kJ/g = 1,200 kJ"},
+{q:"5. เหตุใดสุกรจึงไวต่อความเครียดจากความร้อน?",o:["ต่อมเหงื่อทำงานจำกัด จึงพึ่งการหอบและพฤติกรรมช่วยระบายความร้อน","สุกรขับเหงื่อมากที่สุดในบรรดาสัตว์เลี้ยง","สุกรไม่มีระบบทางเดินหายใจ"],a:0,page:3,e:"สุกรระบายความร้อนด้วยเหงื่อได้น้อย จึงต้องอาศัยการหอบ การนอนบนพื้นเปียก หรือการพ่นน้ำบนตัว"},
+{q:"6. Cooling pad ทำงานได้ด้อยลงในสภาวะใด?",o:["อากาศร้อนแห้ง","อากาศภายนอกมีความชื้นสูง","มีลมพัดผ่านแผ่นมาก"],a:1,page:3,e:"เมื่ออากาศชื้น น้ำระเหยได้น้อย อุณหภูมิอากาศจึงลดได้น้อย"},
+{q:"7. น้ำเป็นตัวทำละลายที่ดีสำหรับสารประเภทใดโดยทั่วไป?",o:["สารไอออนิกและสารมีขั้ว","ไตรกลีเซอไรด์และคอเลสเตอรอล","สารทุกชนิดในปริมาณเท่ากัน"],a:0,page:4,e:"ความมีขั้วและค่าคงที่ไดอิเล็กทริกสูงทำให้เกิด hydration shell รอบไอออนและสารมีขั้ว ส่วนสารไม่มีขั้วละลายได้ไม่ดี"},
+{q:"8. เม็ดเลือดแดงในสารละลาย hypotonic จะเป็นอย่างไร?",o:["หดตัว","ไม่เปลี่ยนแปลง","น้ำเข้าเซลล์ เซลล์บวม และอาจแตก"],a:2,page:4,e:"ภายนอกเจือจางกว่า น้ำจึงเคลื่อนเข้าเซลล์ ทำให้เซลล์บวมและอาจเกิด hemolysis"},
+{q:"9. Osmolality ต่างจาก osmolarity อย่างไร?",o:["Osmolality คิดต่อมวลตัวทำละลาย (mOsm/kg) ส่วน osmolarity คิดต่อปริมาตรสารละลาย (mOsm/L)","Osmolality คิดต่อปริมาตร ส่วน osmolarity คิดต่อมวล","ไม่มีความแตกต่าง"],a:0,page:4,e:"สองคำนี้ต่างกันที่ฐานการคิด คือมวลตัวทำละลายกับปริมาตรสารละลาย"},
+{q:"10. ไอออนใดเด่นในของเหลวภายในเซลล์ (ICF)?",o:["Na⁺","Cl⁻","K⁺"],a:2,page:5,e:"K⁺ เด่นใน ICF ส่วน Na⁺ และ Cl⁻ เด่นใน ECF โดยมี Na⁺/K⁺-ATPase รักษาความต่างนี้"},
+{q:"11. สุกรหนัก 80 kg มี TBW 60% ของน้ำหนักตัว จะมีน้ำในเซลล์ (ICF) ประมาณเท่าใด ตามแบบจำลอง 2/3?",o:["16 kg","32 kg","48 kg"],a:1,page:5,e:"TBW = 80 × 0.60 = 48 kg และ ICF ≈ 48 × 2/3 = 32 kg"},
+{q:"12. อัลบูมินในเลือดต่ำทำให้เกิดบวมน้ำ (edema) เพราะเหตุใด?",o:["แรงดันออนโคติกในพลาสมาลดลง น้ำถูกดึงกลับเข้าหลอดเลือดได้น้อย","เซลล์สร้างผนังเซลล์มากขึ้น","Hydrostatic pressure ในหลอดเลือดเป็นศูนย์"],a:0,page:5,e:"อัลบูมินเป็นตัวหลักของแรงดันออนโคติก เมื่อต่ำ น้ำจะคั่งในของเหลวระหว่างเซลล์"},
+{q:"13. ข้อใดเป็นแหล่งน้ำเข้าของสัตว์ทั้งหมด?",o:["น้ำดื่มเท่านั้น","น้ำดื่ม น้ำในอาหาร และน้ำเมแทบอลิซึม","ปัสสาวะ อุจจาระ และการระเหย"],a:1,page:6,e:"ข้อ ค. เป็นทางสูญเสียน้ำ ส่วนแหล่งน้ำเข้ามี 3 ทาง คือน้ำดื่ม น้ำในอาหาร และน้ำเมแทบอลิซึม"},
+{q:"14. การออกซิไดซ์ไขมัน 100 g ให้น้ำเมแทบอลิซึมประมาณเท่าใด?",o:["41 g","60 g","107 g"],a:2,page:6,e:"ไขมันให้น้ำประมาณ 1.07 g/g ดังนั้น 100 × 1.07 = 107 g"},
+{q:"15. เหตุใดโปรตีนจึงให้น้ำเมแทบอลิซึมต่อกรัมน้อยที่สุด?",o:["โปรตีนไม่มีไฮโดรเจน","ไนโตรเจนถูกขับออกเป็นยูเรียหรือกรดยูริก ซึ่งยังมีไฮโดรเจนอยู่","โปรตีนไม่ถูกออกซิไดซ์ในร่างกาย"],a:1,page:6,e:"ไฮโดรเจนส่วนหนึ่งออกไปพร้อมของเสียไนโตรเจน จึงเหลือสร้างน้ำได้น้อยกว่า"},
+{q:"16. ปัจจัยใดทำให้สัตว์ดื่มน้ำ “เพิ่มขึ้น”?",o:["อากาศร้อน การให้นม และอาหารที่มีเกลือสูง","กินหญ้าสดที่มีน้ำมาก","อากาศเย็นและกินอาหารน้อย"],a:0,page:7,e:"อากาศร้อน ผลผลิต และเกลือในอาหารเพิ่มความต้องการน้ำ ส่วนหญ้าสดและอากาศเย็นลดการดื่มน้ำ"},
+{q:"17. ผลเลือดที่สนับสนุนภาวะขาดน้ำคือข้อใด?",o:["PCV และโปรตีนรวมลดลง","PCV และโปรตีนรวมสูงขึ้น","ไม่มีค่าใดเปลี่ยนแปลง"],a:1,page:7,e:"ปริมาตรพลาสมาลดลงทำให้เลือดข้น (hemoconcentration) ค่า PCV และโปรตีนรวมจึงสูงขึ้น"},
+{q:"18. ไนเตรตในน้ำเป็นอันตรายต่อโคมากเป็นพิเศษ เพราะเหตุใด?",o:["จุลินทรีย์ในรูเมนเปลี่ยนเป็นไนไตรต์ ซึ่งทำให้เกิดเมทฮีโมโกลบิน","ไนเตรตทำให้น้ำกระด้างเท่านั้น","ไนเตรตเปลี่ยนเป็นวิตามิน B₁₂"],a:0,page:8,e:"ไนไตรต์เปลี่ยนฮีโมโกลบินเป็นเมทฮีโมโกลบินซึ่งขนออกซิเจนไม่ได้"},
+{q:"19. แพะดื่มน้ำ 5 L/วัน น้ำมีซัลเฟต 400 mg/L แพะได้รับซัลเฟตจากน้ำวันละเท่าใด?",o:["0.2 g","2 g","20 g"],a:1,page:8,e:"5 L × 400 mg/L ÷ 1,000 = 2 g/วัน และต้องนับรวมกับกำมะถันจากอาหาร"},
+{q:"20. ข้อใดอธิบายไฮโดรไลซิสในการย่อยอาหารได้ถูกต้อง?",o:["ปล่อยน้ำออกมาเมื่อสร้างพันธะเปปไทด์","ใช้น้ำตัดพันธะ เช่น พันธะไกลโคซิดิก เปปไทด์ และเอสเทอร์ โดยเอนไซม์กลุ่ม hydrolases","เอนไซม์ทุกชนิดในร่างกายเป็น hydrolases"],a:1,page:9,e:"ไฮโดรไลซิสใช้น้ำตัดพันธะ ส่วนการสร้างพันธะแบบควบแน่นปล่อยน้ำ และไม่ควรเหมาว่าเอนไซม์ทุกชนิดเป็น hydrolases"}
+];
+const pageNames={2:"โครงสร้างโมเลกุล",3:"สมบัติทางความร้อน",4:"การละลายและออสโมซิส",5:"ของเหลวในร่างกาย",6:"งบดุลน้ำและน้ำเมแทบอลิซึม",7:"ความต้องการน้ำและการขาดน้ำ",8:"คุณภาพน้ำ",9:"ไฮโดรไลซิส"};
+const exam=document.getElementById("exam");
+let answered=0,correct=0,wrongPages=new Set();
+function updateScore(){
+  const s=document.getElementById("exam-score"),rb=document.getElementById("review-box");
+  if(answered===0){s.textContent="คะแนน: ยังไม่ได้ตอบ";rb.style.display="none";return;}
+  if(answered<questions.length){s.textContent=`ตอบแล้ว ${answered} / ${questions.length} ข้อ (ถูก ${correct})`;return;}
+  const pct=Math.round(correct/questions.length*100);
+  s.textContent=`คะแนนหลังเรียน: ${correct} / ${questions.length} ข้อ (${pct}%)`;
+  rb.style.display="block";
+  if(wrongPages.size===0){rb.innerHTML="<strong>ยอดเยี่ยม!</strong> ตอบถูกทุกข้อ พร้อมไปบทถัดไป";}
+  else{
+    const list=[...wrongPages].sort((a,b)=>a-b).map(p=>`หน้า ${p} – ${pageNames[p]}`).join("<br>");
+    rb.innerHTML=`<strong>${pct>=80?"ผ่านเกณฑ์ 80% แล้ว":"ยังไม่ถึงเกณฑ์ 80% (16 ข้อ)"}</strong> ควรทบทวนหัวข้อต่อไปนี้:<br>${list}`;
+  }
+}
+function renderExam(){
+  exam.innerHTML="";
+  questions.forEach(item=>{
+    const box=document.createElement("div");box.className="activity";
+    const t=document.createElement("strong");t.textContent=item.q;box.appendChild(t);
+    const tag=document.createElement("span");tag.className="tag";tag.textContent="ทบทวน: หน้า "+item.page;box.appendChild(tag);
+    item.o.forEach((opt,i)=>{const b=document.createElement("button");b.type="button";b.dataset.option=i;b.textContent=["ก","ข","ค","ง"][i]+". "+opt;box.appendChild(b);});
+    const fb=document.createElement("div");fb.className="feedback";fb.setAttribute("aria-live","polite");box.appendChild(fb);
+    exam.appendChild(box);
+    const btns=[...box.querySelectorAll("button")];
+    btns.forEach(b=>b.addEventListener("click",()=>{
+      if(box.dataset.done==="true")return;
+      box.dataset.done="true";answered++;
+      if(Number(b.dataset.option)===item.a){correct++;b.classList.add("correct");fb.style.color="var(--green)";fb.textContent="ถูกต้อง — "+item.e;}
+      else{b.classList.add("wrong");box.querySelector(`[data-option="${item.a}"]`).classList.add("correct");fb.style.color="var(--red)";fb.textContent="ยังไม่ถูก — "+item.e;wrongPages.add(item.page);}
+      btns.forEach(x=>x.disabled=true);updateScore();
+    }));
+  });
+  updateScore();
+}
+document.getElementById("reset-exam").addEventListener("click",()=>{answered=0;correct=0;wrongPages=new Set();renderExam();});
+showPage(0);renderExam();
+</script>
+</body>
+</html>

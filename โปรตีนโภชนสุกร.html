@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. โปรตีนและกรดอะมิโนในโภชนศาสตร์สัตว์</title>
+<style>
+:root{
+  --ink:#20313a;--muted:#5b6c73;--paper:#f7f4f6;--white:#fff;
+  --blue:#7a2f5a;--blue-light:#f7e9f1;--teal:#5b3a7a;--teal-light:#efe9f6;
+  --gold:#e6b84e;--gold-light:#fff7e2;--red:#a13f3f;--red-light:#fff0ef;
+  --green:#2d754e;--green-light:#e8f4eb;--line:#e3dbe1;--info:#236282;--info-light:#e8f3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:1.6rem 1rem;color:#fff;background:linear-gradient(130deg,#5b2346,#4a3470)}
+.wrap{width:min(1140px,95%);margin:auto}
+header h1{margin:.1rem 0;font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.25}
+header p{margin:.4rem 0 0;color:#f6eef3}
+.topbar{position:sticky;top:0;z-index:10;padding:.55rem 0;background:#f7f4f6f2;border-bottom:1px solid var(--line)}
+.progress-row{display:flex;align-items:center;gap:.75rem}
+progress{width:100%;height:12px;accent-color:var(--teal)}
+#page-count{white-space:nowrap;color:var(--muted);font-size:.92rem}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:1rem;padding:1rem 0 2rem}
+aside{position:sticky;top:66px;align-self:start;padding:.65rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+aside button{display:block;width:100%;padding:.48rem .6rem;color:var(--ink);font:inherit;font-size:.9rem;text-align:left;border:0;border-radius:8px;background:transparent;cursor:pointer}
+aside button:hover,aside button.active{color:var(--blue);background:var(--blue-light);font-weight:700}
+main{min-width:0}
+.page{display:none;padding:clamp(1rem,3vw,1.8rem);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px #20313a0b}
+.page.active{display:block;animation:appear .18s ease}
+@keyframes appear{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{margin:.05rem 0 .55rem;color:var(--blue);line-height:1.35}
+h3{margin:1.25rem 0 .4rem;line-height:1.35}
+p{margin:.55rem 0}
+.lead{margin-top:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:.8rem 0}
+.card{padding:.9rem;background:#fdfbfc;border:1px solid var(--line);border-radius:12px}
+.card strong{color:var(--teal)}
+.callout,.info,.warning,.formula{margin:.9rem 0;padding:.8rem 1rem;border-radius:9px}
+.callout{background:var(--gold-light);border-left:5px solid var(--gold)}
+.info{background:var(--info-light);border-left:5px solid var(--info)}
+.warning{background:var(--red-light);border-left:5px solid #c65b55}
+.formula{background:#f8f6f8;border:1px dashed #b9a6b3;font-family:ui-monospace,Consolas,monospace;font-size:.95rem}
+table{width:100%;margin:.8rem 0;border-collapse:collapse}
+th,td{padding:.6rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--teal-light)}
+.diagram{overflow-x:auto;margin:.8rem 0;padding:.65rem;background:#fdfbfc;border:1px solid var(--line);border-radius:12px}
+.diagram svg{display:block;width:100%;min-width:560px;height:auto}
+.activity,.calc{margin:1rem 0;padding:.9rem;background:#fdfdfd;border:1px solid var(--line);border-radius:12px}
+.calc{background:#f7fbff;border-color:#bcd6e4}
+.calc label{display:inline-block;margin:.25rem .6rem .25rem 0}
+.calc input{width:90px;padding:.4rem;font:inherit;border:1px solid var(--line);border-radius:8px}
+.activity button,.action,.navbtn{padding:.55rem .8rem;color:var(--ink);font:inherit;background:#fff;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.activity button{display:block;width:100%;margin:.4rem 0;text-align:left}
+.activity button:hover,.action:hover,.navbtn:hover{color:var(--blue);border-color:var(--blue)}
+.activity button.correct{background:var(--green-light);border-color:#4d9165}
+.activity button.wrong{background:var(--red-light);border-color:#c65b55}
+.feedback,.result{min-height:1.45rem;margin-top:.4rem;color:var(--green);font-weight:650}
+.result{color:var(--info)}
+details{margin:.65rem 0;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px}
+summary{cursor:pointer;font-weight:700}
+.navrow{display:flex;justify-content:space-between;gap:.7rem;margin-top:1rem}
+.navbtn.primary{color:#fff;background:var(--teal);border-color:var(--teal)}
+.navbtn:disabled{opacity:.45;cursor:not-allowed}
+.checkline{display:block;padding:.17rem 0}
+.score{color:var(--teal);font-size:1.12rem;font-weight:750}
+.reveal{display:none;padding:.8rem;margin:.6rem 0;background:var(--green-light);border-radius:9px}
+.tag{display:inline-block;padding:.05rem .45rem;margin-left:.3rem;font-size:.8rem;color:var(--info);background:var(--info-light);border-radius:6px}
+.small{font-size:.9rem;color:var(--muted)}
+.calc table{margin:.4rem 0}
+.calc td,.calc th{padding:.35rem}
+footer{padding:0 0 2rem;color:var(--muted);font-size:.9rem}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;display:flex;gap:.2rem;overflow-x:auto}aside button{width:auto;min-width:max-content}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>บทที่ 3: โปรตีนและกรดอะมิโน (Proteins &amp; Amino Acids)</h1>
+    <p>โครงสร้าง กรดอะมิโนจำเป็น คุณภาพโปรตีน การย่อย ไนโตรเจนในรูเมน และการขับไนโตรเจน</p>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap progress-row">
+    <progress id="progress" value="1" max="10" aria-label="ความคืบหน้า"></progress>
+    <span id="page-count">หน้า 1 จาก 10</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside aria-label="สารบัญ">
+    <button class="active" data-page="0">1. บทนำและหน้าที่ของโปรตีน</button>
+    <button data-page="1">2. โครงสร้างกรดอะมิโนและโปรตีน</button>
+    <button data-page="2">3. กรดอะมิโนจำเป็นและกรดอะมิโนจำกัด</button>
+    <button data-page="3">4. โปรตีนในอุดมคติและการย่อยได้</button>
+    <button data-page="4">5. การประเมินคุณภาพโปรตีน</button>
+    <button data-page="5">6. การย่อยในสัตว์กระเพาะเดี่ยว</button>
+    <button data-page="6">7. ไนโตรเจนในรูเมน</button>
+    <button data-page="7">8. เมแทบอลิซึมและการขับไนโตรเจน</button>
+    <button data-page="8">9. ขาด เกิน ไม่สมดุล และกรณีศึกษา</button>
+    <button data-page="9">10. แบบทดสอบท้ายบท</button>
+  </aside>
+
+  <main>
+<!-- ===================== หน้า 1 ===================== -->
+<section class="page active">
+  <h2>1. บทนำ: สัตว์ต้องการกรดอะมิโน ไม่ใช่ “โปรตีน” โดยตรง</h2>
+  <p class="lead">โปรตีนในอาหารถูกย่อยเป็นกรดอะมิโนก่อนดูดซึม แล้วร่างกายจึงนำกรดอะมิโนไปสร้างโปรตีนของตนเองใหม่ คุณค่าของโปรตีนจึงขึ้นกับชนิดและปริมาณกรดอะมิโนที่สัตว์ได้รับจริง</p>
+
+  <div class="callout"><strong>โจทย์ชวนคิด:</strong> ถ้าเพิ่มโปรตีนหยาบ (CP) ในอาหารสุกรจาก 16% เป็น 20% โดยใช้วัตถุดิบโปรตีนชนิดเดียวกัน เหตุใดสุกรจึงไม่ได้โตเร็วขึ้นตามสัดส่วนเสมอไป และอาจมีผลเสียด้วย?</div>
+
+  <h3>เป้าหมายการเรียนรู้</h3>
+  <ol>
+    <li>อธิบายหน้าที่ของโปรตีนในร่างกายสัตว์ได้</li>
+    <li>อธิบายโครงสร้างกรดอะมิโน พันธะเปปไทด์ และโครงสร้างโปรตีน 4 ระดับได้</li>
+    <li>ระบุกรดอะมิโนจำเป็น อธิบายกรดอะมิโนจำกัด และหลักโปรตีนในอุดมคติได้</li>
+    <li>คำนวณโปรตีนหยาบ หากรดอะมิโนจำกัด และคำนวณค่าการย่อยได้ BV และ NPU ได้</li>
+    <li>อธิบายการย่อยและการดูดซึมโปรตีนในสัตว์กระเพาะเดี่ยวได้</li>
+    <li>อธิบาย RDP, RUP, NPN, โปรตีนจุลินทรีย์ (MCP) และ MP ในสัตว์เคี้ยวเอื้องได้</li>
+    <li>อธิบายการกำจัดไนโตรเจนผ่านวัฏจักรยูเรียและกรดยูริก รวมถึงการแปลผล MUN ได้</li>
+    <li>วิเคราะห์ผลของการขาด การเกิน และความไม่สมดุลของกรดอะมิโนต่อสัตว์และสิ่งแวดล้อมได้</li>
+  </ol>
+
+  <h3>หน้าที่ของโปรตีนในร่างกายสัตว์</h3>
+  <div class="grid">
+    <div class="card"><strong>โครงสร้าง</strong><br>คอลลาเจนในกระดูก เอ็น และผิวหนัง รวมถึงเคราตินในขน ขนนก เขา และกีบ</div>
+    <div class="card"><strong>เอนไซม์</strong><br>เอนไซม์เกือบทั้งหมดเป็นโปรตีน เช่น ทริปซิน อะไมเลส และไลเปส</div>
+    <div class="card"><strong>ฮอร์โมน</strong><br>ฮอร์โมนหลายชนิดเป็นโปรตีนหรือเปปไทด์ เช่น อินซูลิน กลูคากอน และโกรทฮอร์โมน</div>
+    <div class="card"><strong>การขนส่ง</strong><br>ฮีโมโกลบินขนส่งออกซิเจน อัลบูมินขนส่งสารและสร้างแรงดันออนโคติก ส่วนทรานสเฟอร์รินขนส่งเหล็ก</div>
+    <div class="card"><strong>ภูมิคุ้มกัน</strong><br>แอนติบอดี (อิมมูโนโกลบูลิน) เป็นโปรตีน</div>
+    <div class="card"><strong>การหดตัวของกล้ามเนื้อ</strong><br>แอกตินและไมโอซินเป็นโปรตีนหลักของกล้ามเนื้อ</div>
+    <div class="card"><strong>ผลผลิต</strong><br>เนื้อ น้ำนม (เคซีนและเวย์โปรตีน) ไข่ และขนแกะ</div>
+    <div class="card"><strong>พลังงาน</strong><br>กรดอะมิโนส่วนเกินถูกตัดหมู่อะมิโนออก แล้วใช้โครงคาร์บอนเป็นพลังงาน ซึ่งเป็นการใช้ที่สิ้นเปลืองเมื่อเทียบกับการสร้างโปรตีน</div>
+  </div>
+
+  <div class="info"><strong>ร่างกายไม่มีแหล่งเก็บกรดอะมิโนโดยเฉพาะ:</strong> สัตว์เก็บพลังงานส่วนเกินเป็นไกลโคเจนหรือไขมันได้ แต่ไม่มีแหล่งเก็บกรดอะมิโนส่วนเกินโดยเฉพาะ กรดอะมิโนที่ไม่ได้ใช้สร้างโปรตีนจึงถูกสลาย และไนโตรเจนถูกขับออก สัตว์จึงต้องได้รับกรดอะมิโนอย่างต่อเนื่องและสมดุล</div>
+
+  <details><summary>ดูแนวคิดตอบโจทย์ชวนคิด</summary>
+  <p>อัตราการเจริญเติบโตถูกจำกัดด้วย<strong>กรดอะมิโนจำกัดตัวแรก</strong> ไม่ได้ขึ้นกับปริมาณโปรตีนรวม ถ้าเพิ่ม CP แต่สัดส่วนกรดอะมิโนยังไม่สมดุล กรดอะมิโนส่วนอื่นที่เกินจะถูกสลาย ทำให้ต้องขับไนโตรเจนมากขึ้น เกิดความร้อนจากเมแทบอลิซึมมากขึ้น อาหารมีต้นทุนสูงขึ้น และแอมโมเนียในโรงเรือนเพิ่มขึ้น รายละเอียดอยู่ในหน้า 3, 4 และ 9</p></details>
+
+  <div class="activity" data-answer="b" data-explanation="ร่างกายไม่มีแหล่งเก็บกรดอะมิโนส่วนเกินโดยเฉพาะ กรดอะมิโนที่ไม่ได้ใช้จะถูกสลาย และไนโตรเจนถูกขับออก">
+    <strong>เช็กความเข้าใจ:</strong> กรดอะมิโนที่สัตว์ได้รับเกินความต้องการจะเป็นอย่างไร?
+    <button data-choice="a">ก. ถูกเก็บไว้ในรูปโปรตีนสำรองเพื่อใช้ภายหลังทั้งหมด</button>
+    <button data-choice="b">ข. ถูกสลาย ไนโตรเจนถูกขับออก และโครงคาร์บอนใช้เป็นพลังงานหรือเปลี่ยนเป็นสารอื่น</button>
+    <button data-choice="c">ค. ถูกขับออกทางมูลในรูปโปรตีนเดิมทั้งหมด</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 2 ===================== -->
+<section class="page">
+  <h2>2. โครงสร้างกรดอะมิโนและโปรตีน</h2>
+  <p class="lead">กรดอะมิโน 20 ชนิดมีโครงสร้างหลักเหมือนกัน แต่ต่างกันที่หมู่ R ลำดับและการพับตัวของสายเปปไทด์เป็นตัวกำหนดหน้าที่ของโปรตีน</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 800 260" role="img" aria-label="โครงสร้างกรดอะมิโนและการเกิดพันธะเปปไทด์">
+      <text x="150" y="24" text-anchor="middle" font-size="16" font-weight="700">โครงสร้างทั่วไปของกรดอะมิโน</text>
+      <circle cx="150" cy="120" r="30" fill="#efe9f6" stroke="#5b3a7a" stroke-width="3"/>
+      <text x="150" y="127" text-anchor="middle" font-size="18" font-weight="700">Cα</text>
+      <line x1="120" y1="120" x2="70" y2="120" stroke="#5b6c73" stroke-width="3"/>
+      <line x1="180" y1="120" x2="230" y2="120" stroke="#5b6c73" stroke-width="3"/>
+      <line x1="150" y1="90" x2="150" y2="55" stroke="#5b6c73" stroke-width="3"/>
+      <line x1="150" y1="150" x2="150" y2="185" stroke="#5b6c73" stroke-width="3"/>
+      <text x="40" y="126" text-anchor="middle" font-size="16" fill="#236282" font-weight="700">H₂N–</text>
+      <text x="265" y="126" text-anchor="middle" font-size="16" fill="#a13f3f" font-weight="700">–COOH</text>
+      <text x="150" y="48" text-anchor="middle" font-size="16">H</text>
+      <text x="150" y="205" text-anchor="middle" font-size="16" fill="#7a2f5a" font-weight="700">R (หมู่ข้างเคียง)</text>
+      <text x="150" y="240" text-anchor="middle" font-size="13" fill="#5b6c73">หมู่อะมิโน + หมู่คาร์บอกซิล + H + R</text>
+      <text x="560" y="24" text-anchor="middle" font-size="16" font-weight="700">การเกิดพันธะเปปไทด์ (ปฏิกิริยาควบแน่น)</text>
+      <rect x="370" y="60" width="120" height="44" rx="9" fill="#f7e9f1" stroke="#7a2f5a"/><text x="430" y="88" text-anchor="middle" font-size="14">กรดอะมิโน 1</text>
+      <text x="505" y="88" text-anchor="middle" font-size="20">+</text>
+      <rect x="520" y="60" width="120" height="44" rx="9" fill="#f7e9f1" stroke="#7a2f5a"/><text x="580" y="88" text-anchor="middle" font-size="14">กรดอะมิโน 2</text>
+      <text x="560" y="135" text-anchor="middle" font-size="20">↓</text>
+      <rect x="400" y="150" width="210" height="44" rx="9" fill="#efe9f6" stroke="#5b3a7a"/><text x="505" y="178" text-anchor="middle" font-size="14">ไดเปปไทด์ (–CO–NH–)</text>
+      <text x="625" y="178" font-size="20">+</text>
+      <rect x="645" y="150" width="80" height="44" rx="9" fill="#e8f3f8" stroke="#236282"/><text x="685" y="178" text-anchor="middle" font-size="15">H₂O</text>
+      <text x="560" y="230" text-anchor="middle" font-size="13" fill="#5b6c73">–COOH ของกรดอะมิโนตัวแรกเชื่อมกับ –NH₂ ของตัวถัดไป | การย่อยคือไฮโดรไลซิส</text>
+    </svg>
+  </div>
+
+  <h3>2.1 โครงสร้างกรดอะมิโน</h3>
+  <ul>
+    <li>คาร์บอนแอลฟา (Cα) เกาะกับ<strong>หมู่อะมิโน (–NH₂)</strong>, <strong>หมู่คาร์บอกซิล (–COOH)</strong>, <strong>H</strong> และ<strong>หมู่ R</strong> โดยหมู่ R เป็นตัวกำหนดสมบัติของกรดอะมิโนแต่ละชนิด</li>
+    <li>ที่ pH ของร่างกาย กรดอะมิโนอยู่ในรูป<strong>ไอออนสองขั้ว (zwitterion)</strong> คือ –NH₃⁺ และ –COO⁻</li>
+    <li>โปรตีนของสัตว์ใช้กรดอะมิโน<strong>รูป L</strong> แต่สุกรและสัตว์ปีกเปลี่ยน D-เมไทโอนีนเป็น L-เมไทโอนีนได้ดี จึงใช้ <strong>DL-เมไทโอนีน</strong>สังเคราะห์ในอาหารได้ ส่วนไกลซีนไม่มีไอโซเมอร์ L หรือ D เพราะหมู่ R เป็น H</li>
+    <li>โปรตีนมีไนโตรเจนเฉลี่ยประมาณ <strong>16%</strong> ซึ่งเป็นที่มาของตัวคูณ 6.25 ในหน้า 5</li>
+  </ul>
+
+  <table>
+    <thead><tr><th>กลุ่มตามหมู่ R</th><th>ตัวอย่าง</th><th>ข้อสังเกตทางโภชนาการ</th></tr></thead>
+    <tbody>
+      <tr><td>ไม่มีขั้ว/อะลิฟาติก</td><td>ไกลซีน อะลานีน วาลีน ลิวซีน ไอโซลิวซีน โพรลีน</td><td>วาลีน ลิวซีน และไอโซลิวซีนเป็น<strong>กรดอะมิโนโซ่กิ่ง (BCAA)</strong></td></tr>
+      <tr><td>อะโรมาติก</td><td>ฟีนิลอะลานีน ไทโรซีน ทริปโตเฟน</td><td>ทริปโตเฟนเป็นสารตั้งต้นของเซโรโทนินและไนอะซิน</td></tr>
+      <tr><td>มีกำมะถัน</td><td>เมไทโอนีน ซิสเทอีน</td><td>ซิสเทอีนสร้างพันธะไดซัลไฟด์ และขนแกะมีซิสเทอีนสูง</td></tr>
+      <tr><td>มีขั้วไม่มีประจุ</td><td>เซอรีน ทรีโอนีน แอสพาราจีน กลูตามีน</td><td>ทรีโอนีนพบมากในเมือก (mucin) ของลำไส้</td></tr>
+      <tr><td>เป็นกรด (ประจุลบ)</td><td>แอสพาร์เทต กลูตาเมต</td><td>กลูตาเมตเป็นศูนย์กลางของการย้ายหมู่อะมิโน</td></tr>
+      <tr><td>เป็นเบส (ประจุบวก)</td><td>ไลซีน อาร์จินีน ฮิสทิดีน</td><td>ไลซีนมีหมู่ ε-amino ที่ไวต่อปฏิกิริยา Maillard</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 โครงสร้างโปรตีน 4 ระดับ</h3>
+  <table>
+    <thead><tr><th>ระดับ</th><th>ลักษณะ</th><th>แรงยึดเหนี่ยวหลัก</th></tr></thead>
+    <tbody>
+      <tr><td>ปฐมภูมิ (primary)</td><td>ลำดับกรดอะมิโน</td><td>พันธะเปปไทด์ (โคเวเลนต์)</td></tr>
+      <tr><td>ทุติยภูมิ (secondary)</td><td>เกลียวแอลฟา (α-helix) และแผ่นพับเบตา (β-sheet)</td><td>พันธะไฮโดรเจนในสายหลัก</td></tr>
+      <tr><td>ตติยภูมิ (tertiary)</td><td>การพับตัวเป็นรูปสามมิติของสายเดียว</td><td>แรงไม่ชอบน้ำ พันธะไอออนิก พันธะไฮโดรเจน และพันธะไดซัลไฟด์</td></tr>
+      <tr><td>จตุรภูมิ (quaternary)</td><td>หลายหน่วยย่อยประกอบกัน เช่น ฮีโมโกลบินซึ่งมี 4 หน่วยย่อย</td><td>แรงเดียวกับระดับตติยภูมิ</td></tr>
+    </tbody>
+  </table>
+  <p>โปรตีนยังแบ่งได้เป็น<strong>โปรตีนเส้นใย</strong> เช่น คอลลาเจนและเคราติน ซึ่งไม่ละลายน้ำและย่อยยาก และ<strong>โปรตีนก้อนกลม</strong> เช่น อัลบูมินและเอนไซม์ ซึ่งละลายน้ำได้ นอกจากนี้ยังมี<strong>โปรตีนประกอบ (conjugated proteins)</strong> ที่มีส่วนอื่นร่วมด้วย เช่น ไกลโคโปรตีน ไลโปโปรตีน และฮีโมโกลบินซึ่งมีฮีม</p>
+
+  <h3>2.3 การเสียสภาพธรรมชาติ (Denaturation)</h3>
+  <p>ความร้อน กรด ด่าง หรือตัวทำละลายทำให้โครงสร้างระดับทุติยภูมิถึงจตุรภูมิเสียไป โปรตีนจึงสูญเสียหน้าที่ แต่<strong>ลำดับกรดอะมิโนและพันธะเปปไทด์ยังอยู่</strong> การเสียสภาพมักทำให้เอนไซม์ย่อยเข้าถึงสายเปปไทด์ได้ง่ายขึ้น เช่น กรดในกระเพาะอาหาร หรือการให้ความร้อนพอเหมาะ แต่ความร้อนที่สูงเกินไปอาจทำลายกรดอะมิโนบางชนิด ดูหน้า 5</p>
+  <div class="info"><strong>ขนนกป่น:</strong> เคราตินในขนนกมีพันธะไดซัลไฟด์มาก จึงย่อยแทบไม่ได้หากไม่ผ่านกระบวนการ ต้องไฮโดรไลซ์ด้วยความร้อนและแรงดันก่อนใช้เป็นอาหารสัตว์</div>
+
+  <div class="activity" data-answer="c" data-explanation="การเสียสภาพทำลายโครงสร้างสามมิติ แต่ไม่ได้ตัดพันธะเปปไทด์ ลำดับกรดอะมิโนจึงยังอยู่เหมือนเดิม">
+    <strong>เช็กความเข้าใจ:</strong> เมื่อโปรตีนเสียสภาพธรรมชาติจากความร้อน ข้อใดถูกต้อง?
+    <button data-choice="a">ก. พันธะเปปไทด์ถูกตัดจนได้กรดอะมิโนอิสระทั้งหมด</button>
+    <button data-choice="b">ข. ลำดับกรดอะมิโนเปลี่ยนไป</button>
+    <button data-choice="c">ค. โครงสร้างสามมิติเสียไป แต่ลำดับกรดอะมิโนยังอยู่</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="a" data-explanation="การสร้างพันธะเปปไทด์เป็นปฏิกิริยาควบแน่นระหว่าง –COOH กับ –NH₂ และปล่อยน้ำ 1 โมเลกุล">
+    <strong>เช็กความเข้าใจ:</strong> พันธะเปปไทด์เกิดขึ้นอย่างไร?
+    <button data-choice="a">ก. –COOH ของกรดอะมิโนหนึ่งทำปฏิกิริยากับ –NH₂ ของอีกตัว และปล่อยน้ำออก</button>
+    <button data-choice="b">ข. หมู่ R สองหมู่เชื่อมกันโดยใช้น้ำ</button>
+    <button data-choice="c">ค. เกิดจากไฮโดรไลซิส</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 3 ===================== -->
+<section class="page">
+  <h2>3. กรดอะมิโนจำเป็น และกรดอะมิโนจำกัด</h2>
+  <p class="lead">“จำเป็น” ในทางโภชนาการหมายถึงร่างกายสังเคราะห์ไม่ได้ หรือสังเคราะห์ได้ไม่ทันความต้องการ จึงต้องได้รับจากอาหาร</p>
+
+  <h3>3.1 การจำแนกกรดอะมิโนตามความจำเป็น</h3>
+  <table>
+    <thead><tr><th>กลุ่ม</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr></thead>
+    <tbody>
+      <tr><td><strong>จำเป็น (essential; EAA)</strong></td><td>สร้างโครงคาร์บอนเองไม่ได้ จึงต้องได้รับจากอาหาร</td><td>ไลซีน เมไทโอนีน ทรีโอนีน ทริปโตเฟน วาลีน ไอโซลิวซีน ลิวซีน ฟีนิลอะลานีน ฮิสทิดีน และอาร์จินีนในสัตว์บางชนิดหรือบางระยะ</td></tr>
+      <tr><td><strong>ไม่จำเป็น (non-essential)</strong></td><td>สังเคราะห์ได้เพียงพอ หากได้รับไนโตรเจนและพลังงานพอ</td><td>อะลานีน แอสพาร์เทต กลูตาเมต เซอรีน</td></tr>
+      <tr><td><strong>จำเป็นตามสภาวะ (conditionally essential)</strong></td><td>ปกติร่างกายสร้างได้ แต่ในบางระยะหรือบางสภาวะสร้างได้ไม่พอ</td><td>อาร์จินีนในสุกรเล็กที่โตเร็ว ไกลซีนและโพรลีนในไก่เล็ก และกลูตามีนในช่วงเครียด</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>กรดอะมิโนจำเป็น 10 ชนิดของสุกร:</strong> จำด้วยคำว่า <strong>PVT TIM HALL</strong> = Phe, Val, Thr, Trp, Ile, Met, His, Arg, Leu, Lys</div>
+
+  <h3>3.2 ความแตกต่างระหว่างชนิดสัตว์</h3>
+  <ul>
+    <li><strong>สัตว์ปีก:</strong> วัฏจักรยูเรียทำงานไม่สมบูรณ์ จึงสร้างอาร์จินีนเองไม่ได้ อาร์จินีนจึงจำเป็นและสัตว์ปีกต้องการในระดับสูง นอกจากนี้ สัตว์ปีกต้องใช้ไกลซีนสร้างกรดยูริก ไก่เล็กจึงต้องการไกลซีนหรือเซอรีนเพิ่มขึ้น</li>
+    <li><strong>สุกร:</strong> สร้างอาร์จินีนได้บางส่วน แต่ไม่พอสำหรับสุกรเล็กที่โตเร็ว</li>
+    <li><strong>แมว:</strong> ต้องการอาร์จินีนสูงมาก และต้องได้รับทอรีน (taurine) จากอาหาร</li>
+    <li><strong>สัตว์เคี้ยวเอื้อง:</strong> จุลินทรีย์ในรูเมนสร้างกรดอะมิโนได้ทุกชนิด แต่โคที่ให้ผลผลิตสูงอาจได้รับเมไทโอนีนและไลซีนไม่พอ ดูหน้า 7</li>
+  </ul>
+
+  <h3>3.3 การทดแทนกันบางส่วน</h3>
+  <p><strong>เมไทโอนีน → ซิสเทอีน</strong> และ <strong>ฟีนิลอะลานีน → ไทโรซีน</strong> เกิดได้เพียงทิศทางเดียว ความต้องการจึงมักคิดเป็นผลรวม คือ <strong>Met + Cys</strong> และ <strong>Phe + Tyr</strong> ซิสเทอีนในอาหารช่วยประหยัดเมไทโอนีนได้ แต่เมไทโอนีนต้องมีอย่างน้อยถึงระดับขั้นต่ำ เพราะซิสเทอีนเปลี่ยนกลับเป็นเมไทโอนีนไม่ได้</p>
+
+  <h3>3.4 กรดอะมิโนจำกัด (Limiting amino acid)</h3>
+  <p>กรดอะมิโนจำกัดตัวแรกคือ<strong>กรดอะมิโนจำเป็นที่อาหารให้ได้ต่ำที่สุดเมื่อเทียบกับความต้องการ</strong> การสร้างโปรตีนจะทำได้เพียงระดับที่กรดอะมิโนตัวนี้อนุญาต เหมือนน้ำในถังไม้ที่เติมได้สูงเท่าแผ่นไม้ที่สั้นที่สุดเท่านั้น</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 270" role="img" aria-label="แนวคิดถังไม้ของกรดอะมิโนจำกัด">
+      <line x1="80" y1="230" x2="700" y2="230" stroke="#5b6c73" stroke-width="2"/>
+      <g fill="#f7e9f1" stroke="#7a2f5a" stroke-width="2">
+        <rect x="100" y="70" width="70" height="160"/><rect x="190" y="130" width="70" height="100"/><rect x="280" y="100" width="70" height="130"/>
+        <rect x="370" y="80" width="70" height="150"/><rect x="460" y="60" width="70" height="170"/><rect x="550" y="90" width="70" height="140"/>
+      </g>
+      <rect x="100" y="130" width="520" height="100" fill="#8fbfdc" opacity=".45"/>
+      <line x1="90" y1="130" x2="640" y2="130" stroke="#236282" stroke-width="2" stroke-dasharray="6,5"/>
+      <line x1="90" y1="70" x2="640" y2="70" stroke="#a13f3f" stroke-width="1.5" stroke-dasharray="3,4"/>
+      <text x="645" y="74" font-size="12" fill="#a13f3f">100% ของความต้องการ</text>
+      <text x="645" y="134" font-size="12" fill="#236282">ระดับที่ใช้ได้จริง</text>
+      <g font-size="13" text-anchor="middle">
+        <text x="135" y="250">Leu</text><text x="225" y="250" font-weight="700" fill="#a13f3f">Lys</text><text x="315" y="250">Thr</text>
+        <text x="405" y="250">Met+Cys</text><text x="495" y="250">Val</text><text x="585" y="250">Trp</text>
+      </g>
+      <text x="380" y="28" text-anchor="middle" font-size="15" font-weight="700">กรดอะมิโนที่ต่ำที่สุดเมื่อเทียบกับความต้องการ เป็นตัวกำหนดการสร้างโปรตีน</text>
+      <text x="380" y="48" text-anchor="middle" font-size="13" fill="#5b6c73">กรดอะมิโนส่วนที่เกินระดับเส้นประสีน้ำเงินจะถูกสลาย และไนโตรเจนถูกขับออก</text>
+    </svg>
+  </div>
+  <table>
+    <thead><tr><th>สูตรอาหารข้าวโพด–กากถั่วเหลือง</th><th>ลำดับกรดอะมิโนจำกัดที่พบบ่อย</th></tr></thead>
+    <tbody>
+      <tr><td>สุกร</td><td><strong>ไลซีน</strong> → ทรีโอนีน → เมไทโอนีน/ทริปโตเฟน</td></tr>
+      <tr><td>สัตว์ปีก</td><td><strong>เมไทโอนีน</strong> → ไลซีน → ทรีโอนีน</td></tr>
+    </tbody>
+  </table>
+  <p>ความต่างนี้เกิดจากความต้องการที่ต่างกัน สัตว์ปีกต้องใช้กรดอะมิโนที่มีกำมะถันสร้างขนนกซึ่งมีเคราตินสูง ส่วนข้าวโพดมีไลซีนต่ำมาก ปัจจุบันจึงใช้กรดอะมิโนสังเคราะห์ เช่น <strong>L-Lysine HCl, DL-Methionine, L-Threonine และ L-Tryptophan</strong> เพื่อปรับสมดุลกรดอะมิโน</p>
+
+  <div class="activity" data-answer="b" data-explanation="ไก่มีวัฏจักรยูเรียไม่สมบูรณ์ จึงสร้างอาร์จินีนเองไม่ได้ และต้องได้รับจากอาหาร">
+    <strong>เช็กความเข้าใจ:</strong> เหตุใดอาร์จินีนจึงเป็นกรดอะมิโนจำเป็นสำหรับไก่?
+    <button data-choice="a">ก. อาร์จินีนเป็นพิษต่อไก่</button>
+    <button data-choice="b">ข. ไก่มีวัฏจักรยูเรียไม่สมบูรณ์ จึงสร้างอาร์จินีนเองไม่ได้</button>
+    <button data-choice="c">ค. ไก่ขับไนโตรเจนในรูปยูเรีย</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="c" data-explanation="ในสูตรข้าวโพด–กากถั่วเหลือง ไลซีนมักเป็นกรดอะมิโนจำกัดตัวแรกของสุกร ส่วนเมไทโอนีนมักเป็นตัวแรกของสัตว์ปีก">
+    <strong>เช็กความเข้าใจ:</strong> กรดอะมิโนจำกัดตัวแรกของสุกรที่กินอาหารข้าวโพด–กากถั่วเหลืองมักเป็นชนิดใด?
+    <button data-choice="a">ก. เมไทโอนีน</button>
+    <button data-choice="b">ข. ไกลซีน</button>
+    <button data-choice="c">ค. ไลซีน</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 4 ===================== -->
+<section class="page">
+  <h2>4. โปรตีนในอุดมคติ และการย่อยได้ของกรดอะมิโน</h2>
+  <p class="lead">การจัดสูตรอาหารสุกรและสัตว์ปีกในปัจจุบันใช้<strong>กรดอะมิโนที่ย่อยได้</strong>และ<strong>สัดส่วนที่สมดุล</strong> แทนการดูโปรตีนหยาบเพียงอย่างเดียว</p>
+
+  <h3>4.1 โปรตีนในอุดมคติ (Ideal protein)</h3>
+  <p>โปรตีนในอุดมคติคือสัดส่วนกรดอะมิโนจำเป็นที่ตรงกับความต้องการของสัตว์พอดี โดยไม่มีตัวใดขาดหรือเกิน มักแสดงเป็นอัตราส่วนเทียบกับ<strong>ไลซีน = 100</strong> เพราะไลซีนมักเป็นกรดอะมิโนจำกัดตัวแรก ใช้เกือบทั้งหมดเพื่อสร้างโปรตีน และวิเคราะห์ได้แม่นยำ เมื่อความต้องการไลซีนเปลี่ยนตามน้ำหนักหรือระยะการผลิต ก็คำนวณกรดอะมิโนตัวอื่นตามอัตราส่วนได้ทันที</p>
+  <table>
+    <thead><tr><th>กรดอะมิโน (ฐาน SID)</th><th>อัตราส่วนโดยประมาณ สุกรรุ่น–ขุน</th></tr></thead>
+    <tbody>
+      <tr><td>ไลซีน</td><td>100</td></tr>
+      <tr><td>Met + Cys</td><td>ประมาณ 55–60</td></tr>
+      <tr><td>ทรีโอนีน</td><td>ประมาณ 60–67</td></tr>
+      <tr><td>ทริปโตเฟน</td><td>ประมาณ 17–19</td></tr>
+      <tr><td>วาลีน</td><td>ประมาณ 65–70</td></tr>
+      <tr><td>ไอโซลิวซีน</td><td>ประมาณ 52–55</td></tr>
+    </tbody>
+  </table>
+  <p class="small">ค่าในตารางเป็นช่วงโดยประมาณเพื่อการเรียน อัตราส่วนจริงต่างกันตามแหล่งอ้างอิง เช่น NRC หรือคู่มือสายพันธุ์ และตามระยะการผลิต เช่น แม่สุกรต้องการทรีโอนีนสัมพัทธ์สูงกว่า</p>
+
+  <h3>4.2 ทำไมต้องวัดการย่อยได้ที่ปลายลำไส้เล็ก (ileal digestibility)?</h3>
+  <p>การดูดซึมกรดอะมิโนเกิดในลำไส้เล็ก ส่วนจุลินทรีย์ในลำไส้ใหญ่จะสลายกรดอะมิโนที่เหลือเป็นแอมโมเนียและสร้างโปรตีนจุลินทรีย์ใหม่ ซึ่งสัตว์ใช้ประโยชน์ไม่ได้ ค่าการย่อยได้ที่วัดจากมูลจึง<strong>ไม่สะท้อนกรดอะมิโนที่สัตว์ดูดซึมจริง</strong> จึงต้องเก็บตัวอย่าง digesta ที่ปลายลำไส้เล็ก</p>
+  <table>
+    <thead><tr><th>ค่า</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><strong>AID</strong> (apparent ileal digestibility)</td><td>ใช้กรดอะมิโนที่ไหลออกจากปลายลำไส้เล็กทั้งหมดในการคำนวณ รวมถึงส่วนที่มาจากร่างกายเอง</td></tr>
+      <tr><td><strong>SID</strong> (standardized ileal digestibility)</td><td>ปรับแก้ด้วยการสูญเสียกรดอะมิโนจากร่างกายขั้นพื้นฐาน (basal endogenous losses) เช่น เอนไซม์ เมือก และเซลล์ลอกหลุด ค่า SID <strong>บวกกันได้ดีเมื่อผสมวัตถุดิบหลายชนิด</strong> จึงนิยมใช้จัดสูตรอาหารสุกร</td></tr>
+      <tr><td><strong>TID</strong> (true ileal digestibility)</td><td>ปรับแก้ด้วยการสูญเสียจากร่างกายทั้งหมด ทั้งส่วนพื้นฐานและส่วนที่ขึ้นกับอาหาร</td></tr>
+    </tbody>
+  </table>
+  <div class="formula">AID (%) = (AA ที่กิน − AA ที่ปลายลำไส้เล็ก) ÷ AA ที่กิน × 100</div>
+
+  <div class="calc">
+    <strong>เครื่องคำนวณ 1: หากรดอะมิโนจำกัด (chemical score เทียบกับความต้องการ)</strong>
+    <table>
+      <thead><tr><th>กรดอะมิโน</th><th>อาหารให้ (g/kg)</th><th>ความต้องการ (g/kg)</th></tr></thead>
+      <tbody>
+        <tr><td>Lys</td><td><input id="s-lys" type="number" step="0.1" value="8.5"></td><td><input id="r-lys" type="number" step="0.1" value="10"></td></tr>
+        <tr><td>Met+Cys</td><td><input id="s-mc" type="number" step="0.1" value="6.0"></td><td><input id="r-mc" type="number" step="0.1" value="5.8"></td></tr>
+        <tr><td>Thr</td><td><input id="s-thr" type="number" step="0.1" value="6.0"></td><td><input id="r-thr" type="number" step="0.1" value="6.5"></td></tr>
+        <tr><td>Trp</td><td><input id="s-trp" type="number" step="0.1" value="1.9"></td><td><input id="r-trp" type="number" step="0.1" value="1.8"></td></tr>
+      </tbody>
+    </table>
+    <button class="action" id="aa-btn">วิเคราะห์</button>
+    <div class="result" id="aa-out"></div>
+  </div>
+
+  <div class="calc">
+    <strong>เครื่องคำนวณ 2: ปริมาณ L-Lysine HCl ที่ต้องเติม</strong><br>
+    <label>ไลซีนที่ขาด (g/kg อาหาร) <input id="syn-def" type="number" step="0.1" min="0" value="1.5"></label>
+    <label>ไลซีนในผลิตภัณฑ์ (%) <input id="syn-c" type="number" step="0.1" min="1" value="78.8"></label>
+    <button class="action" id="syn-btn">คำนวณ</button>
+    <div class="result" id="syn-out"></div>
+    <p class="small">L-Lysine HCl ระดับอาหารสัตว์ที่มีความบริสุทธิ์ 98.5% มีไลซีนประมาณ 78.8% เพราะมวลส่วนหนึ่งเป็น HCl ใช้หลักเดียวกับเรื่องแหล่งแร่ธาตุ</p>
+  </div>
+
+  <div class="activity" data-answer="b" data-explanation="จุลินทรีย์ในลำไส้ใหญ่เปลี่ยนแปลงสารประกอบไนโตรเจน ค่าที่วัดจากมูลจึงไม่สะท้อนกรดอะมิโนที่ดูดซึมจริงในลำไส้เล็ก">
+    <strong>เช็กความเข้าใจ:</strong> เหตุใดการประเมินกรดอะมิโนที่ย่อยได้จึงนิยมวัดที่ปลายลำไส้เล็ก?
+    <button data-choice="a">ก. เพราะเก็บตัวอย่างจากมูลได้ยากกว่า</button>
+    <button data-choice="b">ข. เพราะจุลินทรีย์ในลำไส้ใหญ่เปลี่ยนแปลงไนโตรเจน ค่าที่วัดจากมูลจึงคลาดเคลื่อน</button>
+    <button data-choice="c">ค. เพราะลำไส้ใหญ่ดูดซึมกรดอะมิโนได้มากที่สุด</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 5 ===================== -->
+<section class="page">
+  <h2>5. การประเมินปริมาณและคุณภาพโปรตีน</h2>
+  <p class="lead">ตัวเลขโปรตีนบนฉลากเป็นเพียงจุดเริ่มต้น คุณภาพโปรตีนขึ้นกับองค์ประกอบกรดอะมิโน การย่อยได้ การแปรรูป และสารต้านโภชนะ</p>
+
+  <h3>5.1 โปรตีนหยาบ (Crude protein; CP)</h3>
+  <p>วิธี Kjeldahl หรือ Dumas วัด<strong>ไนโตรเจนทั้งหมด</strong>ในตัวอย่าง แล้วแปลงเป็นโปรตีนโดยสมมติว่าโปรตีนมีไนโตรเจนประมาณ 16%</p>
+  <div class="formula">CP (%) = N (%) × 6.25      (เพราะ 100 ÷ 16 = 6.25)</div>
+  <div class="warning"><strong>ข้อจำกัดของ CP:</strong> (1) CP นับรวม<strong>ไนโตรเจนที่ไม่ใช่โปรตีน (NPN)</strong> เช่น ยูเรีย แอมโมเนีย และไนเตรต จึงอาจสูงเกินโปรตีนแท้ การปลอมปนด้วยเมลามีนในอดีตเป็นตัวอย่างของการใช้จุดอ่อนนี้ (2) โปรตีนแต่ละชนิดมีไนโตรเจนไม่เท่ากัน เช่น โปรตีนนมใช้ตัวคูณ 6.38 และข้าวสาลีใช้ประมาณ 5.7 (3) CP ไม่บอกชนิดกรดอะมิโน และไม่บอกการย่อยได้</div>
+
+  <div class="calc">
+    <strong>เครื่องคำนวณ 3: โปรตีนหยาบจากไนโตรเจน</strong><br>
+    <label>ไนโตรเจน (%) <input id="cp-n" type="number" step="0.01" min="0" value="3.2"></label>
+    <label>ตัวคูณ <input id="cp-f" type="number" step="0.01" min="0" value="6.25"></label>
+    <button class="action" id="cp-btn">คำนวณ</button>
+    <div class="result" id="cp-out"></div>
+    <p class="small">ลองใส่ N = 46 ซึ่งเป็นไนโตรเจนในยูเรีย เพื่อดูค่าเทียบเท่าโปรตีนของยูเรียที่จะเรียนในหน้า 7</p>
+  </div>
+
+  <h3>5.2 ดัชนีคุณภาพโปรตีนจากสมดุลไนโตรเจน</h3>
+  <div class="formula">N ที่ดูดซึม (ปรากฏ) = N ที่กิน − N ในมูล<br>N ที่สะสม = N ที่กิน − N ในมูล − N ในปัสสาวะ<br>การย่อยได้ปรากฏ (%) = N ที่ดูดซึม ÷ N ที่กิน × 100<br>BV (biological value, %) = N ที่สะสม ÷ N ที่ดูดซึม × 100<br>NPU (net protein utilization, %) = N ที่สะสม ÷ N ที่กิน × 100 = BV × การย่อยได้</div>
+  <p><strong>BV สูง</strong>หมายถึงกรดอะมิโนที่ดูดซึมมีสัดส่วนใกล้ความต้องการ ร่างกายจึงสะสมได้มาก และขับทิ้งทางปัสสาวะน้อย ไข่และนมมี BV สูง ส่วนโปรตีนจากธัญพืชเพียงชนิดเดียวมี BV ต่ำกว่า เพราะขาดไลซีน การผสมโปรตีนหลายแหล่งที่ขาดกรดอะมิโนต่างชนิดกันช่วยเพิ่มคุณภาพรวมได้ ซึ่งเรียกว่า <strong>complementary proteins</strong> ดัชนีอื่นที่ใช้ เช่น <strong>PER</strong> (protein efficiency ratio) = น้ำหนักที่เพิ่ม ÷ โปรตีนที่กิน และ <strong>chemical score</strong> ซึ่งเทียบกรดอะมิโนจำเป็นกับโปรตีนอ้างอิง</p>
+
+  <div class="calc">
+    <strong>เครื่องคำนวณ 4: สมดุลไนโตรเจน BV และ NPU</strong><br>
+    <label>N ที่กิน (g/วัน) <input id="nb-i" type="number" min="0" value="50"></label>
+    <label>N ในมูล (g/วัน) <input id="nb-f" type="number" min="0" value="10"></label>
+    <label>N ในปัสสาวะ (g/วัน) <input id="nb-u" type="number" min="0" value="15"></label>
+    <button class="action" id="nb-btn">คำนวณ</button>
+    <div class="result" id="nb-out"></div>
+  </div>
+
+  <h3>5.3 ผลของความร้อน: ปฏิกิริยา Maillard</h3>
+  <p>ความร้อนพอเหมาะช่วยทำลายสารต้านโภชนะ และทำให้โปรตีนเสียสภาพจนย่อยง่ายขึ้น แต่ความร้อนสูงเกินไป โดยเฉพาะเมื่อมีน้ำตาลรีดิวซ์ จะทำให้<strong>หมู่ ε-amino ของไลซีน</strong>ทำปฏิกิริยากับน้ำตาลรีดิวซ์ เรียกว่า<strong>ปฏิกิริยา Maillard</strong> อาหารจะมีสีน้ำตาล และ<strong>ไลซีนที่ใช้ประโยชน์ได้ลดลง</strong> แม้การวิเคราะห์ไลซีนรวมอาจยังให้ค่าปกติ ตัวอย่างเช่น DDGS หรือกากถั่วเหลืองที่ผ่านความร้อนสูงเกินไป</p>
+
+  <h3>5.4 สารต้านโภชนะที่มีผลต่อโปรตีน</h3>
+  <table>
+    <thead><tr><th>สาร</th><th>แหล่ง</th><th>ผล</th><th>การจัดการ</th></tr></thead>
+    <tbody>
+      <tr><td>สารยับยั้งทริปซิน (trypsin inhibitors)</td><td>ถั่วเหลืองดิบ</td><td>ยับยั้งทริปซิน ลดการย่อยโปรตีน และทำให้ตับอ่อนโตในสัตว์ปีกและหนู</td><td>ใช้ความร้อนที่เหมาะสม และตรวจคุณภาพด้วยการทดสอบกิจกรรมยูรีเอส (urease activity)</td></tr>
+      <tr><td>เลกติน (lectins)</td><td>พืชตระกูลถั่วดิบ</td><td>จับกับเยื่อบุลำไส้ และรบกวนการดูดซึม</td><td>ใช้ความร้อน</td></tr>
+      <tr><td>กอสซิพอล (gossypol)</td><td>กากเมล็ดฝ้าย</td><td>จับกับไลซีน เป็นพิษต่อสัตว์กระเพาะเดี่ยว และทำให้ไข่แดงเปลี่ยนสี</td><td>จำกัดระดับการใช้ หรือเสริมเกลือเหล็ก</td></tr>
+      <tr><td>แทนนิน (tannins)</td><td>ข้าวฟ่างบางพันธุ์</td><td>จับกับโปรตีนและเอนไซม์ ทำให้การย่อยได้ลดลง</td><td>เลือกพันธุ์ที่มีแทนนินต่ำ</td></tr>
+    </tbody>
+  </table>
+
+  <div class="activity" data-answer="c" data-explanation="ปฏิกิริยา Maillard เกิดระหว่างหมู่ ε-amino ของไลซีนกับน้ำตาลรีดิวซ์ ทำให้ไลซีนที่ใช้ประโยชน์ได้ลดลง">
+    <strong>เช็กความเข้าใจ:</strong> ความร้อนสูงเกินไปทำให้กรดอะมิโนใดเสียหายมากที่สุดผ่านปฏิกิริยา Maillard?
+    <button data-choice="a">ก. ไกลซีน</button>
+    <button data-choice="b">ข. ลิวซีน</button>
+    <button data-choice="c">ค. ไลซีน</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="a" data-explanation="CP คำนวณจากไนโตรเจนทั้งหมด จึงนับ NPN เช่น ยูเรีย รวมเป็นโปรตีนด้วย">
+    <strong>เช็กความเข้าใจ:</strong> ข้อจำกัดสำคัญของค่าโปรตีนหยาบคือข้อใด?
+    <button data-choice="a">ก. นับไนโตรเจนที่ไม่ใช่โปรตีน เช่น ยูเรีย รวมเป็นโปรตีนด้วย</button>
+    <button data-choice="b">ข. วัดได้เฉพาะไลซีน</button>
+    <button data-choice="c">ค. วัดการย่อยได้ของโปรตีนโดยตรง</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 6 ===================== -->
+<section class="page">
+  <h2>6. การย่อยและการดูดซึมโปรตีนในสัตว์กระเพาะเดี่ยว</h2>
+  <p class="lead">การย่อยโปรตีนเกิดเป็นขั้นตอน ตั้งแต่กระเพาะอาหาร ลำไส้เล็ก จนถึงผิวเยื่อบุลำไส้ ด้วยเอนไซม์หลายชนิดที่ทำงานต่อเนื่องกัน</p>
+
+  <table>
+    <thead><tr><th>ตำแหน่ง</th><th>เอนไซม์/กลไก</th><th>ผลลัพธ์</th></tr></thead>
+    <tbody>
+      <tr><td>กระเพาะแท้</td><td>HCl ทำให้โปรตีนเสียสภาพ และเปลี่ยน<strong>เปปซิโนเจน → เปปซิน</strong> ซึ่งทำงานได้ดีที่ pH ประมาณ 2 ลูกสัตว์ที่ดูดนม เช่น ลูกโค มี<strong>ไคโมซิน (rennin)</strong> ที่ทำให้เคซีนในนมจับตัวเป็นก้อน จึงอยู่ในกระเพาะนานขึ้น</td><td>ได้โพลีเปปไทด์ขนาดต่าง ๆ</td></tr>
+      <tr><td>ลำไส้เล็ก: ตับอ่อน</td><td>ตับอ่อนหลั่งเอนไซม์ในรูปไม่ทำงาน (zymogen) จากนั้น<strong>เอนเทอโรเพปทิเดส (enterokinase)</strong> ที่เยื่อบุลำไส้เปลี่ยน<strong>ทริปซิโนเจน → ทริปซิน</strong> แล้วทริปซินจึงกระตุ้นไคโมทริปซิโนเจน โพรอีลาสเตส และโพรคาร์บอกซีเพปทิเดส</td><td>เอนโดเปปทิเดส เช่น ทริปซิน ไคโมทริปซิน และอีลาสเตส ตัดพันธะกลางสาย ส่วนคาร์บอกซีเพปทิเดสตัดจากปลายด้าน C</td></tr>
+      <tr><td>ผิวเยื่อบุลำไส้ (brush border)</td><td>อะมิโนเปปทิเดสตัดจากปลายด้าน N และไดเปปทิเดสย่อยเปปไทด์สั้น</td><td>ได้กรดอะมิโนอิสระ ไดเปปไทด์ และไตรเปปไทด์</td></tr>
+    </tbody>
+  </table>
+  <div class="info"><strong>ทำไมต้องหลั่งเป็น zymogen?</strong> เพื่อป้องกันไม่ให้เอนไซม์ย่อยเนื้อเยื่อของตับอ่อนเอง เอนไซม์จะถูกกระตุ้นเมื่อไปถึงลำไส้เล็กแล้วเท่านั้น สารยับยั้งทริปซินในถั่วเหลืองดิบทำให้ทริปซินอิสระในลำไส้ลดลง ร่างกายจึงหลั่ง CCK เพิ่มเพื่อกระตุ้นตับอ่อน เมื่อกระตุ้นต่อเนื่อง ตับอ่อนจะโตผิดปกติ</div>
+
+  <h3>6.1 การดูดซึม</h3>
+  <ul>
+    <li><strong>กรดอะมิโนอิสระ:</strong> ดูดซึมผ่านตัวขนส่งหลายระบบที่จำเพาะต่อกลุ่มกรดอะมิโน หลายระบบใช้ Na⁺ ร่วมด้วย กรดอะมิโนที่อยู่ในกลุ่มเดียวกันจึงอาจแย่งตัวขนส่งกัน</li>
+    <li><strong>ไดเปปไทด์และไตรเปปไทด์:</strong> ดูดซึมผ่าน <strong>PepT1</strong> ร่วมกับ H⁺ ได้อย่างมีประสิทธิภาพ แล้วถูกย่อยต่อเป็นกรดอะมิโนภายในเซลล์ กรดอะมิโนส่วนใหญ่จึงเข้าสู่กระแสเลือดในรูปอิสระ</li>
+    <li>เซลล์ลำไส้ใช้กรดอะมิโนบางส่วนเอง โดยเฉพาะกลูตามีนและกลูตาเมตเป็นพลังงาน และใช้ทรีโอนีนสร้างเมือก ส่วนที่เหลือเข้าสู่ตับทางหลอดเลือดพอร์ทัล</li>
+  </ul>
+
+  <h3>6.2 นมน้ำเหลือง (Colostrum) และลูกสัตว์แรกเกิด</h3>
+  <p>ลูกโค ลูกสุกร และลูกแกะไม่ได้รับภูมิคุ้มกันผ่านรกจากแม่ ลำไส้ของลูกสัตว์แรกเกิดจึงดูดซึม<strong>อิมมูโนโกลบูลิน (IgG) ทั้งโมเลกุล</strong>ด้วยกระบวนการ pinocytosis ได้ในช่วงสั้น ๆ หลังคลอด ความสามารถนี้ลดลงอย่างรวดเร็ว และมักหมดไปภายในประมาณ 24–36 ชั่วโมง ซึ่งเรียกว่า <strong>gut closure</strong> ลูกสัตว์จึงต้องได้รับนมน้ำเหลืองคุณภาพดีโดยเร็วที่สุดหลังคลอด</p>
+
+  <div class="activity" data-answer="a" data-explanation="เอนเทอโรเพปทิเดสที่เยื่อบุลำไส้เล็กเปลี่ยนทริปซิโนเจนเป็นทริปซิน แล้วทริปซินจึงกระตุ้นเอนไซม์จากตับอ่อนชนิดอื่นต่อ">
+    <strong>เช็กความเข้าใจ:</strong> เอนไซม์ใดกระตุ้นทริปซิโนเจนให้เป็นทริปซิน?
+    <button data-choice="a">ก. เอนเทอโรเพปทิเดส (เอนเทอโรไคเนส)</button>
+    <button data-choice="b">ข. เปปซิน</button>
+    <button data-choice="c">ค. อะไมเลส</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="b" data-explanation="ไดเปปไทด์และไตรเปปไทด์ถูกดูดซึมผ่าน PepT1 ร่วมกับ H⁺ แล้วย่อยต่อภายในเซลล์">
+    <strong>เช็กความเข้าใจ:</strong> ไดเปปไทด์และไตรเปปไทด์ถูกดูดซึมผ่านตัวขนส่งใด?
+    <button data-choice="a">ก. SGLT1</button>
+    <button data-choice="b">ข. PepT1 ร่วมกับ H⁺</button>
+    <button data-choice="c">ค. GLUT5</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 7 ===================== -->
+<section class="page">
+  <h2>7. เมแทบอลิซึมไนโตรเจนในรูเมน</h2>
+  <p class="lead">ในสัตว์เคี้ยวเอื้อง โปรตีนในอาหารส่วนใหญ่ถูกจุลินทรีย์ย่อยก่อน แล้วจุลินทรีย์จึงสร้างโปรตีนของตนเองขึ้นใหม่ โคจึงต้องการทั้ง “อาหารของจุลินทรีย์” และ “อาหารของตัวโค”</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 800 330" role="img" aria-label="เมแทบอลิซึมไนโตรเจนในรูเมน">
+      <defs><marker id="arN" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5b6c73"/></marker></defs>
+      <rect x="10" y="20" width="150" height="50" rx="10" fill="#f7e9f1" stroke="#7a2f5a" stroke-width="2"/><text x="85" y="50" text-anchor="middle" font-size="15" font-weight="700">CP ในอาหาร</text>
+      <line x1="160" y1="38" x2="220" y2="38" stroke="#5b6c73" stroke-width="2" marker-end="url(#arN)"/>
+      <line x1="160" y1="58" x2="220" y2="128" stroke="#5b6c73" stroke-width="2" marker-end="url(#arN)"/>
+      <rect x="225" y="15" width="130" height="45" rx="10" fill="#efe9f6" stroke="#5b3a7a"/><text x="290" y="43" text-anchor="middle" font-size="14" font-weight="700">RDP</text>
+      <rect x="225" y="110" width="130" height="45" rx="10" fill="#fff7e2" stroke="#e6b84e"/><text x="290" y="138" text-anchor="middle" font-size="14" font-weight="700">RUP (ไหลผ่าน)</text>
+      <line x1="355" y1="38" x2="410" y2="38" stroke="#5b6c73" stroke-width="2" marker-end="url(#arN)"/>
+      <rect x="415" y="15" width="130" height="45" rx="10" fill="#efe9f6" stroke="#5b3a7a"/><text x="480" y="35" text-anchor="middle" font-size="13">เปปไทด์ กรดอะมิโน</text><text x="480" y="52" text-anchor="middle" font-size="13">→ NH₃ + VFA</text>
+      <rect x="415" y="80" width="130" height="40" rx="10" fill="#e8f3f8" stroke="#236282"/><text x="480" y="105" text-anchor="middle" font-size="13">NPN เช่น ยูเรีย → NH₃</text>
+      <line x1="545" y1="38" x2="600" y2="60" stroke="#5b6c73" stroke-width="2" marker-end="url(#arN)"/>
+      <line x1="545" y1="100" x2="600" y2="78" stroke="#5b6c73" stroke-width="2" marker-end="url(#arN)"/>
+      <rect x="605" y="40" width="185" height="58" rx="10" fill="#e6f4ef" stroke="#187568" stroke-width="2"/><text x="697" y="64" text-anchor="middle" font-size="14" font-weight="700">NH₃ + พลังงานจากการหมัก</text><text x="697" y="86" text-anchor="middle" font-size="13">→ โปรตีนจุลินทรีย์ (MCP)</text>
+      <rect x="615" y="5" width="165" height="28" rx="8" fill="#fff" stroke="#e6b84e"/><text x="697" y="24" text-anchor="middle" font-size="12">คาร์โบไฮเดรต → ATP, โครงคาร์บอน</text>
+      <line x1="697" y1="98" x2="697" y2="190" stroke="#5b6c73" stroke-width="2" marker-end="url(#arN)"/>
+      <line x1="290" y1="155" x2="560" y2="215" stroke="#5b6c73" stroke-width="2" marker-end="url(#arN)"/>
+      <rect x="565" y="195" width="225" height="58" rx="10" fill="#f7e9f1" stroke="#7a2f5a" stroke-width="2"/><text x="677" y="220" text-anchor="middle" font-size="14" font-weight="700">กระเพาะแท้ + ลำไส้เล็ก</text><text x="677" y="241" text-anchor="middle" font-size="13">MP = MCP ย่อยได้ + RUP ย่อยได้</text>
+      <line x1="480" y1="60" x2="300" y2="215" stroke="#a13f3f" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arN)"/>
+      <rect x="40" y="215" width="255" height="58" rx="10" fill="#fff0ef" stroke="#c65b55"/><text x="167" y="239" text-anchor="middle" font-size="13" font-weight="700">NH₃ ส่วนเกิน → ดูดซึม → ตับ → ยูเรีย</text><text x="167" y="260" text-anchor="middle" font-size="13">ขับทางปัสสาวะ หรือหมุนเวียนกลับรูเมน</text>
+      <text x="400" y="310" text-anchor="middle" font-size="13" fill="#5b6c73">ยูเรียหมุนเวียนกลับเข้ารูเมนผ่านน้ำลายและผนังรูเมน ซึ่งช่วยประหยัดไนโตรเจนเมื่ออาหารมีโปรตีนต่ำ</text>
+    </svg>
+  </div>
+
+  <h3>7.1 ส่วนประกอบของโปรตีนในอาหารสัตว์เคี้ยวเอื้อง</h3>
+  <table>
+    <thead><tr><th>ส่วน</th><th>ความหมาย</th><th>ตัวอย่างแหล่ง</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RDP</strong> (rumen degradable protein)</td><td>ส่วนที่จุลินทรีย์ย่อยในรูเมน เป็นแหล่งเปปไทด์ กรดอะมิโน และ NH₃ ให้จุลินทรีย์</td><td>หญ้าสด กากถั่วเหลือง และ NPN ซึ่งถูกย่อยในรูเมนเกือบทั้งหมด</td></tr>
+      <tr><td><strong>RUP</strong> (rumen undegradable protein, bypass protein)</td><td>ส่วนที่ผ่านรูเมนโดยไม่ถูกย่อย แล้วไปย่อยในลำไส้เล็ก</td><td>ปลาป่น กลูเตนข้าวโพด DDGS และกากถั่วที่ผ่านความร้อนหรือการปกป้อง</td></tr>
+      <tr><td><strong>NPN</strong> (non-protein nitrogen)</td><td>ไนโตรเจนที่ไม่อยู่ในรูปโปรตีน ซึ่งจุลินทรีย์ใช้สร้างโปรตีนได้</td><td>ยูเรีย เกลือแอมโมเนียม และ NPN ในหญ้าหมัก</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 การสังเคราะห์โปรตีนจุลินทรีย์ (MCP)</h3>
+  <ul>
+    <li>จุลินทรีย์ต้องได้รับ <strong>NH₃ หรือเปปไทด์</strong> และ<strong>พลังงานจากคาร์โบไฮเดรตที่หมักได้</strong>พร้อมกัน หลักการนี้เรียกว่า <strong>synchrony</strong> ถ้า NH₃ มากแต่พลังงานน้อย NH₃ ส่วนเกินจะถูกดูดซึมไปเป็นยูเรีย และสูญเสียไป</li>
+    <li>แบคทีเรียย่อยเยื่อใยต้องใช้ NH₃ และ<strong>กรดไขมันระเหยง่ายสายกิ่ง</strong> เช่น ไอโซบิวทิเรตและไอโซวาเลอเรต ซึ่งได้จากการสลายวาลีน ลิวซีน และไอโซลิวซีน</li>
+    <li>MCP มีองค์ประกอบกรดอะมิโนใกล้เคียงความต้องการของโค และมักเป็นแหล่งกรดอะมิโนหลักที่ไปถึงลำไส้เล็ก แต่ไนโตรเจนส่วนหนึ่งในจุลินทรีย์อยู่ในกรดนิวคลีอิก ไม่ได้อยู่ในโปรตีนทั้งหมด</li>
+    <li><strong>โปรตีนที่ใช้ประโยชน์ได้ (MP)</strong> = MCP ส่วนที่ย่อยได้ + RUP ส่วนที่ย่อยได้ ร่วมกับโปรตีนจากภายในร่างกายส่วนหนึ่ง โคที่ให้นมสูงต้องการ MP มากกว่าที่ MCP ให้ได้ จึงต้องเสริม RUP คุณภาพดี หรือใช้<strong>เมไทโอนีนและไลซีนแบบปกป้องรูเมน (rumen-protected)</strong></li>
+  </ul>
+
+  <h3>7.3 ยูเรียในอาหารสัตว์เคี้ยวเอื้อง</h3>
+  <div class="formula">ยูเรียมี N ประมาณ 46% → ค่าเทียบเท่าโปรตีน ≈ 46 × 6.25 ≈ 287% (ช่วงที่พบทั่วไปประมาณ 281–292% ขึ้นกับความบริสุทธิ์)</div>
+  <p>ยูเรียเป็นแหล่งไนโตรเจนราคาถูก แต่<strong>ไม่มีพลังงาน แร่ธาตุ และกรดอะมิโน</strong> การใช้ให้ได้ผลต้องมีคาร์โบไฮเดรตที่หมักได้ร่วมด้วย ผสมให้ทั่ว และให้สัตว์ค่อย ๆ ปรับตัว ระดับที่ปลอดภัยขึ้นกับสูตรและชนิดสัตว์ ส่วนสัตว์กระเพาะเดี่ยวใช้ยูเรียสร้างโปรตีนได้แทบไม่ได้</p>
+  <div class="warning"><strong>พิษจากยูเรีย/แอมโมเนีย:</strong> ยูรีเอสของจุลินทรีย์สลายยูเรียเป็น NH₃ อย่างรวดเร็ว ถ้าสัตว์กินยูเรียมากหรือกินเร็วเกินไป หรือผสมไม่ทั่ว NH₃ จะเกินความสามารถของจุลินทรีย์ในการนำไปใช้ และเกินความสามารถของตับในการเปลี่ยนเป็นยูเรีย pH รูเมนที่สูงขึ้นยังทำให้ NH₃ ซึ่งไม่มีประจุถูกดูดซึมได้มากขึ้น แอมโมเนียในเลือดจึงสูง และทำให้เกิดอาการทางประสาท กล้ามเนื้อสั่น ชัก และอาจตายได้ เป็นภาวะฉุกเฉินที่ต้องให้สัตวแพทย์ดูแล</div>
+
+  <div class="activity" data-answer="c" data-explanation="จุลินทรีย์สร้างโปรตีนได้เมื่อมีทั้งแหล่งไนโตรเจนและพลังงานจากคาร์โบไฮเดรตที่หมักได้ในเวลาใกล้เคียงกัน">
+    <strong>เช็กความเข้าใจ:</strong> ปัจจัยใดจำเป็นต่อการสร้างโปรตีนจุลินทรีย์ในรูเมนมากที่สุด?
+    <button data-choice="a">ก. ลิกนินสูง</button>
+    <button data-choice="b">ข. ไขมันสูงเพียงอย่างเดียว</button>
+    <button data-choice="c">ค. NH₃ หรือเปปไทด์ ร่วมกับพลังงานจากคาร์โบไฮเดรตที่หมักได้</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="a" data-explanation="ยูเรียมี N ประมาณ 46% เมื่อคูณ 6.25 จะได้ค่าเทียบเท่าโปรตีนประมาณ 287%">
+    <strong>ฝึกคำนวณ:</strong> ยูเรียที่มีไนโตรเจน 46% มีค่าเทียบเท่าโปรตีนประมาณเท่าใด?
+    <button data-choice="a">ก. ประมาณ 287%</button>
+    <button data-choice="b">ข. 46%</button>
+    <button data-choice="c">ค. 100%</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 8 ===================== -->
+<section class="page">
+  <h2>8. เมแทบอลิซึมกรดอะมิโน และการขับไนโตรเจน</h2>
+  <p class="lead">กรดอะมิโนที่ไม่ได้ใช้สร้างโปรตีนจะถูกแยกหมู่อะมิโนออก ไนโตรเจนต้องเปลี่ยนเป็นรูปที่ปลอดภัยก่อนขับออก และรูปนี้ต่างกันตามชนิดสัตว์</p>
+
+  <h3>8.1 การหมุนเวียนโปรตีน (Protein turnover)</h3>
+  <p>โปรตีนในร่างกายถูกสร้างและสลายอยู่ตลอดเวลา กรดอะมิโนจากอาหารและจากการสลายโปรตีนของร่างกายรวมกันเป็นแหล่งกรดอะมิโน (amino acid pool) แม้สัตว์โตเต็มที่ที่ไม่ได้เพิ่มน้ำหนัก ก็ยังต้องได้รับโปรตีน<strong>เพื่อการดำรงชีพ</strong> เพราะการหมุนเวียนโปรตีนสูญเสียไนโตรเจนบางส่วน รวมถึงการสูญเสียทางผิวหนัง ขน และเอนไซม์ในทางเดินอาหาร</p>
+
+  <h3>8.2 การแยกหมู่อะมิโน</h3>
+  <ul>
+    <li><strong>ทรานส์อะมิเนชัน (transamination):</strong> ย้ายหมู่อะมิโนจากกรดอะมิโนไปยัง α-ketoglutarate ได้กลูตาเมต ปฏิกิริยานี้ใช้เอนไซม์ aminotransferases เช่น ALT และ AST โดยมี <strong>pyridoxal phosphate (วิตามิน B₆)</strong> เป็นโคเอนไซม์ ร่างกายยังใช้ทรานส์อะมิเนชันสร้างกรดอะมิโนไม่จำเป็นได้ด้วย</li>
+    <li><strong>ดีอะมิเนชันแบบออกซิเดชัน (oxidative deamination):</strong> เอนไซม์ glutamate dehydrogenase ปลด NH₄⁺ ออกจากกลูตาเมต ซึ่งเกิดมากที่ตับ</li>
+    <li>โครงคาร์บอนที่เหลือใช้สร้างกลูโคสได้ในกรณีของ<strong>กรดอะมิโนกลูโคจีนิก</strong> หรือสร้างคีโตนบอดีและไขมันได้ในกรณีของ<strong>กรดอะมิโนคีโตจีนิก</strong> ลิวซีนและไลซีนเป็นคีโตจีนิกอย่างเดียว ส่วนกรดอะมิโนส่วนใหญ่เป็นกลูโคจีนิก</li>
+  </ul>
+
+  <h3>8.3 รูปแบบการขับไนโตรเจน</h3>
+  <table>
+    <thead><tr><th>กลุ่มสัตว์</th><th>รูปที่ขับ</th><th>ลักษณะ</th></tr></thead>
+    <tbody>
+      <tr><td>สัตว์เลี้ยงลูกด้วยนม</td><td><strong>ยูเรีย</strong></td><td>ตับสร้างยูเรียผ่าน<strong>วัฏจักรยูเรีย</strong> โดยใช้เอนไซม์ carbamoyl phosphate synthetase I และสารตัวกลาง เช่น ออร์นิทีน ซิทรูลีน และอาร์จินีน ยูเรีย 1 โมเลกุลมี N 2 อะตอม คือจาก NH₃ และแอสพาร์เทต และใช้พันธะพลังงานสูง 4 พันธะ ยูเรียละลายน้ำได้ดี แต่ต้องใช้น้ำในการขับออก</td></tr>
+      <tr><td>สัตว์ปีก</td><td><strong>กรดยูริก</strong></td><td>สร้างผ่านเส้นทางพิวรีน และ<strong>ใช้ไกลซีนเป็นสารตั้งต้น</strong> กรดยูริกละลายน้ำได้น้อย จึงขับออกในรูปกึ่งของแข็งและประหยัดน้ำ ดูบทที่ 1 ประกอบ</td></tr>
+      <tr><td>ปลาส่วนใหญ่</td><td><strong>แอมโมเนีย</strong></td><td>ขับออกทางเหงือกได้โดยตรง เพราะอยู่ในน้ำปริมาณมาก</td></tr>
+    </tbody>
+  </table>
+  <div class="info"><strong>ต้นทุนของโปรตีนส่วนเกิน:</strong> การสร้างยูเรียหรือกรดยูริกใช้ ATP การขับยูเรียใช้น้ำ และการสลายกรดอะมิโนทำให้เกิด<strong>ความร้อนจากการกินอาหาร (heat increment) สูงกว่าคาร์โบไฮเดรตและไขมัน</strong> ในสภาพอากาศร้อน การให้โปรตีนเกินความต้องการจึงเพิ่มความเครียดจากความร้อน</div>
+
+  <h3>8.4 ยูเรียในเลือดและน้ำนม (BUN/MUN)</h3>
+  <p>ระดับยูเรียในเลือด (BUN) และในน้ำนม (MUN) สะท้อนปริมาณไนโตรเจนส่วนเกินที่ร่างกายต้องกำจัด ในโคนม หลายแหล่งใช้ MUN ช่วงประมาณ <strong>10–14 mg/dL</strong> เป็นแนวทาง โดยค่าเหมาะสมขึ้นกับวิธีตรวจและระบบการเลี้ยง</p>
+  <ul>
+    <li><strong>MUN สูง:</strong> อาจเกิดจาก RDP หรือโปรตีนรวมเกินความต้องการ หรือพลังงานที่หมักได้ในรูเมนไม่พอ จึงใช้ NH₃ ได้ไม่หมด ยูเรียที่สูงยังสัมพันธ์กับการลดลงของความสมบูรณ์พันธุ์ในบางรายงาน</li>
+    <li><strong>MUN ต่ำ:</strong> อาจเกิดจากโปรตีนหรือ RDP ไม่เพียงพอ ทำให้การสร้าง MCP ถูกจำกัด</li>
+  </ul>
+
+  <div class="activity" data-answer="b" data-explanation="ทรานส์อะมิเนชันใช้ pyridoxal phosphate ซึ่งเป็นรูปโคเอนไซม์ของวิตามิน B₆">
+    <strong>เช็กความเข้าใจ:</strong> ปฏิกิริยาทรานส์อะมิเนชันต้องใช้โคเอนไซม์จากวิตามินใด?
+    <button data-choice="a">ก. วิตามิน C</button>
+    <button data-choice="b">ข. วิตามิน B₆ (pyridoxal phosphate)</button>
+    <button data-choice="c">ค. วิตามิน K</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="a" data-explanation="MUN สูงบ่งชี้ว่ามีไนโตรเจนส่วนเกิน มักเกิดจาก RDP เกิน หรือพลังงานที่หมักได้ไม่พอให้จุลินทรีย์ใช้ NH₃">
+    <strong>เช็กความเข้าใจ:</strong> โคนมฝูงหนึ่งมีค่า MUN สูงกว่าเกณฑ์ ข้อใดเป็นสาเหตุที่เป็นไปได้มากที่สุด?
+    <button data-choice="a">ก. RDP เกิน หรือพลังงานที่หมักได้ในรูเมนไม่พอ</button>
+    <button data-choice="b">ข. โคได้รับโปรตีนต่ำมาก</button>
+    <button data-choice="c">ค. โคดื่มน้ำมากเกินไป</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 9 ===================== -->
+<section class="page">
+  <h2>9. การขาด การเกิน ความไม่สมดุล และกรณีศึกษา</h2>
+  <p class="lead">ทั้งการได้รับโปรตีนไม่พอ เกินความต้องการ และกรดอะมิโนไม่สมดุล ล้วนลดประสิทธิภาพการผลิต</p>
+
+  <div class="grid">
+    <div class="card"><strong>การขาดโปรตีน/กรดอะมิโน</strong><br>สัตว์โตช้า กินอาหารลดลง ประสิทธิภาพการใช้อาหารแย่ลง ผลผลิตนมและไข่ลดลง ภูมิคุ้มกันอ่อนแอ ขนหยาบ ความสมบูรณ์พันธุ์ลดลง และเมื่อรุนแรง อัลบูมินในเลือดต่ำจนเกิดบวมน้ำ (ดูบทที่ 1) ไก่ที่ขาดเมไทโอนีนมีขนไม่สมบูรณ์ และอาจจิกขนกัน</div>
+    <div class="card"><strong>โปรตีนเกินความต้องการ</strong><br>ต้นทุนอาหารเพิ่มขึ้น สัตว์ใช้พลังงานในการสร้างและขับยูเรีย ความร้อนจากเมแทบอลิซึมเพิ่มขึ้น ดื่มน้ำและขับปัสสาวะมากขึ้น แอมโมเนียในโรงเรือนสูงขึ้น และขับไนโตรเจนสู่สิ่งแวดล้อมมากขึ้น</div>
+    <div class="card"><strong>ความไม่สมดุลและการต้านกัน</strong><br><em>ไลซีน–อาร์จินีน:</em> ไลซีนเกินในไก่เพิ่มกิจกรรมของ arginase ที่ไต อาร์จินีนจึงถูกสลายมากขึ้น <em>BCAA:</em> ลิวซีนเกินกระตุ้นการสลายกรดอะมิโนโซ่กิ่งทั้งกลุ่ม ทำให้ความต้องการวาลีนและไอโซลิวซีนเพิ่มขึ้น</div>
+  </div>
+
+  <h3>9.1 อาหารโปรตีนต่ำเสริมกรดอะมิโน (Low-CP, AA-supplemented diets)</h3>
+  <p>เมื่อลด CP ลงแล้วเติมกรดอะมิโนสังเคราะห์ให้ได้สมดุลบนฐาน SID สัตว์ยังคงเจริญเติบโตได้ใกล้เคียงเดิม ขณะที่การขับไนโตรเจนลดลงชัดเจน หลายรายงานพบว่าการลด CP ลง 1 หน่วยเปอร์เซ็นต์ลดการขับไนโตรเจนในสุกรได้ราว 8–10% ทั้งนี้ ถ้าลด CP มากเกินไป กรดอะมิโนตัวถัดไป เช่น วาลีนและไอโซลิวซีน อาจกลายเป็นตัวจำกัด และอาจขาดไนโตรเจนสำหรับสร้างกรดอะมิโนไม่จำเป็น</p>
+
+  <h3>9.2 กรณีศึกษา</h3>
+  <div class="card">
+    <strong>กรณี A: ไก่เนื้อกินอาหารที่ใช้ถั่วเหลืองผ่านความร้อนไม่พอ</strong>
+    <p>ไก่โตช้า อัตราแลกเนื้อแย่ลง และผ่าซากพบตับอ่อนโต ควรคิดถึงอะไร?</p>
+    <button class="action" data-reveal="case-a">ดูแนวทางคิด</button>
+    <div class="reveal" id="case-a">ควรสงสัยสารยับยั้งทริปซินที่ยังเหลืออยู่ เพราะถั่วเหลืองผ่านความร้อนไม่พอ ทริปซินจึงถูกยับยั้ง การย่อยโปรตีนลดลง ร่างกายหลั่ง CCK เพิ่มเพื่อกระตุ้นตับอ่อนจนตับอ่อนโต ควรตรวจคุณภาพกากถั่วเหลืองด้วยการทดสอบกิจกรรมยูรีเอส และตรวจกระบวนการให้ความร้อน แต่ต้องระวังไม่ให้ความร้อนสูงเกินจนไลซีนเสียหายจากปฏิกิริยา Maillard</div>
+  </div>
+  <div class="card">
+    <strong>กรณี B: โคนมมี MUN สูง และอัตราการผสมติดลดลง</strong>
+    <p>สูตรอาหารมีกากถั่วเหลือง 18% แต่ใช้อาหารหยาบคุณภาพต่ำ และใช้ธัญพืชน้อย ควรวิเคราะห์อย่างไร?</p>
+    <button class="action" data-reveal="case-b">ดูแนวทางคิด</button>
+    <div class="reveal" id="case-b">กากถั่วเหลืองให้ RDP สูง แต่สูตรมีพลังงานที่หมักได้น้อย จุลินทรีย์จึงใช้ NH₃ ได้ไม่หมด NH₃ ส่วนเกินถูกเปลี่ยนเป็นยูเรีย ทำให้ MUN สูง ทั้งยังเสียพลังงานในการสร้างยูเรีย และยูเรียสูงอาจสัมพันธ์กับปัญหาความสมบูรณ์พันธุ์ ควรปรับสมดุล RDP กับคาร์โบไฮเดรตที่หมักได้ อาจลด RDP บางส่วน หรือเพิ่มแหล่งพลังงานอย่างค่อยเป็นค่อยไป โดยต้องระวังภาวะกรดเกินในรูเมนตามบทที่ 2</div>
+  </div>
+  <div class="card">
+    <strong>กรณี C: โคขุนแสดงอาการสั่นและชักหลังเริ่มใช้อาหารผสมยูเรีย</strong>
+    <button class="action" data-reveal="case-c">ดูแนวทางคิด</button>
+    <div class="reveal" id="case-c">ควรสงสัยพิษจากแอมโมเนีย สาเหตุที่พบบ่อยคือสัตว์ยังไม่ได้ปรับตัว ผสมยูเรียไม่ทั่วจนบางตัวได้รับมาก ใช้ยูเรียระดับสูง หรือมีคาร์โบไฮเดรตที่หมักได้ไม่พอ ยูรีเอสสลายยูเรียเป็น NH₃ อย่างรวดเร็ว pH รูเมนสูงขึ้น NH₃ จึงถูกดูดซึมมากจนเกินความสามารถของตับ ต้องติดต่อสัตวแพทย์ทันที ในระยะยาวควรตรวจการผสม ระดับยูเรีย และให้สัตว์ปรับตัวทีละน้อย</div>
+  </div>
+
+  <h3>9.3 กิจกรรม: ลดโปรตีนในอาหารสุกรขุนโดยไม่ให้การเจริญเติบโตลดลง ควรทำอะไรบ้าง?</h3>
+  <label class="checkline"><input type="checkbox" class="case-check" value="aa"> เติมกรดอะมิโนสังเคราะห์ เช่น Lys, Met, Thr และ Trp เพื่อรักษาสมดุลตามโปรตีนในอุดมคติ</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="sid"> จัดสูตรบนฐานกรดอะมิโน SID ไม่ใช่ CP รวม</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="next"> ตรวจกรดอะมิโนจำกัดตัวถัดไป เช่น วาลีนและไอโซลิวซีน เมื่อลด CP มาก</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="monitor"> ติดตามการเจริญเติบโต อัตราแลกเนื้อ และแอมโมเนียในโรงเรือน</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="bad"> ลด CP ลงอย่างเดียว โดยไม่เติมกรดอะมิโนใดเลย</label>
+  <button class="action" id="check-case">ตรวจคำตอบ</button>
+  <div id="case-feedback" class="feedback" aria-live="polite"></div>
+</section>
+
+<!-- ===================== หน้า 10 ===================== -->
+<section class="page">
+  <h2>10. แบบทดสอบท้ายบท (20 ข้อ)</h2>
+  <p class="lead">เลือกคำตอบที่ดีที่สุด ระบบจะแสดงเฉลยพร้อมเหตุผลทันที เมื่อตอบครบจะแสดงคะแนนและหน้าที่ควรทบทวน</p>
+  <div id="exam"></div>
+  <p id="exam-score" class="score">คะแนน: ยังไม่ได้ตอบ</p>
+  <div id="review-box" class="info" style="display:none"></div>
+  <button class="action" id="reset-exam">เริ่มทำแบบทดสอบใหม่</button>
+
+  <h3>สรุปท้ายบท</h3>
+  <ul>
+    <li>สัตว์ต้องการกรดอะมิโน ร่างกายไม่มีแหล่งเก็บกรดอะมิโนส่วนเกิน และกรดอะมิโนที่เกินจะถูกสลายแล้วขับไนโตรเจนออก</li>
+    <li>กรดอะมิโนประกอบด้วย –NH₂, –COOH, H และหมู่ R ส่วนพันธะเปปไทด์เกิดจากปฏิกิริยาควบแน่น การเสียสภาพทำลายโครงสร้างสามมิติ แต่ไม่ตัดพันธะเปปไทด์</li>
+    <li>กรดอะมิโนจำเป็นของสุกรมี 10 ชนิด (PVT TIM HALL) ไก่ต้องได้รับอาร์จินีนจากอาหาร กรดอะมิโนจำกัดตัวแรกในสูตรข้าวโพด–กากถั่วเหลืองคือไลซีนสำหรับสุกร และเมไทโอนีนสำหรับสัตว์ปีก</li>
+    <li>โปรตีนในอุดมคติแสดงสัดส่วนกรดอะมิโนเทียบกับไลซีน = 100 และนิยมจัดสูตรบนฐาน SID</li>
+    <li>CP = N × 6.25 และนับ NPN รวมไว้ด้วย BV = N สะสม ÷ N ดูดซึม ส่วนปฏิกิริยา Maillard ทำให้ไลซีนที่ใช้ได้ลดลง</li>
+    <li>การย่อยในสัตว์กระเพาะเดี่ยวใช้เปปซิน ทริปซิน ซึ่งถูกกระตุ้นโดยเอนเทอโรเพปทิเดส และเปปทิเดสที่ผิวเยื่อบุ ส่วนลูกสัตว์แรกเกิดดูดซึม IgG ได้ก่อนเกิด gut closure</li>
+    <li>ในรูเมน RDP และ NPN เปลี่ยนเป็น NH₃ จุลินทรีย์ใช้ NH₃ ร่วมกับพลังงานสร้าง MCP และ MP = MCP ย่อยได้ + RUP ย่อยได้ ยูเรียมีค่าเทียบเท่าโปรตีนประมาณ 287% แต่ใช้เกินหรือใช้ผิดวิธีอาจเป็นพิษ</li>
+    <li>สัตว์เลี้ยงลูกด้วยนมขับไนโตรเจนเป็นยูเรีย และสัตว์ปีกขับเป็นกรดยูริกโดยใช้ไกลซีน MUN สูงบ่งชี้ไนโตรเจนเกินหรือพลังงานไม่พอ ส่วนการลด CP ร่วมกับเติมกรดอะมิโนช่วยลดการขับไนโตรเจน</li>
+  </ul>
+</section>
+
+    <div class="navrow">
+      <button class="navbtn" id="previous">← หน้าก่อนหน้า</button>
+      <button class="navbtn primary" id="next">หน้าถัดไป →</button>
+    </div>
+  </main>
+</div>
+
+<footer class="wrap">สื่อประกอบการเรียนระดับปริญญาตรี | บทที่ 3 จาก 6: โปรตีนและกรดอะมิโนในโภชนศาสตร์สัตว์ | ตัวเลขในบทเรียนเป็นค่าประมาณเพื่อการศึกษา การจัดสูตรอาหารจริงควรอ้างอิงมาตรฐานเฉพาะชนิดสัตว์</footer>
+
+<script>
+/* ---------- การนำทาง ---------- */
+const pages=[...document.querySelectorAll(".page")];
+const menu=[...document.querySelectorAll("aside button")];
+const progress=document.getElementById("progress");
+const pageCount=document.getElementById("page-count");
+let current=0;
+function showPage(i){
+  current=Math.max(0,Math.min(i,pages.length-1));
+  pages.forEach((p,k)=>p.classList.toggle("active",k===current));
+  menu.forEach((b,k)=>b.classList.toggle("active",k===current));
+  progress.max=pages.length;progress.value=current+1;
+  pageCount.textContent=`หน้า ${current+1} จาก ${pages.length}`;
+  document.getElementById("previous").disabled=current===0;
+  document.getElementById("next").disabled=current===pages.length-1;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+menu.forEach(b=>b.addEventListener("click",()=>showPage(Number(b.dataset.page))));
+document.getElementById("previous").addEventListener("click",()=>showPage(current-1));
+document.getElementById("next").addEventListener("click",()=>showPage(current+1));
+
+/* ---------- คำถามระหว่างบท ---------- */
+document.querySelectorAll(".activity[data-answer]").forEach(act=>{
+  const btns=[...act.querySelectorAll("button[data-choice]")];
+  btns.forEach(btn=>btn.addEventListener("click",()=>{
+    if(act.dataset.done==="true")return;
+    act.dataset.done="true";
+    const ok=btn.dataset.choice===act.dataset.answer;
+    const fb=act.querySelector(".feedback");
+    if(ok){btn.classList.add("correct");fb.style.color="var(--green)";fb.textContent="ถูกต้อง — "+act.dataset.explanation;}
+    else{btn.classList.add("wrong");act.querySelector(`[data-choice="${act.dataset.answer}"]`).classList.add("correct");fb.style.color="var(--red)";fb.textContent="ยังไม่ถูก — "+act.dataset.explanation;}
+    btns.forEach(b=>b.disabled=true);
+  }));
+});
+
+/* ---------- เปิด/ปิดเฉลยกรณีศึกษา ---------- */
+document.querySelectorAll("[data-reveal]").forEach(btn=>btn.addEventListener("click",()=>{
+  const box=document.getElementById(btn.dataset.reveal);
+  const open=box.style.display==="block";
+  box.style.display=open?"none":"block";
+  btn.textContent=open?"ดูแนวทางคิด":"ซ่อนแนวทางคิด";
+}));
+
+/* ---------- เครื่องคำนวณ ---------- */
+const num=id=>Number(document.getElementById(id).value);
+const fmt=(x,d=1)=>x.toLocaleString("th-TH",{maximumFractionDigits:d});
+
+document.getElementById("aa-btn").addEventListener("click",()=>{
+  const out=document.getElementById("aa-out");
+  const list=[["Lys","lys"],["Met+Cys","mc"],["Thr","thr"],["Trp","trp"]].map(([name,k])=>{
+    const s=num("s-"+k),r=num("r-"+k);return {name,s,r,pct:r>0?s/r*100:NaN};
+  });
+  if(list.some(x=>!(x.s>=0)||!(x.r>0))){out.textContent="กรุณาใส่ค่าที่ไม่ติดลบ และความต้องการต้องมากกว่า 0";return;}
+  list.sort((a,b)=>a.pct-b.pct);
+  const detail=list.map(x=>`${x.name} ${fmt(x.pct)}%`).join(" | ");
+  const deficient=list.filter(x=>x.pct<100);
+  if(deficient.length===0){out.textContent=`${detail} → ทุกตัวถึงความต้องการแล้ว ไม่มีกรดอะมิโนจำกัดในกลุ่มนี้`;return;}
+  let msg=`${detail} → กรดอะมิโนจำกัดตัวแรก: ${deficient[0].name}`;
+  if(deficient.length>1)msg+=` | ตัวที่สอง: ${deficient[1].name}`;
+  out.textContent=msg+" (การสร้างโปรตีนถูกจำกัดที่ระดับของตัวแรก)";
+});
+
+document.getElementById("syn-btn").addEventListener("click",()=>{
+  const d=num("syn-def"),c=num("syn-c"),out=document.getElementById("syn-out");
+  if(!(d>=0&&c>0&&c<=100)){out.textContent="กรุณาใส่ค่าที่ถูกต้อง";return;}
+  const g=d/(c/100);
+  out.textContent=`ต้องเติมผลิตภัณฑ์ ${fmt(d)} ÷ ${fmt(c/100,3)} = ${fmt(g,2)} g/kg อาหาร หรือ ${fmt(g,2)} kg ต่ออาหาร 1 ตัน`;
+});
+
+document.getElementById("cp-btn").addEventListener("click",()=>{
+  const n=num("cp-n"),f=num("cp-f"),out=document.getElementById("cp-out");
+  if(!(n>=0&&f>0)){out.textContent="กรุณาใส่ค่าที่ถูกต้อง";return;}
+  const cp=n*f;
+  out.textContent=`CP = ${fmt(n,2)} × ${fmt(f,2)} = ${fmt(cp,2)}%`+(cp>100?" (เกิน 100% แสดงว่าเป็นแหล่ง NPN เช่น ยูเรีย ไม่ใช่โปรตีนแท้)":"");
+});
+
+document.getElementById("nb-btn").addEventListener("click",()=>{
+  const i=num("nb-i"),f=num("nb-f"),u=num("nb-u"),out=document.getElementById("nb-out");
+  if(!(i>0&&f>=0&&u>=0&&f<i)){out.textContent="N ที่กินต้องมากกว่า N ในมูล และทุกค่าต้องไม่ติดลบ";return;}
+  const abs=i-f,ret=abs-u;
+  out.textContent=`N ดูดซึม = ${fmt(abs)} g | N สะสม = ${fmt(ret)} g | การย่อยได้ปรากฏ = ${fmt(abs/i*100)}% | BV = ${fmt(ret/abs*100)}% | NPU = ${fmt(ret/i*100)}%`+(ret<0?" (สมดุลไนโตรเจนเป็นลบ: ร่างกายสูญเสียโปรตีน)":"");
+});
+
+/* ---------- กิจกรรมเลือกหลายข้อ ---------- */
+document.getElementById("check-case").addEventListener("click",()=>{
+  const sel=[...document.querySelectorAll(".case-check:checked")].map(x=>x.value);
+  const need=["aa","sid","next","monitor"];
+  const ok=need.every(v=>sel.includes(v))&&!sel.includes("bad");
+  const fb=document.getElementById("case-feedback");
+  fb.style.color=ok?"var(--green)":"var(--red)";
+  fb.textContent=ok?"ถูกต้อง — การลด CP ต้องรักษาสมดุลกรดอะมิโนบนฐาน SID ตรวจกรดอะมิโนจำกัดตัวถัดไป และติดตามผล"
+                   :"ยังไม่ครบ — ควรเลือกสี่ข้อแรก การลด CP โดยไม่เติมกรดอะมิโนจะทำให้ไลซีนและกรดอะมิโนอื่นขาด สัตว์จึงโตช้า";
+});
+
+/* ---------- แบบทดสอบ ---------- */
+const questions=[
+{q:"1. โครงสร้างพื้นฐานของกรดอะมิโนประกอบด้วยอะไร?",o:["หมู่อะมิโน หมู่คาร์บอกซิล H และหมู่ R ที่เกาะกับคาร์บอนแอลฟา","หมู่ฟอสเฟตและน้ำตาลไรโบส","กลีเซอรอลและกรดไขมันสามสาย"],a:0,page:2,e:"กรดอะมิโนทุกชนิดมี –NH₂, –COOH และ H เหมือนกัน แต่ต่างกันที่หมู่ R"},
+{q:"2. พันธะเปปไทด์เกิดขึ้นอย่างไร?",o:["เกิดระหว่างหมู่ R สองหมู่","–COOH ของกรดอะมิโนหนึ่งทำปฏิกิริยากับ –NH₂ ของอีกตัว และปล่อยน้ำ 1 โมเลกุล","เกิดจากการเติมน้ำ"],a:1,page:2,e:"การสร้างพันธะเปปไทด์เป็นปฏิกิริยาควบแน่น ส่วนการย่อยเป็นไฮโดรไลซิส"},
+{q:"3. เมื่อโปรตีนเสียสภาพธรรมชาติ (denaturation) ข้อใดถูกต้อง?",o:["พันธะเปปไทด์ถูกตัดจนได้กรดอะมิโนอิสระ","ลำดับกรดอะมิโนเปลี่ยนไป","โครงสร้างระดับทุติยภูมิถึงจตุรภูมิเสียไป แต่ลำดับกรดอะมิโนและพันธะเปปไทด์ยังอยู่"],a:2,page:2,e:"การเสียสภาพทำลายการพับตัว แต่โครงสร้างปฐมภูมิยังอยู่ และมักทำให้ย่อยได้ง่ายขึ้น"},
+{q:"4. ข้อใดเป็นกรดอะมิโนจำเป็นของสุกรทั้งหมด?",o:["ไลซีน เมไทโอนีน ทรีโอนีน ทริปโตเฟน","ไกลซีน อะลานีน กลูตาเมต แอสพาร์เทต","ไลซีน อะลานีน เซอรีน กลูตามีน"],a:0,page:3,e:"กรดอะมิโนจำเป็นของสุกรคือ PVT TIM HALL ส่วนอะลานีน กลูตาเมต แอสพาร์เทต และเซอรีนเป็นกรดอะมิโนไม่จำเป็น"},
+{q:"5. เหตุใดอาร์จินีนจึงเป็นกรดอะมิโนจำเป็นสำหรับไก่?",o:["อาร์จินีนเป็นพิษต่อไก่","ไก่มีวัฏจักรยูเรียไม่สมบูรณ์ จึงสร้างอาร์จินีนเองไม่ได้","ไก่ขับไนโตรเจนในรูปยูเรีย"],a:1,page:3,e:"สัตว์ปีกไม่มีวัฏจักรยูเรียที่สมบูรณ์ จึงต้องได้รับอาร์จินีนจากอาหาร และขับไนโตรเจนเป็นกรดยูริก"},
+{q:"6. กรดอะมิโนจำกัดตัวแรกของสุกรที่กินอาหารข้าวโพด–กากถั่วเหลืองมักเป็นชนิดใด?",o:["เมไทโอนีน","ทริปโตเฟน","ไลซีน"],a:2,page:3,e:"ไลซีนเป็นตัวจำกัดแรกในสุกร ส่วนสัตว์ปีกมักเป็นเมไทโอนีน"},
+{q:"7. อาหารให้ Lys 8.5 g/kg (ต้องการ 10), Thr 6.0 (ต้องการ 6.5) และ Met+Cys 6.0 (ต้องการ 5.8) กรดอะมิโนจำกัดตัวแรกคือข้อใด?",o:["Met+Cys","Lys","Thr"],a:1,page:4,e:"Lys = 85%, Thr ≈ 92% และ Met+Cys ≈ 103% ของความต้องการ ไลซีนจึงต่ำที่สุดเมื่อเทียบกับความต้องการ"},
+{q:"8. แนวคิดโปรตีนในอุดมคติ (ideal protein) หมายถึงข้อใด?",o:["สัดส่วนกรดอะมิโนจำเป็นที่ตรงกับความต้องการพอดี โดยเทียบกับไลซีน = 100","โปรตีนที่มี CP สูงที่สุด","โปรตีนที่มาจากสัตว์เท่านั้น"],a:0,page:4,e:"โปรตีนในอุดมคติแสดงความต้องการกรดอะมิโนเป็นอัตราส่วนกับไลซีน ทำให้ปรับตามระยะการผลิตได้ง่าย"},
+{q:"9. เหตุใดจึงนิยมวัดการย่อยได้ของกรดอะมิโนที่ปลายลำไส้เล็กแทนการวัดจากมูล?",o:["เพราะเก็บมูลได้ยาก","เพราะจุลินทรีย์ในลำไส้ใหญ่เปลี่ยนแปลงไนโตรเจน ค่าที่วัดจากมูลจึงไม่สะท้อนการดูดซึมจริง","เพราะลำไส้ใหญ่ดูดซึมกรดอะมิโนมากที่สุด"],a:1,page:4,e:"กรดอะมิโนดูดซึมในลำไส้เล็ก ส่วนการหมักในลำไส้ใหญ่ทำให้ค่าที่วัดจากมูลคลาดเคลื่อน จึงนิยมใช้ค่า SID"},
+{q:"10. วัตถุดิบมีไนโตรเจน 3.2% จะมีโปรตีนหยาบเท่าใด?",o:["12.5%","20%","32%"],a:1,page:5,e:"CP = 3.2 × 6.25 = 20%"},
+{q:"11. ความร้อนสูงเกินไประหว่างการแปรรูปลดคุณค่าโปรตีนผ่านปฏิกิริยา Maillard อย่างไร?",o:["เพิ่มไลซีนที่ใช้ประโยชน์ได้","ทำลายเฉพาะสารยับยั้งทริปซิน","หมู่ ε-amino ของไลซีนจับกับน้ำตาลรีดิวซ์ ทำให้ไลซีนที่ใช้ได้ลดลง"],a:2,page:5,e:"ไลซีนที่จับกับน้ำตาลแล้วสัตว์ใช้ไม่ได้ แม้ผลวิเคราะห์ไลซีนรวมอาจยังปกติ"},
+{q:"12. สัตว์กิน N 50 g ขับทางมูล 10 g และปัสสาวะ 15 g ค่า BV เท่าใด?",o:["50%","62.5%","80%"],a:1,page:5,e:"N ที่ดูดซึม = 40 g และ N ที่สะสม = 25 g ดังนั้น BV = 25 ÷ 40 × 100 = 62.5%"},
+{q:"13. เอนไซม์ใดกระตุ้นทริปซิโนเจนให้เป็นทริปซิน?",o:["เอนเทอโรเพปทิเดส (เอนเทอโรไคเนส) ที่เยื่อบุลำไส้เล็ก","เปปซิน","น้ำดี"],a:0,page:6,e:"เอนเทอโรเพปทิเดสกระตุ้นทริปซิโนเจน แล้วทริปซินจึงกระตุ้น zymogen ชนิดอื่นจากตับอ่อนต่อ"},
+{q:"14. ทำไมลูกโคต้องได้รับนมน้ำเหลืองโดยเร็วหลังคลอด?",o:["นมน้ำเหลืองมีเยื่อใยสูง","ลูกโคย่อยอิมมูโนโกลบูลินเป็นกรดอะมิโนได้ทันที","ลำไส้ดูดซึม IgG ทั้งโมเลกุลได้เฉพาะช่วงสั้น ๆ ก่อนเกิด gut closure"],a:2,page:6,e:"ความสามารถในการดูดซึม IgG ทั้งโมเลกุลลดลงอย่างรวดเร็ว และมักหมดไปภายในประมาณ 24–36 ชั่วโมง"},
+{q:"15. เหตุใดสัตว์ปีกจึงต้องการไกลซีนสูงกว่าสัตว์เลี้ยงลูกด้วยนม?",o:["ไกลซีนเป็นส่วนของยูเรีย","สัตว์ปีกสร้างกรดยูริกเพื่อขับไนโตรเจน และต้องใช้ไกลซีนเป็นสารตั้งต้น","ไกลซีนใช้สร้างเปลือกไข่"],a:1,page:8,e:"กรดยูริกสร้างผ่านเส้นทางพิวรีนซึ่งใช้ไกลซีน ไก่เล็กที่โตเร็วจึงต้องการไกลซีนหรือเซอรีนเพิ่ม"},
+{q:"16. การสร้างโปรตีนจุลินทรีย์ในรูเมนต้องอาศัยอะไรเป็นสำคัญ?",o:["NH₃ หรือเปปไทด์ ร่วมกับพลังงานจากคาร์โบไฮเดรตที่หมักได้","ลิกนินในปริมาณสูง","ไขมันเพียงอย่างเดียว"],a:0,page:7,e:"หลัก synchrony: ถ้าแหล่งไนโตรเจนกับพลังงานไม่สมดุลกัน NH₃ จะสูญเสียไปเป็นยูเรีย"},
+{q:"17. โปรตีนที่ใช้ประโยชน์ได้ (MP) ของสัตว์เคี้ยวเอื้องประกอบด้วยอะไรเป็นหลัก?",o:["RDP ทั้งหมด","MCP ส่วนที่ย่อยได้ + RUP ส่วนที่ย่อยได้","NPN ทั้งหมด"],a:1,page:7,e:"MP คือโปรตีนที่ไปถึงและถูกย่อยดูดซึมในลำไส้เล็ก ได้แก่ โปรตีนจุลินทรีย์และโปรตีนไหลผ่าน"},
+{q:"18. สาเหตุหลักของพิษจากยูเรียในโคคือข้อใด?",o:["ยูเรียทำให้ pH รูเมนต่ำมาก","ยูเรียไม่ถูกย่อยในรูเมน","ยูรีเอสสลายยูเรียเป็น NH₃ อย่างรวดเร็ว จนเกินความสามารถของจุลินทรีย์และตับ"],a:2,page:7,e:"NH₃ ที่สะสมทำให้ pH รูเมนสูงขึ้นและถูกดูดซึมมาก แอมโมเนียในเลือดจึงสูงจนเกิดอาการทางประสาท"},
+{q:"19. โคนมมีค่า MUN สูงกว่าเกณฑ์ สาเหตุที่เป็นไปได้มากที่สุดคือข้อใด?",o:["RDP เกิน หรือพลังงานที่หมักได้ในรูเมนไม่พอ","โคได้รับโปรตีนต่ำมาก","โคได้รับเยื่อใยสูง"],a:0,page:8,e:"MUN สะท้อนไนโตรเจนส่วนเกินที่ร่างกายเปลี่ยนเป็นยูเรีย ส่วน MUN ต่ำมักบ่งชี้ว่าโปรตีนหรือ RDP ไม่พอ"},
+{q:"20. การลด CP ในอาหารสุกรแล้วเติมกรดอะมิโนสังเคราะห์ให้สมดุลมีผลอย่างไร?",o:["ทำให้สุกรโตช้าทุกกรณี","ลดการขับไนโตรเจน ลดภาระการสร้างยูเรีย และลดความร้อนจากเมแทบอลิซึม โดยยังรักษาการเจริญเติบโตได้","เพิ่มแอมโมเนียในโรงเรือน"],a:1,page:9,e:"เมื่อกรดอะมิโนสมดุลบนฐาน SID สุกรยังโตได้ตามปกติ แต่ขับไนโตรเจนน้อยลง โดยต้องระวังกรดอะมิโนจำกัดตัวถัดไป"}
+];
+const pageNames={1:"บทนำและหน้าที่ของโปรตีน",2:"โครงสร้างกรดอะมิโนและโปรตีน",3:"กรดอะมิโนจำเป็นและกรดอะมิโนจำกัด",4:"โปรตีนในอุดมคติและการย่อยได้",5:"การประเมินคุณภาพโปรตีน",6:"การย่อยในสัตว์กระเพาะเดี่ยว",7:"ไนโตรเจนในรูเมน",8:"เมแทบอลิซึมและการขับไนโตรเจน",9:"ขาด เกิน ไม่สมดุล และกรณีศึกษา"};
+const exam=document.getElementById("exam");
+let answered=0,correct=0,wrongPages=new Set();
+function updateScore(){
+  const s=document.getElementById("exam-score"),rb=document.getElementById("review-box");
+  if(answered===0){s.textContent="คะแนน: ยังไม่ได้ตอบ";rb.style.display="none";return;}
+  if(answered<questions.length){s.textContent=`ตอบแล้ว ${answered} / ${questions.length} ข้อ (ถูก ${correct})`;return;}
+  const pct=Math.round(correct/questions.length*100);
+  s.textContent=`คะแนนหลังเรียน: ${correct} / ${questions.length} ข้อ (${pct}%)`;
+  rb.style.display="block";
+  if(wrongPages.size===0){rb.innerHTML="<strong>ยอดเยี่ยม!</strong> ตอบถูกทุกข้อ พร้อมไปบทถัดไป";}
+  else{
+    const list=[...wrongPages].sort((a,b)=>a-b).map(p=>`หน้า ${p} – ${pageNames[p]}`).join("<br>");
+    rb.innerHTML=`<strong>${pct>=80?"ผ่านเกณฑ์ 80% แล้ว":"ยังไม่ถึงเกณฑ์ 80% (16 ข้อ)"}</strong> ควรทบทวนหัวข้อต่อไปนี้:<br>${list}`;
+  }
+}
+function renderExam(){
+  exam.innerHTML="";
+  questions.forEach(item=>{
+    const box=document.createElement("div");box.className="activity";
+    const t=document.createElement("strong");t.textContent=item.q;box.appendChild(t);
+    const tag=document.createElement("span");tag.className="tag";tag.textContent="ทบทวน: หน้า "+item.page;box.appendChild(tag);
+    item.o.forEach((opt,i)=>{const b=document.createElement("button");b.type="button";b.dataset.option=i;b.textContent=["ก","ข","ค","ง"][i]+". "+opt;box.appendChild(b);});
+    const fb=document.createElement("div");fb.className="feedback";fb.setAttribute("aria-live","polite");box.appendChild(fb);
+    exam.appendChild(box);
+    const btns=[...box.querySelectorAll("button")];
+    btns.forEach(b=>b.addEventListener("click",()=>{
+      if(box.dataset.done==="true")return;
+      box.dataset.done="true";answered++;
+      if(Number(b.dataset.option)===item.a){correct++;b.classList.add("correct");fb.style.color="var(--green)";fb.textContent="ถูกต้อง — "+item.e;}
+      else{b.classList.add("wrong");box.querySelector(`[data-option="${item.a}"]`).classList.add("correct");fb.style.color="var(--red)";fb.textContent="ยังไม่ถูก — "+item.e;wrongPages.add(item.page);}
+      btns.forEach(x=>x.disabled=true);updateScore();
+    }));
+  });
+  updateScore();
+}
+document.getElementById("reset-exam").addEventListener("click",()=>{answered=0;correct=0;wrongPages=new Set();renderExam();});
+showPage(0);renderExam();
+</script>
+</body>
+</html>

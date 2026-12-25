@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. คาร์โบไฮเดรตในโภชนศาสตร์สัตว์</title>
+<style>
+:root{
+  --ink:#20313a;--muted:#5b6c73;--paper:#f6f7f2;--white:#fff;
+  --blue:#7a5a12;--blue-light:#fbf3df;--teal:#5d7a1f;--teal-light:#eef4e1;
+  --gold:#e6b84e;--gold-light:#fff7e2;--red:#a13f3f;--red-light:#fff0ef;
+  --green:#2d754e;--green-light:#e8f4eb;--line:#dfe2d3;--info:#236282;--info-light:#e8f3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:1.6rem 1rem;color:#fff;background:linear-gradient(130deg,#5a4510,#5d7a1f)}
+.wrap{width:min(1140px,95%);margin:auto}
+header h1{margin:.1rem 0;font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.25}
+header p{margin:.4rem 0 0;color:#f6f3e6}
+.topbar{position:sticky;top:0;z-index:10;padding:.55rem 0;background:#f6f7f2f2;border-bottom:1px solid var(--line)}
+.progress-row{display:flex;align-items:center;gap:.75rem}
+progress{width:100%;height:12px;accent-color:var(--teal)}
+#page-count{white-space:nowrap;color:var(--muted);font-size:.92rem}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:1rem;padding:1rem 0 2rem}
+aside{position:sticky;top:66px;align-self:start;padding:.65rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+aside button{display:block;width:100%;padding:.48rem .6rem;color:var(--ink);font:inherit;font-size:.9rem;text-align:left;border:0;border-radius:8px;background:transparent;cursor:pointer}
+aside button:hover,aside button.active{color:var(--blue);background:var(--blue-light);font-weight:700}
+main{min-width:0}
+.page{display:none;padding:clamp(1rem,3vw,1.8rem);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px #20313a0b}
+.page.active{display:block;animation:appear .18s ease}
+@keyframes appear{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{margin:.05rem 0 .55rem;color:var(--blue);line-height:1.35}
+h3{margin:1.25rem 0 .4rem;line-height:1.35}
+p{margin:.55rem 0}
+.lead{margin-top:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:.8rem 0}
+.card{padding:.9rem;background:#fcfdf9;border:1px solid var(--line);border-radius:12px}
+.card strong{color:var(--teal)}
+.callout,.info,.warning,.formula{margin:.9rem 0;padding:.8rem 1rem;border-radius:9px}
+.callout{background:var(--gold-light);border-left:5px solid var(--gold)}
+.info{background:var(--info-light);border-left:5px solid var(--info)}
+.warning{background:var(--red-light);border-left:5px solid #c65b55}
+.formula{background:#f7f7f4;border:1px dashed #b7b49a;font-family:ui-monospace,Consolas,monospace;font-size:.95rem}
+table{width:100%;margin:.8rem 0;border-collapse:collapse}
+th,td{padding:.6rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--teal-light)}
+.diagram{overflow-x:auto;margin:.8rem 0;padding:.65rem;background:#fcfdf9;border:1px solid var(--line);border-radius:12px}
+.diagram svg{display:block;width:100%;min-width:560px;height:auto}
+.activity,.calc{margin:1rem 0;padding:.9rem;background:#fdfdfb;border:1px solid var(--line);border-radius:12px}
+.calc{background:#f7fbff;border-color:#bcd6e4}
+.calc label{display:inline-block;margin:.25rem .6rem .25rem 0}
+.calc input{width:95px;padding:.4rem;font:inherit;border:1px solid var(--line);border-radius:8px}
+.activity button,.action,.navbtn{padding:.55rem .8rem;color:var(--ink);font:inherit;background:#fff;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.activity button{display:block;width:100%;margin:.4rem 0;text-align:left}
+.activity button:hover,.action:hover,.navbtn:hover{color:var(--blue);border-color:var(--blue)}
+.activity button.correct{background:var(--green-light);border-color:#4d9165}
+.activity button.wrong{background:var(--red-light);border-color:#c65b55}
+.feedback,.result{min-height:1.45rem;margin-top:.4rem;color:var(--green);font-weight:650}
+.result{color:var(--info)}
+details{margin:.65rem 0;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px}
+summary{cursor:pointer;font-weight:700}
+.navrow{display:flex;justify-content:space-between;gap:.7rem;margin-top:1rem}
+.navbtn.primary{color:#fff;background:var(--teal);border-color:var(--teal)}
+.navbtn:disabled{opacity:.45;cursor:not-allowed}
+.checkline{display:block;padding:.17rem 0}
+.score{color:var(--teal);font-size:1.12rem;font-weight:750}
+.reveal{display:none;padding:.8rem;margin:.6rem 0;background:var(--green-light);border-radius:9px}
+.tag{display:inline-block;padding:.05rem .45rem;margin-left:.3rem;font-size:.8rem;color:var(--info);background:var(--info-light);border-radius:6px}
+.small{font-size:.9rem;color:var(--muted)}
+footer{padding:0 0 2rem;color:var(--muted);font-size:.9rem}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;display:flex;gap:.2rem;overflow-x:auto}aside button{width:auto;min-width:max-content}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>บทที่ 2: คาร์โบไฮเดรต (Carbohydrates)</h1>
+    <p>โครงสร้าง การวิเคราะห์เยื่อใย การย่อยในสัตว์กระเพาะเดี่ยว การหมักในรูเมน และเมแทบอลิซึมกลูโคส</p>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap progress-row">
+    <progress id="progress" value="1" max="10" aria-label="ความคืบหน้า"></progress>
+    <span id="page-count">หน้า 1 จาก 10</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside aria-label="สารบัญ">
+    <button class="active" data-page="0">1. บทนำและการจำแนก</button>
+    <button data-page="1">2. น้ำตาลโมเลกุลเดี่ยวและคู่</button>
+    <button data-page="2">3. โอลิโกแซคคาไรด์ แป้ง ไกลโคเจน</button>
+    <button data-page="3">4. ผนังเซลล์พืช</button>
+    <button data-page="4">5. การวิเคราะห์เยื่อใย</button>
+    <button data-page="5">6. การย่อยในสัตว์กระเพาะเดี่ยว</button>
+    <button data-page="6">7. การหมักในรูเมนและ VFA</button>
+    <button data-page="7">8. เมแทบอลิซึมกลูโคส</button>
+    <button data-page="8">9. ภาวะกรดเกินและกรณีศึกษา</button>
+    <button data-page="9">10. แบบทดสอบท้ายบท</button>
+  </aside>
+
+  <main>
+<!-- ===================== หน้า 1 ===================== -->
+<section class="page active">
+  <h2>1. บทนำ: คาร์โบไฮเดรตคือแหล่งพลังงานหลักของอาหารสัตว์</h2>
+  <p class="lead">คาร์โบไฮเดรตเป็นองค์ประกอบที่มีมากที่สุดในวัตถุแห้งของพืช โดยมักมีสัดส่วนมากกว่าครึ่ง จึงเป็นแหล่งพลังงานหลักของอาหารสัตว์เกือบทุกสูตร</p>
+
+  <div class="callout"><strong>โจทย์ชวนคิด:</strong> ทำไมโคจึงใช้ประโยชน์จากฟางข้าวได้ แต่สุกรที่กินฟางข้าวกลับได้พลังงานน้อยมาก ทั้งที่ฟางข้าวมีกลูโคสเป็นหน่วยย่อยจำนวนมาก?</div>
+
+  <h3>เป้าหมายการเรียนรู้</h3>
+  <ol>
+    <li>จำแนกคาร์โบไฮเดรตตามโครงสร้างเคมีและตามบทบาททางโภชนาการได้</li>
+    <li>ระบุองค์ประกอบและชนิดพันธะของน้ำตาลโมเลกุลคู่ แป้ง ไกลโคเจน และเซลลูโลสได้</li>
+    <li>อธิบายองค์ประกอบของผนังเซลล์พืชและผลของลิกนินต่อการย่อยได้</li>
+    <li>เปรียบเทียบ CF กับระบบ Van Soest และคำนวณเฮมิเซลลูโลส เซลลูโลส และ NFC ได้</li>
+    <li>อธิบายการย่อยและการดูดซึมคาร์โบไฮเดรตในสุกร สัตว์ปีก และม้าได้</li>
+    <li>อธิบายการหมักในรูเมน ชนิดและหน้าที่ของ VFA และการเกิดมีเทนได้</li>
+    <li>อธิบายไกลโคไลซิส การสร้างกลูโคสใหม่ (gluconeogenesis) และคีโตซิสในโคนมได้</li>
+    <li>อธิบายสาเหตุและแนวทางป้องกันภาวะกรดเกินในรูเมนได้</li>
+  </ol>
+
+  <h3>นิยามและการจำแนกทางเคมี</h3>
+  <p>คาร์โบไฮเดรตเป็นอัลดีไฮด์หรือคีโตนที่มีหมู่ไฮดรอกซิล (–OH) หลายหมู่ หรือเป็นสารที่ไฮโดรไลซ์แล้วได้สารดังกล่าว หลายชนิดมีสูตรทั่วไปเป็น <strong>(CH₂O)ₙ</strong> ซึ่งเป็นที่มาของชื่อ “คาร์บอนที่มีน้ำ” แต่สูตรนี้มีข้อยกเว้น เช่น ดีออกซีไรโบส (C₅H₁₀O₄)</p>
+  <table>
+    <thead><tr><th>กลุ่ม</th><th>จำนวนหน่วยน้ำตาล</th><th>ตัวอย่าง</th></tr></thead>
+    <tbody>
+      <tr><td>โมโนแซคคาไรด์</td><td>1</td><td>กลูโคส ฟรุกโตส กาแลกโตส ไซโลส</td></tr>
+      <tr><td>ไดแซคคาไรด์</td><td>2</td><td>ซูโครส แลกโตส มอลโทส</td></tr>
+      <tr><td>โอลิโกแซคคาไรด์</td><td>ประมาณ 3–10</td><td>ราฟฟิโนส สตาคีโอส</td></tr>
+      <tr><td>โพลีแซคคาไรด์</td><td>มากกว่า 10</td><td>แป้ง ไกลโคเจน เซลลูโลส เฮมิเซลลูโลส เพกทิน</td></tr>
+    </tbody>
+  </table>
+
+  <h3>การจำแนกตามบทบาททางโภชนาการ</h3>
+  <div class="grid">
+    <div class="card"><strong>คาร์โบไฮเดรตที่ไม่ใช่โครงสร้าง (NSC)</strong><br>อยู่ภายในเซลล์พืช เช่น น้ำตาลและแป้ง เป็นแหล่งพลังงานสำรองของพืช สัตว์ย่อยได้ด้วยเอนไซม์ของตนเอง และจุลินทรีย์ในรูเมนหมักได้เร็ว</div>
+    <div class="card"><strong>คาร์โบไฮเดรตโครงสร้าง (SC)</strong><br>เป็นองค์ประกอบของผนังเซลล์พืช เช่น เซลลูโลสและเฮมิเซลลูโลส สัตว์ไม่มีเอนไซม์ย่อยพันธะเบตาของสารเหล่านี้ จึงต้องอาศัยการหมักโดยจุลินทรีย์</div>
+  </div>
+  <div class="info"><strong>หมายเหตุ:</strong> เพกทินเป็นส่วนของผนังเซลล์ แต่ละลายในสารละลาย neutral detergent และจุลินทรีย์หมักได้เร็ว ในระบบวิเคราะห์อาหารสัตว์จึงมักจัดเพกทินไว้ใน <strong>NFC</strong> ไม่ได้อยู่ใน NDF รายละเอียดอยู่ในหน้า 5</div>
+
+  <h3>หน้าที่ของคาร์โบไฮเดรตในสัตว์</h3>
+  <ul>
+    <li>เป็นแหล่งพลังงานหลัก ทั้งจากกลูโคสที่ดูดซึมโดยตรงและจาก VFA ที่ได้จากการหมัก</li>
+    <li>ส่วนที่เกินความต้องการพลังงานจะถูกเก็บเป็นไกลโคเจน หรือเปลี่ยนเป็นไขมันสะสม</li>
+    <li>เป็นสารตั้งต้นของสารชีวภาพ เช่น ไรโบสใน DNA, RNA และ ATP รวมถึงแลกโตสในน้ำนมและไกลโคโปรตีน</li>
+    <li>เยื่อใยช่วยรักษาการทำงานของทางเดินอาหาร โดยในสัตว์เคี้ยวเอื้องจะกระตุ้นการเคี้ยวเอื้องและการหลั่งน้ำลาย</li>
+  </ul>
+
+  <details><summary>ดูแนวคิดตอบโจทย์ชวนคิด</summary>
+  <p>กลูโคสในฟางข้าวส่วนใหญ่อยู่ในเซลลูโลส ซึ่งเชื่อมกันด้วยพันธะ β-1,4 สัตว์ไม่มีเอนไซม์ย่อยพันธะนี้ โคมีรูเมนที่มีจุลินทรีย์สร้างเซลลูเลส จึงหมักเซลลูโลสได้ VFA และนำมาใช้เป็นพลังงาน ส่วนสุกรเป็นสัตว์กระเพาะเดี่ยว การหมักในลำไส้ใหญ่จึงมีจำกัด นอกจากนี้ฟางข้าวยังมีลิกนินและซิลิกาสูง ซึ่งลดการย่อยได้</p></details>
+
+  <div class="activity" data-answer="a" data-explanation="แป้งและน้ำตาลเป็นคาร์โบไฮเดรตสะสมภายในเซลล์ จึงจัดเป็น NSC ส่วนเซลลูโลสและเฮมิเซลลูโลสเป็นคาร์โบไฮเดรตโครงสร้าง">
+    <strong>เช็กความเข้าใจ:</strong> ข้อใดจัดเป็น NSC ทั้งหมด?
+    <button data-choice="a">ก. แป้งและซูโครส</button>
+    <button data-choice="b">ข. เซลลูโลสและเฮมิเซลลูโลส</button>
+    <button data-choice="c">ค. เซลลูโลสและแป้ง</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 2 ===================== -->
+<section class="page">
+  <h2>2. โมโนแซคคาไรด์และไดแซคคาไรด์</h2>
+  <p class="lead">ลำไส้ดูดซึมคาร์โบไฮเดรตได้เฉพาะในรูปโมโนแซคคาไรด์ คาร์โบไฮเดรตที่ใหญ่กว่าจึงต้องถูกย่อยก่อน</p>
+
+  <h3>2.1 โมโนแซคคาไรด์ที่สำคัญ</h3>
+  <table>
+    <thead><tr><th>ชนิด</th><th>จำนวนคาร์บอน</th><th>ตัวอย่าง</th><th>ความสำคัญ</th></tr></thead>
+    <tbody>
+      <tr><td>เพนโทส</td><td>5</td><td>ไรโบส ดีออกซีไรโบส ไซโลส อะราบิโนส</td><td>ไรโบสเป็นส่วนของ RNA, ATP, NAD และ FAD ส่วนไซโลสกับอะราบิโนสเป็นส่วนของเฮมิเซลลูโลส</td></tr>
+      <tr><td>เฮกโซส: กลูโคส</td><td>6</td><td>“น้ำตาลในเลือด”</td><td>เป็นเชื้อเพลิงหลักของเซลล์ และเป็นหน่วยย่อยของแป้ง ไกลโคเจน และเซลลูโลส</td></tr>
+      <tr><td>เฮกโซส: ฟรุกโตส</td><td>6</td><td>เป็นน้ำตาลคีโตส</td><td>เป็นส่วนของซูโครส และฟรุกแทนในหญ้าเขตหนาว</td></tr>
+      <tr><td>เฮกโซส: กาแลกโตส</td><td>6</td><td>-</td><td>เป็นส่วนของแลกโตสในน้ำนม</td></tr>
+    </tbody>
+  </table>
+  <p>กลูโคสมีรูปวงแหวนสองแบบ คือ <strong>α-glucose</strong> และ <strong>β-glucose</strong> ซึ่งต่างกันที่ตำแหน่งหมู่ –OH บนคาร์บอนตำแหน่งที่ 1 ความต่างเพียงจุดนี้ทำให้แป้งซึ่งประกอบด้วย α-glucose ย่อยได้ ส่วนเซลลูโลสซึ่งประกอบด้วย β-glucose ย่อยไม่ได้ด้วยเอนไซม์ของสัตว์</p>
+
+  <h3>2.2 พันธะไกลโคซิดิก</h3>
+  <p>โมโนแซคคาไรด์สองโมเลกุลเชื่อมกันด้วย<strong>พันธะไกลโคซิดิก (glycosidic bond)</strong> ผ่านปฏิกิริยาควบแน่นซึ่งปล่อยน้ำออก 1 โมเลกุล ส่วนการย่อยใช้ปฏิกิริยาไฮโดรไลซิส ซึ่งใช้น้ำ 1 โมเลกุลตัดพันธะ ชื่อพันธะบอกทั้งชนิด α หรือ β และตำแหน่งคาร์บอนที่เชื่อมกัน เช่น α-1,4</p>
+
+  <h3>2.3 ไดแซคคาไรด์ที่สำคัญ</h3>
+  <table>
+    <thead><tr><th>ไดแซคคาไรด์</th><th>องค์ประกอบ</th><th>พันธะ</th><th>เอนไซม์ย่อย</th><th>แหล่ง/ความสำคัญ</th></tr></thead>
+    <tbody>
+      <tr><td><strong>มอลโทส</strong></td><td>กลูโคส + กลูโคส</td><td>α-1,4</td><td>Maltase</td><td>ได้จากการย่อยแป้ง</td></tr>
+      <tr><td><strong>ซูโครส</strong></td><td>กลูโคส + ฟรุกโตส</td><td>α-1,β-2</td><td>Sucrase</td><td>อ้อย กากน้ำตาล</td></tr>
+      <tr><td><strong>แลกโตส</strong></td><td>กาแลกโตส + กลูโคส</td><td>β-1,4</td><td>Lactase</td><td>น้ำนม หางนม (whey) ในอาหารลูกสุกร</td></tr>
+    </tbody>
+  </table>
+  <div class="info"><strong>แลกโตสกับอายุสัตว์:</strong> ลูกสัตว์เลี้ยงลูกด้วยนมสร้างแลกเทสสูงตั้งแต่แรกเกิด และระดับนี้มักลดลงหลังหย่านม สัตว์ปีกแทบไม่มีแลกเทส หากได้รับแลกโตสมากเกินความสามารถในการย่อย แลกโตสจะเข้าสู่ลำไส้ใหญ่ ถูกหมัก และดึงน้ำเข้าลำไส้ด้วยออสโมซิส ทำให้ท้องเสียได้</div>
+  <div class="info"><strong>ลูกสุกรแรกเกิด:</strong> มีแลกเทสสูง แต่ amylase จากตับอ่อนและ sucrase ยังต่ำ และจะเพิ่มขึ้นเมื่ออายุมากขึ้น อาหารเลียรางช่วงแรกจึงนิยมใช้แลกโตสหรือแป้งที่ผ่านความร้อน และควรหลีกเลี่ยงซูโครสในระดับสูง</div>
+
+  <div class="activity" data-answer="b" data-explanation="แลกโตสประกอบด้วยกาแลกโตสกับกลูโคส เชื่อมด้วยพันธะ β-1,4 และย่อยด้วยแลกเทส">
+    <strong>เช็กความเข้าใจ:</strong> แลกโตสประกอบด้วยหน่วยย่อยใด?
+    <button data-choice="a">ก. กลูโคส + กลูโคส</button>
+    <button data-choice="b">ข. กาแลกโตส + กลูโคส</button>
+    <button data-choice="c">ค. กลูโคส + ฟรุกโตส</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="c" data-explanation="แป้งประกอบด้วย α-glucose ส่วนเซลลูโลสประกอบด้วย β-glucose ความต่างของรูปแบบพันธะกำหนดว่าเอนไซม์ของสัตว์ย่อยได้หรือไม่">
+    <strong>เช็กความเข้าใจ:</strong> แป้งกับเซลลูโลสต่างกันที่จุดใดเป็นสำคัญ?
+    <button data-choice="a">ก. แป้งประกอบด้วยฟรุกโตส ส่วนเซลลูโลสประกอบด้วยกลูโคส</button>
+    <button data-choice="b">ข. เซลลูโลสมีไนโตรเจน</button>
+    <button data-choice="c">ค. แป้งใช้ α-glucose ส่วนเซลลูโลสใช้ β-glucose ทำให้ชนิดพันธะต่างกัน</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 3 ===================== -->
+<section class="page">
+  <h2>3. โอลิโกแซคคาไรด์ แป้ง และไกลโคเจน</h2>
+  <p class="lead">โครงสร้างของพอลิเมอร์กลูโคสกำหนดว่าสัตว์จะย่อยได้เร็วหรือช้าเพียงใด</p>
+
+  <h3>3.1 โอลิโกแซคคาไรด์ในวัตถุดิบ</h3>
+  <p><strong>ราฟฟิโนสและสตาคีโอส</strong>พบในกากถั่วเหลืองและพืชตระกูลถั่ว สัตว์กระเพาะเดี่ยวไม่มีเอนไซม์ α-galactosidase ที่ใช้ย่อยสารกลุ่มนี้ สารจึงผ่านไปถึงลำไส้ใหญ่และถูกจุลินทรีย์หมักจนเกิดแก๊ส อาจทำให้ท้องอืดหรือถ่ายเหลวในลูกสัตว์ ส่วน<strong>ฟรุกแทน (fructans)</strong> ซึ่งพบในหญ้าเขตหนาว เป็นปัจจัยเสี่ยงของโรคกีบอักเสบ (laminitis) ในม้า เมื่อม้ากินในปริมาณมาก</p>
+
+  <h3>3.2 แป้ง (Starch)</h3>
+  <p>แป้งเป็นคาร์โบไฮเดรตสะสมของพืช พบมากในเมล็ดธัญพืช เช่น ข้าวโพด ข้าว และข้าวสาลี รวมถึงหัวมันสำปะหลัง แป้งประกอบด้วยพอลิเมอร์ของ α-glucose สองรูปแบบ</p>
+  <div class="diagram">
+    <svg viewBox="0 0 800 230" role="img" aria-label="โครงสร้างอะไมโลส อะไมโลเพกทิน และไกลโคเจน">
+      <text x="20" y="30" font-size="16" font-weight="700">อะไมโลส: สายตรง α-1,4</text>
+      <g fill="#fbf3df" stroke="#7a5a12" stroke-width="2">
+        <circle cx="40" cy="60" r="11"/><circle cx="70" cy="60" r="11"/><circle cx="100" cy="60" r="11"/><circle cx="130" cy="60" r="11"/><circle cx="160" cy="60" r="11"/><circle cx="190" cy="60" r="11"/><circle cx="220" cy="60" r="11"/>
+      </g>
+      <text x="290" y="30" font-size="16" font-weight="700">อะไมโลเพกทิน: กิ่ง α-1,6 ทุก 24–30 หน่วย</text>
+      <g fill="#eef4e1" stroke="#5d7a1f" stroke-width="2">
+        <circle cx="310" cy="60" r="11"/><circle cx="340" cy="60" r="11"/><circle cx="370" cy="60" r="11"/><circle cx="400" cy="60" r="11"/><circle cx="430" cy="60" r="11"/><circle cx="460" cy="60" r="11"/><circle cx="490" cy="60" r="11"/>
+        <circle cx="400" cy="95" r="11"/><circle cx="430" cy="95" r="11"/><circle cx="460" cy="95" r="11"/>
+      </g>
+      <line x1="400" y1="71" x2="400" y2="84" stroke="#a13f3f" stroke-width="3"/>
+      <text x="560" y="30" font-size="16" font-weight="700">ไกลโคเจน: กิ่งถี่ ทุก 8–12 หน่วย</text>
+      <g fill="#e8f3f8" stroke="#236282" stroke-width="2">
+        <circle cx="580" cy="60" r="10"/><circle cx="607" cy="60" r="10"/><circle cx="634" cy="60" r="10"/><circle cx="661" cy="60" r="10"/><circle cx="688" cy="60" r="10"/>
+        <circle cx="607" cy="92" r="10"/><circle cx="634" cy="92" r="10"/><circle cx="661" cy="124" r="10"/><circle cx="688" cy="124" r="10"/><circle cx="688" cy="92" r="10"/><circle cx="715" cy="92" r="10"/>
+      </g>
+      <line x1="607" y1="70" x2="607" y2="82" stroke="#a13f3f" stroke-width="3"/>
+      <line x1="688" y1="70" x2="688" y2="82" stroke="#a13f3f" stroke-width="3"/>
+      <line x1="661" y1="102" x2="661" y2="114" stroke="#a13f3f" stroke-width="3"/>
+      <text x="400" y="190" text-anchor="middle" font-size="14" fill="#5b6c73">เส้นแดง = จุดแตกกิ่งด้วยพันธะ α-1,6 | ยิ่งแตกกิ่งมาก ยิ่งมีปลายสายให้เอนไซม์ทำงานพร้อมกันได้มาก</text>
+      <text x="400" y="214" text-anchor="middle" font-size="14" fill="#5b6c73">ไกลโคเจนจึงถูกสลายให้กลูโคสได้รวดเร็วเมื่อร่างกายต้องการ</text>
+    </svg>
+  </div>
+  <ul>
+    <li><strong>อะไมโลส (amylose):</strong> สายตรงเชื่อมด้วยพันธะ α-1,4 และม้วนเป็นเกลียว พบประมาณ 20–30% ของแป้งทั่วไป</li>
+    <li><strong>อะไมโลเพกทิน (amylopectin):</strong> สายหลักเชื่อมด้วยพันธะ α-1,4 และแตกกิ่งด้วยพันธะ α-1,6 พบประมาณ 70–80% ส่วนแป้งข้าวเหนียวมีอะไมโลเพกทินเกือบทั้งหมด</li>
+  </ul>
+
+  <h3>3.3 ปัจจัยที่มีผลต่อการย่อยแป้ง</h3>
+  <ul>
+    <li><strong>เจลาทิไนเซชัน (gelatinization):</strong> ความร้อนร่วมกับความชื้น เช่น การอัดเม็ดด้วยไอน้ำ การเอ็กซ์ทรูด หรือการทำ steam-flaking ทำให้เม็ดแป้งพองตัวและโครงสร้างผลึกเสียไป เอนไซม์และจุลินทรีย์จึงเข้าถึงแป้งได้ง่ายขึ้น</li>
+    <li><strong>เมทริกซ์โปรตีนในเมล็ด:</strong> ข้าวโพดและข้าวฟ่างมีโปรตีนห่อหุ้มเม็ดแป้ง จึงย่อยในรูเมนได้ช้ากว่าข้าวสาลีหรือข้าวบาร์เลย์</li>
+    <li><strong>ขนาดอนุภาค:</strong> การบดละเอียดช่วยเพิ่มพื้นที่ผิวและการย่อย</li>
+    <li><strong>แป้งที่ทนต่อการย่อย (resistant starch):</strong> คือแป้งที่เอนไซม์ในลำไส้เล็กย่อยไม่ได้ จึงผ่านไปถูกหมักในลำไส้ใหญ่</li>
+  </ul>
+
+  <h3>3.4 ไกลโคเจน (Glycogen)</h3>
+  <p>ไกลโคเจนเป็นคาร์โบไฮเดรตสะสมของสัตว์ เก็บไว้ที่ตับและกล้ามเนื้อ โครงสร้างคล้ายอะไมโลเพกทิน แต่แตกกิ่งถี่กว่า คือทุก 8–12 หน่วย ไกลโคเจนในตับใช้รักษาระดับกลูโคสในเลือด ส่วนไกลโคเจนในกล้ามเนื้อเป็นเชื้อเพลิงของกล้ามเนื้อเอง ไกลโคเจนในกล้ามเนื้อขณะฆ่ายังมีผลต่อคุณภาพเนื้อด้วย เพราะเมื่อไกลโคเจนต่ำ จะเกิดกรดแลกติกหลังฆ่าน้อย ค่า pH ของเนื้อสูง และเนื้อมีลักษณะคล้ำ แข็ง และแห้ง (DFD)</p>
+
+  <div class="activity" data-answer="c" data-explanation="อะไมโลเพกทินและไกลโคเจนแตกกิ่งด้วยพันธะ α-1,6 ส่วนสายหลักเป็นพันธะ α-1,4">
+    <strong>เช็กความเข้าใจ:</strong> พันธะที่ทำให้อะไมโลเพกทินและไกลโคเจนแตกกิ่งคือพันธะใด?
+    <button data-choice="a">ก. β-1,4</button>
+    <button data-choice="b">ข. α-1,4</button>
+    <button data-choice="c">ค. α-1,6</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="a" data-explanation="ความร้อนร่วมกับความชื้นทำให้เกิดเจลาทิไนเซชัน โครงสร้างผลึกของแป้งเสียไป เอนไซม์และจุลินทรีย์จึงย่อยได้ง่ายขึ้น">
+    <strong>เช็กความเข้าใจ:</strong> การอัดเม็ดหรือ steam-flaking ธัญพืชมีผลต่อแป้งอย่างไร?
+    <button data-choice="a">ก. ทำให้เกิดเจลาทิไนเซชัน แป้งจึงย่อยได้ง่ายขึ้น</button>
+    <button data-choice="b">ข. เปลี่ยนแป้งเป็นเซลลูโลส</button>
+    <button data-choice="c">ค. ทำให้แป้งย่อยไม่ได้</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 4 ===================== -->
+<section class="page">
+  <h2>4. ผนังเซลล์พืช: คาร์โบไฮเดรตโครงสร้างและลิกนิน</h2>
+  <p class="lead">ผนังเซลล์คือส่วนที่กำหนดคุณภาพของอาหารหยาบ เมื่อพืชแก่ขึ้น ผนังเซลล์จะหนาขึ้นและมีลิกนินมากขึ้น</p>
+
+  <div class="grid">
+    <div class="card"><strong>เซลลูโลส</strong><br>เป็นพอลิเมอร์สายตรงของ β-glucose ที่เชื่อมด้วยพันธะ <strong>β-1,4</strong> สายโมเลกุลเรียงขนานและยึดกันด้วยพันธะไฮโดรเจน จนเกิดเป็นไมโครไฟบริลที่แข็งแรง เป็นคาร์โบไฮเดรตที่มีมากที่สุดในโลก</div>
+    <div class="card"><strong>เฮมิเซลลูโลส</strong><br>เป็นพอลิแซคคาไรด์สายสั้นที่แตกกิ่ง ประกอบด้วยน้ำตาลหลายชนิด เช่น ไซโลส อะราบิโนส และแมนโนส ตัวอย่างคือ arabinoxylan เฮมิเซลลูโลสยึดอยู่ระหว่างเซลลูโลสกับลิกนิน</div>
+    <div class="card"><strong>เพกทิน</strong><br>มีกรดกาแลกทูโรนิกเป็นหลัก พบมากในพืชตระกูลถั่ว กากส้ม และกากบีต จุลินทรีย์หมักได้เร็ว แต่ให้กรดแลกติกน้อยกว่าแป้ง จึงเป็นแหล่งพลังงานที่ปลอดภัยต่อรูเมนกว่าแป้ง</div>
+    <div class="card"><strong>ลิกนิน</strong><br><em>ไม่ใช่คาร์โบไฮเดรต</em> แต่เป็นพอลิเมอร์ของสารฟีนิลโปรพานอยด์ จุลินทรีย์ในรูเมนแทบย่อยลิกนินไม่ได้ ลิกนินยังสร้างพันธะกับเฮมิเซลลูโลส และห่อหุ้มเซลลูโลสไว้ จึงลดการย่อยได้ของผนังเซลล์ทั้งหมด</div>
+  </div>
+
+  <h3>4.1 ความแก่ของพืชกับคุณค่าอาหาร</h3>
+  <table>
+    <thead><tr><th>พืชอ่อน</th><th>พืชแก่</th></tr></thead>
+    <tbody>
+      <tr><td>มีสัดส่วนเนื้อในเซลล์ (cell contents) สูง และมีโปรตีนสูง</td><td>มีสัดส่วนผนังเซลล์สูง และโปรตีนลดลง</td></tr>
+      <tr><td>ลิกนินต่ำ จึงย่อยได้สูง</td><td>ลิกนินสูงขึ้น การย่อยได้ลดลง</td></tr>
+      <tr><td>สัตว์กินได้มาก</td><td>NDF สูง กระเพาะเต็มเร็ว สัตว์จึงกินได้น้อยลง</td></tr>
+    </tbody>
+  </table>
+  <p>ฟางข้าวมีทั้งลิกนินและซิลิกาสูง จึงย่อยได้ต่ำ การปรับปรุงฟางด้วยยูเรียหรือด่างช่วยให้พันธะระหว่างลิกนินกับคาร์โบไฮเดรตคลายตัวบางส่วน การย่อยได้จึงดีขึ้น โดยการหมักด้วยยูเรียยังเพิ่มไนโตรเจนที่จุลินทรีย์นำไปใช้ได้ด้วย</p>
+
+  <div class="activity" data-answer="b" data-explanation="ลิกนินไม่ใช่คาร์โบไฮเดรต แทบย่อยไม่ได้ และห่อหุ้มหรือยึดกับคาร์โบไฮเดรตในผนังเซลล์ จึงลดการย่อยได้">
+    <strong>เช็กความเข้าใจ:</strong> ข้อใดถูกต้องเกี่ยวกับลิกนิน?
+    <button data-choice="a">ก. เป็นคาร์โบไฮเดรตที่ย่อยง่ายที่สุดในพืช</button>
+    <button data-choice="b">ข. ไม่ใช่คาร์โบไฮเดรต แทบย่อยไม่ได้ และลดการย่อยได้ของผนังเซลล์</button>
+    <button data-choice="c">ค. พบมากในพืชอ่อนและลดลงเมื่อพืชแก่</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 5 ===================== -->
+<section class="page">
+  <h2>5. การวิเคราะห์เยื่อใยและคาร์โบไฮเดรตในอาหารสัตว์</h2>
+  <p class="lead">วิธีวิเคราะห์ที่ต่างกันให้ตัวเลขที่มีความหมายต่างกัน นักโภชนาการจึงต้องรู้ว่าตัวเลขแต่ละค่าวัดอะไร</p>
+
+  <h3>5.1 ระบบดั้งเดิม: Proximate analysis (Weende)</h3>
+  <p><strong>Crude fiber (CF)</strong> วิเคราะห์โดยต้มตัวอย่างในกรดเจือจาง แล้วต้มต่อในด่างเจือจาง ส่วนที่เหลือคือ CF</p>
+  <div class="warning"><strong>ข้อจำกัดของ CF:</strong> ด่างละลายเฮมิเซลลูโลสส่วนใหญ่และลิกนินบางส่วนออกไป CF จึงมีเซลลูโลสเป็นหลัก และ<strong>ต่ำกว่าปริมาณเยื่อใยจริง</strong> ส่วนที่ถูกละลายไปจะไปรวมอยู่ใน <strong>NFE (nitrogen-free extract)</strong> ซึ่งคำนวณโดยการหักลบ NFE จึง<strong>สูงเกินจริง</strong> และไม่ได้สะท้อนเฉพาะแป้งกับน้ำตาลที่ย่อยง่าย</div>
+  <div class="formula">NFE (%) = 100 − (ความชื้น + โปรตีนหยาบ + ไขมันหยาบ + เถ้า + CF)</div>
+
+  <h3>5.2 ระบบ Van Soest (Detergent system)</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 800 260" role="img" aria-label="การแบ่งส่วนอาหารด้วยระบบ Van Soest">
+      <rect x="20" y="20" width="760" height="46" rx="10" fill="#fbf3df" stroke="#7a5a12" stroke-width="2"/>
+      <text x="400" y="49" text-anchor="middle" font-size="17" font-weight="700">ตัวอย่างอาหาร (วัตถุแห้ง)</text>
+      <rect x="20" y="86" width="250" height="60" rx="10" fill="#e8f3f8" stroke="#236282" stroke-width="2"/>
+      <text x="145" y="110" text-anchor="middle" font-size="15" font-weight="700">ละลายใน ND = NDS</text>
+      <text x="145" y="132" text-anchor="middle" font-size="13">น้ำตาล แป้ง เพกทิน โปรตีน ไขมัน</text>
+      <rect x="290" y="86" width="490" height="60" rx="10" fill="#eef4e1" stroke="#5d7a1f" stroke-width="2"/>
+      <text x="535" y="110" text-anchor="middle" font-size="15" font-weight="700">ไม่ละลายใน ND = NDF</text>
+      <text x="535" y="132" text-anchor="middle" font-size="13">เฮมิเซลลูโลส + เซลลูโลส + ลิกนิน</text>
+      <rect x="290" y="164" width="180" height="56" rx="10" fill="#fff" stroke="#5d7a1f" stroke-width="2"/>
+      <text x="380" y="190" text-anchor="middle" font-size="14" font-weight="700">ละลายใน AD</text>
+      <text x="380" y="210" text-anchor="middle" font-size="13">≈ เฮมิเซลลูโลส</text>
+      <rect x="490" y="164" width="290" height="56" rx="10" fill="#fff" stroke="#5d7a1f" stroke-width="2"/>
+      <text x="635" y="190" text-anchor="middle" font-size="14" font-weight="700">ADF = เซลลูโลส + ลิกนิน</text>
+      <text x="635" y="210" text-anchor="middle" font-size="13">นำไปสกัดต่อด้วย H₂SO₄ 72% → เหลือ ADL (ลิกนิน)</text>
+      <text x="400" y="248" text-anchor="middle" font-size="13" fill="#5b6c73">ND = neutral detergent, AD = acid detergent</text>
+    </svg>
+  </div>
+  <table>
+    <thead><tr><th>ค่า</th><th>องค์ประกอบหลัก</th><th>ใช้ประเมิน</th></tr></thead>
+    <tbody>
+      <tr><td><strong>NDF</strong></td><td>เฮมิเซลลูโลส + เซลลูโลส + ลิกนิน หรือผนังเซลล์ทั้งหมด</td><td>สัมพันธ์กับ<strong>การกินได้</strong> เพราะ NDF สูงทำให้กระเพาะเต็มเร็ว สัตว์จึงกินได้น้อยลง</td></tr>
+      <tr><td><strong>ADF</strong></td><td>เซลลูโลส + ลิกนิน</td><td>สัมพันธ์ผกผันกับ<strong>การย่อยได้</strong> ADF สูงหมายถึงย่อยได้ต่ำ</td></tr>
+      <tr><td><strong>ADL</strong></td><td>ลิกนิน</td><td>เป็นตัวชี้ส่วนที่แทบย่อยไม่ได้</td></tr>
+    </tbody>
+  </table>
+  <div class="formula">เฮมิเซลลูโลส ≈ NDF − ADF<br>เซลลูโลส ≈ ADF − ADL<br>NFC (%) = 100 − (CP + NDF + EE + เถ้า)   ← ทุกค่าคิดบนฐานวัตถุแห้ง</div>
+  <p><strong>NFC (non-fiber carbohydrates)</strong> คือคาร์โบไฮเดรตที่ไม่ใช่เยื่อใย ได้แก่ น้ำตาล แป้ง เพกทิน และกรดอินทรีย์บางส่วน NFC เป็นส่วนที่หมักได้เร็ว และใช้ประเมินความเสี่ยงต่อภาวะกรดเกินในรูเมน</p>
+
+  <div class="calc">
+    <strong>เครื่องคำนวณ 1: สัดส่วนผนังเซลล์</strong><br>
+    <label>NDF (%) <input id="ndf-in" type="number" min="0" max="100" value="60"></label>
+    <label>ADF (%) <input id="adf-in" type="number" min="0" max="100" value="38"></label>
+    <label>ADL (%) <input id="adl-in" type="number" min="0" max="100" value="6"></label>
+    <button class="action" id="fiber-btn">คำนวณ</button>
+    <div class="result" id="fiber-out"></div>
+  </div>
+  <div class="calc">
+    <strong>เครื่องคำนวณ 2: NFC</strong><br>
+    <label>CP (%) <input id="nfc-cp" type="number" min="0" value="18"></label>
+    <label>NDF (%) <input id="nfc-ndf" type="number" min="0" value="30"></label>
+    <label>EE (%) <input id="nfc-ee" type="number" min="0" value="4"></label>
+    <label>เถ้า (%) <input id="nfc-ash" type="number" min="0" value="7"></label>
+    <button class="action" id="nfc-btn">คำนวณ</button>
+    <div class="result" id="nfc-out"></div>
+  </div>
+
+  <div class="activity" data-answer="b" data-explanation="NDF รวมเฮมิเซลลูโลส เซลลูโลส และลิกนิน ส่วน ADF เหลือเพียงเซลลูโลสกับลิกนิน ผลต่างจึงประมาณได้ว่าเป็นเฮมิเซลลูโลส">
+    <strong>เช็กความเข้าใจ:</strong> NDF − ADF ใช้ประมาณองค์ประกอบใด?
+    <button data-choice="a">ก. เซลลูโลส</button>
+    <button data-choice="b">ข. เฮมิเซลลูโลส</button>
+    <button data-choice="c">ค. ลิกนิน</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="a" data-explanation="ด่างละลายเฮมิเซลลูโลสและลิกนินบางส่วน CF จึงต่ำกว่าเยื่อใยจริง ส่วน NFE ซึ่งคำนวณจากการหักลบจึงสูงเกินจริง">
+    <strong>เช็กความเข้าใจ:</strong> ข้อจำกัดสำคัญของ crude fiber คือข้อใด?
+    <button data-choice="a">ก. ต่ำกว่าเยื่อใยจริง เพราะเฮมิเซลลูโลสและลิกนินบางส่วนถูกละลายไป</button>
+    <button data-choice="b">ข. สูงกว่าเยื่อใยจริง เพราะรวมแป้งไว้ด้วย</button>
+    <button data-choice="c">ค. วัดได้เฉพาะลิกนิน</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 6 ===================== -->
+<section class="page">
+  <h2>6. การย่อยและการดูดซึมในสัตว์กระเพาะเดี่ยว</h2>
+  <p class="lead">สุกรและสัตว์ปีกพึ่งเอนไซม์ของตนเองเป็นหลัก ส่วนม้าเป็นสัตว์กระเพาะเดี่ยวที่หมักเยื่อใยในลำไส้ใหญ่ได้มาก</p>
+
+  <h3>6.1 ลำดับการย่อยแป้ง</h3>
+  <table>
+    <thead><tr><th>ตำแหน่ง</th><th>เหตุการณ์</th></tr></thead>
+    <tbody>
+      <tr><td>ปาก</td><td>สุกรมี salivary α-amylase แต่การย่อยเกิดได้น้อย เพราะอาหารอยู่ในปากไม่นาน สัตว์ปีกมีอะไมเลสในน้ำลายน้อย และกระเพาะพักมีการหมักโดยจุลินทรีย์บ้าง</td></tr>
+      <tr><td>กระเพาะแท้</td><td>สภาพเป็นกรดจาก HCl ทำให้อะไมเลสในน้ำลายหยุดทำงาน และไม่มีการหลั่งเอนไซม์ย่อยคาร์โบไฮเดรต</td></tr>
+      <tr><td>ลำไส้เล็ก (lumen)</td><td>ตับอ่อนหลั่ง <strong>pancreatic α-amylase</strong> ซึ่งตัดพันธะ α-1,4 ได้ผลิตภัณฑ์เป็นมอลโทส มอลโทไตรโอส และ α-limit dextrin ที่ยังมีจุดแตกกิ่ง α-1,6 อยู่</td></tr>
+      <tr><td>ผิวเยื่อบุลำไส้ (brush border)</td><td>เอนไซม์ <strong>maltase, sucrase-isomaltase</strong> ซึ่งตัดพันธะ α-1,6 ได้ และ <strong>lactase</strong> ย่อยสารเหล่านี้จนเป็นโมโนแซคคาไรด์</td></tr>
+      <tr><td>ลำไส้ใหญ่/ไส้ติ่ง</td><td>จุลินทรีย์หมักเยื่อใย แป้งที่ทนต่อการย่อย และโอลิโกแซคคาไรด์ จนได้ VFA ซึ่งสัตว์ดูดซึมไปใช้เป็นพลังงานได้บางส่วน</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 ตัวขนส่งโมโนแซคคาไรด์</h3>
+  <div class="grid">
+    <div class="card"><strong>SGLT1 (ด้านผิวลำไส้)</strong><br>นำกลูโคสและกาแลกโตสเข้าเซลล์ร่วมกับ Na⁺ แบบ secondary active transport โดยอาศัยความชันของ Na⁺ ที่ Na⁺/K⁺-ATPase สร้างไว้ หลักการนี้เป็นพื้นฐานของสารละลายเกลือแร่ทดแทนน้ำ (ORS) ที่มีทั้งกลูโคสและโซเดียม</div>
+    <div class="card"><strong>GLUT5 (ด้านผิวลำไส้)</strong><br>นำฟรุกโตสเข้าเซลล์ด้วยการแพร่แบบอาศัยตัวพา (facilitated diffusion) และไม่ใช้ Na⁺</div>
+    <div class="card"><strong>GLUT2 (ด้านฐานเซลล์)</strong><br>นำโมโนแซคคาไรด์ออกจากเซลล์เข้าสู่เลือด แล้วส่งต่อไปยังตับทางหลอดเลือดพอร์ทัล</div>
+  </div>
+
+  <h3>6.3 ความแตกต่างระหว่างชนิดสัตว์</h3>
+  <table>
+    <thead><tr><th>สัตว์</th><th>ความสามารถใช้เยื่อใย</th><th>ข้อสังเกต</th></tr></thead>
+    <tbody>
+      <tr><td>สัตว์ปีก</td><td>ต่ำ</td><td>ทางเดินอาหารสั้นและอาหารผ่านเร็ว แต่ไส้ตันหมักได้บ้าง พอลิแซคคาไรด์ที่ไม่ใช่แป้ง (NSP) ซึ่งละลายน้ำได้ เช่น ในข้าวบาร์เลย์และข้าวสาลี ทำให้ digesta หนืด การย่อยลดลง และขี้เปียก จึงนิยมเสริมเอนไซม์ xylanase หรือ β-glucanase</td></tr>
+      <tr><td>สุกร</td><td>ปานกลาง และดีขึ้นเมื่อโตขึ้น</td><td>หมักเยื่อใยในลำไส้ใหญ่ได้ แม่สุกรใช้เยื่อใยได้ดีกว่าสุกรเล็ก เยื่อใยช่วยให้แม่สุกรอิ่มและลดอาการท้องผูก แต่ถ้าสูงเกินในสุกรเล็กจะลดพลังงานที่ได้รับ</td></tr>
+      <tr><td>ม้า</td><td>สูง</td><td>เป็น <strong>hindgut fermenter</strong> ไส้ตันและลำไส้ใหญ่ส่วนต้นหมักเยื่อใยได้ VFA เป็นแหล่งพลังงานสำคัญ ถ้าม้ากินแป้งมากเกินกว่าที่ลำไส้เล็กจะย่อยได้ แป้งจะล้นไปถึงลำไส้ใหญ่ ทำให้เกิดกรด และเสี่ยงต่อโคลิกกับโรคกีบอักเสบ</td></tr>
+    </tbody>
+  </table>
+
+  <div class="activity" data-answer="a" data-explanation="SGLT1 นำกลูโคสเข้าเซลล์พร้อม Na⁺ โดยใช้ความชันของโซเดียม">
+    <strong>เช็กความเข้าใจ:</strong> ตัวขนส่งใดนำกลูโคสเข้าสู่เซลล์ลำไส้ร่วมกับ Na⁺?
+    <button data-choice="a">ก. SGLT1</button>
+    <button data-choice="b">ข. GLUT5</button>
+    <button data-choice="c">ค. GLUT2 ด้านฐานเซลล์</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="c" data-explanation="ม้าเป็น hindgut fermenter แป้งส่วนเกินที่ล้นไปลำไส้ใหญ่จะถูกหมักอย่างรวดเร็ว ทำให้เกิดกรด เสี่ยงต่อโคลิกและโรคกีบอักเสบ">
+    <strong>ฝึกคิด:</strong> ทำไมการให้ม้ากินธัญพืชปริมาณมากในมื้อเดียวจึงมีความเสี่ยง?
+    <button data-choice="a">ก. ม้าไม่มีเอนไซม์อะไมเลสเลย</button>
+    <button data-choice="b">ข. แป้งเปลี่ยนเป็นลิกนินในกระเพาะ</button>
+    <button data-choice="c">ค. แป้งส่วนเกินล้นไปถูกหมักในลำไส้ใหญ่ เกิดกรด และเสี่ยงต่อโคลิกกับโรคกีบอักเสบ</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 7 ===================== -->
+<section class="page">
+  <h2>7. การหมักคาร์โบไฮเดรตในรูเมน และกรดไขมันระเหยง่าย (VFA)</h2>
+  <p class="lead">ในสัตว์เคี้ยวเอื้อง จุลินทรีย์ในรูเมนหมักคาร์โบไฮเดรตก่อนที่สัตว์จะได้ย่อยเอง ผลผลิตหลักคือ VFA ซึ่งให้พลังงานส่วนใหญ่แก่สัตว์</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 800 250" role="img" aria-label="การหมักคาร์โบไฮเดรตในรูเมน">
+      <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5b6c73"/></marker></defs>
+      <rect x="15" y="30" width="170" height="70" rx="12" fill="#eef4e1" stroke="#5d7a1f" stroke-width="2"/>
+      <text x="100" y="60" text-anchor="middle" font-size="15" font-weight="700">เซลลูโลส เฮมิเซลลูโลส</text>
+      <text x="100" y="82" text-anchor="middle" font-size="15" font-weight="700">แป้ง น้ำตาล เพกทิน</text>
+      <line x1="190" y1="65" x2="250" y2="65" stroke="#5b6c73" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="260" y="30" width="130" height="70" rx="12" fill="#fbf3df" stroke="#7a5a12" stroke-width="2"/>
+      <text x="325" y="60" text-anchor="middle" font-size="15" font-weight="700">เฮกโซส</text>
+      <text x="325" y="82" text-anchor="middle" font-size="13">(ในเซลล์จุลินทรีย์)</text>
+      <line x1="395" y1="65" x2="450" y2="65" stroke="#5b6c73" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="460" y="30" width="110" height="70" rx="12" fill="#fbf3df" stroke="#7a5a12" stroke-width="2"/>
+      <text x="515" y="72" text-anchor="middle" font-size="16" font-weight="700">ไพรูเวต</text>
+      <line x1="575" y1="50" x2="625" y2="20" stroke="#5b6c73" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="575" y1="65" x2="625" y2="75" stroke="#5b6c73" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="575" y1="85" x2="625" y2="130" stroke="#5b6c73" stroke-width="2" marker-end="url(#ar)"/>
+      <rect x="630" y="2" width="160" height="40" rx="9" fill="#e8f3f8" stroke="#236282"/><text x="710" y="27" text-anchor="middle" font-size="14">อะซิเตต + H₂ + CO₂</text>
+      <rect x="630" y="57" width="160" height="40" rx="9" fill="#e6f4ef" stroke="#187568"/><text x="710" y="82" text-anchor="middle" font-size="14">โพรพิโอเนต (ใช้ H₂)</text>
+      <rect x="630" y="112" width="160" height="40" rx="9" fill="#e8f3f8" stroke="#236282"/><text x="710" y="137" text-anchor="middle" font-size="14">บิวทิเรต + H₂ + CO₂</text>
+      <rect x="400" y="170" width="390" height="56" rx="10" fill="#fff0ef" stroke="#c65b55"/>
+      <text x="595" y="194" text-anchor="middle" font-size="14" font-weight="700">H₂ + CO₂ → CH₄ (โดยอาร์เคียสร้างมีเทน)</text>
+      <text x="595" y="214" text-anchor="middle" font-size="13">มีเทนถูกเรอออก = พลังงานสูญเสีย</text>
+      <text x="200" y="200" text-anchor="middle" font-size="13" fill="#5b6c73">VFA ถูกดูดซึมผ่านผนังรูเมน</text>
+      <text x="200" y="220" text-anchor="middle" font-size="13" fill="#5b6c73">เป็นพลังงานส่วนใหญ่ของสัตว์เคี้ยวเอื้อง</text>
+    </svg>
+  </div>
+
+  <h3>7.1 กระบวนการหมัก</h3>
+  <p>แบคทีเรีย โปรโตซัว และเชื้อราในรูเมนสร้างเอนไซม์ เช่น เซลลูเลส เฮมิเซลลูเลส และอะไมเลส เพื่อย่อยพอลิแซคคาไรด์เป็นน้ำตาล จากนั้นนำน้ำตาลเข้าเซลล์จุลินทรีย์ แล้วเปลี่ยนเป็นไพรูเวตผ่านไกลโคไลซิส จุลินทรีย์ได้ ATP สำหรับเจริญเติบโตและสร้างโปรตีนจุลินทรีย์ ส่วนสัตว์ได้รับ VFA สภาพในรูเมนไม่มีออกซิเจน คาร์โบไฮเดรตจึงไม่ถูกออกซิไดซ์จนสมบูรณ์เป็น CO₂ และน้ำ</p>
+
+  <h3>7.2 VFA หลัก 3 ชนิด</h3>
+  <table>
+    <thead><tr><th>VFA</th><th>จำนวนคาร์บอน</th><th>สัดส่วนโดยทั่วไป</th><th>ชะตากรรมในร่างกาย</th></tr></thead>
+    <tbody>
+      <tr><td><strong>อะซิเตต</strong> (acetic acid)</td><td>2</td><td>ประมาณ 60–70% เมื่อกินอาหารหยาบสูง</td><td>เป็นแหล่งพลังงานของเนื้อเยื่อ และเป็นสารตั้งต้นสร้างกรดไขมันในเนื้อเยื่อไขมันและ<strong>ไขมันน้ำนม</strong>ที่เต้านม <strong>สร้างกลูโคสสุทธิไม่ได้</strong></td></tr>
+      <tr><td><strong>โพรพิโอเนต</strong> (propionic acid)</td><td>3</td><td>ประมาณ 15–25% และเพิ่มขึ้นเมื่อกินอาหารข้นหรือแป้งสูง</td><td>เป็น<strong>สารตั้งต้นหลักของการสร้างกลูโคสใหม่ที่ตับ</strong> และเป็น VFA เพียงชนิดเดียวในสามชนิดที่สร้างกลูโคสได้</td></tr>
+      <tr><td><strong>บิวทิเรต</strong> (butyric acid)</td><td>4</td><td>ประมาณ 5–15%</td><td>ผนังรูเมนเปลี่ยนเป็น β-hydroxybutyrate (BHB) ซึ่งเป็นคีโตนบอดี เพื่อใช้เป็นพลังงาน และยังกระตุ้นการพัฒนาปุ่มรูเมนในลูกโค</td></tr>
+    </tbody>
+  </table>
+  <div class="info"><strong>ผลของอาหารต่อสัดส่วน VFA:</strong> อาหารหยาบสูงทำให้อะซิเตตสูง และอัตราส่วนอะซิเตตต่อโพรพิโอเนต (A:P) สูง ซึ่งเหมาะกับการสร้างไขมันนม ส่วนอาหารข้นสูงทำให้โพรพิโอเนตสูง อัตราส่วน A:P ต่ำ และเหมาะกับการสร้างกลูโคสและเนื้อ แต่หากอัตราส่วนต่ำเกินไป ไขมันนมจะลดลง</div>
+
+  <h3>7.3 มีเทนกับประสิทธิภาพพลังงาน</h3>
+  <p>การสร้างอะซิเตตและบิวทิเรตปลดปล่อย H₂ ซึ่งอาร์เคียสร้างมีเทน (methanogenic archaea) นำไปใช้สร้าง CH₄ ร่วมกับ CO₂ แล้วสัตว์เรอออก ส่วนการสร้างโพรพิโอเนตใช้ H₂ ดังนั้น<strong>เมื่อสัดส่วนโพรพิโอเนตเพิ่มขึ้น มีเทนจะลดลง</strong> โดยทั่วไป มีเทนทำให้สูญเสียพลังงานประมาณ 2–12% ของพลังงานรวมที่กิน และเป็นก๊าซเรือนกระจกด้วย</p>
+
+  <h3>7.4 แป้งไหลผ่าน (bypass starch)</h3>
+  <p>แป้งส่วนที่ไม่ถูกหมักในรูเมนจะไหลไปย่อยในลำไส้เล็ก และดูดซึมเป็นกลูโคสได้โดยตรง แต่ความสามารถในการย่อยแป้งของลำไส้เล็กสัตว์เคี้ยวเอื้องมีจำกัด เพราะอะไมเลสจากตับอ่อนมีน้อย แป้งที่เกินความสามารถนี้จะไปถูกหมักในลำไส้ใหญ่</p>
+
+  <div class="calc">
+    <strong>เครื่องคำนวณ 3: อัตราส่วน A:P และการแปลผล</strong><br>
+    <label>อะซิเตต (mol%) <input id="vfa-ac" type="number" min="0" value="65"></label>
+    <label>โพรพิโอเนต (mol%) <input id="vfa-pr" type="number" min="0" value="20"></label>
+    <label>บิวทิเรต (mol%) <input id="vfa-bu" type="number" min="0" value="12"></label>
+    <button class="action" id="vfa-btn">คำนวณ</button>
+    <div class="result" id="vfa-out"></div>
+    <p class="small">การแปลผลเป็นแนวโน้มทั่วไปเพื่อการเรียน ส่วน VFA ชนิดอื่น เช่น วาเลอเรตและไอโซแอซิด ทำให้ผลรวมไม่ถึง 100%</p>
+  </div>
+
+  <div class="activity" data-answer="b" data-explanation="โพรพิโอเนตเป็นสารตั้งต้นหลักของการสร้างกลูโคสใหม่ที่ตับ ส่วนอะซิเตตสร้างกลูโคสสุทธิไม่ได้">
+    <strong>เช็กความเข้าใจ:</strong> VFA ชนิดใดเป็นสารตั้งต้นหลักของการสร้างกลูโคสในโคนม?
+    <button data-choice="a">ก. อะซิเตต</button>
+    <button data-choice="b">ข. โพรพิโอเนต</button>
+    <button data-choice="c">ค. บิวทิเรต</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="a" data-explanation="การสร้างโพรพิโอเนตใช้ H₂ จึงเหลือ H₂ สำหรับสร้างมีเทนน้อยลง ส่วนการสร้างอะซิเตตปล่อย H₂ เพิ่ม">
+    <strong>ฝึกคิด:</strong> เมื่อสัดส่วนโพรพิโอเนตในรูเมนเพิ่มขึ้น การสร้างมีเทนมีแนวโน้มอย่างไร?
+    <button data-choice="a">ก. ลดลง เพราะการสร้างโพรพิโอเนตใช้ H₂</button>
+    <button data-choice="b">ข. เพิ่มขึ้น เพราะโพรพิโอเนตเปลี่ยนเป็นมีเทนโดยตรง</button>
+    <button data-choice="c">ค. ไม่เปลี่ยนแปลง</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 8 ===================== -->
+<section class="page">
+  <h2>8. เมแทบอลิซึมกลูโคสในร่างกายสัตว์</h2>
+  <p class="lead">หลังดูดซึม กลูโคสอาจถูกใช้เป็นพลังงาน เก็บสะสม หรือเปลี่ยนเป็นไขมัน ส่วนเมื่อขาดกลูโคส ร่างกายจะสร้างกลูโคสขึ้นใหม่</p>
+
+  <h3>8.1 การสลายกลูโคสเพื่อสร้างพลังงาน</h3>
+  <ul>
+    <li><strong>ไกลโคไลซิส (ในไซโทพลาซึม):</strong> กลูโคส 1 โมเลกุล → ไพรูเวต 2 โมเลกุล ได้ ATP สุทธิ 2 และ NADH 2</li>
+    <li><strong>เมื่อมีออกซิเจน:</strong> ไพรูเวตเข้าสู่ไมโทคอนเดรีย เปลี่ยนเป็น acetyl-CoA เข้าวัฏจักรเครบส์ (TCA) และห่วงโซ่การหายใจ ได้ ATP รวมประมาณ <strong>30–32 ATP ต่อกลูโคส</strong> พร้อม CO₂ และน้ำ</li>
+    <li><strong>เมื่อออกซิเจนไม่พอ:</strong> เช่น กล้ามเนื้อขณะออกแรงหนัก ไพรูเวตจะถูกเปลี่ยนเป็น<strong>แลกเตต</strong> เพื่อสร้าง NAD⁺ กลับมาใช้ในไกลโคไลซิส ทำให้ได้ ATP เพียง 2 ต่อกลูโคส แลกเตตจะถูกส่งกลับไปสร้างกลูโคสที่ตับผ่าน <strong>Cori cycle</strong></li>
+  </ul>
+
+  <h3>8.2 การเก็บสะสมและการควบคุมด้วยฮอร์โมน</h3>
+  <table>
+    <thead><tr><th>กระบวนการ</th><th>ความหมาย</th><th>ฮอร์โมนที่กระตุ้น</th></tr></thead>
+    <tbody>
+      <tr><td>Glycogenesis</td><td>สร้างไกลโคเจนจากกลูโคส</td><td>อินซูลิน (หลังกินอาหาร)</td></tr>
+      <tr><td>Glycogenolysis</td><td>สลายไกลโคเจนเป็นกลูโคส</td><td>กลูคากอน และเอพิเนฟริน</td></tr>
+      <tr><td>Lipogenesis</td><td>เปลี่ยนพลังงานส่วนเกินเป็นไขมัน</td><td>อินซูลิน</td></tr>
+      <tr><td>Gluconeogenesis</td><td>สร้างกลูโคสจากสารที่ไม่ใช่คาร์โบไฮเดรต ส่วนใหญ่เกิดที่ตับ และบางส่วนเกิดที่ไต</td><td>กลูคากอน และคอร์ติซอล</td></tr>
+    </tbody>
+  </table>
+  <div class="info"><strong>ความแตกต่างของสารตั้งต้นในการสังเคราะห์กรดไขมัน:</strong> สุกรและสัตว์ปีกใช้กลูโคสเป็นแหล่งคาร์บอนหลักในการสร้างไขมัน สัตว์ปีกสร้างไขมันที่ตับเป็นหลัก ส่วนสุกรสร้างที่เนื้อเยื่อไขมันเป็นหลัก ขณะที่สัตว์เคี้ยวเอื้องใช้อะซิเตตเป็นแหล่งคาร์บอนหลัก เพื่อเก็บกลูโคสไว้ใช้ในงานที่จำเป็น</div>
+
+  <h3>8.3 การสร้างกลูโคสใหม่ (Gluconeogenesis)</h3>
+  <p>สารตั้งต้นที่ใช้สร้างกลูโคสได้ ได้แก่ <strong>โพรพิโอเนต, แลกเตต, กลีเซอรอล และกรดอะมิโนกลูโคจีนิก</strong> เช่น อะลานีน ส่วนอะซิเตตและกรดไขมันสายคู่สร้างกลูโคสสุทธิไม่ได้ เพราะ acetyl-CoA เปลี่ยนกลับเป็นไพรูเวตไม่ได้ ขั้นตอนสำคัญขั้นหนึ่งคือ pyruvate carboxylase ซึ่งเปลี่ยนไพรูเวตเป็นออกซาโลอะซิเตต โดยใช้<strong>ไบโอติน</strong>เป็นโคแฟกเตอร์</p>
+  <div class="callout"><strong>ทำไมสัตว์เคี้ยวเอื้องต้องพึ่งการสร้างกลูโคสใหม่?</strong> เพราะแป้งและน้ำตาลส่วนใหญ่ถูกจุลินทรีย์หมักในรูเมนก่อน กลูโคสที่ดูดซึมจากลำไส้จึงมีน้อย ร่างกายต้องสร้างกลูโคสใหม่ที่ตับตลอดเวลา โดยมีโพรพิโอเนตเป็นสารตั้งต้นหลัก โครีดนมมีความต้องการกลูโคสสูงมาก เพราะเต้านมใช้กลูโคสสร้างแลกโตส และแลกโตสเป็นตัวดึงน้ำเข้าสู่น้ำนม ปริมาณแลกโตสจึงกำหนดปริมาณน้ำนม</div>
+
+  <h3>8.4 คีโตซิส (Ketosis) ในโคนมระยะต้นการให้นม</h3>
+  <p>ช่วงหลังคลอด โคนมผลิตน้ำนมเพิ่มขึ้นเร็วกว่าการกินอาหาร จึงเกิด<strong>สมดุลพลังงานเป็นลบ</strong> กลูโคสและโพรพิโอเนตไม่พอ ร่างกายจึงสลายไขมันสะสมเป็นกรดไขมันอิสระ (NEFA) ส่งไปตับ ซึ่งออกซิไดซ์ได้ไม่ครบ NEFA ส่วนเกินจึงถูกเปลี่ยนเป็นคีโตนบอดี เช่น BHB และ acetoacetate ทำให้เกิดภาวะคีโตซิส อาการคือกินอาหารลดลง ผลผลิตน้ำนมลด และอาจมีกลิ่นอะซีโตนในลมหายใจหรือน้ำนม การป้องกันทำได้โดยจัดการพลังงานช่วงก่อนและหลังคลอด ไม่ปล่อยให้โคอ้วนเกินในระยะแห้งนม และส่งเสริมการกินได้</p>
+
+  <div class="activity" data-answer="c" data-explanation="อะซิเตตเปลี่ยนเป็น acetyl-CoA ซึ่งเปลี่ยนกลับเป็นไพรูเวตไม่ได้ จึงสร้างกลูโคสสุทธิไม่ได้ ส่วนโพรพิโอเนต แลกเตต กลีเซอรอล และกรดอะมิโนกลูโคจีนิกใช้สร้างกลูโคสได้">
+    <strong>เช็กความเข้าใจ:</strong> สารใดใช้สร้างกลูโคสสุทธิ “ไม่ได้”?
+    <button data-choice="a">ก. โพรพิโอเนต</button>
+    <button data-choice="b">ข. กลีเซอรอล</button>
+    <button data-choice="c">ค. อะซิเตต</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="activity" data-answer="b" data-explanation="เมื่อออกซิเจนไม่พอ ไพรูเวตถูกเปลี่ยนเป็นแลกเตตเพื่อสร้าง NAD⁺ กลับมา ทำให้ไกลโคไลซิสดำเนินต่อได้ แต่ได้ ATP เพียง 2 ต่อกลูโคส">
+    <strong>เช็กความเข้าใจ:</strong> เมื่อกล้ามเนื้อได้รับออกซิเจนไม่พอ ไพรูเวตจะถูกเปลี่ยนเป็นสารใด?
+    <button data-choice="a">ก. อะซิเตต</button>
+    <button data-choice="b">ข. แลกเตต</button>
+    <button data-choice="c">ค. เซลลูโลส</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== หน้า 9 ===================== -->
+<section class="page">
+  <h2>9. ภาวะกรดเกินในรูเมน การจัดการ และกรณีศึกษา</h2>
+  <p class="lead">ความสมดุลระหว่างคาร์โบไฮเดรตที่หมักเร็วกับเยื่อใยที่มีประสิทธิภาพ เป็นหัวใจของการเลี้ยงสัตว์เคี้ยวเอื้อง</p>
+
+  <h3>9.1 กลไกรักษา pH รูเมน</h3>
+  <p>pH รูเมนปกติอยู่ประมาณ 6.0–6.8 การเคี้ยวอาหารและการเคี้ยวเอื้องกระตุ้นการหลั่ง<strong>น้ำลาย</strong> ซึ่งมีไบคาร์บอเนตและฟอสเฟตทำหน้าที่เป็นบัฟเฟอร์ โคหลั่งน้ำลายได้มากกว่า 100 ลิตรต่อวัน นอกจากนี้ VFA ที่ถูกดูดซึมผ่านผนังรูเมนอย่างต่อเนื่องก็ช่วยลดกรดได้ ตัวกำหนดสำคัญคือ <strong>peNDF (physically effective NDF)</strong> หรือ NDF จากอาหารหยาบที่มีขนาดพอจะกระตุ้นการเคี้ยว</p>
+
+  <h3>9.2 ภาวะกรดเกินในรูเมน</h3>
+  <div class="grid">
+    <div class="card"><strong>Acute lactic acidosis (เฉียบพลัน)</strong><br>เกิดเมื่อสัตว์กินแป้งหรือน้ำตาลจำนวนมากอย่างกะทันหัน เช่น หลุดเข้าไปกินธัญพืช หรือเปลี่ยนสูตรอาหารเร็วเกินไป <em>Streptococcus bovis</em> และ <em>Lactobacillus</em> เพิ่มจำนวนมาก กรดแลกติกสะสม pH ลดต่ำกว่า 5.0 แบคทีเรียย่อยเยื่อใยตาย ผนังรูเมนอักเสบ น้ำถูกดึงเข้ารูเมนจนสัตว์ขาดน้ำ และอาจตายได้</div>
+    <div class="card"><strong>Subacute ruminal acidosis (SARA)</strong><br>pH รูเมนต่ำกว่าประมาณ 5.6 เป็นเวลาหลายชั่วโมงต่อวัน โดยเกณฑ์ที่ใช้บ่อยคือนานกว่าประมาณ 3 ชั่วโมงต่อวัน มักไม่มีอาการเด่นชัด แต่ทำให้การกินอาหารไม่สม่ำเสมอ ไขมันนมลดลง มูลเหลว การย่อยเยื่อใยลดลง และเกิดผลตามมา เช่น กีบอักเสบและฝีในตับ</div>
+  </div>
+
+  <h3>9.3 ภาวะไขมันนมต่ำ (Milk fat depression)</h3>
+  <p>เมื่อโคได้รับอาหารข้นสูงและเยื่อใยที่มีประสิทธิภาพต่ำ อะซิเตตจะลดลง และกระบวนการ biohydrogenation ของกรดไขมันไม่อิ่มตัวในรูเมนจะเปลี่ยนไป ทำให้เกิดกรดไขมันบางชนิด เช่น <strong>trans-10, cis-12 CLA</strong> ซึ่งยับยั้งการสร้างไขมันที่เต้านม ไขมันนมจึงลดลง แม้ปริมาณน้ำนมจะไม่ลด</p>
+
+  <h3>9.4 แนวทางป้องกัน</h3>
+  <ul>
+    <li>รักษาระดับ NDF จากอาหารหยาบและ peNDF ให้เพียงพอ และไม่สับอาหารหยาบละเอียดเกินไป</li>
+    <li>ควบคุมปริมาณ NFC และแป้งที่หมักเร็ว โดยพิจารณาวิธีแปรรูปธัญพืชร่วมด้วย</li>
+    <li>เปลี่ยนสูตรอาหารแบบค่อยเป็นค่อยไป เพื่อให้จุลินทรีย์และผนังรูเมนปรับตัว</li>
+    <li>ใช้อาหารผสมเสร็จ (TMR) เพื่อลดการเลือกกิน และแบ่งให้อาหารข้นหลายมื้อ</li>
+    <li>พิจารณาใช้สารบัฟเฟอร์ เช่น โซเดียมไบคาร์บอเนต ตามคำแนะนำของนักโภชนาการ</li>
+  </ul>
+
+  <h3>9.5 กรณีศึกษา</h3>
+  <div class="card">
+    <strong>กรณี A: ไขมันนมลดจาก 3.8% เหลือ 2.9%</strong>
+    <p>ฟาร์มเพิ่มอาหารข้นและเปลี่ยนมาใช้หญ้าหมักที่สับละเอียดมาก ปริมาณน้ำนมยังเท่าเดิม ควรวิเคราะห์อย่างไร?</p>
+    <button class="action" data-reveal="case-a">ดูแนวทางคิด</button>
+    <div class="reveal" id="case-a">อาหารข้นที่เพิ่มขึ้นและอาหารหยาบที่สับละเอียดทำให้ peNDF ต่ำ โคเคี้ยวเอื้องน้อยลง หลั่งน้ำลายน้อยลง และ pH รูเมนลดลง สัดส่วนอะซิเตตจึงลดลง ขณะเดียวกันกระบวนการ biohydrogenation เปลี่ยนไป เกิด trans-10, cis-12 CLA ซึ่งยับยั้งการสร้างไขมันที่เต้านม ควรตรวจ NDF, peNDF และ NFC ในอาหาร ปรับความยาวการสับอาหารหยาบ ใช้ TMR และพิจารณาเติมบัฟเฟอร์ นอกจากนี้ควรสังเกตอัตราการเคี้ยวเอื้องและลักษณะมูลด้วย</div>
+  </div>
+  <div class="card">
+    <strong>กรณี B: โคขุนหลุดเข้าไปกินข้าวโพดบดปริมาณมาก</strong>
+    <p>หลังจากนั้นหลายชั่วโมง โคซึม ท้องอืด ถ่ายเหลว และขาดน้ำ ควรคิดถึงอะไร?</p>
+    <button class="action" data-reveal="case-b">ดูแนวทางคิด</button>
+    <div class="reveal" id="case-b">ควรสงสัยภาวะ acute lactic acidosis เพราะแป้งจำนวนมากถูกหมักอย่างรวดเร็ว <em>S. bovis</em> และแลกโตบาซิลลัสสร้างกรดแลกติกจนสะสม pH ต่ำมาก กรดและออสโมลาริตีที่สูงขึ้นดึงน้ำเข้ารูเมน สัตว์จึงขาดน้ำ ผนังรูเมนเสียหาย และเกิดภาวะเลือดเป็นกรด เป็นภาวะฉุกเฉินที่ต้องให้สัตวแพทย์ดูแลทันที ในระยะยาวควรป้องกันโดยควบคุมการเข้าถึงอาหารข้น และเพิ่มอาหารข้นอย่างค่อยเป็นค่อยไป</div>
+  </div>
+  <div class="card">
+    <strong>กรณี C: ไก่ไข่ขี้เปียกหลังเปลี่ยนมาใช้ข้าวสาลีแทนข้าวโพด</strong>
+    <button class="action" data-reveal="case-c">ดูแนวทางคิด</button>
+    <div class="reveal" id="case-c">ข้าวสาลีมีพอลิแซคคาไรด์ที่ไม่ใช่แป้ง (NSP) ซึ่งละลายน้ำได้ เช่น arabinoxylan สารนี้เพิ่มความหนืดของ digesta ลดการย่อยและการดูดซึม ไก่จึงดื่มน้ำมากขึ้นและขี้เปียก แนวทางแก้คือเสริมเอนไซม์ xylanase และปรับสัดส่วนการใช้ข้าวสาลีให้เหมาะสม</div>
+  </div>
+
+  <h3>9.6 กิจกรรม: เลือกแนวทางป้องกัน SARA ในโคนม</h3>
+  <label class="checkline"><input type="checkbox" class="case-check" value="pendf"> รักษา NDF จากอาหารหยาบและ peNDF ให้เพียงพอ</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="nfc"> ควบคุมระดับ NFC และแป้งที่หมักเร็ว</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="adapt"> เปลี่ยนสูตรอาหารอย่างค่อยเป็นค่อยไป</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="tmr"> ใช้ TMR หรือแบ่งให้อาหารข้นหลายมื้อ เพื่อลดการเลือกกิน</label>
+  <label class="checkline"><input type="checkbox" class="case-check" value="bad"> ตัดอาหารหยาบออกทั้งหมด เพื่อให้ได้พลังงานสูงสุด</label>
+  <button class="action" id="check-case">ตรวจคำตอบ</button>
+  <div id="case-feedback" class="feedback" aria-live="polite"></div>
+</section>
+
+<!-- ===================== หน้า 10 ===================== -->
+<section class="page">
+  <h2>10. แบบทดสอบท้ายบท (20 ข้อ)</h2>
+  <p class="lead">เลือกคำตอบที่ดีที่สุด ระบบจะแสดงเฉลยพร้อมเหตุผลทันที เมื่อตอบครบจะแสดงคะแนนและหน้าที่ควรทบทวน</p>
+  <div id="exam"></div>
+  <p id="exam-score" class="score">คะแนน: ยังไม่ได้ตอบ</p>
+  <div id="review-box" class="info" style="display:none"></div>
+  <button class="action" id="reset-exam">เริ่มทำแบบทดสอบใหม่</button>
+
+  <h3>สรุปท้ายบท</h3>
+  <ul>
+    <li>คาร์โบไฮเดรตแบ่งเป็น NSC ได้แก่น้ำตาลและแป้ง กับคาร์โบไฮเดรตโครงสร้าง ได้แก่เซลลูโลสและเฮมิเซลลูโลส ส่วนลิกนินไม่ใช่คาร์โบไฮเดรต</li>
+    <li>มอลโทส = กลูโคส + กลูโคส, ซูโครส = กลูโคส + ฟรุกโตส และแลกโตส = กาแลกโตส + กลูโคส โดยลำไส้ดูดซึมได้เฉพาะโมโนแซคคาไรด์</li>
+    <li>แป้งประกอบด้วยอะไมโลส (α-1,4) และอะไมโลเพกทิน (α-1,4 และกิ่ง α-1,6) ไกลโคเจนแตกกิ่งถี่กว่า ส่วนเซลลูโลสใช้พันธะ β-1,4</li>
+    <li>CF ต่ำกว่าเยื่อใยจริง ทำให้ NFE สูงเกินจริง NDF = เฮมิเซลลูโลส + เซลลูโลส + ลิกนิน และสัมพันธ์กับการกินได้ ส่วน ADF = เซลลูโลส + ลิกนิน และสัมพันธ์กับการย่อยได้</li>
+    <li>สัตว์กระเพาะเดี่ยวย่อยแป้งด้วยอะไมเลสจากตับอ่อนและเอนไซม์ที่ผิวเยื่อบุลำไส้ ดูดซึมกลูโคสผ่าน SGLT1 ร่วมกับ Na⁺ และม้าหมักเยื่อใยในลำไส้ใหญ่</li>
+    <li>รูเมนหมักคาร์โบไฮเดรตได้อะซิเตต โพรพิโอเนต และบิวทิเรต โดยโพรพิโอเนตใช้สร้างกลูโคส และเมื่อโพรพิโอเนตเพิ่ม มีเทนจะลดลง</li>
+    <li>ไกลโคไลซิสร่วมกับการหายใจระดับเซลล์ได้ ATP ประมาณ 30–32 ต่อกลูโคส สัตว์เคี้ยวเอื้องพึ่งการสร้างกลูโคสใหม่ และโคนมระยะต้นการให้นมเสี่ยงต่อคีโตซิส</li>
+    <li>อาหารข้นสูงร่วมกับ peNDF ต่ำทำให้เกิด SARA หรือ acute acidosis และไขมันนมลดลง</li>
+  </ul>
+</section>
+
+    <div class="navrow">
+      <button class="navbtn" id="previous">← หน้าก่อนหน้า</button>
+      <button class="navbtn primary" id="next">หน้าถัดไป →</button>
+    </div>
+  </main>
+</div>
+
+<footer class="wrap">สื่อประกอบการเรียนระดับปริญญาตรี | บทที่ 2 จาก 6: คาร์โบไฮเดรตในโภชนศาสตร์สัตว์ | ตัวเลขในบทเรียนเป็นค่าประมาณเพื่อการศึกษา การจัดสูตรอาหารจริงควรอ้างอิงมาตรฐานเฉพาะชนิดสัตว์</footer>
+
+<script>
+/* ---------- การนำทาง ---------- */
+const pages=[...document.querySelectorAll(".page")];
+const menu=[...document.querySelectorAll("aside button")];
+const progress=document.getElementById("progress");
+const pageCount=document.getElementById("page-count");
+let current=0;
+function showPage(i){
+  current=Math.max(0,Math.min(i,pages.length-1));
+  pages.forEach((p,k)=>p.classList.toggle("active",k===current));
+  menu.forEach((b,k)=>b.classList.toggle("active",k===current));
+  progress.max=pages.length;progress.value=current+1;
+  pageCount.textContent=`หน้า ${current+1} จาก ${pages.length}`;
+  document.getElementById("previous").disabled=current===0;
+  document.getElementById("next").disabled=current===pages.length-1;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+menu.forEach(b=>b.addEventListener("click",()=>showPage(Number(b.dataset.page))));
+document.getElementById("previous").addEventListener("click",()=>showPage(current-1));
+document.getElementById("next").addEventListener("click",()=>showPage(current+1));
+
+/* ---------- คำถามระหว่างบท ---------- */
+document.querySelectorAll(".activity[data-answer]").forEach(act=>{
+  const btns=[...act.querySelectorAll("button[data-choice]")];
+  btns.forEach(btn=>btn.addEventListener("click",()=>{
+    if(act.dataset.done==="true")return;
+    act.dataset.done="true";
+    const ok=btn.dataset.choice===act.dataset.answer;
+    const fb=act.querySelector(".feedback");
+    if(ok){btn.classList.add("correct");fb.style.color="var(--green)";fb.textContent="ถูกต้อง — "+act.dataset.explanation;}
+    else{btn.classList.add("wrong");act.querySelector(`[data-choice="${act.dataset.answer}"]`).classList.add("correct");fb.style.color="var(--red)";fb.textContent="ยังไม่ถูก — "+act.dataset.explanation;}
+    btns.forEach(b=>b.disabled=true);
+  }));
+});
+
+/* ---------- เปิด/ปิดเฉลยกรณีศึกษา ---------- */
+document.querySelectorAll("[data-reveal]").forEach(btn=>btn.addEventListener("click",()=>{
+  const box=document.getElementById(btn.dataset.reveal);
+  const open=box.style.display==="block";
+  box.style.display=open?"none":"block";
+  btn.textContent=open?"ดูแนวทางคิด":"ซ่อนแนวทางคิด";
+}));
+
+/* ---------- เครื่องคำนวณ ---------- */
+const num=id=>Number(document.getElementById(id).value);
+const fmt=(x,d=1)=>x.toLocaleString("th-TH",{maximumFractionDigits:d});
+document.getElementById("fiber-btn").addEventListener("click",()=>{
+  const n=num("ndf-in"),a=num("adf-in"),l=num("adl-in"),out=document.getElementById("fiber-out");
+  if(!(n>=a&&a>=l&&l>=0)){out.textContent="ค่าต้องเรียงเป็น NDF ≥ ADF ≥ ADL ≥ 0";return;}
+  out.textContent=`เฮมิเซลลูโลส ≈ ${fmt(n-a)}% | เซลลูโลส ≈ ${fmt(a-l)}% | ลิกนิน ≈ ${fmt(l)}% (คิดเป็นลิกนิน ${fmt(l/n*100)}% ของ NDF)`;
+});
+document.getElementById("nfc-btn").addEventListener("click",()=>{
+  const cp=num("nfc-cp"),nd=num("nfc-ndf"),ee=num("nfc-ee"),ash=num("nfc-ash"),out=document.getElementById("nfc-out");
+  const sum=cp+nd+ee+ash;
+  if([cp,nd,ee,ash].some(x=>!(x>=0))||sum>100){out.textContent="กรุณาใส่ค่าที่ไม่ติดลบ และผลรวมต้องไม่เกิน 100";return;}
+  out.textContent=`NFC = 100 − (${fmt(cp)} + ${fmt(nd)} + ${fmt(ee)} + ${fmt(ash)}) = ${fmt(100-sum)}% ของวัตถุแห้ง`;
+});
+document.getElementById("vfa-btn").addEventListener("click",()=>{
+  const ac=num("vfa-ac"),pr=num("vfa-pr"),bu=num("vfa-bu"),out=document.getElementById("vfa-out");
+  if(!(ac>=0&&pr>0&&bu>=0)){out.textContent="กรุณาใส่ค่าที่ถูกต้อง (โพรพิโอเนตต้องมากกว่า 0)";return;}
+  const r=ac/pr;
+  let msg=r>=3?"แนวโน้มอาหารหยาบสูง: เอื้อต่อไขมันนม แต่การสร้างมีเทนสูงกว่า":(r>=2?"สัดส่วนอยู่ในช่วงกลาง พบในอาหารผสมทั่วไป":"แนวโน้มอาหารข้นสูง: เอื้อต่อการสร้างกลูโคส แต่ต้องระวัง pH รูเมนต่ำและไขมันนมลดลง");
+  out.textContent=`A:P = ${fmt(r,2)} | รวม 3 VFA = ${fmt(ac+pr+bu)} mol% | ${msg}`;
+});
+
+/* ---------- กิจกรรมเลือกหลายข้อ ---------- */
+document.getElementById("check-case").addEventListener("click",()=>{
+  const sel=[...document.querySelectorAll(".case-check:checked")].map(x=>x.value);
+  const need=["pendf","nfc","adapt","tmr"];
+  const ok=need.every(v=>sel.includes(v))&&!sel.includes("bad");
+  const fb=document.getElementById("case-feedback");
+  fb.style.color=ok?"var(--green)":"var(--red)";
+  fb.textContent=ok?"ถูกต้อง — ป้องกัน SARA ด้วยการรักษาเยื่อใยที่มีประสิทธิภาพ ควบคุมแป้งที่หมักเร็ว ให้สัตว์ปรับตัว และลดการเลือกกิน"
+                   :"ยังไม่ครบ — ควรเลือกสี่ข้อแรก ส่วนการตัดอาหารหยาบออกทั้งหมดจะทำให้ pH รูเมนต่ำ และเสี่ยงต่อภาวะกรดเกินรุนแรง";
+});
+
+/* ---------- แบบทดสอบ ---------- */
+const questions=[
+{q:"1. ข้อใดจัดเป็นคาร์โบไฮเดรตที่ไม่ใช่โครงสร้าง (NSC)?",o:["เซลลูโลส","แป้งและน้ำตาล","ลิกนิน"],a:1,page:1,e:"แป้งและน้ำตาลเป็นคาร์โบไฮเดรตสะสมภายในเซลล์ จึงจัดเป็น NSC ส่วนเซลลูโลสเป็นคาร์โบไฮเดรตโครงสร้าง และลิกนินไม่ใช่คาร์โบไฮเดรต"},
+{q:"2. ลิกนินมีลักษณะอย่างไร?",o:["เป็นพอลิแซคคาไรด์ของกลูโคส","ไม่ใช่คาร์โบไฮเดรต แทบย่อยไม่ได้ และลดการย่อยได้ของผนังเซลล์","พบมากที่สุดในพืชอ่อน"],a:1,page:4,e:"ลิกนินเป็นพอลิเมอร์ของสารฟีนิลโปรพานอยด์ ปริมาณจะเพิ่มขึ้นเมื่อพืชแก่ และลิกนินห่อหุ้มคาร์โบไฮเดรตในผนังเซลล์ไว้"},
+{q:"3. ซูโครสประกอบด้วยหน่วยย่อยใด?",o:["กลูโคส + ฟรุกโตส","กลูโคส + กลูโคส","กาแลกโตส + กลูโคส"],a:0,page:2,e:"ซูโครสคือกลูโคส + ฟรุกโตส มอลโทสคือกลูโคส + กลูโคส และแลกโตสคือกาแลกโตส + กลูโคส"},
+{q:"4. ลำไส้เล็กดูดซึมคาร์โบไฮเดรตในรูปใด?",o:["แป้ง","ไดแซคคาไรด์","โมโนแซคคาไรด์"],a:2,page:2,e:"คาร์โบไฮเดรตต้องถูกย่อยจนเป็นโมโนแซคคาไรด์ เช่น กลูโคส ฟรุกโตส และกาแลกโตส ก่อนดูดซึม"},
+{q:"5. ทำไมลูกสุกรแรกเกิดจึงใช้แลกโตสได้ดีกว่าซูโครส?",o:["ลูกสุกรแรกเกิดมีแลกเทสสูง แต่ sucrase ยังต่ำ","ซูโครสเป็นพิษต่อลูกสุกร","แลกโตสไม่ต้องย่อย"],a:0,page:2,e:"ลูกสุกรแรกเกิดมีแลกเทสสูง ส่วน sucrase และ amylase จะเพิ่มขึ้นเมื่อโตขึ้น"},
+{q:"6. พันธะที่ทำให้อะไมโลเพกทินแตกกิ่งคือพันธะใด?",o:["α-1,4","α-1,6","β-1,4"],a:1,page:3,e:"สายหลักของอะไมโลเพกทินเป็นพันธะ α-1,4 และจุดแตกกิ่งเป็นพันธะ α-1,6"},
+{q:"7. ไกลโคเจนต่างจากอะไมโลเพกทินอย่างไร?",o:["ไกลโคเจนเป็นสายตรงไม่มีกิ่ง","ไกลโคเจนแตกกิ่งถี่กว่า จึงสลายเป็นกลูโคสได้เร็ว","ไกลโคเจนใช้พันธะ β-1,4"],a:1,page:3,e:"ไกลโคเจนแตกกิ่งทุก 8–12 หน่วย ส่วนอะไมโลเพกทินแตกกิ่งทุก 24–30 หน่วย ไกลโคเจนจึงมีปลายสายให้เอนไซม์ทำงานได้มากกว่า"},
+{q:"8. Steam-flaking ข้าวโพดมีผลต่อแป้งอย่างไร?",o:["ทำให้เกิดเจลาทิไนเซชัน แป้งจึงย่อยหรือหมักได้เร็วขึ้น","เปลี่ยนแป้งเป็นลิกนิน","ทำให้แป้งย่อยไม่ได้"],a:0,page:3,e:"ความร้อนร่วมกับความชื้นทำให้โครงสร้างผลึกของแป้งเสียไป แป้งจึงย่อยได้ดีขึ้น แต่ในรูเมนต้องระวังการหมักที่เร็วเกินไป"},
+{q:"9. เหตุใดสัตว์จึงย่อยเซลลูโลสด้วยเอนไซม์ของตนเองไม่ได้?",o:["เซลลูโลสไม่มีกลูโคส","สัตว์ไม่มีเอนไซม์ที่ตัดพันธะ β-1,4","เซลลูโลสละลายน้ำได้ดีเกินไป"],a:1,page:4,e:"เซลลูโลสเป็นพอลิเมอร์ของ β-glucose ที่เชื่อมด้วยพันธะ β-1,4 การย่อยต้องอาศัยเซลลูเลสจากจุลินทรีย์"},
+{q:"10. อาหารมี NDF 55% และ ADF 35% จะมีเฮมิเซลลูโลสประมาณเท่าใด?",o:["20%","35%","90%"],a:0,page:5,e:"เฮมิเซลลูโลส ≈ NDF − ADF = 55 − 35 = 20%"},
+{q:"11. ข้อจำกัดของ crude fiber (CF) คือข้อใด?",o:["CF สูงกว่าเยื่อใยจริง","CF ต่ำกว่าเยื่อใยจริง ทำให้ NFE สูงเกินจริง","CF วัดเฉพาะแป้ง"],a:1,page:5,e:"ด่างละลายเฮมิเซลลูโลสและลิกนินบางส่วน ส่วนเหล่านี้จึงไปอยู่ใน NFE ซึ่งคำนวณจากการหักลบ"},
+{q:"12. ข้อใดจับคู่ค่าวิเคราะห์กับการใช้ประเมินได้ถูกต้อง?",o:["NDF ใช้ประเมินการกินได้ และ ADF ใช้ประเมินการย่อยได้","NDF ใช้ประเมินโปรตีน และ ADF ใช้ประเมินไขมัน","ทั้งสองค่าใช้ประเมินแร่ธาตุ"],a:0,page:5,e:"NDF สูงทำให้กระเพาะเต็มเร็ว สัตว์จึงกินได้น้อยลง ส่วน ADF สูงสัมพันธ์กับการย่อยได้ต่ำ"},
+{q:"13. อาหารมี CP 20%, NDF 25%, EE 5% และเถ้า 6% (ฐานวัตถุแห้ง) จะมี NFC เท่าใด?",o:["44%","56%","75%"],a:0,page:5,e:"NFC = 100 − (20 + 25 + 5 + 6) = 44%"},
+{q:"14. ตัวขนส่งใดนำกลูโคสเข้าเซลล์ลำไส้ร่วมกับ Na⁺?",o:["GLUT5","SGLT1","GLUT2"],a:1,page:6,e:"SGLT1 ใช้ความชันของ Na⁺ ส่วน GLUT5 นำฟรุกโตสเข้าเซลล์ และ GLUT2 นำน้ำตาลออกทางด้านฐานเซลล์"},
+{q:"15. ม้าใช้ประโยชน์จากเยื่อใยได้ดีเพราะเหตุใด?",o:["ม้ามีรูเมน","ม้าหมักเยื่อใยในไส้ตันและลำไส้ใหญ่ (hindgut fermenter)","ม้ามีเอนไซม์เซลลูเลสในน้ำลาย"],a:1,page:6,e:"ม้าเป็นสัตว์กระเพาะเดี่ยว แต่มีการหมักขนาดใหญ่ในลำไส้ส่วนท้าย จึงได้ VFA เป็นแหล่งพลังงาน"},
+{q:"16. NSP ที่ละลายน้ำได้ในข้าวสาลีหรือข้าวบาร์เลย์มีผลต่อสัตว์ปีกอย่างไร?",o:["เพิ่มความหนืดของ digesta ลดการย่อย และทำให้ขี้เปียก","เพิ่มพลังงานในอาหาร","ไม่มีผลใด ๆ"],a:0,page:6,e:"ความหนืดของ digesta ลดการย่อยและการดูดซึม จึงนิยมแก้ด้วยการเสริม xylanase หรือ β-glucanase"},
+{q:"17. VFA ชนิดใดเป็นสารตั้งต้นหลักในการสร้างกลูโคสของสัตว์เคี้ยวเอื้อง?",o:["อะซิเตต","โพรพิโอเนต","บิวทิเรต"],a:1,page:7,e:"โพรพิโอเนตถูกนำไปสร้างกลูโคสที่ตับ ส่วนอะซิเตตใช้สร้างไขมัน และบิวทิเรตถูกเปลี่ยนเป็น BHB"},
+{q:"18. เมื่อโคได้รับอาหารข้นสูงขึ้น การหมักในรูเมนมีแนวโน้มเปลี่ยนอย่างไร?",o:["อะซิเตตเพิ่มขึ้น และมีเทนเพิ่มขึ้น","โพรพิโอเนตเพิ่มขึ้น A:P ลดลง และมีเทนต่อหน่วยพลังงานลดลง","ไม่มี VFA เกิดขึ้น"],a:1,page:7,e:"แป้งส่งเสริมการสร้างโพรพิโอเนตซึ่งใช้ H₂ อาร์เคียจึงมี H₂ สำหรับสร้างมีเทนน้อยลง"},
+{q:"19. ทำไมอะซิเตตจึงสร้างกลูโคสสุทธิไม่ได้?",o:["อะซิเตตไม่มีคาร์บอน","อะซิเตตเปลี่ยนเป็น acetyl-CoA ซึ่งเปลี่ยนกลับเป็นไพรูเวตไม่ได้","อะซิเตตถูกขับออกทางปัสสาวะทั้งหมด"],a:1,page:8,e:"ปฏิกิริยาไพรูเวต → acetyl-CoA ย้อนกลับไม่ได้ อะซิเตตจึงสร้างกลูโคสสุทธิไม่ได้ ต่างจากโพรพิโอเนต แลกเตต และกลีเซอรอล"},
+{q:"20. ข้อใดอธิบาย SARA ได้ถูกต้อง?",o:["pH รูเมนสูงกว่า 7.5 เพราะกินอาหารหยาบมาก","pH รูเมนต่ำกว่าประมาณ 5.6 เป็นเวลาหลายชั่วโมงต่อวัน จากแป้งสูงและ peNDF ต่ำ","ภาวะขาดน้ำจากการดื่มน้ำน้อย"],a:1,page:9,e:"SARA เกิดจากคาร์โบไฮเดรตที่หมักเร็วมากเกินไป ร่วมกับเยื่อใยที่มีประสิทธิภาพไม่พอ ทำให้ไขมันนมลดลง การย่อยเยื่อใยลดลง และเสี่ยงต่อกีบอักเสบ"}
+];
+const pageNames={1:"บทนำและการจำแนก",2:"น้ำตาลโมเลกุลเดี่ยวและคู่",3:"โอลิโกแซคคาไรด์ แป้ง ไกลโคเจน",4:"ผนังเซลล์พืช",5:"การวิเคราะห์เยื่อใย",6:"การย่อยในสัตว์กระเพาะเดี่ยว",7:"การหมักในรูเมนและ VFA",8:"เมแทบอลิซึมกลูโคส",9:"ภาวะกรดเกินและกรณีศึกษา"};
+const exam=document.getElementById("exam");
+let answered=0,correct=0,wrongPages=new Set();
+function updateScore(){
+  const s=document.getElementById("exam-score"),rb=document.getElementById("review-box");
+  if(answered===0){s.textContent="คะแนน: ยังไม่ได้ตอบ";rb.style.display="none";return;}
+  if(answered<questions.length){s.textContent=`ตอบแล้ว ${answered} / ${questions.length} ข้อ (ถูก ${correct})`;return;}
+  const pct=Math.round(correct/questions.length*100);
+  s.textContent=`คะแนนหลังเรียน: ${correct} / ${questions.length} ข้อ (${pct}%)`;
+  rb.style.display="block";
+  if(wrongPages.size===0){rb.innerHTML="<strong>ยอดเยี่ยม!</strong> ตอบถูกทุกข้อ พร้อมไปบทถัดไป";}
+  else{
+    const list=[...wrongPages].sort((a,b)=>a-b).map(p=>`หน้า ${p} – ${pageNames[p]}`).join("<br>");
+    rb.innerHTML=`<strong>${pct>=80?"ผ่านเกณฑ์ 80% แล้ว":"ยังไม่ถึงเกณฑ์ 80% (16 ข้อ)"}</strong> ควรทบทวนหัวข้อต่อไปนี้:<br>${list}`;
+  }
+}
+function renderExam(){
+  exam.innerHTML="";
+  questions.forEach(item=>{
+    const box=document.createElement("div");box.className="activity";
+    const t=document.createElement("strong");t.textContent=item.q;box.appendChild(t);
+    const tag=document.createElement("span");tag.className="tag";tag.textContent="ทบทวน: หน้า "+item.page;box.appendChild(tag);
+    item.o.forEach((opt,i)=>{const b=document.createElement("button");b.type="button";b.dataset.option=i;b.textContent=["ก","ข","ค","ง"][i]+". "+opt;box.appendChild(b);});
+    const fb=document.createElement("div");fb.className="feedback";fb.setAttribute("aria-live","polite");box.appendChild(fb);
+    exam.appendChild(box);
+    const btns=[...box.querySelectorAll("button")];
+    btns.forEach(b=>b.addEventListener("click",()=>{
+      if(box.dataset.done==="true")return;
+      box.dataset.done="true";answered++;
+      if(Number(b.dataset.option)===item.a){correct++;b.classList.add("correct");fb.style.color="var(--green)";fb.textContent="ถูกต้อง — "+item.e;}
+      else{b.classList.add("wrong");box.querySelector(`[data-option="${item.a}"]`).classList.add("correct");fb.style.color="var(--red)";fb.textContent="ยังไม่ถูก — "+item.e;wrongPages.add(item.page);}
+      btns.forEach(x=>x.disabled=true);updateScore();
+    }));
+  });
+  updateScore();
+}
+document.getElementById("reset-exam").addEventListener("click",()=>{answered=0;correct=0;wrongPages=new Set();renderExam();});
+showPage(0);renderExam();
+</script>
+</body>
+</html>
